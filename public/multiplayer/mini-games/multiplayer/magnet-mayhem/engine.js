@@ -1,3 +1,4 @@
+import * as park from './fairgrounds.js';
 import {advanceBall,barriersAt,clamp,createGate,gateContains,resolveBarriers,updateGate} from '../../../../mini-games/games/magnet-mayhem/core.js';
 // Shared carnival magnet table. The server alone advances the ball and awards tickets.
 export const id='magnet-mayhem';
@@ -14,10 +15,62 @@ export function create({players=[],now,seed=1}){
       x:300+Math.cos(i*TAU/players.length)*Math.min(220,90+players.length*3),
       y:325+Math.sin(i*TAU/players.length)*Math.min(220,90+players.length*3),
       input:{x:0,y:0,attract:false},seq:-1,score:0})),effects:[]};
-  nextGate(s);return s;
+  s.park = true;
+  s.ball.x=park.width/2; s.ball.y=park.height/2;
+  s.ticketReady=park.tickets.map(()=>0);
+  s.goldTaken=false;
+  s.magnets.forEach((m,i)=>Object.assign(m,park.spawn(i,players.length)));
+  s.gate=park.rings[0];
+  return s;
+}
+function award(s,player,points,x,y){
+  player.score+=points;
+  s.effects.push({x,y,text:'+'+points,at:s.elapsed});
+}
+function parkStep(s){
+  for(const m of s.magnets){
+    const length=Math.max(1,Math.hypot(m.input.x,m.input.y));
+    m.x=clamp(m.x+m.input.x/length*park.speed*STEP,26,park.width-26);
+    m.y=clamp(m.y+m.input.y/length*park.speed*STEP,26,park.height-26);
+  }
+  const nearest=(item)=>s.magnets.reduce((a,b)=>distance(a,item)<=distance(b,item)?a:b);
+  function distance(a,b){return Math.hypot(a.x-b.x,a.y-b.y);}
+  park.tickets.forEach((item,i)=>{
+    if(s.ticketReady[i]>s.elapsed)return;
+    const player=nearest(item);
+    if(distance(player,item)<30){
+      award(s,player,3,item.x,item.y);
+      s.ticketReady[i]=s.elapsed+8;
+    }
+  });
+  if(!s.goldTaken && s.elapsed>=20){
+    const player=nearest(park.golden);
+    if(distance(player,park.golden)<34){
+      s.goldTaken=true; award(s,player,15,park.golden.x,park.golden.y);
+    }
+  }
+  const b=s.ball;
+  const nearby=s.magnets.filter(m=>distance(m,b)<350);
+  for(const rail of park.rails){
+    if(Math.abs(b.x-rail.x)<62 && Math.abs(b.y-rail.y)<20)b.vx+=rail.dx*650*STEP;
+  }
+  advanceBall(b,nearby,STEP,s.elapsed,park.bounds);
+  resolveBarriers(b,park.bumpers(s.elapsed));
+  const ring=park.rings.find(r=>gateContains(b,r));
+  if(ring){
+    award(s,nearest(b),25,b.x,b.y);s.gates++;
+    const district=park.districts[(s.gates+s.seed)%park.districts.length];
+    Object.assign(b,{x:district.x,y:district.y,vx:0,vy:0});
+  }
 }
 function step(s){
   s.elapsed+=STEP;
+  if(s.park)parkStep(s);
+  else legacyStep(s);
+  s.effects=s.effects.filter(e=>s.elapsed-e.at<1.3);
+  if(s.elapsed>=40){s.elapsed=40;s.phase='finished';}
+}
+function legacyStep(s){
   for(const m of s.magnets){
     m.x=clamp(m.x+m.input.x*220*STEP,34,566);
     m.y=clamp(m.y+m.input.y*220*STEP,74,586);
@@ -36,8 +89,6 @@ function step(s){
   }
   const barriers=barriersAt(s.elapsed);
   resolveBarriers(b,barriers);
-  s.effects=s.effects.filter(e=>s.elapsed-e.at<1.3);
-  if(s.elapsed>=40){s.elapsed=40;s.phase='finished';}
 }
 export function advance(saved,now,inPlace=false){
   const s=inPlace?saved:structuredClone(saved);
@@ -50,7 +101,7 @@ export function input(saved,playerId,packet,now=saved.tickAt,inPlace=false){
     !Number.isFinite(packet.x)||!Number.isFinite(packet.y)||Math.abs(packet.x)>1||Math.abs(packet.y)>1||typeof packet.attract!=='boolean')return {accepted:false,state:s};
   m.seq=packet.seq;m.input={x:packet.x,y:packet.y,attract:packet.attract};return {accepted:true,state:s};
 }
-export function snapshot(s){return s?{phase:s.phase,elapsed:s.elapsed,ball:s.ball,gate:s.gate,barriers:barriersAt(s.elapsed),gates:s.gates,
+export function snapshot(s){return s?{phase:s.phase,elapsed:s.elapsed,ball:s.ball,gate:s.gate,park:s.park===true,ticketReady:s.ticketReady,goldTaken:s.goldTaken,barriers:s.park?park.bumpers(s.elapsed):barriersAt(s.elapsed),gates:s.gates,
   magnets:s.magnets.map(({id,name,characterId,team,x,y,seq,score,input})=>({id,name,characterId,team,x,y,seq,score,input})),effects:s.effects}:null;}
 export function finished(s){return s?.phase==='finished';}
 export function results(s){return s.magnets.map(p=>({playerId:p.id,score:p.score}));}
