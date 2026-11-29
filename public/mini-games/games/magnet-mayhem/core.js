@@ -39,7 +39,8 @@ export function barriersAt(elapsed){
   return barriers;
 }
 
-export function advanceBall(ball,magnets,dt,elapsed){
+const tableBounds = [['x',34,566],['y',75,586]];
+export function advanceBall(ball,magnets,dt,elapsed,bounds=tableBounds){
   for(const magnet of magnets){
     const dx=magnet.x-ball.x,dy=magnet.y-ball.y,distance=Math.max(.001,Math.hypot(dx,dy));
     const attracting=magnet.attract??magnet.input?.attract??false;
@@ -52,7 +53,7 @@ export function advanceBall(ball,magnets,dt,elapsed){
   const speed=Math.hypot(ball.vx,ball.vy);
   if(speed>390){ball.vx*=390/speed;ball.vy*=390/speed;}
   ball.x+=ball.vx*dt;ball.y+=ball.vy*dt;
-  for(const [axis,min,max] of [['x',34,566],['y',75,586]]){
+  for(const [axis,min,max] of bounds){
     const velocity=axis==='x'?'vx':'vy';
     if(ball[axis]<min){ball[axis]=min;ball[velocity]=Math.abs(ball[velocity])*.7;}
     if(ball[axis]>max){ball[axis]=max;ball[velocity]=-Math.abs(ball[velocity])*.7;}
