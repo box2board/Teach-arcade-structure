@@ -23,7 +23,7 @@ export function spawn(i,count){
   return {x:district.x+138*Math.cos(angle),y:district.y+138*Math.sin(angle)};
 }
 export function cameraFor(player,aspect){
-  const w=player?Math.min(880,540*aspect):Math.max(width,height*aspect);
+  const w=player?Math.min(660,420*aspect):Math.max(width,height*aspect);
   const h=w/aspect;
   const origin=(v,span,world)=>span>=world?(world-span)/2:Math.min(world-span,Math.max(0,v-span/2));
   return {x:origin(player?.x??width/2,w,width),y:origin(player?.y??height/2,h,height),w,h};
