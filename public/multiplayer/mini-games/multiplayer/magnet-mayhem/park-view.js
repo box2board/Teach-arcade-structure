@@ -20,10 +20,12 @@ function ticket(ctx,item,gold=false){
 }
 function marquee(ctx,g){
   ctx.save();ctx.translate(g.x,g.y);
-  circle(ctx,0,3,g.r+5,'#122736');
-  circle(ctx,0,0,g.r+4,'#d39b56');
-  circle(ctx,0,0,g.r+1,'#7b3947');
-  circle(ctx,0,0,g.r-8,'#213f50');
+  ctx.beginPath();ctx.arc(0,3,g.r-1,0,2*Math.PI);
+  ctx.strokeStyle='#261914b5';ctx.lineWidth=15;ctx.stroke();
+  ctx.beginPath();ctx.arc(0,0,g.r-2,0,2*Math.PI);
+  ctx.strokeStyle='#98602c';ctx.lineWidth=13;ctx.stroke();
+  ctx.beginPath();ctx.arc(0,-1,g.r-2,0,2*Math.PI);
+  ctx.strokeStyle='#edb155';ctx.lineWidth=9;ctx.stroke();
   for(let n=0;n<24;n++){
     const angle=n*Math.PI/12;
     circle(ctx,(g.r-3)*Math.cos(angle),(g.r-3)*Math.sin(angle),2.3,'#fff1a5');
@@ -94,13 +96,16 @@ function paintDistrict(ctx,d,i,left,top){
   }
   ctx.restore();
 }
-function buildBackdrop(doc){
+function buildBackdrop(doc,artwork){
   const layer=doc.createElement('canvas');layer.width=park.width;layer.height=park.height;
   const ctx=layer.getContext('2d');ctx.textAlign='center';
+  if(artwork)ctx.drawImage(artwork,0,0,park.width,park.height);
   for(const [i,d] of park.districts.entries()){
     const left=d.x-300,top=d.y-270;
-    paintDistrict(ctx,d,i,left,top);
-    for(let n=0;n<60;n++)circle(ctx,left+18+(n*73)%564,top+24+(n*113)%490,2,'#ffffff30');
+    if(!artwork){
+      paintDistrict(ctx,d,i,left,top);
+      for(let n=0;n<60;n++)circle(ctx,left+18+(n*73)%564,top+24+(n*113)%490,2,'#ffffff30');
+    }
     ctx.fillStyle='#1a2a39';ctx.fillRect(left+145,top+12,310,50);
     for(let j=0;j<12;j++){ctx.fillStyle=j%2?'#fee4a6':'#c86f71';ctx.fillRect(left+145+j*26,top+12,26,9);}
     ctx.font='bold 22px Georgia';ctx.fillStyle='#ffedbb';ctx.fillText(d.name,d.x,top+47);
@@ -122,10 +127,18 @@ function miniMap(ctx,canvasWidth,s,me,camera){
   ctx.strokeStyle='#b1ffdf';ctx.lineWidth=1/scale;ctx.strokeRect(camera.x,camera.y,camera.w,camera.h);ctx.restore();
 }
 export function parkRenderer(doc){
-  const backdrop=buildBackdrop(doc);
+  const artwork=doc.createElement('img');
+  artwork.src=new URL('./fairgrounds-art.png',import.meta.url).href;
+  let backdrop;
+  let usedArtwork=false;
   return function draw(ctx,w,h,s,players,playerId){
     const me=players.find(m=>m.id===playerId);
     if(playerId && !me)return park.cameraFor({x:park.width/2,y:park.height/2},w/h);
+    const artReady=artwork.complete&&artwork.naturalWidth>0;
+    if(!backdrop||artReady!==usedArtwork){
+      backdrop=buildBackdrop(doc,artReady?artwork:null);
+      usedArtwork=artReady;
+    }
     const cam=park.cameraFor(me,w/h),scale=w/cam.w;
     ctx.save();ctx.fillStyle='#152235';ctx.fillRect(0,0,w,h);
     ctx.scale(scale,scale);ctx.translate(-cam.x,-cam.y);ctx.drawImage(backdrop,0,0);ctx.textAlign='center';
