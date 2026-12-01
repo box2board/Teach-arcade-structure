@@ -1,3 +1,4 @@
+import {drawStudent,dressRoom,dressProp} from './assets.js';
 // Westwood visual layer. Static artwork is painted once; game simulation remains independent.
 export function makeCampusArt(WORLD,rooms,walls,furniture){
 const layer=document.createElement('canvas');layer.width=WORLD.w;layer.height=WORLD.h;const c=layer.getContext('2d');
@@ -27,16 +28,8 @@ for(const x of [720,865,1010])window(x,629,72);poster(1040,765,46,42,'#b37b57','
 R(86,655,515,250,'#d4b487');for(let y=661;y<902;y+=14)L(86,y,601,y,'#b58c6544');c.strokeStyle='#f8eed3';c.lineWidth=3;c.strokeRect(86,655,515,250);L(343,655,343,905,'#f8eed3',3);c.beginPath();c.arc(343,780,54,0,7);c.stroke();c.strokeRect(86,722,100,116);c.strokeRect(501,722,100,116);for(const x of [92,594]){R(x-3,761,6,38,'#4c6875');E(x,780,9,9,'#b96543');E(x,780,5,5,'#d4b487');}T('W',343,800,55,'#a76e5355');
 R(1160,735,370,85,'#c3c7a7');for(let x=1160;x<1530;x+=37)L(x,735,x,820,'#a1aa8d');R(1314,680,40,48,'#c3c7a7');E(1340,680,23,19,'#497860');E(1338,677,14,11,'#9ac2b1');
 for(const f of furniture){const{x,y,w,h,type}=f;if(type==='plant'){plant(x,y,w,h);continue;}if(type==='books'){B(x,y,w,h,'#a78159','#634b3b');for(let row=0;row<3;row++){const yy=y+6+row*30;R(x+5,yy,w-10,25,'#614f40');for(let i=0;i<8;i++){const hh=13+(i*7+row*3)%10;R(x+8+i*8,yy+23-hh,6,hh,['#6a8997','#bc6f51','#e0bd72','#769b73','#a58baf'][i%5]);R(x+9+i*8,yy+25-hh,4,2,'#ffffff45');}R(x+4,yy+24,w-8,4,'#bf9769');}continue;}B(x,y,w,h,type==='counter'?'#9aafaa':type==='table'?'#e0cba1':'#b98b5d');if(type==='desk'){R(x+8,y+7,22,15,'#eee2bb');L(x+12,y+11,x+25,y+11,'#979b88');L(x+12,y+15,x+25,y+15,'#979b88');R(x+w-18,y+8,9,12,'#597a83');}if(type==='table'){for(let i=0;i<4;i++){R(x+8+i*34,y-6,22,6,'#557d81');R(x+8+i*34,y+h,22,7,'#557d81');E(x+18+i*34,y+14,7,5,'#f4e7ca');}}if(type==='counter'){for(let i=0;i<5;i++)B(x+12+i*65,y+5,42,20,'#c3c8ae','#526a68');}}
+for(const r of rooms){if(r.id==='courtyard')dressRoom(c,r);}for(const f of furniture)dressProp(c,f);
 // Hall bulletin boards and display cases (decorative, located against existing wall).
-poster(425,418,53,44,'#a66e59','EVENTS');poster(1070,418,53,44,'#557f76','RALLY');B(540,417,94,43,'#b2c1b8','#4d625b');for(let i=0;i<4;i++){R(551+i*21,427,10,13,'#d4a857');R(554+i*21,440,4,6,'#ad8244');R(550+i*21,446,12,3,'#81674c');}T('WESTWOOD HIGH',800,563,19,'#48676b');return layer;
+poster(425,418,53,44,'#a66e59','EVENTS');poster(1070,418,53,44,'#557f76','RALLY');B(540,417,94,43,'#b2c1b8','#4d625b');for(let i=0;i<4;i++){R(551+i*21,427,10,13,'#d4a857');R(554+i*21,440,4,6,'#ad8244');R(550+i*21,446,12,3,'#81674c');}T('WESTWOOD HIGH',800,563,19,'#48676b');for(let x=100;x<1500;x+=160){R(x,462,35,3,'#f9edcc50');R(x+5,465,25,2,'#f9edcc30');}return layer;
 }
-export function drawAvatar(c,p,{player=false,dir='down',walk=0,quest=false}={}){
-const x=Math.round(p.x),y=Math.round(p.y),shirt=p.shirt||'#367ca5',skin=p.skin||'#dfa77e',hair=p.hair||'#48343b',bag=p.bag||'#e2bc78';
-const R=(a,b,w,h,f)=>{c.fillStyle=f;c.fillRect(x+a,y+b,w,h);};
-c.fillStyle='#1c303d45';c.beginPath();c.ellipse(x,y+5,14,6,0,0,Math.PI*2);c.fill();
-const step=Math.round(Math.sin(walk)*4),bob=Math.abs(Math.round(Math.sin(walk)*2));
-R(-9,-8+step,8,13,'#283c4a');R(1,-8-step,8,13,'#283c4a');R(-10,3+step,9,4,'#384047');R(1,3-step,9,4,'#384047');R(-11,-25-bob,22,20,'#283f49');R(-9,-24-bob,18,17,shirt);R(-8,-23-bob,3,13,'#ffffff25');R(6,-22-bob,3,15,'#00000024');R(-6,-24-bob,12,2,'#ffffff33');R(-14,-22-bob,4,12,skin);R(10,-22-bob,4,12,skin);
-R(-10,-42-bob,20,20,'#26383c');R(-8,-40-bob,16,16,skin);R(-10,-42-bob,20,8,hair);R(-6,-41-bob,10,2,'#ffffff26');R(6,-36-bob,2,8,'#0000001c');R(-9,-38-bob,4,8,hair);R(6,-38-bob,3,7,hair);
-if(dir==='up'){R(-8,-38-bob,16,13,hair);if(player){R(-9,-24-bob,18,16,'#a87c4e');R(-7,-22-bob,14,11,bag);R(-4,-20-bob,8,5,'#f1d39a');}}else{let eye=dir==='left'?-5:dir==='right'?3:0;R(eye-3,-32-bob,2,2,'#283039');if(dir==='down')R(eye+4,-32-bob,2,2,'#283039');R(eye,-27-bob,4,1,'#9d6557');if(player){R(-8,-23-bob,2,12,bag);R(6,-23-bob,2,12,bag);}}
-if(quest){R(-9,-64,18,18,'#e6b75f');R(-7,-62,14,14,'#ffe1a0');c.font='bold 14px system-ui';c.textAlign='center';c.fillStyle='#6a4d32';c.fillText('!',x,y-50);}
-}
+export const drawAvatar=drawStudent;

@@ -28,3 +28,6 @@ Five-day repeating event calendar, local simulated NPC opponents, one entry per 
 
 ## 0.9 quality pass
 Game-first tabbed HUD, compact responsive layout, objective waypoint and minimap indicator, wall-aware nearby selection with exact-target priority, modal keyboard/focus isolation, viewport-only cached scene blit, minimap updates at 10 Hz, reduced background rendering during panels, subtle procedural atmosphere and sprite shading. Existing procedural artwork retained; no professional asset pack yet. Simulated QA is not equivalent to device benchmarking or browser playthrough.
+
+## 0.10 original art and audio pass
+assets.js supplies original procedural pixel-art characters with four directions, four walking poses plus idle, palette variants, cached portrait artwork, furniture details, and zone motion. Existing map collision data is unchanged. audio.js supplies an opt-in original synthesized theme, bell and cues; browser autoplay is avoided. No external art/music dependencies. This remains an interim handmade/procedural asset pass, not a commissioned commercial asset pack. Real-device/browser and art review still required.
