@@ -1,4 +1,5 @@
 import * as park from './fairgrounds.js';
+import {attendantsAt,prizeCrates} from './hazards.js';
 import {drawCharacterToken} from '../../../lib/character-tokens.js';
 
 const teamColors=['#ffca63','#63dec8','#ff8895','#ac9cff','#f4b3eb','#98db72','#ffaa70','#8ddcff'];
@@ -96,6 +97,34 @@ function paintDistrict(ctx,d,i,left,top){
   }
   ctx.restore();
 }
+function drawPrizeCrate(ctx,{x,y,r}){
+  circle(ctx,x+2,y+5,r,'#24171c99');
+  circle(ctx,x,y,r,'#532e31');
+  circle(ctx,x,y-4,r-2,'#e4af62');
+  circle(ctx,x,y-4,r-6,'#8b4937');
+  ctx.fillStyle='#ffd397';
+  ctx.font='19px Georgia';
+  ctx.fillText('★',x,y+2);
+}
+
+function drawAttendant(ctx,{x,y,r,vx}){
+  circle(ctx,x+3,y+5,r,'#20182399');
+  circle(ctx,x,y,r,'#203449');
+  circle(ctx,x,y,r-3,'#f4cd7b');
+  for(const wheel of [-12,12])circle(ctx,x+wheel,y+11,5,'#29313d');
+  ctx.fillStyle='#b97c4c';
+  ctx.beginPath();ctx.roundRect(x-16,y+3,32,12,4);ctx.fill();
+  // Gold cap and plum uniform distinguish attendants from student tokens.
+  const facing=vx>=0?1:-1;
+  ctx.fillStyle='#713856';
+  ctx.beginPath();ctx.roundRect(x-12,y-2,24,13,5);ctx.fill();
+  circle(ctx,x+facing*3,y-4,8,'#9c5940');
+  circle(ctx,x+facing*2,y-9,8,'#ffdd83');
+  ctx.fillStyle='#6a3747';ctx.fillRect(x+facing*2-9,y-7,18,2);
+  ctx.font='bold 10px system-ui';ctx.fillStyle='#fff0be';
+  ctx.fillText('ATTENDANT',x,y-27);
+}
+
 function buildBackdrop(doc,artwork){
   const layer=doc.createElement('canvas');layer.width=park.width;layer.height=park.height;
   const ctx=layer.getContext('2d');ctx.textAlign='center';
@@ -156,8 +185,13 @@ export function parkRenderer(doc){
       circle(ctx,b.x,b.y-4,b.r-6,'#993d54');circle(ctx,b.x,b.y-5,b.r-9,'#f4b189');
       circle(ctx,b.x-3,b.y-8,3,'#ffddae');
     }
+    const inView=({x,y})=>x>=cam.x-40&&x<=cam.x+cam.w+40&&y>=cam.y-40&&y<=cam.y+cam.h+40;
+    if(s.fairgroundHazards){
+      for(const crate of prizeCrates)if(inView(crate))drawPrizeCrate(ctx,crate);
+      for(const attendant of attendantsAt(s.elapsed))if(inView(attendant))drawAttendant(ctx,attendant);
+    }
     for(const m of players){
-      if(m.x<cam.x-40||m.x>cam.x+cam.w+40||m.y<cam.y-40||m.y>cam.y+cam.h+40)continue;
+      if(!inView(m))continue;
       const color=teamColors[m.team%8]??'#ace';
       circle(ctx,m.x,m.y,21,'#142b38');
       circle(ctx,m.x,m.y,19,m.input.attract?'#b65a71':'#3e7392');drawCharacterToken(ctx,m,color);
