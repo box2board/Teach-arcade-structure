@@ -1,6 +1,6 @@
 # Teacher Tools: Soft Mint Flat Arcade tiles
 
-All 17 navigation cards on `/tools/` use the approved Flat Arcade style and the same Soft Mint background, `#DDF3E6` (option B in the approved Spin the Wheel comparison).
+All 18 navigation cards on `/tools/` use the approved Flat Arcade style and the same Soft Mint background, `#DDF3E6` (option B in the approved Spin the Wheel comparison).
 
 Artwork uses bold navy outlines, simple centered blue/teal/gold objects, and restrained cel shading. Each tool has a distinct illustration generated separately with the built-in image generator and the approved comparison board as the style reference. Exact prompts and destinations are recorded in `teacher-tool-flat-prompts.json`.
 

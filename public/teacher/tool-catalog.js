@@ -77,7 +77,9 @@ export const TOOLS=Object.freeze(validateCatalog([
     "url": "/tools/mystery-pick/",
     "description": "Choose a number, reveal a randomly assigned topic or name, and play without repeats.",
     "symbol": "✦",
-    "collection": "Teacher Tools"
+    "collection": "Teacher Tools",
+    "image": "/assets/images/tools/mystery-pick-flat.svg",
+    "imageAlt": "Mystery Pick Board"
   },
   {
     "id": "name-picker",

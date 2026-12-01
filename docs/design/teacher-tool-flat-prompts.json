@@ -100,5 +100,11 @@
     "href": "/tools/text-randomizer.html",
     "id": "text-randomizer",
     "prompt": "Use case: stylized-concept. Asset type: Teach Arcade Teacher Tools navigation artwork, landscape 3:2. Input reference is STYLE ONLY, specifically option B Soft Mint. Create ONLY the central illustration, not the comparison board or a card mockup. Match approved Flat Arcade: clean bold 2D illustration, thick crisp dark navy outlines, chunky geometric silhouettes, flat blue/teal/gold fills and restrained cel shading. One main object or one simple object group, centered in the middle 65% with generous empty margin. Clear at a 300px tile size, playful but appropriate for secondary educators. IMPORTANT: genuinely transparent background; the website supplies exactly Soft Mint #DDF3E6 behind the artwork. Do not draw a mint rectangle, white backdrop, ground, floor, background scenery or card. Preserve blue/teal/gold object colors, not green-tinted objects. No photorealism, 3D render, textures, floating platforms, decorative clutter, confetti, sparkles, border, UI, labels, written words, letters, numerals, logos or watermarks. Website titles will be real HTML below the artwork. Subject: Three short blank blue and white list strips crossed by one clear pair of teal and gold shuffle arrows; no letters or numbers."
+  },
+  {
+    "title": "Mystery Pick Board",
+    "href": "/tools/mystery-pick/",
+    "id": "mystery-pick",
+    "prompt": "Use case: stylized-concept. Asset type: Teach Arcade Teacher Tools navigation artwork, landscape 3:2. Match approved Flat Arcade: clean bold 2D illustration, thick crisp dark navy outlines, chunky geometric silhouettes, flat blue/teal/gold fills and restrained cel shading. One main object or simple object group, centered in the middle 65% with generous empty margin. Clear at a 300px tile size, playful but appropriate for secondary educators. Genuinely transparent background; the website supplies Soft Mint #DDF3E6. Do not draw a background, card mockup, text, letters, numerals, border or watermark. Subject: A small classroom mystery board made of chunky blue tiles, with one gold tile tilted upward to reveal a simple question mark symbol; bold, centered and instantly readable."
   }
 ]
