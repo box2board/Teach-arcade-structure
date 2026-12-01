@@ -1,4 +1,4 @@
-/* The approved Soft Mint background is shared by all 17 Teacher Tools tiles. */
+/* The approved Soft Mint background is shared by all 18 Teacher Tools tiles. */
 .grid.tools-art-grid {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
