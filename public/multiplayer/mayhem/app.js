@@ -83,7 +83,7 @@ function accept(next){
   $('room-label').textContent='Room '+state.code+' · Round '+state.round+'/'+state.rounds;
   const nextMapKey=state.phase+'|'+state.turn+'|'+state.teams.map(team=>team.position).join(',');
   const playingMini=state.phase==='mini';
-  if(!playingMini&&!board3d&&mapKey!==nextMapKey){mapKey=nextMapKey;refreshMap();}
+  if(!playingMini&&!$('map').hidden&&mapKey!==nextMapKey){mapKey=nextMapKey;refreshMap();}
   $('stage').hidden=playingMini;
   $('world').hidden=playingMini||!board3d;
   $('session').classList.toggle('mini-round',playingMini);
@@ -327,11 +327,23 @@ for(const type of ['keydown','keyup','pointerdown','pointerup','pointercancel','
 }
 window.addEventListener('pagehide',event=>{if(!event.persisted)livePolling.stop();});
 if(!credentials)error('Open the multiplayer lobby to enter a room.');
+function showBoardFallback(){
+  $('world').hidden=true;
+  $('map').hidden=false;
+  refreshMap();
+  $('board-loading').hidden=true;
+}
 function loadBoard(){
-  if(boardLoading||!window.WebGLRenderingContext)return;
+  if(boardLoading)return;
   boardLoading=true;
+  if(!window.WebGLRenderingContext){
+    showBoardFallback();
+    return;
+  }
   import('./board3d.js').then(module=>{
-    board3d=module.mount($('world'),()=>state,serverNow);
-    $('map').hidden=true;
-  }).catch(()=>{$('world').hidden=true;$('map').hidden=false;if(state)refreshMap();});
+    board3d=module.mount($('world'),()=>state,serverNow,()=>{
+      $('board-loading').hidden=true;
+    });
+    $('world').hidden=state?.phase==='mini';
+  }).catch(showBoardFallback);
 }
