@@ -19,7 +19,7 @@ export const extraPeople=[
 {id:'riley',name:'Riley',x:1220,y:550,shirt:'#c58b55',skin:'#a36c50',hair:'#322929',lines:['I keep forgetting where I leave my stuff.']}
 ];
 const routines={maya:['west','classroom','cafeteria','library','yard'],lee:['library','library','cafeteria','library','library'],sam:['hall','classroom','cafeteria','classroom','gym'],avery:['east','library','yard2','classroom','yard'],nora:['hall','library','cafeteria','library','yard2'],eli:['east','classroom','cafeteria','classroom','gym'],chen:['west','classroom','library','classroom','office'],riley:['east','classroom','yard','library','gym']};
-export function destination(id,period,stage){if(id==='principal')return P.office;if(id==='jordan')return P.gym;return P[routines[id]?.[period]]||null;}
+export function destination(id,period,stage){if(id==='principal')return P.office;if(id==='jordan')return P.gym;const place=routines[id]?.[period],p=P[place];if(!p)return null;const group=Object.keys(routines).filter(k=>routines[k][period]===place),i=group.indexOf(id);const offsets=[[0,0],[-32,0],[32,0],[0,32],[-32,32],[32,32],[0,-32],[-32,-32]];const [dx,dy]=offsets[i]||[0,0];return {x:p.x+dx,y:p.y+dy};}
 export function makeNavigator(collides,w,h,step=10){
 const cols=Math.ceil(w/step),rows=Math.ceil(h/step),size=cols*rows,free=new Uint8Array(size);
 const px=i=>(i%cols)*step,py=i=>Math.floor(i/cols)*step;
