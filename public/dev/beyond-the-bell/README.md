@@ -16,3 +16,6 @@ profile.js contains save migration, customization, cosmetic catalog, store purch
 
 ## 0.5 campus activities
 Gym and library adapters import the existing Free Throws and Memory Match engine modules without modifying them. The classroom challenge has a local, shuffled five-question mixed-subject round; makeQuiz accepts a question array for future teacher question-set integration. Rewards scale by score, require minimum performance, and are capped at three rewarded runs per activity per school day. Practice remains unlimited. Activity records, skill points and achievements save locally. The school clock pauses during activities; closing an unfinished round awards nothing. Browser/device QA remains outstanding.
+
+## 0.6 expanded campus
+world.js defines second floor, outdoor grounds, locked archive, zone portals, per-zone collision and cached art, six new characters, eight optional discoveries, and Chapter 2. Existing ground-floor activities and NPC schedules remain unchanged; new-zone NPCs are stationary and new activity rooms are exploration-only for now. No new external assets. Simulated routes, portal arrivals and quest-state checks; real browser QA pending.
