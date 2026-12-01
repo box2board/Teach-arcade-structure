@@ -19,3 +19,6 @@ Gym and library adapters import the existing Free Throws and Memory Match engine
 
 ## 0.6 expanded campus
 world.js defines second floor, outdoor grounds, locked archive, zone portals, per-zone collision and cached art, six new characters, eight optional discoveries, and Chapter 2. Existing ground-floor activities and NPC schedules remain unchanged; new-zone NPCs are stationary and new activity rooms are exploration-only for now. No new external assets. Simulated routes, portal arrivals and quest-state checks; real browser QA pending.
+
+## 0.7 clubs
+Six independent clubs, five ranks, rank rewards and exclusive president jackets. Three use existing activity results; three have simple daily observation projects gated by discoveries. More advanced club projects and other clubs remain future work.

@@ -2,6 +2,12 @@
 export const SKINS=['#dfa77e','#edc5a6','#bd865f','#925f43','#674538'];
 export const HAIR=['#48343b','#2b292c','#8f5736','#c5a05e','#68513c'];
 export const CATALOG=[
+{id:'club-athletics',name:'Athletics club jacket',kind:'shirt',color:'#a74a43',price:0,level:1},
+{id:'club-academic',name:'Academic club jacket',kind:'shirt',color:'#397aa4',price:0,level:1},
+{id:'club-theater',name:'Theater club jacket',kind:'shirt',color:'#8f619d',price:0,level:1},
+{id:'club-detective',name:'Detective club jacket',kind:'shirt',color:'#565b69',price:0,level:1},
+{id:'club-art',name:'Art club jacket',kind:'shirt',color:'#d08e56',price:0,level:1},
+{id:'club-garden',name:'Garden club jacket',kind:'shirt',color:'#5c8b55',price:0,level:1},
 {id:'blue',name:'Classic blue',kind:'shirt',color:'#367ca5',price:0,level:1},
 {id:'green',name:'Forest hoodie',kind:'shirt',color:'#507b59',price:15,level:1},
 {id:'red',name:'Varsity red',kind:'shirt',color:'#b24e49',price:25,level:1},
@@ -23,6 +29,6 @@ export function editProfile(s,changes){const p={...s.profile};if(typeof changes.
 export function buy(s,id){const i=itemById(id),p=s.profile;if(!i)return {state:s,message:'Unknown item.'};if(p.owned.includes(id))return {state:s,message:'Already owned.'};if(levelFor(s.xp)<i.level)return {state:s,message:'Requires level '+i.level+'.'};if(s.credits<i.price)return {state:s,message:'Not enough credits.'};return {state:{...s,credits:s.credits-i.price,profile:{...p,owned:[...p.owned,id]}},message:'Purchased '+i.name+'! Equip it at your locker.'};}
 export function equip(s,id){const i=itemById(id);if(!i||!s.profile.owned.includes(id))return s;return {...s,profile:{...s.profile,[i.kind]:id}};}
 export function socialize(s,id){if(!FRIENDS.includes(id))return s;const prev=s.profile.bonds[id];if(prev?.day===s.day||prev?.points>=5)return s;return {...s,profile:{...s.profile,bonds:{...s.profile.bonds,[id]:{points:Math.min(5,(prev?.points||0)+1),day:s.day}}}};}
-export function achievements(s){return [{name:'First Mystery',done:s.stage===4},{name:'Helping Hand',done:s.side===3},{name:'Curious Wildcat',done:(s.discovered||[]).length>=5},{name:'Campus Regular',done:levelFor(s.xp)>=2},{name:'Personal Style',done:s.profile.owned.length>3},{name:'Friendly Face',done:Object.values(s.profile.bonds).some(b=>b.points>=3)},{name:'Gym Rookie',done:(s.activities?.hoops?.best||0)>=10},{name:'Memory Master',done:(s.activities?.memory?.best||0)>=12},{name:'Honor Roll',done:(s.activities?.quiz?.best||0)>=5},{name:'Archive Explorer',done:s.chapter===4},{name:'Campus Adventurer',done:(s.zoneDiscoveries||[]).length>=8}];}
+export function achievements(s){return [{name:'First Mystery',done:s.stage===4},{name:'Helping Hand',done:s.side===3},{name:'Curious Wildcat',done:(s.discovered||[]).length>=5},{name:'Campus Regular',done:levelFor(s.xp)>=2},{name:'Personal Style',done:s.profile.owned.length>3},{name:'Friendly Face',done:Object.values(s.profile.bonds).some(b=>b.points>=3)},{name:'Gym Rookie',done:(s.activities?.hoops?.best||0)>=10},{name:'Memory Master',done:(s.activities?.memory?.best||0)>=12},{name:'Honor Roll',done:(s.activities?.quiz?.best||0)>=5},{name:'Archive Explorer',done:s.chapter===4},{name:'Campus Adventurer',done:(s.zoneDiscoveries||[]).length>=8},{name:'Club Member',done:Object.keys(s.clubs||{}).length>0},{name:'Club President',done:Object.values(s.clubs||{}).some(r=>r.points>=14)}];}
 export function attributes(s){return [{name:'Investigation',value:s.stage*5},{name:'Exploration',value:(s.discovered||[]).length*4},{name:'Community',value:(s.side===3?10:0)+Object.values(s.profile.bonds).reduce((n,b)=>n+b.points,0)},{name:'Athletics',value:s.activities?.hoops?.skill||0},{name:'Focus',value:s.activities?.memory?.skill||0},{name:'Academics',value:s.activities?.quiz?.skill||0}];}
 export function appearance(s){const p=s.profile;return {skin:p.skin,hair:p.hair,shirt:itemById(p.shirt).color,bag:itemById(p.bag).color};}
