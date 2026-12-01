@@ -114,20 +114,33 @@ async function command(action,fields={}){
     error(r.error||'');
   }catch{error('Connection interrupted. Reconnecting…');}finally{busy=false;}
 }
+let pendingArenaRead;
 async function poll(){
   if(!credentials||busy||polling)return;
   polling=true;
+  let read;
   try{
     const input=state?.phase==='mini'?miniHost.input():null;
     const packet=input?{action:'mini-input',phase:state.phase,since:state.since,packet:input}:{action:'state'};
-    const r=state?.phase==='mini' ? await readDuringSlowPoll(miniCall,packet,{
-      onSnapshot:next=>{if(!busy)accept(next);}
-    }) : await call(packet);
+    if(state?.phase==='mini'&&!input&&!boatTransport){
+      read = new AbortController();
+      pendingArenaRead = read;
+    }
+    const r=read ? await miniCall(packet,read.signal) : state?.phase==='mini'
+      ? await readDuringSlowPoll(miniCall,packet,{onSnapshot:next=>{if(!busy)accept(next);}})
+      : await call(packet);
     if(r.status>=500||r.status===429){error('Connection interrupted. Reconnecting…');return false;}
     if(busy)return;
     if(r.state&&(!state||r.state.revision>=state.revision)){accept(r.state);error('');}
     else if([403,404].includes(r.status)){credentials=null;sessionStorage.removeItem(savedKey);$('entry').hidden=false;$('session').hidden=true;error(r.error);}
-  }catch{error('Connection interrupted. Reconnecting…');return false;}finally{polling=false;}
+  }catch{
+    if(read?.signal.aborted)return;
+    error('Connection interrupted. Reconnecting…');
+    return false;
+  }finally{
+    pendingArenaRead = undefined;
+    polling=false;
+  }
 }
 const button=(label,fn,disabled=false)=>{const b=node('button',label);b.type='button';b.disabled=disabled;b.onclick=fn;return b;};
 const pipSlots={1:[5],2:[1,9],3:[1,5,9],4:[1,3,7,9],5:[1,3,5,7,9],6:[1,3,4,6,7,9]};
@@ -303,11 +316,13 @@ setInterval(()=>{
 const livePolling=createLivePolling(poll,()=>state?.phase==='mini'
   ? (state.player?.qualified ? miniHost.interval() : 400)
   : state?.phase==='finished' ? 5000 : 225);
-for(const type of ['keydown','keyup','pointerdown','pointerup','pointercancel']){
+for(const type of ['keydown','keyup','pointerdown','pointerup','pointercancel','lostpointercapture','blur']){
   window.addEventListener(type,event=>{
     if(state?.phase!=='mini'||!state.player?.qualified||event.repeat)return;
     if(type.startsWith('key')&&!/^(Arrow(Up|Down|Left|Right)|Key[WASD]|Space)$/.test(event.code))return;
+    if(type.startsWith('pointer')&&!event.composedPath().includes($('content')))return;
     livePolling.wake();
+    pendingArenaRead?.abort();
   });
 }
 window.addEventListener('pagehide',event=>{if(!event.persisted)livePolling.stop();});

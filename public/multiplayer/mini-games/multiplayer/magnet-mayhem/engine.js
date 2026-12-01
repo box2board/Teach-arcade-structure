@@ -31,10 +31,12 @@ function award(s,player,points,x,y){
 }
 function parkStep(s){
   for(const m of s.magnets){
+    const x=m.x,y=m.y;
     const length=Math.max(1,Math.hypot(m.input.x,m.input.y));
     m.x=clamp(m.x+m.input.x/length*park.speed*STEP,26,park.width-26);
     m.y=clamp(m.y+m.input.y/length*park.speed*STEP,26,park.height-26);
     if(s.fairgroundHazards)keepPlayerOutsideCrates(m);
+    m.vx=(m.x-x)/STEP;m.vy=(m.y-y)/STEP;
   }
   function distanceSquared(a,b){
     return (a.x-b.x)**2+(a.y-b.y)**2;
@@ -141,6 +143,6 @@ export function input(saved,playerId,packet,now=saved.tickAt,inPlace=false){
   return {accepted:true,state:s};
 }
 export function snapshot(s){return s?{phase:s.phase,elapsed:s.elapsed,ball:s.ball,gate:s.gate,park:s.park===true,fairgroundHazards:s.fairgroundHazards===true,ticketReady:s.ticketReady,goldTaken:s.goldTaken,barriers:s.park?park.bumpers(s.elapsed):barriersAt(s.elapsed),gates:s.gates,
-  magnets:s.magnets.map(({id,name,characterId,team,x,y,seq,score,input})=>({id,name,characterId,team,x,y,seq,score,input})),effects:s.effects}:null;}
+  magnets:s.magnets.map(({id,name,characterId,team,x,y,vx,vy,seq,score,input})=>({id,name,characterId,team,x,y,vx,vy,seq,score,input})),effects:s.effects}:null;}
 export function finished(s){return s?.phase==='finished';}
 export function results(s){return s.magnets.map(p=>({playerId:p.id,score:p.score}));}

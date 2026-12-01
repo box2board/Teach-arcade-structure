@@ -92,7 +92,7 @@ export function mount({container,initial,now}){
  on(d.defaultView,'keydown',e=>{if(context.canPlay&&['arrowleft','arrowright','arrowup','arrowdown','w','a','s','d'].includes(e.key.toLowerCase())){e.preventDefault();keys.add(e.key.length===1?e.key.toLowerCase():e.key)}});on(d.defaultView,'keyup',e=>keys.delete(e.key.length===1?e.key.toLowerCase():e.key));
  on(d.defaultView,'blur',()=>{keys.clear();touches.clear();target=null});for(const b of wrap.querySelectorAll('[data-x],[data-y]')){const down=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);touches.set(e.pointerId,[Number(b.dataset.x||0),Number(b.dataset.y||0)])};const up=e=>touches.delete(e.pointerId);on(b,'pointerdown',down);for(const type of ['pointerup','pointercancel','lostpointercapture'])on(b,type,up)}
  const sampleSteering=createSteeringSampler();
- function update(next){if(next.snapshot!==context.snapshot)motion.receive(performance.now());context=next;const p=next.snapshot?.players.find(p=>p.id===next.playerId);seq=Math.max(seq,p?.seq??-1)}
+ function update(next){if(next.snapshot&&(next.snapshot!==context.snapshot||next===initial))motion.receive(performance.now(),next.snapshot.elapsed,next.snapshot.players);context=next;const p=next.snapshot?.players.find(p=>p.id===next.playerId);seq=Math.max(seq,p?.seq??-1)}
  update(initial);frame=requestAnimationFrame(render);
  return{update,pollInterval:100,input(){if(!context.canPlay||context.snapshot?.phase!=='playing')return null;const dir=direction();
    const me=context.snapshot.players.find(p=>p.id===context.playerId);

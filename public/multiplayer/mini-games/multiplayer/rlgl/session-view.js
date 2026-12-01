@@ -1,3 +1,4 @@
+import {createRemoteMotion} from '../../../lib/remote-motion.js';
 import { createArena } from './arena.js';
 import { createCanvasArena } from './arena-2d.js';
 import { characters } from '../../../lib/characters.js';
@@ -54,10 +55,15 @@ export function mountSession(root, { initial, now: serverNow, makeAvatar, avatar
     touches.clear();
     sendInput();
   }
+  const remoteMotion = createRemoteMotion();
   function sync(snapshot) {
     if (!snapshot?.phase || !room) return;
     state = snapshot;
     received = view.performance.now();
+    if(round!==state.roundId)remoteMotion.reset();
+    remoteMotion.receive(state.now,received,[...state.players.values()].map(player=>({
+      id:player.id,x:player.x,y:player.z,vx:player.vx,vy:player.vz
+    })));
     const me = state.players.get(room.sessionId);
     inputSeq = Math.max(inputSeq, me?.seq ?? -1);
     const changed = phase !== state.phase || round !== state.roundId;
@@ -153,7 +159,16 @@ export function mountSession(root, { initial, now: serverNow, makeAvatar, avatar
       content('points', (player?.points ?? 0) + ' pts');
       const local = active && observed === room?.sessionId && player
         ? movementPreview.sample(player, state, direction(), now, now - received) : undefined;
-      arena?.render(state, observed, now, local);
+      if(arena){
+        const position = remoteMotion.at(now);
+        const players = new Map();
+        for(const [id,actor] of state.players){
+          const pose = local&&id===observed ? null : position(actor,state.phase==='green'&&actor.status==='racing');
+          players.set(id,pose ? {...actor,x:Math.max(-FIELD.width/2+.6,Math.min(FIELD.width/2-.6,pose.x)),
+            z:Math.max(-10,Math.min(FIELD.finish,pose.y))} : actor);
+        }
+        arena.render({...state,players},observed,now,local);
+      }
     } else {
       arena?.render(null, '', now);
     }

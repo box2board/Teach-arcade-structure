@@ -91,7 +91,7 @@ export function mount({container,initial}){
  for(const button of frame.querySelectorAll('.pad button')){const down=e=>{e.preventDefault();button.setPointerCapture(e.pointerId);touches.set(e.pointerId,[Number(button.dataset.x),Number(button.dataset.y)])};const up=e=>touches.delete(e.pointerId);on(button,'pointerdown',down);for(const type of ['pointerup','pointercancel','lostpointercapture'])on(button,type,up)}
  on(boostButton,'pointerdown',e=>{e.preventDefault();queueBoost()});on(d.defaultView,'keydown',e=>{if(!context.canPlay||(e.composedPath()[0]?.matches?.('input, select, textarea, button')&&e.key!==' '))return;const key=e.key.toLowerCase();if(['arrowleft','arrowright','arrowup','arrowdown','w','a','s','d',' '].includes(key)){e.preventDefault();if(key===' '&&!e.repeat)queueBoost();else keys.add(key)}});on(d.defaultView,'keyup',e=>keys.delete(e.key.toLowerCase()));on(d.defaultView,'blur',()=>{keys.clear();touches.clear();target=null});
  const sampleSteering=createSteeringSampler();
- function update(next){if(next.snapshot!==context.snapshot)motion.receive(performance.now());context=next;const p=next.snapshot?.boats.find(p=>p.id===next.playerId);seq=Math.max(seq,p?.seq??-1)}
+ function update(next){if(next.snapshot&&(next.snapshot!==context.snapshot||next===initial))motion.receive(performance.now(),next.snapshot.elapsed,next.snapshot.boats);context=next;const p=next.snapshot?.boats.find(p=>p.id===next.playerId);seq=Math.max(seq,p?.seq??-1)}
  update(initial);frameId=requestAnimationFrame(render);
  return{update,pollInterval:100,input(){if(!context.canPlay||context.snapshot?.phase!=='playing')return null;const dir=direction();
    const me=context.snapshot.boats.find(p=>p.id===context.playerId);

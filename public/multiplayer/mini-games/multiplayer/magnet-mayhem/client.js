@@ -79,7 +79,7 @@ export function mount({container,initial,now}){
   }
   frame=d.defaultView.requestAnimationFrame(render);
  }
- function update(next){if(next.snapshot!==context.snapshot)motion.receive(performance.now());
+ function update(next){if(next.snapshot&&(next.snapshot!==context.snapshot||next===initial))motion.receive(performance.now(),next.snapshot.elapsed,next.snapshot.magnets);
   const tip=next.snapshot?.fairgroundHazards
     ?'Guide the ball into a 25-ticket ring. Crates block paths and attendants deflect the ball.'
     :standardInstruction;
