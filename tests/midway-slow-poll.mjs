@@ -62,3 +62,23 @@ test('steering can supersede an unacknowledged direction without waiting for a s
   assert.deepEqual(actions,['mini-input','state']);
   assert.deepEqual(result,snapshot(11));
 });
+
+test('a slow snapshot does not create duplicate traffic', async () => {
+  const actions=[];
+  const reply=await readDuringSlowPoll(async request=>{
+    actions.push(request.action);
+    await new Promise(resolve=>setTimeout(resolve,10));
+    return snapshot(12);
+  },{action:'state'},{delay:1});
+  assert.deepEqual(actions,['state']);
+  assert.deepEqual(reply,snapshot(12));
+});
+
+test('magnet steering can move on after a fresh snapshot',async()=>{
+  const steering={...move,packet:{seq:12,x:1,y:0,attract:true}};
+  const view=snapshot(11);
+  view.state.game='magnet-mayhem';
+  view.state.minigame={magnets:view.state.minigame.boats};
+  const reply=await readDuringSlowPoll(packet=>packet.action==='state'?Promise.resolve(view):new Promise(()=>{}),steering,{delay:1});
+  assert.equal(reply,view);
+});

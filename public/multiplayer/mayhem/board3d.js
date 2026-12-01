@@ -10,7 +10,7 @@ import {texture,label} from '../lib/three-polish.js';
 import {islandGeometry,bench} from '../lib/carnival-art.js';
 import {boards,characters,dice} from '../lib/catalog.js';
 import {avatar,disposeAvatar} from '../lib/avatar-models.js';
-export function mount(canvas,getState,serverNow){
+export function mount(canvas,getState,serverNow,onReady){
  const renderer=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'low-power'});
  renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.15));
  renderer.setClearColor(0x73c9f4);
@@ -43,7 +43,7 @@ const staticBatchStats=batchStaticScene(scene,{exclude:[wheel]});
  const models=[];
  let lastTeamState='', lastAt=0, cameraReady=false;
  const cameraFocus=new T.Vector3(),cameraGoal=new T.Vector3(),cameraTarget=new T.Vector3();
- canvas.hidden=false;
+ let firstFrame=true;
  function render(now){
   requestAnimationFrame(render);
   if(canvas.hidden||!canvas.clientWidth||document.hidden)return;
@@ -85,6 +85,10 @@ const staticBatchStats=batchStaticScene(scene,{exclude:[wheel]});
   camera.position.lerp(cameraGoal,Math.min(1,dt*2.5));
   camera.lookAt(cameraFocus);
   renderer.render(scene,camera);
+  if(firstFrame){
+   firstFrame=false;
+   onReady?.();
+  }
  }
  requestAnimationFrame(render);
  return true;
