@@ -36,24 +36,37 @@ function parkStep(s){
     m.y=clamp(m.y+m.input.y/length*park.speed*STEP,26,park.height-26);
     if(s.fairgroundHazards)keepPlayerOutsideCrates(m);
   }
-  const nearest=(item)=>s.magnets.reduce((a,b)=>distance(a,item)<=distance(b,item)?a:b);
-  function distance(a,b){return Math.hypot(a.x-b.x,a.y-b.y);}
+  function distanceSquared(a,b){
+    return (a.x-b.x)**2+(a.y-b.y)**2;
+  }
+  function nearest(item,radius=Infinity){
+    let winner;
+    let best=radius**2;
+    for(const player of s.magnets){
+      const distance=distanceSquared(player,item);
+      if(distance<best){
+        best=distance;
+        winner=player;
+      }
+    }
+    return winner;
+  }
   park.tickets.forEach((item,i)=>{
     if(s.ticketReady[i]>s.elapsed)return;
-    const player=nearest(item);
-    if(distance(player,item)<30){
+    const player=nearest(item,30);
+    if(player){
       award(s,player,3,item.x,item.y);
       s.ticketReady[i]=s.elapsed+8;
     }
   });
   if(!s.goldTaken && s.elapsed>=20){
-    const player=nearest(park.golden);
-    if(distance(player,park.golden)<34){
+    const player=nearest(park.golden,34);
+    if(player){
       s.goldTaken=true; award(s,player,15,park.golden.x,park.golden.y);
     }
   }
   const b=s.ball;
-  const nearby=s.magnets.filter(m=>distance(m,b)<350);
+  const nearby=s.magnets.filter(m=>distanceSquared(m,b)<350**2);
   for(const rail of park.rails){
     if(Math.abs(b.x-rail.x)<62 && Math.abs(b.y-rail.y)<20)b.vx+=rail.dx*650*STEP;
   }
@@ -81,6 +94,12 @@ function parkStep(s){
   }
 }
 function step(s){
+  for(const magnet of s.magnets){
+    if(magnet.controlUntil!==undefined&&s.tickAt>=magnet.controlUntil){
+      magnet.input={x:0,y:0,attract:false};
+      delete magnet.controlUntil;
+    }
+  }
   s.elapsed+=STEP;
   if(s.park)parkStep(s);
   else legacyStep(s);
@@ -116,7 +135,10 @@ export function input(saved,playerId,packet,now=saved.tickAt,inPlace=false){
   const s=inPlace?saved:structuredClone(saved),m=s.magnets.find(p=>p.id===playerId);
   if(s.phase!=='playing'||!m||!packet||!Number.isSafeInteger(packet.seq)||packet.seq<=m.seq||
     !Number.isFinite(packet.x)||!Number.isFinite(packet.y)||Math.abs(packet.x)>1||Math.abs(packet.y)>1||typeof packet.attract!=='boolean')return {accepted:false,state:s};
-  m.seq=packet.seq;m.input={x:packet.x,y:packet.y,attract:packet.attract};return {accepted:true,state:s};
+  m.seq=packet.seq;m.input={x:packet.x,y:packet.y,attract:packet.attract};
+  if(packet.lease===true)m.controlUntil=now+1200;
+  else delete m.controlUntil;
+  return {accepted:true,state:s};
 }
 export function snapshot(s){return s?{phase:s.phase,elapsed:s.elapsed,ball:s.ball,gate:s.gate,park:s.park===true,fairgroundHazards:s.fairgroundHazards===true,ticketReady:s.ticketReady,goldTaken:s.goldTaken,barriers:s.park?park.bumpers(s.elapsed):barriersAt(s.elapsed),gates:s.gates,
   magnets:s.magnets.map(({id,name,characterId,team,x,y,seq,score,input})=>({id,name,characterId,team,x,y,seq,score,input})),effects:s.effects}:null;}

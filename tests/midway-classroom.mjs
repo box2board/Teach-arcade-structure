@@ -90,6 +90,9 @@ try{
      games.push(game);
      const engine=getMiniGame(game);
      const original=await teacherGet();
+     const compact=await checked({code,token:students[0].token,action:'state',compactMini:true},{game:true});
+     assert.equal(compact.state.roster,undefined);
+     assert.deepEqual(compact.state.minigame,original.state.minigame);
      const all=original.state.minigame.players??original.state.minigame.boats??original.state.minigame.magnets;
      assert.equal(all.length,studentCount);
      miniGameAttendance[game]=all.length;

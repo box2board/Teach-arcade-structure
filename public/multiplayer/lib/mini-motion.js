@@ -5,7 +5,7 @@ export function createMiniMotion() {
 
   return {
     receive(now) { receivedAt = now; },
-    draw(players, now, playerId, direction, speed, stopped = () => false) {
+    draw(players, now, playerId, direction, speed, stopped = () => false, constrain = () => {}) {
       const elapsed = Math.min(0.08, Math.max(0, (now - (lastFrame ?? now)) / 1000));
       lastFrame = now;
       const age = Math.min(Math.max(0, now - receivedAt), 130) / 1000;
@@ -19,14 +19,20 @@ export function createMiniMotion() {
           targetX += (player.vx ?? 0) * age;
           targetY += (player.vy ?? 0) * age;
           if (local && direction) {
-            targetX += direction.x * speed * .075;
-            targetY += direction.y * speed * .075;
+            const lead = Math.min(.18, .05 + age);
+            const length = Math.max(1, Math.hypot(direction.x, direction.y));
+            if (direction.x || direction.y) {
+              targetX = player.x + direction.x / length * speed * lead;
+              targetY = player.y + direction.y / length * speed * lead;
+            }
           }
         }
         const x = previous.x + (targetX - previous.x) * blend;
         const y = previous.y + (targetY - previous.y) * blend;
-        poses.set(player.id,{x,y});
-        return {...player,x,y};
+        const pose = {...player,x,y};
+        constrain(pose);
+        poses.set(player.id,{x:pose.x,y:pose.y});
+        return pose;
       });
     }
   };

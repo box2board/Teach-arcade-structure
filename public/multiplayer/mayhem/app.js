@@ -68,7 +68,7 @@ function syncBoatTransport(next){
 }
 async function miniCall(packet,signal){
   const reply=boatTransport?.request(packet);
-  if(!reply)return call(packet,signal);
+  if(!reply)return call({...packet, compactMini:true},signal);
   try{return await reply;}catch{return call({action:'state'},signal);}
 }
 window.addEventListener('pagehide',()=>{boatTransport?.stop();boatTransport=null;boatRound=null;});
@@ -301,7 +301,7 @@ setInterval(()=>{
   if($('clock').textContent!==label)$('clock').textContent=label;
 },150);
 const livePolling=createLivePolling(poll,()=>state?.phase==='mini'
-  ? (state.player?.qualified ? miniHost.interval() : 250)
+  ? (state.player?.qualified ? miniHost.interval() : 400)
   : state?.phase==='finished' ? 5000 : 225);
 for(const type of ['keydown','keyup','pointerdown','pointerup','pointercancel']){
   window.addEventListener(type,event=>{

@@ -1,3 +1,4 @@
+import {createSteeringSampler} from '../../../lib/steering-samples.js';
 import {createMiniMotion} from '../../../lib/mini-motion.js';
 import {drawCharacterToken} from '../../../lib/character-tokens.js';
 import {CENTER_R} from './constants.js';
@@ -89,15 +90,13 @@ export function mount({container,initial}){
  on(canvas,'pointerdown',e=>{e.preventDefault();canvas.setPointerCapture(e.pointerId);const r=canvas.getBoundingClientRect();target={x:clamp((e.clientX-r.left)*600/r.width,0,600),y:clamp((e.clientY-r.top)*650/r.height,0,650)}});on(canvas,'pointermove',e=>{if(canvas.hasPointerCapture(e.pointerId)){const r=canvas.getBoundingClientRect();target={x:clamp((e.clientX-r.left)*600/r.width,0,600),y:clamp((e.clientY-r.top)*650/r.height,0,650)}}});on(canvas,'pointercancel',()=>target=null);
  for(const button of frame.querySelectorAll('.pad button')){const down=e=>{e.preventDefault();button.setPointerCapture(e.pointerId);touches.set(e.pointerId,[Number(button.dataset.x),Number(button.dataset.y)])};const up=e=>touches.delete(e.pointerId);on(button,'pointerdown',down);for(const type of ['pointerup','pointercancel','lostpointercapture'])on(button,type,up)}
  on(boostButton,'pointerdown',e=>{e.preventDefault();queueBoost()});on(d.defaultView,'keydown',e=>{if(!context.canPlay||(e.composedPath()[0]?.matches?.('input, select, textarea, button')&&e.key!==' '))return;const key=e.key.toLowerCase();if(['arrowleft','arrowright','arrowup','arrowdown','w','a','s','d',' '].includes(key)){e.preventDefault();if(key===' '&&!e.repeat)queueBoost();else keys.add(key)}});on(d.defaultView,'keyup',e=>keys.delete(e.key.toLowerCase()));on(d.defaultView,'blur',()=>{keys.clear();touches.clear();target=null});
- let stopSeq=null;
+ const sampleSteering=createSteeringSampler();
  function update(next){if(next.snapshot!==context.snapshot)motion.receive(performance.now());context=next;const p=next.snapshot?.boats.find(p=>p.id===next.playerId);seq=Math.max(seq,p?.seq??-1)}
  update(initial);frameId=requestAnimationFrame(render);
  return{update,pollInterval:100,input(){if(!context.canPlay||context.snapshot?.phase!=='playing')return null;const dir=direction();
-   const idle=!dir.x&&!dir.y&&!boostQueued;
    const me=context.snapshot.boats.find(p=>p.id===context.playerId);
-   if(idle && stopSeq!==null && me?.seq>=stopSeq)return null;
+   if(!sampleSteering(dir,{now:performance.now(),acknowledged:me?.seq>=seq,boost:boostQueued}))return null;
    const packet={seq:++seq,...dir,boost:boostQueued};
-   stopSeq=idle?seq:null;
    boostQueued=false;
    return packet;},destroy(){dead=true;abort.abort();cancelAnimationFrame(frameId);host.remove();keys.clear();touches.clear()}};
 }
