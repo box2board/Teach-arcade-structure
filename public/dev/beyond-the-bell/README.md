@@ -22,3 +22,6 @@ world.js defines second floor, outdoor grounds, locked archive, zone portals, pe
 
 ## 0.7 clubs
 Six independent clubs, five ranks, rank rewards and exclusive president jackets. Three use existing activity results; three have simple daily observation projects gated by discoveries. More advanced club projects and other clubs remain future work.
+
+## 0.8 school calendar
+Five-day repeating event calendar, local simulated NPC opponents, one entry per event per school week, event-only rewards, science-specific question bank, and persistent standings records. Monday open house is a membership check-in, Tuesday quiz, Wednesday science quiz, Thursday shared hoops engine, Friday shared memory engine. Events do not also pay normal activity or club rewards. No real multiplayer/online leaderboard. Browser QA remains required.

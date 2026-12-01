@@ -1,0 +1,22 @@
+// Recurring school-week events. Scores are local, NPC opponents are simulated.
+export const EVENTS=[
+{id:'club-day',day:'Monday',name:'Club Open House',zone:'upper',x:900,y:770,activity:null,description:'Join any school club and check in at the open house.'},
+{id:'academic-meet',day:'Tuesday',name:'Academic Meet',zone:'ground',x:415,y:315,activity:'quiz',description:'Compete against three simulated students in a five-question challenge.',rivals:[{name:'Maya',score:4},{name:'Nora',score:3},{name:'Eli',score:2}]},
+{id:'science-fair',day:'Wednesday',name:'Science Fair',zone:'upper',x:990,y:350,activity:'quiz',description:'Take a science knowledge challenge at the fair.',rivals:[{name:'Quinn',score:4},{name:'Morgan',score:3},{name:'Avery',score:2}]},
+{id:'sports-meet',day:'Thursday',name:'Athletic Meet',zone:'outside',x:400,y:510,activity:'hoops',description:'Represent Westwood in a timed basketball competition.',rivals:[{name:'Jordan',score:24},{name:'Eli',score:15},{name:'Sam',score:8}]},
+{id:'pep-rally',day:'Friday',name:'Pep Rally',zone:'upper',x:345,y:800,activity:'memory',description:'Take the school spirit memory challenge.',rivals:[{name:'Riley',score:10},{name:'Maya',score:7},{name:'Nora',score:4}]}
+];
+export const SCIENCE_QUESTIONS=[
+{q:'Which organelle carries out photosynthesis?',a:['Nucleus','Chloroplast','Ribosome','Mitochondrion'],correct:1,why:'Chloroplasts capture light energy.'},
+{q:'What is the basic unit of an element?',a:['Cell','Compound','Atom','Tissue'],correct:2,why:'An atom retains the chemical identity of its element.'},
+{q:'What is the change from liquid water to water vapor?',a:['Evaporation','Freezing','Condensation','Melting'],correct:0,why:'Evaporation changes liquid into vapor.'},
+{q:'Which quantity measures how fast an object changes velocity?',a:['Mass','Distance','Density','Acceleration'],correct:3,why:'Acceleration is change in velocity per unit time.'},
+{q:'What does a controlled experiment change deliberately?',a:['Independent variable','All variables','Measured outcome','Random factors'],correct:0,why:'The independent variable is manipulated.'},
+{q:'Which part of a cell contains most of its DNA in a typical animal cell?',a:['Cell membrane','Nucleus','Cytoplasm','Ribosome'],correct:1,why:'Most animal-cell DNA is in the nucleus.'},
+{q:'Which material is generally a good electrical conductor?',a:['Rubber','Dry wood','Copper','Glass'],correct:2,why:'Copper allows electric charge to move readily.'}];
+export function todayEvent(day){return EVENTS[(Math.max(1,day)-1)%EVENTS.length];}
+export function weekNumber(day){return Math.floor((Math.max(1,day)-1)/5)+1;}
+export function eventStation(day){const e=todayEvent(day);return {...e,station:'event',id:'event-'+e.id};}
+export function initEvents(s){const old=s.events||{},records={};for(const e of EVENTS){const r=old[e.id]||{};records[e.id]={lastDay:Number.isInteger(r.lastDay)&&r.lastDay>=0&&r.lastDay<=s.day?r.lastDay:0,best:Number.isInteger(r.best)&&r.best>=0?r.best:0,entries:Number.isInteger(r.entries)&&r.entries>=0?r.entries:0,wins:Number.isInteger(r.wins)&&r.wins>=0?r.wins:0};}return {...s,events:records};}
+export function eventStandings(e,score){const rows=[...(e.rivals||[]).map(r=>({...r,player:false})),{name:'You',score,player:true}].sort((a,b)=>b.score-a.score||Number(a.player)-Number(b.player));return rows.map((r,i)=>({...r,place:1+rows.filter(other=>other.score>r.score).length}));}
+export function finishEvent(s,id,score){const e=todayEvent(s.day);if(e.id!==id||!Number.isInteger(score)||score<0||score>10000)return {state:s,message:'Event unavailable.',rows:[]};const r=s.events[id];if(r.lastDay===s.day)return {state:s,message:'Already entered today. Return next school week.',rows:[]};if(!e.activity&&Object.keys(s.clubs||{}).length===0)return {state:s,message:'Join any club before checking in.',rows:[]};const rows=e.activity?eventStandings(e,score):[],place=rows.find(r=>r.player)?.place||1,qualified=!e.activity||score>0,xp=qualified?place===1?35:place===2?25:15:0,credits=qualified?place===1?20:place===2?12:6:0,rep=qualified?place===1?4:2:0;return {state:{...s,xp:s.xp+xp,credits:s.credits+credits,rep:s.rep+rep,events:{...s.events,[id]:{lastDay:s.day,best:Math.max(r.best,score),entries:r.entries+1,wins:r.wins+Number(qualified&&place===1)}}},rows,message:qualified?(e.activity?'Place '+place+' · ':'Check-in complete · ')+'+'+xp+' XP, +'+credits+' credits, +'+rep+' reputation.':'No points scored this time. Try again next school week.'};}
