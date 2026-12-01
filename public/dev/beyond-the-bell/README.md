@@ -10,3 +10,6 @@ Cached static campus art in art.js, directional avatars, smooth camera, minimap,
 
 ## 0.3 living school
 school-life.js provides a persistent accelerated school clock (one in-game minute per two real seconds), five periods, day rollover, scheduled NPC navigation, four new NPCs, a repeat-safe notebook side quest and optional synthesized bell sound. Main quest NPCs stay in their original locations so the mystery cannot be blocked by timing. No attendance penalty or forced bedtime. Audio defaults off. Automated simulated tests cover all routes, time rollover, quest rewards and startup; real browser and Chromebook playtesting still required.
+
+## 0.4 character ownership
+profile.js contains save migration, customization, cosmetic catalog, store purchases, equipment, level thresholds, skill statistics, achievements and daily friendship progression. Local-only nickname; no user accounts or payments. Locker 108 in main hall; school store in cafeteria. Cosmetic equipment only; skill stats are currently descriptive, not gameplay modifiers. Browser/device validation remains necessary.

@@ -31,12 +31,12 @@ for(const f of furniture){const{x,y,w,h,type}=f;if(type==='plant'){plant(x,y,w,h
 poster(425,418,53,44,'#a66e59','EVENTS');poster(1070,418,53,44,'#557f76','RALLY');B(540,417,94,43,'#b2c1b8','#4d625b');for(let i=0;i<4;i++){R(551+i*21,427,10,13,'#d4a857');R(554+i*21,440,4,6,'#ad8244');R(550+i*21,446,12,3,'#81674c');}T('WESTWOOD HIGH',800,563,19,'#48676b');return layer;
 }
 export function drawAvatar(c,p,{player=false,dir='down',walk=0,quest=false}={}){
-const x=Math.round(p.x),y=Math.round(p.y),shirt=player?'#367ca5':p.shirt,skin=player?'#dfa77e':p.skin,hair=player?'#48343b':p.hair;
+const x=Math.round(p.x),y=Math.round(p.y),shirt=p.shirt||'#367ca5',skin=p.skin||'#dfa77e',hair=p.hair||'#48343b',bag=p.bag||'#e2bc78';
 const R=(a,b,w,h,f)=>{c.fillStyle=f;c.fillRect(x+a,y+b,w,h);};
 c.fillStyle='#1c303d45';c.beginPath();c.ellipse(x,y+5,14,6,0,0,Math.PI*2);c.fill();
 const step=Math.round(Math.sin(walk)*4),bob=Math.abs(Math.round(Math.sin(walk)*2));
 R(-9,-8+step,8,13,'#283c4a');R(1,-8-step,8,13,'#283c4a');R(-10,3+step,9,4,'#384047');R(1,3-step,9,4,'#384047');R(-11,-25-bob,22,20,'#283f49');R(-9,-24-bob,18,17,shirt);R(-8,-23-bob,3,13,'#ffffff25');R(-14,-22-bob,4,12,skin);R(10,-22-bob,4,12,skin);
 R(-10,-42-bob,20,20,'#26383c');R(-8,-40-bob,16,16,skin);R(-10,-42-bob,20,8,hair);R(-9,-38-bob,4,8,hair);R(6,-38-bob,3,7,hair);
-if(dir==='up'){R(-8,-38-bob,16,13,hair);if(player){R(-9,-24-bob,18,16,'#a87c4e');R(-7,-22-bob,14,11,'#e2bc78');R(-4,-20-bob,8,5,'#f1d39a');}}else{let eye=dir==='left'?-5:dir==='right'?3:0;R(eye-3,-32-bob,2,2,'#283039');if(dir==='down')R(eye+4,-32-bob,2,2,'#283039');R(eye,-27-bob,4,1,'#9d6557');if(player){R(-8,-23-bob,2,12,'#edc47e');R(6,-23-bob,2,12,'#edc47e');}}
+if(dir==='up'){R(-8,-38-bob,16,13,hair);if(player){R(-9,-24-bob,18,16,'#a87c4e');R(-7,-22-bob,14,11,bag);R(-4,-20-bob,8,5,'#f1d39a');}}else{let eye=dir==='left'?-5:dir==='right'?3:0;R(eye-3,-32-bob,2,2,'#283039');if(dir==='down')R(eye+4,-32-bob,2,2,'#283039');R(eye,-27-bob,4,1,'#9d6557');if(player){R(-8,-23-bob,2,12,bag);R(6,-23-bob,2,12,bag);}}
 if(quest){R(-9,-64,18,18,'#e6b75f');R(-7,-62,14,14,'#ffe1a0');c.font='bold 14px system-ui';c.textAlign='center';c.fillStyle='#6a4d32';c.fillText('!',x,y-50);}
 }
