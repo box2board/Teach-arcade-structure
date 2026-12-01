@@ -43,8 +43,8 @@ function currentArt(){if(state.zone==='ground')return art;return zoneArt[state.z
 let life=createSchoolLife(people,collides,WORLD.w,WORLD.h),lastPeriod=-1,lastClock='',bellUntil=0,bellAudio=null,soundEnabled=false;
 const audio=createCampusAudio();let musicEnabled=false;
 function ring(){audio.effect('bell');}
-$('sound').onclick=async()=>{soundEnabled=await audio.setEnabled(!soundEnabled);$('sound').textContent=soundEnabled?'Sound: on':'Sound: off';$('sound').setAttribute('aria-pressed',String(soundEnabled));};
-$('music').onclick=()=>{musicEnabled=audio.setMusic(!musicEnabled);$('music').textContent=musicEnabled?'Music: on':'Music: off';$('music').setAttribute('aria-pressed',String(musicEnabled));};
+$('sound').onclick=async()=>{soundEnabled=await audio.setEnabled(!soundEnabled);if(!soundEnabled){musicEnabled=audio.setMusic(false);$('music').textContent='Music: off';$('music').setAttribute('aria-pressed','false');}$('sound').textContent=soundEnabled?'Sound: on':'Sound: off';$('sound').setAttribute('aria-pressed',String(soundEnabled));};
+$('music').onclick=async()=>{if(!musicEnabled&&!soundEnabled){soundEnabled=await audio.setEnabled(true);$('sound').textContent=soundEnabled?'Sound: on':'Sound: off';$('sound').setAttribute('aria-pressed',String(soundEnabled));if(!soundEnabled)return;}musicEnabled=audio.setMusic(!musicEnabled);$('music').textContent=musicEnabled?'Music: on':'Music: off';$('music').setAttribute('aria-pressed',String(musicEnabled));};
 let panelMode='',panelReturn=null,eventRun=null,lastEventDay=0;
 const activityUI=createActivityUI({body:$('panel-body'),notify:m=>$('panel-message').textContent=m,onFinish:(id,score)=>{if(eventRun){const e=eventRun;const result=finishEvent(state,e.id,score);state=result.state;eventRun=null;hud();save();return {...result,state,event:true};}const result=awardActivity(state,id,score);const club=clubActivity(result.state,id,score);state=club.state;hud();save();return {...result,state,message:result.message+(club.message?' '+club.message:'')};}});
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch{}}

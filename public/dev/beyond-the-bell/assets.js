@@ -30,9 +30,9 @@ export function paintPortrait(canvas,p){const c=canvas.getContext('2d');c.clearR
 export function assetStats(){return {sprites:cache.size,portraits:portraitCache.size};}
 // Extra detail is baked into the same static scene cache. No collision geometry changes.
 export function dressRoom(c,room){const {x,y,w,h,id}=room,{r,p,e}=painter(c);
-for(let i=0;i<Math.floor(w/110);i++){const xx=x+28+i*110;if(id==='courtyard')continue;r(xx,y+18,66,34,'#263c44');r(xx+3,y+21,60,27,'#8fb5b4');r(xx+6,y+24,54,5,'#dce8ce');r(xx+31,y+21,3,27,'#577477');r(xx-2,y+49,70,3,'#ccb99a');}
+for(let i=0;i<Math.floor(w/110);i++){const xx=x+28+i*110;if(id==='courtyard')continue;r(xx,y+72,66,25,'#263c44');r(xx+3,y+75,60,18,'#8fb5b4');r(xx+6,y+78,54,4,'#dce8ce');r(xx+31,y+75,3,18,'#577477');r(xx-2,y+95,70,3,'#ccb99a');}
 if(['classroom','computer','science','art','library','office'].includes(id)){for(let i=0;i<3;i++){const xx=x+26+i*112;r(xx,y+h-34,78,3,'#6c625044');}}
-if(id==='gym'||id==='auditorium'){const cx=x+w/2;r(cx-47,y+17,94,26,'#253d44');r(cx-43,y+20,86,19,'#a7a27a');for(let i=0;i<5;i++)r(cx-35+i*15,y+25,9,8,'#614d3d');}
+if(id==='gym'||id==='auditorium'){const cx=x+w/2;r(cx-47,y+72,94,26,'#253d44');r(cx-43,y+75,86,19,'#a7a27a');for(let i=0;i<5;i++)r(cx-35+i*15,y+80,9,8,'#614d3d');}
 if(id==='courtyard'){for(let i=0;i<12;i++){const xx=x+25+(i*79)%(w-50),yy=y+24+(i*43)%(h-48);r(xx,yy,2,3,'#426b47');r(xx-2,yy-1,5,2,['#e8b576','#f0d9a4','#c9919a'][i%3]);}}
 }
 export function dressProp(c,f){const {x,y,w,h,type}=f,{r,p,e}=painter(c);if(['desk','computer','science','club','table','counter','bench','cabinet','easel','stage','seat'].includes(type)){r(x+3,y+h-6,w-6,3,'#342d3038');r(x+4,y+3,w-8,1,'#fff6da60');}
