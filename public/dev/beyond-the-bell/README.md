@@ -13,3 +13,6 @@ school-life.js provides a persistent accelerated school clock (one in-game minut
 
 ## 0.4 character ownership
 profile.js contains save migration, customization, cosmetic catalog, store purchases, equipment, level thresholds, skill statistics, achievements and daily friendship progression. Local-only nickname; no user accounts or payments. Locker 108 in main hall; school store in cafeteria. Cosmetic equipment only; skill stats are currently descriptive, not gameplay modifiers. Browser/device validation remains necessary.
+
+## 0.5 campus activities
+Gym and library adapters import the existing Free Throws and Memory Match engine modules without modifying them. The classroom challenge has a local, shuffled five-question mixed-subject round; makeQuiz accepts a question array for future teacher question-set integration. Rewards scale by score, require minimum performance, and are capped at three rewarded runs per activity per school day. Practice remains unlimited. Activity records, skill points and achievements save locally. The school clock pauses during activities; closing an unfinished round awards nothing. Browser/device QA remains outstanding.
