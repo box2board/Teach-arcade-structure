@@ -25,3 +25,6 @@ Six independent clubs, five ranks, rank rewards and exclusive president jackets.
 
 ## 0.8 school calendar
 Five-day repeating event calendar, local simulated NPC opponents, one entry per event per school week, event-only rewards, science-specific question bank, and persistent standings records. Monday open house is a membership check-in, Tuesday quiz, Wednesday science quiz, Thursday shared hoops engine, Friday shared memory engine. Events do not also pay normal activity or club rewards. No real multiplayer/online leaderboard. Browser QA remains required.
+
+## 0.9 quality pass
+Game-first tabbed HUD, compact responsive layout, objective waypoint and minimap indicator, wall-aware nearby selection with exact-target priority, modal keyboard/focus isolation, viewport-only cached scene blit, minimap updates at 10 Hz, reduced background rendering during panels, subtle procedural atmosphere and sprite shading. Existing procedural artwork retained; no professional asset pack yet. Simulated QA is not equivalent to device benchmarking or browser playthrough.
