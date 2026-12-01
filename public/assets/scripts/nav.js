@@ -391,6 +391,7 @@
         <li><a href="/contact.html">Contact</a></li>
         <li><a href="/privacy.html">Privacy Policy</a></li>
         <li><a href="/terms.html">Terms</a></li>
+        <li><a href="https://buymeacoffee.com/TeachArcade" target="_blank" rel="noopener noreferrer">Support Teach Arcade</a></li>
       </ul>
       <small>© ${new Date().getFullYear()} Teach Arcade. Built by teachers for teachers.</small>
   `;
