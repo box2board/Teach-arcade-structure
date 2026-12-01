@@ -1,4 +1,5 @@
 import * as park from './fairgrounds.js';
+import {attendantsAt,keepPlayerOutsideCrates,prizeCrates} from './hazards.js';
 import {advanceBall,barriersAt,clamp,createGate,gateContains,resolveBarriers,updateGate} from '../../../../mini-games/games/magnet-mayhem/core.js';
 // Shared carnival magnet table. The server alone advances the ball and awards tickets.
 export const id='magnet-mayhem';
@@ -16,6 +17,7 @@ export function create({players=[],now,seed=1}){
       y:325+Math.sin(i*TAU/players.length)*Math.min(220,90+players.length*3),
       input:{x:0,y:0,attract:false},seq:-1,score:0})),effects:[]};
   s.park = true;
+  s.fairgroundHazards = true;
   s.ball.x=park.width/2; s.ball.y=park.height/2;
   s.ticketReady=park.tickets.map(()=>0);
   s.goldTaken=false;
@@ -32,6 +34,7 @@ function parkStep(s){
     const length=Math.max(1,Math.hypot(m.input.x,m.input.y));
     m.x=clamp(m.x+m.input.x/length*park.speed*STEP,26,park.width-26);
     m.y=clamp(m.y+m.input.y/length*park.speed*STEP,26,park.height-26);
+    if(s.fairgroundHazards)keepPlayerOutsideCrates(m);
   }
   const nearest=(item)=>s.magnets.reduce((a,b)=>distance(a,item)<=distance(b,item)?a:b);
   function distance(a,b){return Math.hypot(a.x-b.x,a.y-b.y);}
@@ -56,6 +59,20 @@ function parkStep(s){
   }
   advanceBall(b,nearby,STEP,s.elapsed,park.bounds);
   resolveBarriers(b,park.bumpers(s.elapsed));
+  if(s.fairgroundHazards){
+    resolveBarriers(b,prizeCrates);
+    for(const attendant of attendantsAt(s.elapsed)){
+      // Reflect against the attendant's rolling cart in its moving frame.
+      b.vx-=attendant.vx;
+      const hit=resolveBarriers(b,[attendant]);
+      b.vx+=attendant.vx;
+      if(hit){
+        const scale=Math.max(1,Math.hypot(b.vx,b.vy)/390);
+        b.vx/=scale;
+        b.vy/=scale;
+      }
+    }
+  }
   const ring=park.rings.find(r=>gateContains(b,r));
   if(ring){
     award(s,nearest(b),25,b.x,b.y);s.gates++;
@@ -101,7 +118,7 @@ export function input(saved,playerId,packet,now=saved.tickAt,inPlace=false){
     !Number.isFinite(packet.x)||!Number.isFinite(packet.y)||Math.abs(packet.x)>1||Math.abs(packet.y)>1||typeof packet.attract!=='boolean')return {accepted:false,state:s};
   m.seq=packet.seq;m.input={x:packet.x,y:packet.y,attract:packet.attract};return {accepted:true,state:s};
 }
-export function snapshot(s){return s?{phase:s.phase,elapsed:s.elapsed,ball:s.ball,gate:s.gate,park:s.park===true,ticketReady:s.ticketReady,goldTaken:s.goldTaken,barriers:s.park?park.bumpers(s.elapsed):barriersAt(s.elapsed),gates:s.gates,
+export function snapshot(s){return s?{phase:s.phase,elapsed:s.elapsed,ball:s.ball,gate:s.gate,park:s.park===true,fairgroundHazards:s.fairgroundHazards===true,ticketReady:s.ticketReady,goldTaken:s.goldTaken,barriers:s.park?park.bumpers(s.elapsed):barriersAt(s.elapsed),gates:s.gates,
   magnets:s.magnets.map(({id,name,characterId,team,x,y,seq,score,input})=>({id,name,characterId,team,x,y,seq,score,input})),effects:s.effects}:null;}
 export function finished(s){return s?.phase==='finished';}
 export function results(s){return s.magnets.map(p=>({playerId:p.id,score:p.score}));}

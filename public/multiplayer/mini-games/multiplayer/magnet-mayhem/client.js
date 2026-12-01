@@ -1,5 +1,6 @@
 import {parkRenderer} from './park-view.js';
 import {speed} from './fairgrounds.js';
+import {keepPlayerOutsideCrates} from './hazards.js';
 import {drawCharacterToken} from '../../../lib/character-tokens.js';
 import {createMiniMotion} from '../../../lib/mini-motion.js';
 export function mount({container,initial,now}){
@@ -19,6 +20,7 @@ export function mount({container,initial,now}){
  let context=initial,seq=-1,frame,dead=false,drag=null,lastInput=null;const keys=new Set(),touches=new Map(),pulls=new Set(),abort=new AbortController(),motion=createMiniMotion();
  const on=(el,type,fn)=>el.addEventListener(type,fn,{signal:abort.signal});
  const circle=(x,y,r,fill)=>{ctx.fillStyle=fill;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();};
+ const instruction=ride.querySelector('header div p'),standardInstruction=instruction.textContent;
  const scenery=d.createElement('canvas');scenery.width=600;scenery.height=650;
  const bg=scenery.getContext('2d');
  bg.fillStyle='#482d41';bg.fillRect(0,0,600,650);
@@ -48,6 +50,7 @@ export function mount({container,initial,now}){
     paintPark??=parkRenderer(d);
     ctx.setTransform(ratio,0,0,ratio,0,0);
     const players=motion.draw(s.magnets,t,context.playerId,context.canPlay?direction():null,speed,()=>s.phase!=='playing');
+    if(s.fairgroundHazards)players.forEach(keepPlayerOutsideCrates);
     camera=paintPark(ctx,w/ratio,h/ratio,s,players,context.canPlay?context.playerId:null);
     const label=(me?me.score+' tickets · ':'')+Math.ceil(40-s.elapsed)+'s';
     if(status.textContent!==label)status.textContent=label;
@@ -67,7 +70,12 @@ export function mount({container,initial,now}){
   }
   frame=d.defaultView.requestAnimationFrame(render);
  }
- function update(next){if(next.snapshot!==context.snapshot)motion.receive(performance.now());context=next;seq=Math.max(seq,next.snapshot?.magnets.find(m=>m.id===next.playerId)?.seq??-1);}
+ function update(next){if(next.snapshot!==context.snapshot)motion.receive(performance.now());
+  const tip=next.snapshot?.fairgroundHazards
+    ?'Guide the ball into a 25-ticket ring. Crates block paths and attendants deflect the ball.'
+    :standardInstruction;
+  if(instruction.textContent!==tip)instruction.textContent=tip;
+  context=next;seq=Math.max(seq,next.snapshot?.magnets.find(m=>m.id===next.playerId)?.seq??-1);}
  update(initial);frame=d.defaultView.requestAnimationFrame(render);
  return {update,pollInterval:100,input(){if(!context.canPlay||context.snapshot?.phase!=='playing')return null;const me=context.snapshot.magnets.find(m=>m.id===context.playerId);const move=direction();if(drag&&me){const dx=(camera?.x??0)+drag.u*(camera?.w??600)-me.x,dy=(camera?.y??0)+drag.v*(camera?.h??650)-me.y,n=Math.hypot(dx,dy);move.x=n>8?dx/Math.max(1,n):0;move.y=n>8?dy/Math.max(1,n):0;}
   const signature=JSON.stringify(move);if(signature===lastInput&&me?.seq>=seq)return null;lastInput=signature;return {...move,seq:++seq};},destroy(){dead=true;abort.abort();d.defaultView.cancelAnimationFrame(frame);host.remove();keys.clear();touches.clear();pulls.clear();}};
