@@ -3,3 +3,6 @@
 !.env.example
 node_modules/
 .vercel/
+
+/public/experiments/magnet-mayhem/phaser.esm.min.js
+/public/experiments/magnet-mayhem/phaser-license.txt
