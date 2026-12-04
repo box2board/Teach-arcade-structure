@@ -31,7 +31,7 @@ if(view==='both'){
   const client=view==='canvas'?await import('../../multiplayer/mini-games/multiplayer/magnet-mayhem/client.js'):await import('./phaser-client.js');
   const roster=Array.from({length:30},(_,i)=>({id:String(i),name:i?'Player '+(i+1):'You',team:i%4,characterId:characters[i%characters.length].id}));
   const state=engine.create({players:roster,seed:17,now:0});
-  let started=null, lastScriptTick=-1;
+  let started=null, nextStep=0;
   const context=()=>({playerId:observer?null:'0',canPlay:!observer,snapshot:structuredClone(engine.snapshot(state))});
   // Wait for an actual drawn scene before starting the shared round clock.
   const game=client.mount({container:arena,initial:context(),onFrame(t,pose){
@@ -41,17 +41,24 @@ if(view==='both'){
   const timer=setInterval(()=>{
     if(started===null)return;
     const elapsed=performance.now()-started;
-    engine.advance(state,elapsed,true);
-    const tick=Math.floor(elapsed/800);
-    if(tick!==lastScriptTick){
-      for(let i=1;i<roster.length;i++){
-        const angle=i*2.1+tick*.6;
-        engine.input(state,String(i),{seq:tick,x:Math.cos(angle),y:Math.sin(angle),attract:i%2===0},elapsed,true);
+    // Browsers may delay a timer. Apply bot inputs at the same simulation times
+    // in both panes, including when several scheduled updates must catch up.
+    while(nextStep<=elapsed && !engine.finished(state)){
+      engine.advance(state,nextStep,true);
+      if(nextStep%800===0){
+        const tick=nextStep/800;
+        for(let i=1;i<roster.length;i++){
+          const angle=i*2.1+tick*.6;
+          engine.input(state,String(i),{seq:tick,x:Math.cos(angle),y:Math.sin(angle),attract:i%2===0},nextStep,true);
+        }
       }
-      lastScriptTick=tick;
+      nextStep+=100;
     }
     const packet=game.input();
-    if(packet)engine.input(state,'0',packet,elapsed,true);
+    if(packet){
+      const result=engine.input(state,'0',packet,elapsed,true);
+      window.dispatchEvent(new CustomEvent('pilot-input',{detail:{packet,accepted:result.accepted}}));
+    }
     game.update(context());
     if(engine.finished(state)){
       clearInterval(timer);

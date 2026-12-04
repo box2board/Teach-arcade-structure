@@ -16,9 +16,14 @@ with sync_playwright() as playwright:
         page.on('pageerror', lambda error: errors.append(str(error)))
         cdp = page.context.new_cdp_session(page)
         cdp.send('Performance.enable')
-        page.add_init_script("""window.samples=[];window.latency=[];
+        page.add_init_script("""window.samples=[];window.latency=[];window.pendingInput=null;window.ack=[];
+          addEventListener('pilot-input',({detail})=>{
+            if(detail.accepted && detail.packet.x && pendingInput!==null){
+              ack.push(performance.now()-pendingInput);pendingInput=null;
+            }
+          });
           let previous, keyAt;
-          addEventListener('keydown',()=>{keyAt=performance.now()});
+          addEventListener('keydown',()=>{pendingInput=keyAt=performance.now()});
           addEventListener('pilot-frame',({detail})=>{
             const t=performance.now();samples.push(t);
             if(keyAt && previous && Math.abs(detail.x-previous.x)>0.05){
@@ -41,7 +46,7 @@ with sync_playwright() as playwright:
             page.keyboard.down(key);page.wait_for_timeout(180)
             page.keyboard.up(key);page.wait_for_timeout(550)
         after=metrics()
-        data=page.evaluate("""i=>({times:samples.slice(i),load:samples[0], latency,
+        data=page.evaluate("""i=>({times:samples.slice(i),load:samples[0], latency,ack,
           bytes:performance.getEntriesByType('resource').reduce((n,r)=>n+r.encodedBodySize,0),
           backend:document.querySelector('main #arena>div').shadowRoot.querySelector('canvas').dataset.backend || 'Canvas 2D'})""",start)
         times=data.pop('times')

@@ -38,6 +38,7 @@ class Fairground extends Scene {
     this.beams = this.add.graphics();
     this.ball = this.add.image(0, 0, 'ball').setDepth(3);
     this.you = this.add.text(0, 0, 'YOU', {font: 'bold 11px sans-serif', backgroundColor:'#152b40'}).setOrigin(.5,1).setDepth(4);
+    this.guide = this.add.image(0,0,'ball').setScale(.7).setDepth(7);
     this.hud = this.add.graphics().setDepth(6);
     this.popups = new Map();
     this.game.canvas.dataset.backend = this.game.renderer.type === CANVAS ? 'Phaser Canvas' : 'Phaser WebGL';
@@ -83,7 +84,17 @@ class Fairground extends Scene {
     }
     for (const [key,time] of this.popups) if(s.elapsed-time>1.5)this.popups.delete(key);
     this.hud.clear();
+    this.guide.setVisible(false);
     if (me) {
+      const dx=s.ball.x-view.x-view.w/2, dy=s.ball.y-view.y-view.h/2;
+      if(Math.abs(dx)>view.w/2 || Math.abs(dy)>view.h/2){
+        const edge=Math.min((view.w/2-20)/Math.abs(dx),(view.h/2-20)/Math.abs(dy));
+        const x=view.x+view.w/2+dx*edge, y=view.y+view.h/2+dy*edge;
+        this.guide.setVisible(true).setPosition(x,y);
+        const angle=Math.atan2(dy,dx);
+        this.hud.fillStyle(0xffdf87).fillTriangle(x+19*Math.cos(angle),y+19*Math.sin(angle),
+          x+12*Math.cos(angle+.6),y+12*Math.sin(angle+.6),x+12*Math.cos(angle-.6),y+12*Math.sin(angle-.6));
+      }
       const span = view.w * .17, k = span/park.width;
       const x = view.x+view.w-span-8, y=view.y+8;
       this.hud.fillStyle(0x102334,.95).fillRect(x,y,span,k*park.height);
