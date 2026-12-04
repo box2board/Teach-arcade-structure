@@ -3,7 +3,7 @@ import {speed} from './fairgrounds.js';
 import {keepPlayerOutsideCrates} from './hazards.js';
 import {drawCharacterToken} from '../../../lib/character-tokens.js';
 import {createMiniMotion} from '../../../lib/mini-motion.js';
-export function mount({container,initial,now}){
+export function mount({container,initial,createScene,onFrame}){
  const d=container.ownerDocument,host=d.createElement('div'),shadow=host.attachShadow({mode:'open'});
  container.append(host);
  const style=d.createElement('style');style.textContent=`
@@ -16,7 +16,7 @@ export function mount({container,initial,now}){
  .ride{width:100%;max-width:1500px}canvas{height:clamp(260px,65dvh,760px);aspect-ratio:auto}header,footer{padding:7px 14px;flex-wrap:wrap}h2{font-size:21px}.status{white-space:nowrap}
  `;
  const ride=d.createElement('section');ride.className='ride';ride.innerHTML='<header><div><small>TEACH ARCADE · CARNIVAL MIDWAY</small><h2>Magnet Mayhem</h2><p>Guide the steel ball through a ring for 25 tickets.</p></div><p class="status"></p></header><canvas width="600" height="650" aria-label="Shared carnival magnet table"></canvas><footer><p>Explore for tickets · WASD or arrows to steer · hold Space or PULL to attract</p><div class="controls"><button data-x="-1" aria-label="Move left">←</button><button data-y="-1" aria-label="Move up">↑</button><button data-y="1" aria-label="Move down">↓</button><button data-x="1" aria-label="Move right">→</button><button data-pull aria-label="Hold to pull">PULL</button></div></footer>';
- shadow.append(style,ride);const canvas=ride.querySelector('canvas'),ctx=canvas.getContext('2d'),status=ride.querySelector('.status'),controls=ride.querySelector('.controls');controls.hidden=!initial.canPlay;
+ shadow.append(style,ride);const canvas=ride.querySelector('canvas'),ctx=createScene?null:canvas.getContext('2d'),status=ride.querySelector('.status'),controls=ride.querySelector('.controls');controls.hidden=!initial.canPlay;
  let context=initial,seq=-1,frame,dead=false,drag=null,lastInput=null;const keys=new Set(),touches=new Map(),pulls=new Set(),abort=new AbortController(),motion=createMiniMotion();
  const on=(el,type,fn)=>el.addEventListener(type,fn,{signal:abort.signal});
  const circle=(x,y,r,fill)=>{ctx.fillStyle=fill;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();};
@@ -43,19 +43,23 @@ export function mount({container,initial,now}){
  let camera=null,paintPark=null;
  function aim(e){const r=canvas.getBoundingClientRect();drag={u:(e.clientX-r.left)/r.width,v:(e.clientY-r.top)/r.height};}
  on(canvas,'pointerdown',e=>{e.preventDefault();canvas.setPointerCapture(e.pointerId);aim(e);});on(canvas,'pointermove',e=>{if(canvas.hasPointerCapture(e.pointerId))aim(e);});on(canvas,'pointerup',()=>drag=null);on(canvas,'pointercancel',()=>drag=null);
+ let scene;
  function render(t){if(dead)return;const s=context.snapshot,me=s?.magnets.find(m=>m.id===context.playerId);
   const ratio=Math.min(d.defaultView.devicePixelRatio||1,1.35),rect=canvas.getBoundingClientRect(),w=Math.round(rect.width*ratio),h=Math.round(rect.height*ratio);
-  if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}ctx.setTransform(w/600,0,0,h/650,0,0);
+  if(!scene && (canvas.width!==w||canvas.height!==h)){canvas.width=w;canvas.height=h;}ctx?.setTransform(w/600,0,0,h/650,0,0);
   if(s?.park && w && h){
-    paintPark??=parkRenderer(d);
-    ctx.setTransform(ratio,0,0,ratio,0,0);
+    if(!scene)paintPark??=parkRenderer(d);
+    ctx?.setTransform(ratio,0,0,ratio,0,0);
     const players=motion.draw(s.magnets,t,context.playerId,context.canPlay?direction():null,speed,()=>s.phase!=='playing');
     if(s.fairgroundHazards)players.forEach(keepPlayerOutsideCrates);
-    camera=paintPark(ctx,w/ratio,h/ratio,s,players,context.canPlay?context.playerId:null);
+    const playerId=context.canPlay?context.playerId:null;
+    camera=scene ? scene.draw(w,h,s,players,playerId) : paintPark(ctx,w/ratio,h/ratio,s,players,playerId);
+    onFrame?.(t,players[0],s);
     const label=(me?me.score+' tickets · ':'')+Math.ceil(40-s.elapsed)+'s';
     if(status.textContent!==label)status.textContent=label;
-    frame=d.defaultView.requestAnimationFrame(render);return;
+    if(!scene)frame=d.defaultView.requestAnimationFrame(render);return;
   }
+  if(scene)return;
   ctx.drawImage(scenery,0,0);ctx.textAlign='center';
   if(s){const gate=s.gate;ctx.strokeStyle='#ffe27a';ctx.lineWidth=11;ctx.beginPath();ctx.arc(gate.x,gate.y,gate.r,0,Math.PI*2);ctx.stroke();
    ctx.font='bold 16px system-ui';ctx.fillStyle='#ffeebd';ctx.fillText('25',gate.x,gate.y+6);
@@ -76,7 +80,9 @@ export function mount({container,initial,now}){
     :standardInstruction;
   if(instruction.textContent!==tip)instruction.textContent=tip;
   context=next;seq=Math.max(seq,next.snapshot?.magnets.find(m=>m.id===next.playerId)?.seq??-1);}
- update(initial);frame=d.defaultView.requestAnimationFrame(render);
+ update(initial);
+ if(createScene)scene=createScene(canvas,render);
+ else frame=d.defaultView.requestAnimationFrame(render);
  return {update,pollInterval:100,input(){if(!context.canPlay||context.snapshot?.phase!=='playing')return null;const me=context.snapshot.magnets.find(m=>m.id===context.playerId);const move=direction();if(drag&&me){const dx=(camera?.x??0)+drag.u*(camera?.w??600)-me.x,dy=(camera?.y??0)+drag.v*(camera?.h??650)-me.y,n=Math.hypot(dx,dy);move.x=n>8?dx/Math.max(1,n):0;move.y=n>8?dy/Math.max(1,n):0;}
-  const signature=JSON.stringify(move);if(signature===lastInput&&me?.seq>=seq)return null;lastInput=signature;return {...move,seq:++seq};},destroy(){dead=true;abort.abort();d.defaultView.cancelAnimationFrame(frame);host.remove();keys.clear();touches.clear();pulls.clear();}};
+  const signature=JSON.stringify(move);if(signature===lastInput&&me?.seq>=seq)return null;lastInput=signature;return {...move,seq:++seq};},destroy(){dead=true;scene?.destroy();abort.abort();d.defaultView.cancelAnimationFrame(frame);host.remove();keys.clear();touches.clear();pulls.clear();}};
 }

@@ -204,3 +204,5 @@ export function parkRenderer(doc){
     return cam;
   };
 }
+
+export {buildBackdrop, ticket, steelBall, drawPrizeCrate, drawAttendant, teamColors};

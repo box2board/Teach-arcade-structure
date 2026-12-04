@@ -14,9 +14,11 @@
     "test:science-lab": "node scripts/test-science-lab.mjs",
     "dev:midway": "node lib/multiplayer/serve.js",
     "test:midway": "node tests/midway-classroom.mjs",
-    "build:cards": "node scripts/build-cabinet-catalog.mjs && node scripts/build-resource-cards.mjs"
+    "build:cards": "node scripts/build-cabinet-catalog.mjs && node scripts/build-resource-cards.mjs",
+    "prebuild": "node scripts/build-magnet-pilot.mjs"
   },
   "dependencies": {
+    "phaser": "3.90.0",
     "ws": "^8.23.0"
   },
   "devDependencies": {
