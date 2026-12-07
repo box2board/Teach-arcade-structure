@@ -31,3 +31,6 @@ Game-first tabbed HUD, compact responsive layout, objective waypoint and minimap
 
 ## 0.10 original art and audio pass
 assets.js supplies original procedural pixel-art characters with four directions, four walking poses plus idle, palette variants, cached portrait artwork, furniture details, and zone motion. Existing map collision data is unchanged. audio.js supplies an opt-in original synthesized theme, bell and cues; browser autoplay is avoided. No external art/music dependencies. This remains an interim handmade/procedural asset pass, not a commissioned commercial asset pack. Real-device/browser and art review still required.
+
+## 0.11 environmental art kit
+A single environment.js renderer replaces both independent ground and expanded-zone renderers. Original deterministic tiles, room themes, reusable cached furniture art, hall signage, sports markings, foliage and archive detailing are generated locally into static canvases. All collision/map/quest geometry unchanged. No external downloads. This is a purpose-designed procedural asset kit, not a hand-painted commercial asset pack. Browser visual verification still needed.
