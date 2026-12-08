@@ -1,0 +1,381 @@
+// Run from the repository root with CHROMIUM_BIN pointing to a headless Chromium.
+// Append "fallback" to simulate a school proxy blocking both streaming and WebSockets.
+// Only the test HTTP adapter inserts a timestamp probe before the canvas draw.
+import { createServer } from 'node:http';
+import { spawn } from 'node:child_process';
+import { readFile, mkdtemp, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join, resolve, sep } from 'node:path';
+import assert from 'node:assert/strict';
+import { pathToFileURL } from 'node:url';
+import { setTimeout as sleep } from 'node:timers/promises';
+const root = process.cwd();
+const at = (p) => import(pathToFileURL(root + '/' + p));
+const { serveSession } = await at('lib/multiplayer/http.js');
+const { openRoomDatabase } = await at('lib/multiplayer/database/sqlite.js');
+const { apiHandler } = await at('lib/multiplayer/vercel.js');
+const db = openRoomDatabase(':memory:'),
+  origin = 'http://127.0.0.1:8488',
+  blocked = process.argv.includes('fallback');
+const room = async (path, body) => {
+  const r = await serveSession(
+    new Request(origin + path, { method: 'POST', body: JSON.stringify(body) }),
+    db,
+    { reviewEnabled: true },
+  );
+  return { status: r.status, ...(await r.json()) };
+};
+async function body(req) {
+  let s = '';
+  for await (const x of req) s += x;
+  return JSON.parse(s);
+}
+const upstream = createServer(async (req, res) => {
+  const { request } = await body(req);
+  const { status, ...data } = await room(req.url, request);
+  if (request.action === 'mini-input' && status === 200) acceptedInputs++;
+  res.writeHead(status, { 'content-type': 'application/json' });
+  res.end(JSON.stringify(data));
+}).listen(8489, '127.0.0.1');
+process.env.MULTIPLAYER_SERVICE_URL = 'http://127.0.0.1:8489';
+process.env.MULTIPLAYER_SERVICE_SECRET = 'local-benchmark';
+let feeds = 0,
+  frames = 0,
+  acceptedInputs = 0;
+const server = createServer(async (req, res) => {
+  if (req.url === '/api/mayhem') {
+    req.body = await body(req);
+    await sleep(150);
+    delete req.headers.origin;
+    res.status = (status) => {
+      res.statusCode = status;
+      return res;
+    };
+    res.json = (data) => {
+      res.setHeader('Content-Type', 'application/json');
+      setTimeout(() => res.end(JSON.stringify(data)), 150);
+    };
+    if (req.body.action === 'arena-feed') {
+      feeds++;
+      if (blocked) {
+        res.status(503).json({});
+        return;
+      }
+      const write = res.write.bind(res);
+      res.write = (chunk) => {
+        frames++;
+        setTimeout(() => {
+          if (!res.destroyed && !res.writableEnded) write(chunk);
+        }, 150);
+        return true;
+      };
+    }
+    await apiHandler('/api/mayhem')(req, res);
+    return;
+  }
+  let p = req.url.split('?')[0];
+  if (p.endsWith('/')) p += 'index.html';
+  try {
+    const file = resolve(root, 'public', '.' + p);
+    if (!file.startsWith(resolve(root, 'public') + sep))
+      throw Error('Invalid test path');
+    let data = await readFile(file);
+    if (p.endsWith('/magnet-mayhem/client.js'))
+      data = data
+        .toString()
+        .replace(
+          'camera=paintPark',
+          'const observed=players.find(p=>p.name==="Seat0");if(observed)window.trace.push([Date.now(),observed.x]);camera=paintPark',
+        );
+    res.setHeader(
+      'Content-Type',
+      p.endsWith('.js')
+        ? 'text/javascript'
+        : p.endsWith('.css')
+          ? 'text/css'
+          : p.endsWith('.html')
+            ? 'text/html'
+            : p.endsWith('.png')
+              ? 'image/png'
+              : 'application/octet-stream',
+    );
+    res.end(data);
+  } catch {
+    res.writeHead(404);
+    res.end();
+  }
+}).listen(8488, '127.0.0.1');
+const profile = await mkdtemp(join(tmpdir(), 'midway-benchmark-'));
+const proc = spawn(
+  process.env.CHROMIUM_BIN || 'chromium',
+  [
+    '--headless',
+    '--no-sandbox',
+    '--use-gl=angle',
+    '--use-angle=swiftshader',
+    '--disable-gpu',
+    '--disable-dev-shm-usage',
+    '--disable-background-timer-throttling',
+    '--disable-renderer-backgrounding',
+    '--disable-backgrounding-occluded-windows',
+    '--remote-debugging-port=9333',
+    '--user-data-dir=' + profile,
+    'about:blank',
+  ],
+  { stdio: 'ignore' },
+);
+try {
+  let info;
+  for (let i = 0; i < 100 && !info; i++) {
+    try {
+      info = await (await fetch('http://127.0.0.1:9333/json/version')).json();
+    } catch {
+      await sleep(100);
+    }
+  }
+  assert.ok(
+    info,
+    'Chromium remote debugging did not start. Check CHROMIUM_BIN.',
+  );
+  const sock = new WebSocket(info.webSocketDebuggerUrl);
+  await new Promise((r) => (sock.onopen = r));
+  let seq = 0;
+  const pending = new Map();
+  sock.onmessage = (ev) => {
+    const m = JSON.parse(ev.data);
+    if (m.id) {
+      const { resolve, reject } = pending.get(m.id);
+      pending.delete(m.id);
+      m.error ? reject(Error(m.error.message)) : resolve(m.result);
+    }
+  };
+  const cdp = (method, params = {}, sessionId) =>
+    new Promise((resolve, reject) => {
+      pending.set(++seq, { resolve, reject });
+      sock.send(JSON.stringify({ method, params, id: seq, sessionId }));
+    });
+  const created = await room('/api/multiplayer', {
+    action: 'create',
+    game: 'midway-mayhem',
+    teams: 4,
+    rounds: 3,
+    bank: 'demo',
+    magnetPilot: true,
+  });
+  const code = created.state.code,
+    host = created.token,
+    students = [];
+  for (let i = 0; i < 30; i++) {
+    students.push(
+      (
+        await room('/api/multiplayer', {
+          action: 'join',
+          code,
+          name: 'Seat' + i,
+          characterId: 'fox',
+          joinId: crypto.randomUUID(),
+        })
+      ).token,
+    );
+  }
+  async function page(token, role) {
+    const { browserContextId } = await cdp('Target.createBrowserContext');
+    const { targetId } = await cdp('Target.createTarget', {
+      url: 'about:blank',
+      browserContextId,
+    });
+    const { sessionId } = await cdp('Target.attachToTarget', {
+      targetId,
+      flatten: true,
+    });
+    const send = (method, params) => cdp(method, params, sessionId);
+    await send('Page.enable');
+    await send('Page.addScriptToEvaluateOnNewDocument', {
+      source:
+        'window.trace=[];window.WebSocket=class{constructor(){throw Error("blocked")}};sessionStorage.setItem(' +
+        JSON.stringify('midway-mayhem:' + role) +
+        ',' +
+        JSON.stringify(JSON.stringify({ token, code })) +
+        ');',
+    });
+    const evalJs = async (expression) =>
+      (await send('Runtime.evaluate', { expression, returnByValue: true }))
+        .result.value;
+    return {
+      send,
+      evalJs,
+      nav: () =>
+        send('Page.navigate', {
+          url:
+            origin + '/multiplayer/mayhem/' + (role === 'host' ? '?host' : ''),
+        }),
+    };
+  }
+  const pages = await Promise.all([
+    page(students[0], 'student'),
+    page(students[1], 'student'),
+    page(host, 'host'),
+  ]);
+  const started = await room('/api/multiplayer', {
+    action: 'start',
+    code,
+    token: host,
+  });
+  const since = (
+    await room('/api/mayhem', { action: 'state', token: host, code })
+  ).state.since;
+  const abort = new AbortController();
+  const post = async (body) =>
+    fetch(origin + '/api/mayhem', {
+      method: 'POST',
+      body: JSON.stringify(body),
+      signal: abort.signal,
+    });
+  for (const token of students.slice(2))
+    void (async () => {
+      if (blocked) {
+        while (!abort.signal.aborted) {
+          await Promise.all(
+            [0, 160].map(async (pause) => {
+              await sleep(pause);
+              const r = await post({
+                code,
+                token,
+                action: 'state',
+                compactMini: true,
+              });
+              await r.arrayBuffer();
+            }),
+          );
+        }
+        return;
+      }
+      while (!abort.signal.aborted) {
+        const response = await post({
+          code,
+          token,
+          action: 'arena-feed',
+          since,
+        });
+        if (!response.ok) throw Error('Bot stream ' + response.status);
+        for await (const line of response.body) {
+        }
+      }
+    })().catch(() => {});
+  let botSeq = 0;
+  const timer = setInterval(() => {
+    const n = ++botSeq;
+    students.slice(2).forEach((token, i) => {
+      setTimeout(
+        () =>
+          post({
+            action: 'mini-input',
+            code,
+            token,
+            phase: 'mini',
+            since,
+            compactMini: true,
+            packet: {
+              seq: n,
+              x: n % 6 < 3 ? 1 : -1,
+              y: 0,
+              attract: false,
+              lease: true,
+            },
+          })
+            .then((r) => r.arrayBuffer())
+            .catch(() => {}),
+        i * 10,
+      );
+    });
+  }, 450);
+  await Promise.all(pages.map((p) => p.nav()));
+  for (let i = 0; i < 100; i++) {
+    const ok = await Promise.all(
+      pages.map((p) => p.evalJs('window.trace?.length||0')),
+    );
+    if (ok.every((n) => n > 3)) break;
+    if (i === 99) throw Error('No drawings ' + ok);
+    await sleep(100);
+  }
+  await sleep(700);
+  const events = [];
+  for (let n = 0; n < 18; n++) {
+    const dir = [1, -1, 0, -1, 1, 0][n % 6];
+    const key =
+      dir > 0
+        ? 'ArrowRight'
+        : dir < 0
+          ? 'ArrowLeft'
+          : events.at(-1).dir > 0
+            ? 'ArrowRight'
+            : 'ArrowLeft';
+    if (dir && events.at(-1)?.dir) {
+      await pages[0].evalJs(
+        'window.dispatchEvent(new KeyboardEvent("keyup",{code:' +
+          JSON.stringify(events.at(-1).dir > 0 ? 'ArrowRight' : 'ArrowLeft') +
+          '}))',
+      );
+    }
+    const t = await pages[0].evalJs(
+      '(()=>{const t=Date.now();window.dispatchEvent(new KeyboardEvent(' +
+        JSON.stringify(dir ? 'keydown' : 'keyup') +
+        ',{code:' +
+        JSON.stringify(key) +
+        ',bubbles:true}));return t;})()',
+    );
+    events.push({ t, dir });
+    await sleep(950);
+  }
+  const traces = await Promise.all(pages.map((p) => p.evalJs('window.trace')));
+  clearInterval(timer);
+  abort.abort();
+  for (const [i, trace] of traces.entries()) {
+    const samples = { start: [], stop: [] };
+    for (const { t, dir } of events) {
+      const j = trace.findIndex(([time]) => time >= t);
+      for (
+        let k = Math.max(j, 2);
+        k < trace.length && trace[k][0] < t + 930;
+        k++
+      ) {
+        const dx = trace[k][1] - trace[k - 1][1];
+        const ok = dir
+          ? dir * dx > 0.35
+          : trace[k][0] > t + 20 &&
+            Math.abs(dx) < 0.24 &&
+            Math.abs(trace[k + 1]?.[1] - trace[k][1]) < 0.24 &&
+            Math.abs(trace[k + 2]?.[1] - trace[k + 1]?.[1]) < 0.24;
+        if (ok) {
+          samples[dir ? 'start' : 'stop'].push(trace[k][0] - t);
+          break;
+        }
+      }
+    }
+    console.log(['student', 'peer', 'teacher'][i], JSON.stringify(samples));
+    assert.equal(
+      samples.start.length + samples.stop.length,
+      events.length,
+      'a transition was not observed within the 930 ms measurement window',
+    );
+  }
+  assert.ok(acceptedInputs > 250, 'classroom steering load was missing');
+  assert.ok(
+    blocked ? frames === 0 : feeds >= 31 && frames > 2000,
+    'classroom feed load was missing',
+  );
+  console.log({ feeds, frames, acceptedInputs, blocked });
+  sock.close();
+} finally {
+  proc.kill('SIGKILL');
+  server.closeAllConnections();
+  server.close();
+  upstream.closeAllConnections();
+  upstream.close();
+  await rm(profile, {
+    recursive: true,
+    force: true,
+    maxRetries: 5,
+    retryDelay: 100,
+  });
+}
