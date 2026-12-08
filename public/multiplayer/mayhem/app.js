@@ -160,14 +160,23 @@ async function readBetweenSlowUpdates() {
   } catch { retryExtraAt = performance.now()+5000; }
   finally { extraRead = false; }
 }
-let inputsInFlight = 0, orderedInput = false;
-async function sendSteering() {
-  if (busy || state?.phase !== 'mini' || !state.player?.qualified ||
-      orderedInput || inputsInFlight >= 2) return;
+let inputsInFlight = 0, orderedInput = false, pendingSteerRound;
+async function sendSteering(changed=false) {
+  if (busy || state?.phase !== 'mini' || !state.player?.qualified) return;
   const since = state.since;
+  // Reserve the third slot for a fresh control event. Periodic refreshes
+  // cannot occupy it. Keep only the latest controls when every slot is busy.
+  if (orderedInput || inputsInFlight >= (changed ? 3 : 2)) {
+    if (changed) pendingSteerRound = since;
+    return;
+  }
   // Preserve one-shot presses and boosts while permitting pure steering to
   // supersede older steering. All four room engines validate packet sequence.
-  if (inputsInFlight && (state.game === 'red-light-green-light' || state.game === 'bumper-boats')) return;
+  if (inputsInFlight && (state.game === 'red-light-green-light' || state.game === 'bumper-boats')) {
+    if (changed) pendingSteerRound = since;
+    return;
+  }
+  pendingSteerRound = undefined;
   const input = miniHost.input();
   if (!input) return;
   inputsInFlight++;
@@ -180,6 +189,7 @@ async function sendSteering() {
   finally {
     inputsInFlight--;
     if (ordered) orderedInput = false;
+    if (pendingSteerRound === state?.since && pendingSteerRound !== undefined) void sendSteering(true);
   }
 }
 async function poll(){
@@ -380,7 +390,7 @@ for(const type of ['keydown','keyup','pointerdown','pointerup','pointercancel','
     if(state?.phase!=='mini'||!state.player?.qualified||event.repeat)return;
     if(type.startsWith('key')&&!/^(Arrow(Up|Down|Left|Right)|Key[WASD]|Space)$/.test(event.code))return;
     if(type.startsWith('pointer')&&!event.composedPath().includes($('content')))return;
-    setTimeout(sendSteering,0);
+    setTimeout(()=>sendSteering(true),0);
   });
 }
 window.addEventListener('pagehide',event=>{if(!event.persisted){livePolling.stop();clearInterval(steeringTimer);}});

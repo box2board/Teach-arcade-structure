@@ -30,10 +30,18 @@ async function body(req) {
   for await (const x of req) s += x;
   return JSON.parse(s);
 }
+// Correlate the controlled seat's input sequence across the local relay,
+// authoritative room and recipient. All browser clocks run on this host.
+const slowAck = process.argv.includes('--slow-ack');
+let controlledSeat;
+const steering = new Map();
 const upstream = createServer(async (req, res) => {
   const { request } = await body(req);
   const { status, ...data } = await room(req.url, request);
-  if (request.action === 'mini-input' && status === 200) acceptedInputs++;
+  if (request.action === 'mini-input' && status === 200) {
+    acceptedInputs++;
+    if (request.token === controlledSeat) steering.get(request.packet.seq).applied = Date.now();
+  }
   res.writeHead(status, { 'content-type': 'application/json' });
   res.end(JSON.stringify(data));
 }).listen(8489, '127.0.0.1');
@@ -45,6 +53,8 @@ let feeds = 0,
 const server = createServer(async (req, res) => {
   if (req.url === '/api/mayhem') {
     req.body = await body(req);
+    const controlled = req.body.action === 'mini-input' && req.body.token === controlledSeat;
+    if (controlled) steering.set(req.body.packet.seq,{sent:Date.now(),dir:req.body.packet.x});
     await sleep(150);
     delete req.headers.origin;
     res.status = (status) => {
@@ -53,7 +63,7 @@ const server = createServer(async (req, res) => {
     };
     res.json = (data) => {
       res.setHeader('Content-Type', 'application/json');
-      setTimeout(() => res.end(JSON.stringify(data)), 150);
+      setTimeout(() => res.end(JSON.stringify(data)), slowAck && controlled ? 530 : 150);
     };
     if (req.body.action === 'arena-feed') {
       feeds++;
@@ -83,6 +93,7 @@ const server = createServer(async (req, res) => {
     if (p.endsWith('/magnet-mayhem/client.js'))
       data = data
         .toString()
+        .replace('function update(next){','function update(next){const p=next.snapshot?.magnets.find(p=>p.name==="Seat0");if(p)window.updates.push([Date.now(),p.seq]);')
         .replace(
           'camera=paintPark',
           'const observed=players.find(p=>p.name==="Seat0");if(observed)window.trace.push([performance.timeOrigin+t,observed.x]);camera=paintPark',
@@ -178,6 +189,7 @@ try {
       ).token,
     );
   }
+  controlledSeat = students[0];
   async function page(token, role) {
     const { browserContextId } = await cdp('Target.createBrowserContext');
     const { targetId } = await cdp('Target.createTarget', {
@@ -192,7 +204,7 @@ try {
     await send('Page.enable');
     await send('Page.addScriptToEvaluateOnNewDocument', {
       source:
-        'window.trace=[];window.WebSocket=class{constructor(){throw Error("blocked")}};sessionStorage.setItem(' +
+        'window.updates=[];window.trace=[];window.WebSocket=class{constructor(){throw Error("blocked")}};sessionStorage.setItem(' +
         JSON.stringify('midway-mayhem:' + role) +
         ',' +
         JSON.stringify(JSON.stringify({ token, code })) +
@@ -317,6 +329,7 @@ try {
           '}))',
       );
     }
+    if (dir && events.at(-1)?.dir) await sleep(25);
     const t = await pages[0].evalJs(
       '(()=>{const t=performance.timeOrigin+performance.now();window.dispatchEvent(new KeyboardEvent(' +
         JSON.stringify(dir ? 'keydown' : 'keyup') +
@@ -328,6 +341,7 @@ try {
     await sleep(950);
   }
   const traces = await Promise.all(pages.map((p) => p.evalJs('window.trace')));
+  const updates = await Promise.all(pages.map(p=>p.evalJs('window.updates')));
   clearInterval(timer);
   abort.abort();
   for (const [i, trace] of traces.entries()) {
@@ -356,6 +370,14 @@ try {
             Math.abs(trace[k + 2]?.[1] - trace[k + 1]?.[1]) < 0.24;
         if (ok) {
           samples[dir ? 'start' : 'stop'].push(Math.round(trace[k][0] - t));
+          if (i && trace[k][0]-t>500) {
+            const write = [...steering].find(([,v])=>v.sent>=t-1 && v.dir===dir && v.applied);
+            const received = write && updates[i].find(([at,seq])=>at>=t && seq>=write[0]);
+            if (received) console.log('slow movement (ms from input)',{
+              sent:Math.round(write[1].sent-t), applied:Math.round(write[1].applied-t),
+              received:Math.round(received[0]-t),drawn:Math.round(trace[k][0]-t)
+            });
+          }
           let still = 0;
           if (dir) for (let j=k+1;j<trace.length && trace[j][0]<t+925;j++) {
             const dt=trace[j][0]-trace[j-1][0];
