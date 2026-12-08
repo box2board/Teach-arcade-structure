@@ -18,7 +18,7 @@ export function mount({container,initial,now}){
  `;
  const ride=d.createElement('section');ride.className='ride';ride.innerHTML='<header><div><small>TEACH ARCADE · CARNIVAL MIDWAY</small><h2>Magnet Mayhem</h2><p>Guide the steel ball through a ring for 25 tickets.</p></div><p class="status"></p></header><canvas width="600" height="650" aria-label="Shared carnival magnet table"></canvas><footer><p>Explore for tickets · WASD or arrows to steer · hold Space or PULL to attract</p><div class="controls"><button data-x="-1" aria-label="Move left">←</button><button data-y="-1" aria-label="Move up">↑</button><button data-y="1" aria-label="Move down">↓</button><button data-x="1" aria-label="Move right">→</button><button data-pull aria-label="Hold to pull">PULL</button></div></footer>';
  shadow.append(style,ride);const canvas=ride.querySelector('canvas'),ctx=canvas.getContext('2d'),status=ride.querySelector('.status'),controls=ride.querySelector('.controls');controls.hidden=!initial.canPlay;
- let context=initial,seq=-1,frame,dead=false,drag=null;const keys=new Set(),touches=new Map(),pulls=new Set(),abort=new AbortController(),motion=createMiniMotion(),sampleSteering=createSteeringSampler({refreshMs:450});
+ let context=initial,seq=-1,frame,dead=false,drag=null;const keys=new Set(),touches=new Map(),pulls=new Set(),abort=new AbortController(),motion=createMiniMotion({predictWalking:true}),sampleSteering=createSteeringSampler({refreshMs:450});
  const on=(el,type,fn)=>el.addEventListener(type,fn,{signal:abort.signal});
  const circle=(x,y,r,fill)=>{ctx.fillStyle=fill;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();};
  const instruction=ride.querySelector('header div p'),standardInstruction=instruction.textContent;
@@ -87,5 +87,5 @@ export function mount({container,initial,now}){
   context=next;seq=Math.max(seq,next.snapshot?.magnets.find(m=>m.id===next.playerId)?.seq??-1);}
  update(initial);frame=d.defaultView.requestAnimationFrame(render);
  return {update,pollInterval:100,input(){if(!context.canPlay||context.snapshot?.phase!=='playing')return null;const me=context.snapshot.magnets.find(m=>m.id===context.playerId);const move=steering(me);
-  if(!sampleSteering(move,{now:performance.now(),acknowledged:me?.seq>=seq}))return null;return {...move,seq:++seq,lease:true};},destroy(){dead=true;abort.abort();d.defaultView.cancelAnimationFrame(frame);host.remove();keys.clear();touches.clear();pulls.clear();}};
+  if(!sampleSteering(move,{now:performance.now(),acknowledged:me?.seq>=seq}))return null;motion.sent(++seq,performance.now());return {...move,seq,lease:true};},destroy(){dead=true;abort.abort();d.defaultView.cancelAnimationFrame(frame);host.remove();keys.clear();touches.clear();pulls.clear();}};
 }

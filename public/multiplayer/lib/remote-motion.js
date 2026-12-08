@@ -36,7 +36,7 @@ export function createRemoteMotion() {
       const latest = frames.at(-1);
       if (!latest) return () => null;
       const elapsed = Math.max(0, now-latest.receivedAt);
-      const target = latest.time + elapsed - clamp(cadence*1.2,120,425);
+      const target = latest.time + elapsed - clamp(cadence-45,45,340);
       if (playback===undefined || now-lastDraw>750) playback=target;
       else {
         const dt = Math.max(0,now-lastDraw);

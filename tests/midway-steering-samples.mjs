@@ -26,3 +26,16 @@ test('the local pose responds to input before a new authoritative snapshot',()=>
   assert.equal(second.x,0);
   assert.equal(players[0].x,0);
 });
+
+test('a walking magnet stops on key release while the server still reports forward motion',()=>{
+  const motion=createMiniMotion({predictWalking:true});
+  const forward={x:1,y:0}, released={x:0,y:0};
+  const moving={id:'fox',x:10,y:20,vx:300,vy:0,seq:0,input:forward};
+  const draw=(time,direction,player=moving)=>motion.draw([player],time,'fox',direction,300)[0];
+  draw(0,forward);
+  const before=draw(16,forward);
+  motion.sent(1,17);
+  assert.equal(draw(32,released).x,before.x);
+  assert.equal(draw(64,released,{...moving,x:24}).x,before.x);
+  assert.ok(draw(80,{x:-1,y:0}).x<before.x);
+});
