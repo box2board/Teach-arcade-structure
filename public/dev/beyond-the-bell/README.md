@@ -37,3 +37,6 @@ A single environment.js renderer replaces both independent ground and expanded-z
 
 ## 0.11.1 character visibility hotfix
 Player and NPC sprites now paint directly to the main canvas with explicit opacity/compositing and restored transforms; portraits still use cached canvases. Player is rendered after atmosphere with a high-contrast halo and YOU label; the minimap includes NPC dots. Existing movement and save state are unchanged. Reported live visibility issue was not reproduced in a real browser; these changes remove the intermediate sprite canvas dependency and improve contrast.
+
+## 0.11.2 movement hotfix
+Keyboard capture uses physical key codes, focusable canvas, explicit reset on overlays, pointer capture fallback, window pointer release, and a non-destructive Resume controls button. Movement pauses only for visible dialogs/panels; journal focus no longer disables WASD or arrows. Render errors are surfaced without permanently terminating animation scheduling. Existing saves unchanged.
