@@ -34,3 +34,6 @@ assets.js supplies original procedural pixel-art characters with four directions
 
 ## 0.11 environmental art kit
 A single environment.js renderer replaces both independent ground and expanded-zone renderers. Original deterministic tiles, room themes, reusable cached furniture art, hall signage, sports markings, foliage and archive detailing are generated locally into static canvases. All collision/map/quest geometry unchanged. No external downloads. This is a purpose-designed procedural asset kit, not a hand-painted commercial asset pack. Browser visual verification still needed.
+
+## 0.11.1 character visibility hotfix
+Player and NPC sprites now paint directly to the main canvas with explicit opacity/compositing and restored transforms; portraits still use cached canvases. Player is rendered after atmosphere with a high-contrast halo and YOU label; the minimap includes NPC dots. Existing movement and save state are unchanged. Reported live visibility issue was not reproduced in a real browser; these changes remove the intermediate sprite canvas dependency and improve contrast.
