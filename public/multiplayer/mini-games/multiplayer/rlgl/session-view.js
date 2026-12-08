@@ -139,7 +139,15 @@ export function mountSession(root, { initial, now: serverNow, makeAvatar, avatar
     select.replaceChildren(...options.map(([id, name]) => Object.assign(doc.createElement('option'),{textContent:name,value:id})));
     if (options.some(([id]) => id === selected)) select.value = selected;
   }
+  let using3d=false, previousFrame, slowFrames=0, slowTime=0;
   function draw(now) {
+    if(using3d && !doc.hidden){
+      const dt=now-(previousFrame ?? now);
+      if(dt>40 && dt<1000){slowFrames++;slowTime+=dt;}
+      else {slowFrames=0;slowTime=0;}
+      if(slowFrames>=4 && slowTime>=700)useCanvasField();
+    }
+    previousFrame=now;
     if (state) {
       const estimated = state.now + Math.max(0, now - received);
       const watched=el('watch').value;
@@ -177,6 +185,7 @@ export function mountSession(root, { initial, now: serverNow, makeAvatar, avatar
   updateOptions(el('character'), avatars.map(avatar => [avatar.id, avatar.name + (avatar.species ? ' · ' + avatar.species : '')]));
   const field = el('field');
   function useCanvasField() {
+    using3d=false;
     arena?.dispose();
     const canvas=el('field').cloneNode(false);
     canvas.setAttribute('aria-label','Top-down race field');
@@ -187,6 +196,7 @@ export function mountSession(root, { initial, now: serverNow, makeAvatar, avatar
     if(!initial.canPlay)useCanvasField();
     else {
       arena = arenaFactory(field, { makeAvatar });
+      using3d=true;
       on(field,'webglcontextlost',event=>{event.preventDefault();useCanvasField();});
     }
   } catch {

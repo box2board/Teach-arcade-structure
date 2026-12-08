@@ -37,7 +37,9 @@ export function createRemoteMotion() {
       if (!latest) return () => null;
       const elapsed = Math.max(0, now-latest.receivedAt);
       const target = latest.time + elapsed - clamp(cadence-45,45,340);
-      if (playback===undefined || now-lastDraw>750) playback=target;
+      // A renderer recovering from a long frame or a newly unblocked feed
+      // should resume at the current buffered time, including on the projector.
+      if (playback===undefined || now-lastDraw>750 || target-playback>500) playback=target;
       else {
         const dt = Math.max(0,now-lastDraw);
         const rate = clamp(1+(target-playback-dt)/220,.65,1.35);

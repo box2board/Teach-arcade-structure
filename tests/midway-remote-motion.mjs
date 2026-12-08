@@ -44,3 +44,13 @@ test('stale snapshots cannot rewind motion and prediction is bounded during an o
   remote.reset();
   assert.equal(remote.at(1030)(player),null);
 });
+
+test('a recovering arena drops stale playback after the feed catches up',()=>{
+  const remote=createRemoteMotion();
+  const sample=(time,x)=>remote.receive(time,time,[{id:'fox',x,y:0,vx:0,vy:0}]);
+  sample(0,0);
+  remote.at(0)({id:'fox'});
+  for(let t=16;t<=1800;t+=16)remote.at(t);
+  for(let t=1500;t<=1800;t+=50)sample(t,200);
+  assert.equal(remote.at(1810)({id:'fox'}).x,200);
+});
