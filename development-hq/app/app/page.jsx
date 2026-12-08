@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { requireAdmin } from '../lib/neon';
 import { createTask, updateTaskStatus, signOut, updateProject, createProject } from './actions';
 import CopyTask from './CopyTask';
@@ -44,7 +45,7 @@ export default async function Home({ searchParams }) {
   const reviewCount=tasks.filter(task=>task.status==='review').length;
   return <div className="shell">
     <header><div><div className="eyebrow">TEACH ARCADE</div><h1>Development HQ</h1>
-      <p>Private development operations · Administrator</p></div>
+      <p>Private development operations · Administrator</p><Link href="/availability">Feature availability</Link></div>
       <form action={signOut}><button className="subtle">Sign out</button></form></header>
     <div className="banner"><b>Safe foundation:</b> No AI tasks are executed. Mode 2 API billing is OFF. No merge, deploy, or production controls are available.</div>
     <section className="stats">
