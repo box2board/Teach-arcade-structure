@@ -85,7 +85,7 @@ const server = createServer(async (req, res) => {
         .toString()
         .replace(
           'camera=paintPark',
-          'const observed=players.find(p=>p.name==="Seat0");if(observed)window.trace.push([Date.now(),observed.x]);camera=paintPark',
+          'const observed=players.find(p=>p.name==="Seat0");if(observed)window.trace.push([performance.timeOrigin+t,observed.x]);camera=paintPark',
         );
     res.setHeader(
       'Content-Type',
@@ -318,7 +318,7 @@ try {
       );
     }
     const t = await pages[0].evalJs(
-      '(()=>{const t=Date.now();window.dispatchEvent(new KeyboardEvent(' +
+      '(()=>{const t=performance.timeOrigin+performance.now();window.dispatchEvent(new KeyboardEvent(' +
         JSON.stringify(dir ? 'keydown' : 'keyup') +
         ',{code:' +
         JSON.stringify(key) +
@@ -332,6 +332,14 @@ try {
   abort.abort();
   for (const [i, trace] of traces.entries()) {
     const samples = { start: [], stop: [] };
+    // Inspect every draw in the sustained part of each move. Waiting for a
+    // visible heading change excludes the intended pause at each reversal.
+    let jumps = 0, reversals = 0, freezes = 0, steadyFrames = 0;
+    const frameGaps = [];
+    for (let k=1;k<trace.length;k++) {
+      if (trace[k][0]>=events[0].t) frameGaps.push(trace[k][0]-trace[k-1][0]);
+    }
+    frameGaps.sort((a,b)=>a-b);
     for (const { t, dir } of events) {
       const j = trace.findIndex(([time]) => time >= t);
       for (
@@ -347,12 +355,28 @@ try {
             Math.abs(trace[k + 1]?.[1] - trace[k][1]) < 0.24 &&
             Math.abs(trace[k + 2]?.[1] - trace[k + 1]?.[1]) < 0.24;
         if (ok) {
-          samples[dir ? 'start' : 'stop'].push(trace[k][0] - t);
+          samples[dir ? 'start' : 'stop'].push(Math.round(trace[k][0] - t));
+          let still = 0;
+          if (dir) for (let j=k+1;j<trace.length && trace[j][0]<t+925;j++) {
+            const dt=trace[j][0]-trace[j-1][0];
+            if(dt<=0)continue;
+            const distance=(trace[j][1]-trace[j-1][1])*dir;
+            steadyFrames++;
+            if(Math.abs(distance)>0.3*dt*1.6+1) jumps++;
+            if(distance < -0.5) reversals++;
+            const previous=still;
+            still=distance>=-0.1 && distance<0.1 ? still+dt : 0;
+            if(still>=100 && previous<100)freezes++;
+          }
           break;
         }
       }
     }
-    console.log(['student', 'peer', 'teacher'][i], JSON.stringify(samples));
+    console.log(['student', 'peer', 'teacher'][i], JSON.stringify({...samples,steadyFrames,jumps,reversals,freezes,frameP95:frameGaps[Math.ceil(frameGaps.length*.95)-1],frameMax:frameGaps.at(-1)}));
+    assert.ok(steadyFrames > 0, 'no sustained movement was sampled');
+    assert.equal(jumps, 0, 'character jumped during held steering');
+    assert.equal(reversals, 0, 'character reversed during held steering');
+    assert.equal(freezes, 0, 'character froze for 100 ms during held steering');
     assert.equal(
       samples.start.length + samples.stop.length,
       events.length,

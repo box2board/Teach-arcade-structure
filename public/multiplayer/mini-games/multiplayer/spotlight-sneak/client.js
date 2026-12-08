@@ -3,7 +3,7 @@ import {createMiniMotion} from '../../../lib/mini-motion.js';
 import {horizonUrl} from './horizon.js';
 import {drawCharacterToken} from '../../../lib/character-tokens.js';
 import {midwayArt} from './art.js';
-import {booths,lightAngle,beamHalfAngle,beamRange,visibleRayLength} from './engine.js';
+import {steerWalker,booths,lightAngle,beamHalfAngle,beamRange,visibleRayLength} from './engine.js';
 export function mount({container,initial,now}){
  const d=container.ownerDocument,host=d.createElement('div'),shadow=host.attachShadow({mode:'open'});container.append(host);
  const style=d.createElement('style');style.textContent=`
@@ -35,7 +35,7 @@ export function mount({container,initial,now}){
  `;
  const wrap=d.createElement('section');wrap.className='wrap';wrap.innerHTML='<header><div><small>TEACH ARCADE · MOONLIT MIDWAY</small><h2>Spotlight Sneak</h2></div><div class="stats"><span id="score">0 tickets</span><span id="clock">35s</span></div></header><canvas width="600" height="700" tabindex="0" aria-label="Shared moonlit midway; sneak around booths and collect tickets while avoiding the spotlights"></canvas><footer><p class="notice" aria-live="polite"></p><div class="controls"><button data-x="-1" aria-label="Move left">←</button><button data-y="-1" aria-label="Move up">↑</button><button data-y="1" aria-label="Move down">↓</button><button data-x="1" aria-label="Move right">→</button></div></footer>';
  shadow.append(style,wrap);
- const motion=createMiniMotion();
+ const motion=createMiniMotion({advanceLocal:steerWalker});
  wrap.querySelector('.controls').hidden=!initial.canPlay;
  const canvas=wrap.querySelector('canvas'),ctx=canvas.getContext('2d'),score=wrap.querySelector('#score'),clock=wrap.querySelector('#clock'),notice=wrap.querySelector('.notice');
  let context=initial,keys=new Set(),touches=new Map(),seq=-1,frame,dead=false,target=null;
@@ -74,7 +74,7 @@ export function mount({container,initial,now}){
     ctx.closePath();ctx.fill();
    }
    for(const l of s.lights)scene.lamp(l,l.on,lightAngle(l,elapsed));
-   for(const p of motion.draw(s.players,now,context.playerId,context.canPlay?direction():null,95,p=>s.phase!=='playing'||Boolean(p.stun))){
+   for(const p of motion.draw(s.players,now,context.playerId,context.canPlay?direction():null,205,p=>s.phase!=='playing'||Boolean(p.stun))){
     const local=p.id===context.playerId;
     if(local){ctx.strokeStyle=p.seen?'#ff997b':'#adffde';ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(p.x,p.y+10,18,7,0,0,7);ctx.stroke()}
     drawCharacterToken(ctx,p,shirts[(Number(p.team)||0)%4]);

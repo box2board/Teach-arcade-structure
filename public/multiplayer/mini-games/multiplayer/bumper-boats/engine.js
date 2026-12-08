@@ -38,6 +38,17 @@ function spill(s,b){
  for(let i=0;i<spilled&&s.tickets.length<70;i++){const a=random(s)*TAU,r=88+random(s)*18;s.tickets.push(ticket(s,300+Math.cos(a)*r,315+Math.sin(a)*r,1));}
  effect(s,b.x,b.y,spilled?'TICKETS SPILLED −'+spilled:'CENTER BUMP!');
 }
+export function steerBoat(b,input,dt){
+  let dx=input.x,dy=input.y,n=length(dx,dy);
+  if(n>1){dx/=n;dy/=n;}
+  if(length(dx,dy)>.01){b.angle+=Math.atan2(Math.sin(Math.atan2(dy,dx)-b.angle),Math.cos(Math.atan2(dy,dx)-b.angle))*(1-Math.exp(-dt*9));const speed=b.boost>0?350:178;b.vx+=(dx*speed-b.vx)*(1-Math.exp(-dt*4.8));b.vy+=(dy*speed-b.vy)*(1-Math.exp(-dt*4.8));}
+  else{b.vx*=Math.exp(-dt*2.7);b.vy*=Math.exp(-dt*2.7);}
+  b.x+=b.vx*dt;b.y+=b.vy*dt;
+  let dx0=b.x-300,dy0=b.y-315,r=length(dx0,dy0);
+  if(r>ARENA_R-BOAT_R){const nx=dx0/r,ny=dy0/r;b.x=300+nx*(ARENA_R-BOAT_R);b.y=315+ny*(ARENA_R-BOAT_R);const out=b.vx*nx+b.vy*ny;if(out>0){b.vx-=out*1.65*nx;b.vy-=out*1.65*ny;}b.boost=0;return 'rail';}
+  dx0=b.x-300;dy0=b.y-315;r=length(dx0,dy0);
+  if(r<CENTER_R+BOAT_R){const nx=r>.001?dx0/r:1,ny=r>.001?dy0/r:0;b.x=300+nx*(CENTER_R+BOAT_R);b.y=315+ny*(CENTER_R+BOAT_R);const inward=b.vx*nx+b.vy*ny;if(inward<0){b.vx-=inward*1.45*nx;b.vy-=inward*1.45*ny;}return 'center';}
+}
 function step(s){
  const dt=STEP;s.elapsed=Math.min(durationMs/1000,s.elapsed+dt);
  s.spawnAt-=dt;
@@ -47,15 +58,9 @@ function step(s){
  for(const b of s.boats){
   b.cool=Math.max(0,b.cool-dt);b.hitCool=Math.max(0,b.hitCool-dt);b.marked=Math.max(0,b.marked-dt);b.boost=Math.max(0,b.boost-dt);
   if(s.tickAt-(b.lastInputAt??s.tickAt)>450)b.input={x:0,y:0};
-  let dx=b.input.x,dy=b.input.y,n=length(dx,dy);
-  if(n>1){dx/=n;dy/=n;}
-  if(length(dx,dy)>.01){b.angle+=Math.atan2(Math.sin(Math.atan2(dy,dx)-b.angle),Math.cos(Math.atan2(dy,dx)-b.angle))*(1-Math.exp(-dt*9));const speed=b.boost>0?350:178;b.vx+=(dx*speed-b.vx)*(1-Math.exp(-dt*4.8));b.vy+=(dy*speed-b.vy)*(1-Math.exp(-dt*4.8));}
-  else{b.vx*=Math.exp(-dt*2.7);b.vy*=Math.exp(-dt*2.7);}
-  b.x+=b.vx*dt;b.y+=b.vy*dt;
-  let dx0=b.x-300,dy0=b.y-315,r=length(dx0,dy0);
-  if(r>ARENA_R-BOAT_R){const nx=dx0/r,ny=dy0/r;b.x=300+nx*(ARENA_R-BOAT_R);b.y=315+ny*(ARENA_R-BOAT_R);const out=b.vx*nx+b.vy*ny;if(out>0){b.vx-=out*1.65*nx;b.vy-=out*1.65*ny;}b.boost=0;effect(s,b.x,b.y,'RAIL BOUNCE');}
-  dx0=b.x-300;dy0=b.y-315;r=length(dx0,dy0);
-  if(r<CENTER_R+BOAT_R){const nx=r>.001?dx0/r:1,ny=r>.001?dy0/r:0;b.x=300+nx*(CENTER_R+BOAT_R);b.y=315+ny*(CENTER_R+BOAT_R);const inward=b.vx*nx+b.vy*ny;if(inward<0){b.vx-=inward*1.45*nx;b.vy-=inward*1.45*ny;}spill(s,b);}
+  const contact=steerBoat(b,b.input,dt);
+  if(contact==='rail')effect(s,b.x,b.y,'RAIL BOUNCE');
+  if(contact==='center')spill(s,b);
  }
  // Resolve each unordered pair once. Boosting a rival marks them for a ticket spill at the center.
  for(let i=0;i<s.boats.length;i++)for(let j=i+1;j<s.boats.length;j++){

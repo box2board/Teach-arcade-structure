@@ -54,19 +54,22 @@ export function isInLight(lamp,elapsed,x,y){
  if(Math.abs(Math.atan2(Math.sin(offset),Math.cos(offset)))>=beamHalfAngle(elapsed))return false;
  return Math.hypot(dx,dy)<visibleRayLength(lamp,angle);
 }
-function step(s,dt){
- const step=Math.min(.05,dt);s.elapsed=Math.min(durationMs/1000,s.elapsed+step);
- for(const l of s.lights){if(s.elapsed>=l.switchAt){s.lightSeed=(Math.imul(s.lightSeed,1664525)+1013904223)>>>0;const active=s.lights.reduce((n,light)=>n+Number(light.on),0);if(!l.on||active>1)l.on=!l.on;l.switchAt=s.elapsed+1.5+(s.lightSeed/4294967296)*4;}}
- for(const p of s.players){if(p.status!=='racing')continue;
-  p.immune=Math.max(0,p.immune-step);p.stun=Math.max(0,p.stun-step);
-  if(s.tickAt-(p.lastInputAt??s.tickAt)>450)p.input={x:0,y:0};
-  let dx=p.input.x,dy=p.input.y,n=Math.hypot(dx,dy);if(n){dx/=n;dy/=n}
+export function steerWalker(p,input,step){
+  let dx=input.x,dy=input.y,n=Math.hypot(dx,dy);if(n){dx/=n;dy/=n}
   if(p.stun)dx=dy=0;
   const oldX=p.x,oldY=p.y;p.vx+=(dx*205-p.vx)*Math.min(1,step*16);p.vy+=(dy*205-p.vy)*Math.min(1,step*16);
   const x=clamp(p.x+p.vx*step,37,563),y=clamp(p.y+p.vy*step,107,610);
   if(!booths.some(b=>x>b.x-15&&x<b.x+b.w+15&&p.y>b.y-15&&p.y<b.y+b.h+15))p.x=x;else p.vx=0;
   if(!booths.some(b=>p.x>b.x-15&&p.x<b.x+b.w+15&&y>b.y-15&&y<b.y+b.h+15))p.y=y;else p.vy=0;
   p.walk+=(Math.hypot(p.x-oldX,p.y-oldY)*Math.PI*2/96);
+}
+function step(s,dt){
+ const step=Math.min(.05,dt);s.elapsed=Math.min(durationMs/1000,s.elapsed+step);
+ for(const l of s.lights){if(s.elapsed>=l.switchAt){s.lightSeed=(Math.imul(s.lightSeed,1664525)+1013904223)>>>0;const active=s.lights.reduce((n,light)=>n+Number(light.on),0);if(!l.on||active>1)l.on=!l.on;l.switchAt=s.elapsed+1.5+(s.lightSeed/4294967296)*4;}}
+ for(const p of s.players){if(p.status!=='racing')continue;
+  p.immune=Math.max(0,p.immune-step);p.stun=Math.max(0,p.stun-step);
+  if(s.tickAt-(p.lastInputAt??s.tickAt)>450)p.input={x:0,y:0};
+  steerWalker(p,p.input,step);
   const seen=s.lights.some(lamp=>isInLight(lamp,s.elapsed,p.x,p.y));p.seen=seen;p.exposure=clamp(p.exposure+step*(seen&&!p.immune?2.4:-3),0,1);
   if(p.exposure>=1){p.caught++;p.score=Math.max(0,p.score-25);p.immune=1.8;p.stun=.7;p.exposure=0;p.effects.push({x:p.x,y:p.y,text:'SPOTTED −25',age:0});}
   if(!p.stun)for(let i=0;i<s.tickets.length;i++){const t=s.tickets[i];if(Math.hypot(t.x-p.x,t.y-p.y)<25){p.score+=(t.gold?30:10)*(s.elapsed>=25?2:1);p.banked++;p.effects.push({x:t.x,y:t.y,text:'+'+(t.gold?30:10)*(s.elapsed>=25?2:1),age:0});let replacement;for(let j=0;j<50;j++){replacement=makeTicket(s);if(!s.players.some(q=>Math.hypot(q.x-replacement.x,q.y-replacement.y)<40))break;}replacement.id=s.nextTicketId++;s.tickets[i]=replacement;}}

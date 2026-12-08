@@ -1,6 +1,7 @@
 import {createSteeringSampler} from '../../../lib/steering-samples.js';
 import {createMiniMotion} from '../../../lib/mini-motion.js';
 import {drawCharacterToken} from '../../../lib/character-tokens.js';
+import {steerBoat} from './engine.js';
 import {CENTER_R} from './constants.js';
 
 export function mount({container,initial}){
@@ -33,7 +34,7 @@ export function mount({container,initial}){
  `;shadow.append(style);
  const frame=d.createElement('section');frame.className='frame';frame.innerHTML='<header><div><small>TEACH ARCADE · BOARDWALK PIER</small><h2>Bumper Boats</h2></div><div class="stats"><span id="score">0 tickets</span><span id="clock">45s</span></div></header><canvas width="600" height="650" aria-label="Shared bumper boat arena. Collect tickets and bump rivals toward the center spill ring."></canvas><div class="foot"><p class="notice" aria-live="polite"></p><div class="bar"><div class="pad"><button data-x="0" data-y="-1" aria-label="Steer up">↑</button><button data-x="-1" data-y="0" aria-label="Steer left">←</button><button data-x="0" data-y="1" aria-label="Steer down">↓</button><button data-x="1" data-y="0" aria-label="Steer right">→</button></div><button class="boost">BOOST · SPACE</button></div><p class="hint">Steer with arrows/WASD or drag · Boost into rivals · Collect shared tickets</p></div>';
  shadow.append(frame);
- const motion=createMiniMotion();
+ const motion=createMiniMotion({advanceLocal:steerBoat});
  const pad=frame.querySelector('.pad');
  if(!initial.canPlay){pad.hidden=true;pad.style.display='none';frame.querySelector('.boost').hidden=true;}
  const canvas=frame.querySelector('canvas'),ctx=canvas.getContext('2d'),score=frame.querySelector('#score'),clock=frame.querySelector('#clock'),notice=frame.querySelector('.notice'),boostButton=frame.querySelector('.boost');
@@ -68,7 +69,7 @@ export function mount({container,initial}){
    const leaders=[...s.boats].sort((a,b)=>b.score-a.score).slice(0,4);const steering=context.canPlay?direction():null;
    const elapsed=Math.min(.08,Math.max(0,(now-(lastFrame??now))/1000));
    lastFrame=now;
-   for(const boat of motion.draw(s.boats,now,context.playerId,steering,100,()=>s.phase!=='playing')){
+   for(const boat of motion.draw(s.boats,now,context.playerId,steering,178,()=>s.phase!=='playing')){
      if(boat.id===context.playerId&&steering){
        localHeading??=boat.angle;
        const target=steering.x||steering.y?Math.atan2(steering.y,steering.x):boat.angle;

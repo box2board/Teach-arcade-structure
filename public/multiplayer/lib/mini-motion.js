@@ -1,12 +1,13 @@
 import {createRemoteMotion} from './remote-motion.js';
 
-export function createMiniMotion({predictWalking=false} = {}) {
+export function createMiniMotion({predictWalking=false,advanceLocal} = {}) {
   const poses = new Map();
   const remote = createRemoteMotion();
   let lastFrame;
   let receivedAt = 0;
   let lastControl, lastSeq = -1, sentAt, oneWay = 0.1, reconciled;
-
+  let dynamicPose, dynamicSnapshot;
+  let correctionX = 0, correctionY = 0;
 
   return {
     sent(seq, now) {
@@ -25,17 +26,67 @@ export function createMiniMotion({predictWalking=false} = {}) {
       const remotePosition = remote.at(now);
       return players.map(player => {
         const local = player.id === playerId;
-        const interpolated = local ? null : remotePosition(player,!stopped(player));
+        const walking = predictWalking && !stopped(player);
+        const interpolated = local || walking ? null : remotePosition(player,!stopped(player));
         if (interpolated) {
           const pose = {...player, ...interpolated};
           constrain(pose);
           return pose;
         }
         const previous = poses.get(player.id) ?? player;
+        if (advanceLocal && local && direction) {
+          if (!dynamicPose || stopped(player)) {
+            dynamicPose = {...player};
+          } else if (now-receivedAt <= 500) {
+            const fresh = dynamicSnapshot !== player;
+            const lead = Math.min(.16,Math.max(0,(now-receivedAt)/1000));
+            const dx = player.x + player.vx*lead - dynamicPose.x;
+            const dy = player.y + player.vy*lead - dynamicPose.y;
+            const distance = Math.hypot(dx,dy);
+            const factor = distance ? Math.min(1-Math.exp(-elapsed*4),speed*.25*elapsed/distance) : 0;
+            dynamicPose.x += dx*factor;
+            dynamicPose.y += dy*factor;
+            // A server-confirmed bump can change velocity independently of input.
+            if (fresh && (Math.hypot(player.vx,player.vy)>speed || player.boost>0 && !dynamicSnapshot?.boost)) {
+              dynamicPose.vx = player.vx;
+              dynamicPose.vy = player.vy;
+            }
+            dynamicPose.boost = player.boost;
+            dynamicPose.stun = player.stun;
+            advanceLocal(dynamicPose,direction,elapsed);
+          }
+          dynamicSnapshot = player;
+          return {...player,x:dynamicPose.x,y:dynamicPose.y,angle:dynamicPose.angle};
+        }
+        if (walking && !local) {
+          // Follow the confirmed velocity, with bounded corrections. Buffering
+          // across a reversal can otherwise briefly send a walker backwards.
+          const vx = player.vx ?? 0, vy = player.vy ?? 0;
+          const age = Math.max(0,(now-receivedAt)/1000);
+          const step = Math.min(elapsed,Math.max(0,.45-age+elapsed));
+          const pose = {...player,x:previous.x+vx*step,y:previous.y+vy*step};
+          const targetAge = Math.min(.45,age);
+          const ex = player.x+vx*targetAge-pose.x, ey = player.y+vy*targetAge-pose.y;
+          const distance = Math.hypot(ex,ey);
+          const limit = speed * (vx || vy ? .25 : .035) * elapsed;
+          if (distance>1) {
+            const correction = Math.min(limit/distance,1-Math.exp(-elapsed*5));
+            pose.x += ex*correction;
+            pose.y += ey*correction;
+          }
+          constrain(pose);
+          poses.set(player.id,{x:pose.x,y:pose.y});
+          return pose;
+        }
         if (predictWalking && local && direction && !stopped(player)) {
           const length = Math.max(1,Math.hypot(direction.x,direction.y));
           const dx = direction.x/length, dy = direction.y/length;
-          const pose = {...player,x:previous.x+dx*speed*elapsed,y:previous.y+dy*speed*elapsed};
+          const moving = Boolean(dx || dy);
+          const travel = now-receivedAt < 500 ? speed*elapsed : 0;
+          const pose = {...player,x:previous.x+dx*travel,y:previous.y+dy*travel};
+          if (!lastControl || lastControl.x !== dx || lastControl.y !== dy) {
+            correctionX = correctionY = 0;
+          }
           // Draw a turn or stop immediately. Correct once per new, acknowledged
           // snapshot so a late packet cannot keep pulling against a new heading.
           if (player !== reconciled && player.seq >= lastSeq && lastControl &&
@@ -47,10 +98,18 @@ export function createMiniMotion({predictWalking=false} = {}) {
             }
             const errorX = player.x + dx*speed*oneWay - pose.x;
             const errorY = player.y + dy*speed*oneWay - pose.y;
-            if (Math.hypot(errorX,errorY)>3) {
-              pose.x += errorX*.25;
-              pose.y += errorY*.25;
-            }
+            correctionX = errorX;
+            correctionY = errorY;
+          }
+          // Spread reconciliation over rendered frames. A late snapshot must
+          // never reverse a held direction or jump the camera in a single draw.
+          const distance = Math.hypot(correctionX,correctionY);
+          if (distance > 1 && travel > 0) {
+            const amount = Math.min(1-Math.exp(-elapsed*4),travel*(moving ? .25 : .04)/distance);
+            pose.x += correctionX*amount;
+            pose.y += correctionY*amount;
+            correctionX *= 1-amount;
+            correctionY *= 1-amount;
           }
           reconciled = player;
           lastControl = {x:dx,y:dy};

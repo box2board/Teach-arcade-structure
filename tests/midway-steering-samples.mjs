@@ -39,3 +39,19 @@ test('a walking magnet stops on key release while the server still reports forwa
   assert.equal(draw(64,released,{...moving,x:24}).x,before.x);
   assert.ok(draw(80,{x:-1,y:0}).x<before.x);
 });
+
+test('a delayed walking correction cannot reverse held movement or move the camera in a burst',()=>{
+  const motion=createMiniMotion({predictWalking:true});
+  const input={x:1,y:0};
+  let player={id:'fox',x:100,y:20,input,seq:1};
+  let previous=100;
+  for(let now=0;now<640;now+=16){
+    if(now%160===0){
+      player={...player,x:now<320 ? 100 : 100+now*.5};
+      motion.receive(now,now/1000,[player]);
+    }
+    const [pose]=motion.draw([player],now,'fox',input,300);
+    if(now)assert.ok(pose.x-previous>=3.59 && pose.x-previous<=6.01);
+    previous=pose.x;
+  }
+});
