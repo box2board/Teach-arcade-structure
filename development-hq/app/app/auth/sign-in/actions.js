@@ -1,6 +1,7 @@
 'use server';
 import { redirect } from 'next/navigation';
 import { auth } from '../../../lib/neon';
+import { previewLinkOrigin } from './preview-link-origin';
 
 // This is the only account that may request a Development HQ sign-in code.
 // The final authorization gate independently checks DEVHQ_ADMIN_USER_ID.
@@ -10,6 +11,23 @@ const NEUTRAL_MESSAGE = 'If this address is authorized, a one-time sign-in code 
 export async function requestAdminCode(_state, formData) {
   const email = String(formData.get('email') ?? '').trim().toLowerCase();
   if (!email || email.length > 254) return { error: 'Enter a valid email address.' };
+
+  const origin = previewLinkOrigin();
+  if (origin) {
+    if (email === ADMIN_EMAIL) {
+      try {
+        const { error } = await auth.signIn.magicLink({ email, callbackURL: new URL('/', origin).href });
+        if (error) {
+          console.error('Development HQ sign-in link request failed:', error.code ?? 'auth_error');
+          return { error: 'Unable to send a sign-in link. Try again shortly.' };
+        }
+      } catch {
+        console.error('Development HQ sign-in link request failed.');
+        return { error: 'Unable to send a sign-in link. Try again shortly.' };
+      }
+    }
+    return { stage: 'link-sent', message: 'If this address is authorized, a sign-in link will arrive shortly.' };
+  }
 
   // Keep responses neutral for addresses other than the pre-authorized admin.
   if (email !== ADMIN_EMAIL) return { stage: 'verify', email, message: NEUTRAL_MESSAGE };
