@@ -9,6 +9,8 @@
     location.hostname === "localhost" ||
     location.hostname === "127.0.0.1";
 
+  const loadTracking = !isLocal && !document.documentElement.hasAttribute('data-disable-third-party-tracking');
+
   const GA4_ID = "G-NBQHSPW9GH";
   const ADSENSE_CLIENT = "ca-pub-7899890641544647";
 
@@ -24,7 +26,7 @@
   };
 
   // GA4 (site-wide)
-  if (!isLocal) {
+  if (loadTracking) {
     loadScriptOnce(`https://www.googletagmanager.com/gtag/js?id=${GA4_ID}`, { async: "" });
 
     window.dataLayer = window.dataLayer || [];
@@ -36,7 +38,7 @@
   }
 
   // AdSense loader script only (no ad units injected)
-  if (!isLocal) {
+  if (loadTracking) {
     loadScriptOnce(
       `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`,
       { async: "", crossorigin: "anonymous" }

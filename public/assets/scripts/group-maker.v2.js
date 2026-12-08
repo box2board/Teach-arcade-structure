@@ -270,16 +270,15 @@
 
   shareBtn.addEventListener('click', async () => {
     const params = new URLSearchParams();
-    if (namesEl.value.trim()) params.set('names', namesEl.value.split('\n').map(encodeURIComponent).join('|'));
     params.set('mode', modeEl.value);
     params.set('size', groupSizeEl.value);
     params.set('count', groupCountEl.value);
     params.set('balance', balanceEl.value);
-    if (shuffleFirstEl.checked) params.set('shuffle', '1');
-    if (avoidRepeatsEl.checked) params.set('avoid', '1');
+    params.set('shuffle', shuffleFirstEl.checked ? '1' : '0');
+    params.set('avoid', avoidRepeatsEl.checked ? '1' : '0');
 
     const url = `${location.origin}${location.pathname}?${params.toString()}`;
-    if (!(await copyText(url, 'Share link copied'))) window.prompt('Copy this link:', url);
+    if (!(await copyText(url, 'Settings link copied. Student names are not included.'))) window.prompt('Copy this settings link:', url);
   });
 
   copyGroupsBtn.addEventListener('click', async () => {
@@ -323,18 +322,25 @@
 
   (function init() {
     const query = new URLSearchParams(location.search);
-    const queryNames = query.get('names');
-    if (queryNames) {
-      namesEl.value = queryNames.split('|').map(decodeURIComponent).join('\n');
-      modeEl.value = query.get('mode') || 'size';
-      groupSizeEl.value = query.get('size') || 3;
-      groupCountEl.value = query.get('count') || 4;
-      balanceEl.value = query.get('balance') || 'roundrobin';
-      shuffleFirstEl.checked = query.get('shuffle') !== '0';
-      avoidRepeatsEl.checked = query.get('avoid') === '1';
-    }
+    const isLegacyRosterLink = document.documentElement.hasAttribute('data-disable-third-party-tracking') || query.has('names');
+    const setOption = (el, key) => {
+      const value = query.get(key);
+      if ([...el.options].some((option) => option.value === value)) el.value = value;
+    };
+    const setNumber = (el, key) => {
+      const value = query.get(key);
+      if (value && /^\d+$/.test(value) && Number.isSafeInteger(Number(value)) && Number(value) >= Number(el.min)) {
+        el.value = value;
+      }
+    };
+    setOption(modeEl, 'mode');
+    setNumber(groupSizeEl, 'size');
+    setNumber(groupCountEl, 'count');
+    setOption(balanceEl, 'balance');
+    if (['0', '1'].includes(query.get('shuffle'))) shuffleFirstEl.checked = query.get('shuffle') === '1';
+    if (['0', '1'].includes(query.get('avoid'))) avoidRepeatsEl.checked = query.get('avoid') === '1';
     modeEl.dispatchEvent(new Event('change'));
     emptyStateEl.hidden = false;
-    setStatus('Ready');
+    setStatus(isLegacyRosterLink ? 'Student names from this older link were not loaded. Enter names or restore a list saved on this device.' : 'Ready');
   })();
 })();

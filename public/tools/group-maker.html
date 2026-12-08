@@ -2,6 +2,21 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
+  <meta name="referrer" content="no-referrer" />
+  <script>
+    // Old Group Maker links may contain a roster. Discard it before site scripts run.
+    (() => {
+      const url = new URL(location.href);
+      if (!url.searchParams.has('names')) return;
+      document.documentElement.setAttribute('data-disable-third-party-tracking', '');
+      url.searchParams.delete('names');
+      try {
+        history.replaceState(history.state, '', url.pathname + url.search + url.hash);
+      } catch {
+        // Keep tracking disabled even if the address bar cannot be cleaned.
+      }
+    })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Classroom Group Maker | Random Group Generator for Teachers</title>
   <meta name="description" content="Split your class into random student groups, teams, or partners. Choose group size or count, avoid repeat pairings, then copy, print, or project the groups." />
@@ -109,7 +124,7 @@
             "name": "Does Teach Arcade save student names?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Names are processed in your browser. The optional Save feature stores the list in local browser storage on that device. A copied share link includes the entered names in the link."
+              "text": "Names are processed in your browser. The optional Save feature stores the list in local browser storage on that device. A copied settings link does not include student names."
             }
           }
         ]
@@ -212,7 +227,7 @@
 </head>
 <body>
   <div id="site-header"></div>
-  <script src="/assets/scripts/nav.js?v=5" defer></script>
+  <script src="/assets/scripts/nav.js?v=6" defer></script>
 
   <main class="container group-maker-wrap">
     <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -284,11 +299,11 @@
             <div class="button-row">
               <button id="save" class="btn secondary" type="button">Save List</button>
               <button id="restore" class="btn secondary" type="button">Restore Saved List</button>
-              <button id="share" class="btn secondary" type="button">Copy Share Link</button>
+              <button id="share" class="btn secondary" type="button">Copy Settings Link</button>
               <button id="recordPairs" class="btn secondary" type="button">Record Pairings</button>
               <button id="resetHistory" class="btn subtle-danger" type="button">Reset Pairing History</button>
             </div>
-            <p class="note">Saved lists and pairing history stay in this browser. A copied share link includes the names currently entered.</p>
+            <p class="note">Saved lists and pairing history stay in this browser. A copied settings link does not include student names.</p>
           </details>
 
           <p id="status" class="status" role="status" aria-live="polite">Status: Ready</p>
@@ -378,7 +393,7 @@
         </details>
         <details>
           <summary>Does Teach Arcade save student names?</summary>
-          <p>Names are processed in your browser. The optional Save feature stores the list on that device. A copied share link includes the names currently entered.</p>
+          <p>Names are processed in your browser. The optional Save feature stores the list on that device. A copied settings link does not include student names.</p>
         </details>
       </div>
 
@@ -396,6 +411,6 @@
     <a href="/privacy.html">Privacy</a> • <a href="/terms.html">Terms</a>
   </footer>
 
-  <script src="/assets/scripts/group-maker.v2.js?v=2" defer></script>
+  <script src="/assets/scripts/group-maker.v2.js?v=3" defer></script>
 </body>
 </html>
