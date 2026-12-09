@@ -1,4 +1,4 @@
-.ta-availability-badge {
+.ta-availability-badge[data-state] {
   display: inline-block;
   box-sizing: border-box;
   margin-inline-start: .5em;
@@ -6,7 +6,7 @@
   border: 1px solid #a8b6c7;
   border-radius: .45rem;
   background: #e8edf4;
-  color: #26374c;
+  color: var(--ta-availability-ink, #26374c);
   font: 800 .875rem/1.2 system-ui, sans-serif;
   letter-spacing: normal;
   text-transform: none;
@@ -16,13 +16,13 @@
 .ta-availability-badge[data-state="under_improvement"] {
   border-color: #f7b925;
   background: #ffcb58;
-  color: #3d2600;
+  --ta-availability-ink: #3d2600;
 }
 
 .ta-availability-badge[data-state="coming_soon"] {
   border-color: #3881df;
   background: #1752ad;
-  color: #fff;
+  --ta-availability-ink: #fff;
 }
 
 .ta-availability-overlay {
@@ -33,7 +33,7 @@
   filter: brightness(.72) saturate(.8);
 }
 
-.ta-availability-overlay > .ta-availability-badge {
+.ta-availability-overlay > .ta-availability-badge[data-state] {
   position: absolute;
   inset: .55rem auto auto .55rem;
   z-index: 2;
@@ -41,6 +41,7 @@
   margin: 0;
   padding: .48em .72em;
   box-shadow: 0 2px 7px rgb(0 0 0 / 28%);
-  font-size: clamp(.875rem, .8rem + .5vw, 1.125rem);
+  color: var(--ta-availability-ink, #26374c);
+  font: 800 clamp(.875rem, .8rem + .5vw, 1.125rem)/1.2 system-ui, sans-serif;
   pointer-events: none;
 }

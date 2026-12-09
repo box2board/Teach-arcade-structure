@@ -57,7 +57,6 @@ function decorate(link) {
   if (label && old?.id === id && old.label === label && old.badge.isConnected) return;
   clear(link);
   if (!label) return;
-  styles();
   const badge = document.createElement('span');
   badge.className = 'ta-availability-badge';
   badge.dataset.state = state;
@@ -89,6 +88,7 @@ function launchLinks(root) {
 function refresh(force = false) {
   if (snapshot?.mode === 'disabled' || document.hidden || pending || (!force && Date.now() - lastRead < refreshMs)) return;
   if (!launchLinks(document).length) return;
+  styles();
   lastRead = Date.now();
   pending = fetch('/api/feature-availability', {
     cache: 'no-store', credentials: 'same-origin', signal: AbortSignal.timeout(3500),
