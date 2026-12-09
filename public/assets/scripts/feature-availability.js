@@ -24,21 +24,23 @@ function styles() {
 
 function resolve(link) {
   if (!link.hasAttribute('href')) return null;
+  const target = link.dataset.availabilityHref || link.href;
   let url;
-  try { url = new URL(link.href, location.href); } catch { return null; }
+  try { url = new URL(target, location.href); } catch { return null; }
   const publicHosts = ['teacharcade.com', 'www.teacharcade.com'];
   const samePublicSite = url.protocol === 'https:' && publicHosts.includes(url.hostname) &&
     publicHosts.includes(location.hostname);
   if (url.origin !== location.origin && !samePublicSite) return null;
   return availabilityId(url.pathname, url.searchParams) ??
-    featureForLink({ href: link.href, base: location.href });
+    featureForLink({ href: target, base: location.href });
 }
 
 function clear(link) {
   const old = decorations.get(link);
   if (!old) return;
   old.badge.remove();
-  link.classList.remove('ta-feature-blocked');
+  old.frame?.classList.remove('ta-availability-overlay');
+  old.artwork?.classList.remove('ta-availability-artwork');
   if (link.getAttribute('aria-label') === old.display) {
     if (old.aria === null) link.removeAttribute('aria-label');
     else link.setAttribute('aria-label', old.aria);
@@ -55,16 +57,23 @@ function decorate(link) {
   if (label && old?.id === id && old.label === label && old.badge.isConnected) return;
   clear(link);
   if (!label) return;
-  styles();
   const badge = document.createElement('span');
   badge.className = 'ta-availability-badge';
+  badge.dataset.state = state;
+  badge.setAttribute('aria-hidden', 'true');
   badge.textContent = label;
+  const card = link.closest('article.launch-game, article.cabinet-tool, .mission-card') ?? link;
+  const artwork = card.querySelector('.mini-card-art, .arcade-game-art, .tool-symbol, img');
+  const frame = artwork ? card : null;
+  const title = link.querySelector('h2, h3, h4');
+  const mount = frame ?? title ?? link;
+  frame?.classList.add('ta-availability-overlay');
+  artwork?.classList.add('ta-availability-artwork');
   const aria = link.getAttribute('aria-label');
   const display = (aria || catalog[id]?.title || link.textContent.trim()) + ' — ' + label;
-  decorations.set(link, { id, label, badge, aria, display });
-  link.classList.add('ta-feature-blocked');
+  decorations.set(link, { id, label, badge, aria, display, frame, artwork });
   link.setAttribute('aria-label', display);
-  link.append(badge);
+  mount.append(badge);
 }
 
 function launchLinks(root) {
@@ -79,6 +88,7 @@ function launchLinks(root) {
 function refresh(force = false) {
   if (snapshot?.mode === 'disabled' || document.hidden || pending || (!force && Date.now() - lastRead < refreshMs)) return;
   if (!launchLinks(document).length) return;
+  styles();
   lastRead = Date.now();
   pending = fetch('/api/feature-availability', {
     cache: 'no-store', credentials: 'same-origin', signal: AbortSignal.timeout(3500),

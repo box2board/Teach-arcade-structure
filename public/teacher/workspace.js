@@ -140,7 +140,10 @@ function renderCollections(){
    const open=node('a',type==='game'?(item.chooseTopic?'Choose a topic & play →':'Open game ↗'):'Open free tool ↗','primary');
    open.href=item.chooseTopic?'#sets':item.url;
    open.dataset.resourceId=item.id;
-   if(item.chooseTopic)open.onclick=()=>{preferredGame=item.id;savedView=false;render();};
+   if(item.chooseTopic){
+    open.dataset.availabilityHref=item.url;
+    open.onclick=()=>{preferredGame=item.id;savedView=false;render();};
+   }
    else{open.target='_blank';open.rel='noopener';open.setAttribute('aria-label',`Open ${item.title} in a new tab`);}
    content.append(open,bookmarkButton(type,item));card.append(content);return card;
   }));
