@@ -53,7 +53,7 @@ function WorkCard({ item }) {
       {(state.lane === 'decision' && (delivery?.merged || (decisionIsCurrent && task.test_decision === 'passed'))) &&
         <MoveTask task={task} value="complete">Mark complete</MoveTask>}
     </div>
-    {ready.length > 0 && task.status !== 'complete' && <details className="work-details">
+    {ready.length > 0 && task.status !== 'complete' && <details className="work-details work-result">
       <summary>Record test result</summary>
       <form action={recordWorkTest}>
         <input type="hidden" name="id" value={task.id} />
@@ -67,7 +67,7 @@ function WorkCard({ item }) {
       </form>
     </details>}
     <details className="work-details">
-      <summary>Work details</summary>
+      <summary>{link ? 'Work details' : 'Link changes or edit item'}</summary>
       {task.description !== title && <p className="work-test-plan">{task.description}</p>}
       <CopyTask task={{project:task.project,category:task.category,description:task.description}} />
       {link && <p><a href={link} target="_blank" rel="noreferrer">View on GitHub</a></p>}
@@ -101,6 +101,11 @@ export default function WorkBoard({ tasks, deliveries, params, databaseError }) 
   const success = ['saved', 'recorded'].includes(params?.work);
   return <section id="tasks" className="hq-section work-board" aria-labelledby="tasks-title">
     <div className="section-heading"><h2 id="tasks-title">Work board</h2></div>
+    <ol className="work-guide" aria-label="How to use the work board">
+      <li><strong>Add work</strong><span>Create an item. Link the GitHub changes when there’s a preview to track.</span></li>
+      <li><strong>Test it</strong><span>Open a ready preview and record what passed or needs changes.</span></li>
+      <li><strong>Decide</strong><span>Review test results and failed builds. Close the work when you’re done.</span></li>
+    </ol>
     {message && <p role={success ? 'status' : 'alert'} className={success ? 'alert' : 'error'}>{message}</p>}
     {params?.statusUpdated && <p role="status" className="alert">Work item moved.</p>}
     {params?.error === 'task-status' && <p role="alert" className="error">HQ could not move this work item.</p>}

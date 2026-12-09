@@ -10,7 +10,7 @@ const navigation = [
 ];
 
 export default function HqFrame({ current, children }) {
-  return <div className="hq-frame">
+  return <div className="hq-frame hq-arcade">
     <a className="hq-skip" href="#hq-main">Skip to content</a>
     <aside className="hq-sidebar">
       <Link href="/" className="hq-brand">
