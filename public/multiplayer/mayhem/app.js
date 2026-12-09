@@ -83,7 +83,10 @@ function closeFeed() {
 }
 function syncFeed(next) {
   const round = next.phase === 'mini' ? next.since : undefined;
-  if (feedRound === round) return;
+  if (feedRound === round) {
+    if(next.arenaSocketAvailable)arenaFeed?.enableSocket();
+    return;
+  }
   closeFeed();
   if (round === undefined) return;
   feedRound = round;
@@ -92,10 +95,11 @@ function syncFeed(next) {
   fallbackReadMs = 300;
   if (next.player?.qualified) steeringTimer = setInterval(sendSteering,100);
   arenaFeed = openArenaFeed(credentials,round,frame=>{
-    if (state?.phase !== 'mini' || state.since !== round || frame.now <= latestArenaTime) return;
+    if (state?.phase !== 'mini' || state.since !== round || frame.now <= latestArenaTime) return false;
     latestArenaTime = frame.now;
     miniHost.update({...miniContext(state),snapshot:frame.minigame});
   });
+  if(next.arenaSocketAvailable)arenaFeed.enableSocket();
 }
 window.addEventListener('pagehide',closeFeed);
 function accept(next){
