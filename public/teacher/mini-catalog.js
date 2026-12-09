@@ -2,10 +2,18 @@
 import {validateCatalog} from './catalog-contract.js';
 export const MINI_GAMES=Object.freeze(validateCatalog([
   {
+    "id": "mini:red-light-green-light",
+    "title": "Red Light, Green Light",
+    "url": "/mini-games/games/red-light-green-light/",
+    "description": "Sprint for the finish on green, stop before the red light catches you, and race friends in real time.",
+    "symbol": "✦",
+    "collection": "Mini Games"
+  },
+  {
     "id": "mini:ultimate-skeeball",
-    "title": "Ultimate Neon Roll",
+    "title": "Midway Skee-Ball",
     "url": "/mini-games/games/ultimate-skeeball/",
-    "description": "A longer table, moving cups, orbiting targets, a timed 500-point vault, and a tiny 1,000-point slot.",
+    "description": "Roll the wooden ball up the lane, bank into scoring rings, and chase moving cups and ticket jackpots.",
     "symbol": "✦",
     "collection": "Mini Games"
   },
@@ -61,7 +69,7 @@ export const MINI_GAMES=Object.freeze(validateCatalog([
     "id": "mini:free-throws",
     "title": "Free Throw Fever",
     "url": "/mini-games/games/free-throws/",
-    "description": "Lead moving hoops, master four ball types, and build a hot streak. A forty-second challenge with tighter shot timing.",
+    "description": "Hold, release in the green, and sink your shot. Assisted aim, gold-ball bonuses and hot streaks in a forty-second arcade challenge.",
     "symbol": "✦",
     "collection": "Mini Games"
   },

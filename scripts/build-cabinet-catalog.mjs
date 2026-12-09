@@ -2,6 +2,9 @@ import {readFile,writeFile,access} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import {validateCatalog} from '../public/teacher/catalog-contract.js';
 import {GAMES} from '../public/review-lab/catalog.js';
+import {FEATURES} from '../public/assets/scripts/feature-registry.js';
+
+import {restoreLibraryLinks} from './resource-cards/library-links.mjs';
 
 const root=new URL('../public/',import.meta.url);
 const decode=text=>text.replace(/<[^>]*>/g,'').replace(/&(amp|lt|gt|quot|#39|nbsp);/g,(_,name)=>({amp:'&',lt:'<',gt:'>',quot:'"','#39':"'",nbsp:' '}[name])).trim();
@@ -11,6 +14,7 @@ const artwork=html=>{
  return {image:attribute(img,'src'),imageAlt:attribute(img,'alt')};
 };
 export function arcadeEntries(html){
+ html=restoreLibraryLinks(html);
  const legacy=html.match(/const games=(\[[\s\S]*?\]);/);
  if(legacy)return JSON.parse(legacy[1]);
  return [...html.matchAll(/(<article\b[^>]*class="card [^"]*"[^>]*>)([\s\S]*?)<\/article>/g)].map(([,tag,card])=>({
@@ -24,6 +28,7 @@ export function arcadeEntries(html){
  }));
 }
 export function brainEntries(html){
+ html=restoreLibraryLinks(html);
  return [...html.matchAll(/(<a\b[^>]*>)([\s\S]*?)<\/a>/g)]
  .filter(([,tag])=>attribute(tag,'class').split(/\s+/).includes('game-card'))
  .map(([,tag,card])=>({id:attribute(tag,'data-resource-id'),title:decode(card.match(/<h3\b[^>]*>([\s\S]*?)<\/h3>/)?.[1]||''),
@@ -31,12 +36,14 @@ export function brainEntries(html){
   icon:decode(card.match(/<div class="icon"[^>]*>([\s\S]*?)<\/div>/)?.[1]||'▶'),...artwork(card)}));
 }
 export function miniEntries(html){
+ html=restoreLibraryLinks(html);
  return [...html.matchAll(/(<a\b[^>]*>)([\s\S]*?)<\/a>/g)]
  .filter(([,tag])=>attribute(tag,'class').split(/\s+/).includes('mini-card'))
  .map(([,tag,card])=>{const href=attribute(tag,'href');return {id:attribute(tag,'data-resource-id'),title:decode(card.match(/<h2\b[^>]*>([\s\S]*?)<\/h2>/)?.[1]||''),
   href:href.startsWith('games/')?'/mini-games/'+href:href,desc:decode(card.match(/<p\b[^>]*>([\s\S]*?)<\/p>/)?.[1]||''),icon:'✦',...artwork(card)};});
 }
 export function toolEntries(html){
+ html=restoreLibraryLinks(html);
  return [...html.matchAll(/(<a\b[^>]*>)([\s\S]*?)<\/a>/g)]
  .filter(([,tag])=>attribute(tag,'class').split(/\s+/).includes('card-link'))
  .map(([,tag,card])=>({
@@ -64,7 +71,16 @@ async function resources(entries,collection){
 }
 export const cabinetGames=entries=>resources(entries,'Arcade Review Games');
 export const cabinetTools=entries=>resources(entries,'Teacher Tools');
-export const cabinetBrainGames=entries=>resources(entries,'Brain Arcade');
+export const cabinetBrainGames=entries=>{
+ // Preserve permanent resource identity and canonical metadata for the pilot even
+ // when a feature tile is moved or removed from this particular page.
+ const byId=new Map(entries.map(entry=>[entry.id,entry]));
+ for(const f of Object.values(FEATURES)){
+  const old=byId.get(f.resourceId);
+  byId.set(f.resourceId,{...old,id:f.resourceId,title:f.name,href:f.url,desc:f.description,icon:old?.icon||'▶',image:f.image,imageAlt:f.imageAlt});
+ }
+ return resources([...byId.values()],'Brain Arcade');
+};
 export const cabinetMiniGames=entries=>resources(entries,'Mini Games');
 const moduleText=(name,items,source)=>`// Generated from ${source}. Run node scripts/build-cabinet-catalog.mjs.\nimport {validateCatalog} from './catalog-contract.js';\nexport const ${name}=Object.freeze(validateCatalog(${JSON.stringify(items,null,2)},'${name}').map(Object.freeze));\n`;
 export async function buildCabinetCatalog(){

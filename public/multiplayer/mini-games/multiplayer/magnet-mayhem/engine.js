@@ -1,0 +1,124 @@
+import * as park from './fairgrounds.js';
+import {attendantsAt,keepPlayerOutsideCrates,prizeCrates} from './hazards.js';
+import {advanceBall,barriersAt,clamp,createGate,gateContains,resolveBarriers,updateGate} from '../../../../mini-games/games/magnet-mayhem/core.js';
+// Shared carnival magnet table. The server alone advances the ball and awards tickets.
+export const id='magnet-mayhem';
+export const durationMs=40000;
+export const capacity=64;
+const STEP=1/30;
+const TAU=Math.PI*2;
+function random(s){s.seed=(Math.imul(s.seed,1664525)+1013904223)>>>0;return s.seed/4294967296;}
+const nextGate=s=>{s.gate=createGate(()=>random(s),s.ball,s.gates);};
+export function create({players=[],now,seed=1}){
+  if(!players.length||players.length>capacity||new Set(players.map(p=>p.id)).size!==players.length)throw new RangeError('Magnet Mayhem needs 1–64 distinct players.');
+  const s={phase:'playing',elapsed:0,tickAt:now,seed:seed>>>0||1,gate:null,gates:0,
+    ball:{x:300,y:325,vx:0,vy:0},magnets:players.map((p,i)=>({id:p.id,name:p.name,characterId:p.characterId,team:p.team,
+      x:300+Math.cos(i*TAU/players.length)*Math.min(220,90+players.length*3),
+      y:325+Math.sin(i*TAU/players.length)*Math.min(220,90+players.length*3),
+      input:{x:0,y:0,attract:false},seq:-1,score:0})),effects:[]};
+  s.park = true;
+  s.fairgroundHazards = true;
+  s.ball.x=park.width/2; s.ball.y=park.height/2;
+  s.ticketReady=park.tickets.map(()=>0);
+  s.goldTaken=false;
+  s.magnets.forEach((m,i)=>Object.assign(m,park.spawn(i,players.length)));
+  s.gate=park.rings[0];
+  return s;
+}
+function award(s,player,points,x,y){
+  player.score+=points;
+  s.effects.push({x,y,text:'+'+points,at:s.elapsed});
+}
+function parkStep(s){
+  for(const m of s.magnets){
+    const length=Math.max(1,Math.hypot(m.input.x,m.input.y));
+    m.x=clamp(m.x+m.input.x/length*park.speed*STEP,26,park.width-26);
+    m.y=clamp(m.y+m.input.y/length*park.speed*STEP,26,park.height-26);
+    if(s.fairgroundHazards)keepPlayerOutsideCrates(m);
+  }
+  const nearest=(item)=>s.magnets.reduce((a,b)=>distance(a,item)<=distance(b,item)?a:b);
+  function distance(a,b){return Math.hypot(a.x-b.x,a.y-b.y);}
+  park.tickets.forEach((item,i)=>{
+    if(s.ticketReady[i]>s.elapsed)return;
+    const player=nearest(item);
+    if(distance(player,item)<30){
+      award(s,player,3,item.x,item.y);
+      s.ticketReady[i]=s.elapsed+8;
+    }
+  });
+  if(!s.goldTaken && s.elapsed>=20){
+    const player=nearest(park.golden);
+    if(distance(player,park.golden)<34){
+      s.goldTaken=true; award(s,player,15,park.golden.x,park.golden.y);
+    }
+  }
+  const b=s.ball;
+  const nearby=s.magnets.filter(m=>distance(m,b)<350);
+  for(const rail of park.rails){
+    if(Math.abs(b.x-rail.x)<62 && Math.abs(b.y-rail.y)<20)b.vx+=rail.dx*650*STEP;
+  }
+  advanceBall(b,nearby,STEP,s.elapsed,park.bounds);
+  resolveBarriers(b,park.bumpers(s.elapsed));
+  if(s.fairgroundHazards){
+    resolveBarriers(b,prizeCrates);
+    for(const attendant of attendantsAt(s.elapsed)){
+      // Reflect against the attendant's rolling cart in its moving frame.
+      b.vx-=attendant.vx;
+      const hit=resolveBarriers(b,[attendant]);
+      b.vx+=attendant.vx;
+      if(hit){
+        const scale=Math.max(1,Math.hypot(b.vx,b.vy)/390);
+        b.vx/=scale;
+        b.vy/=scale;
+      }
+    }
+  }
+  const ring=park.rings.find(r=>gateContains(b,r));
+  if(ring){
+    award(s,nearest(b),25,b.x,b.y);s.gates++;
+    const district=park.districts[(s.gates+s.seed)%park.districts.length];
+    Object.assign(b,{x:district.x,y:district.y,vx:0,vy:0});
+  }
+}
+function step(s){
+  s.elapsed+=STEP;
+  if(s.park)parkStep(s);
+  else legacyStep(s);
+  s.effects=s.effects.filter(e=>s.elapsed-e.at<1.3);
+  if(s.elapsed>=40){s.elapsed=40;s.phase='finished';}
+}
+function legacyStep(s){
+  for(const m of s.magnets){
+    m.x=clamp(m.x+m.input.x*220*STEP,34,566);
+    m.y=clamp(m.y+m.input.y*220*STEP,74,586);
+  }
+  const b=s.ball;
+  advanceBall(b,s.magnets.map(m=>({x:m.x,y:m.y,attract:m.input.attract})),STEP,s.elapsed);
+  // Recover rooms created by the previous build, which left gate null.
+  if(!s.gate)nextGate(s);
+  const g=s.gate;
+  updateGate(g,s.elapsed,s.gates);
+  if(gateContains(b,g)){
+    const nearest=[...s.magnets].sort((a,c)=>Math.hypot(a.x-b.x,a.y-b.y)-Math.hypot(c.x-b.x,c.y-b.y))[0];
+    nearest.score+=25;s.gates++;
+    s.effects.push({x:b.x,y:b.y,text:nearest.name+' +25',at:s.elapsed});
+    nextGate(s);
+  }
+  const barriers=barriersAt(s.elapsed);
+  resolveBarriers(b,barriers);
+}
+export function advance(saved,now,inPlace=false){
+  const s=inPlace?saved:structuredClone(saved);
+  while(s.phase==='playing'&&s.tickAt+1000/30<=now){s.tickAt+=1000/30;step(s);}
+  return s;
+}
+export function input(saved,playerId,packet,now=saved.tickAt,inPlace=false){
+  const s=inPlace?saved:structuredClone(saved),m=s.magnets.find(p=>p.id===playerId);
+  if(s.phase!=='playing'||!m||!packet||!Number.isSafeInteger(packet.seq)||packet.seq<=m.seq||
+    !Number.isFinite(packet.x)||!Number.isFinite(packet.y)||Math.abs(packet.x)>1||Math.abs(packet.y)>1||typeof packet.attract!=='boolean')return {accepted:false,state:s};
+  m.seq=packet.seq;m.input={x:packet.x,y:packet.y,attract:packet.attract};return {accepted:true,state:s};
+}
+export function snapshot(s){return s?{phase:s.phase,elapsed:s.elapsed,ball:s.ball,gate:s.gate,park:s.park===true,fairgroundHazards:s.fairgroundHazards===true,ticketReady:s.ticketReady,goldTaken:s.goldTaken,barriers:s.park?park.bumpers(s.elapsed):barriersAt(s.elapsed),gates:s.gates,
+  magnets:s.magnets.map(({id,name,characterId,team,x,y,seq,score,input})=>({id,name,characterId,team,x,y,seq,score,input})),effects:s.effects}:null;}
+export function finished(s){return s?.phase==='finished';}
+export function results(s){return s.magnets.map(p=>({playerId:p.id,score:p.score}));}

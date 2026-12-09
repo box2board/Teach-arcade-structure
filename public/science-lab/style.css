@@ -8,3 +8,6 @@
 .teacher-overview-link{display:inline-block;min-height:44px;padding:12px 0;margin-left:18px;font-size:13px;line-height:1.6;color:var(--green);text-decoration:underline;text-underline-offset:3px}.teacher-overview-link:focus-visible{outline:3px solid #b18b3b;outline-offset:4px}
 
 .site-wayfinding{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:0 0 28px;font-size:12px;line-height:1.8;color:var(--muted)}.site-wayfinding a{color:var(--green);min-height:44px;display:inline-flex;align-items:center}.site-wayfinding a:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+
+.cardlinks .lab-launch{background:#1e6248;border-radius:8px;color:white;font-size:13px;font-weight:700;padding:10px 14px;text-decoration:none}
+.cardlinks .lab-launch:hover{background:#164d38}
