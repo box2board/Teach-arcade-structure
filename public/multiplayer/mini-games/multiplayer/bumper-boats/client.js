@@ -1,5 +1,7 @@
+import {createSteeringSampler} from '../../../lib/steering-samples.js';
 import {createMiniMotion} from '../../../lib/mini-motion.js';
 import {drawCharacterToken} from '../../../lib/character-tokens.js';
+import {steerBoat} from './engine.js';
 import {CENTER_R} from './constants.js';
 
 export function mount({container,initial}){
@@ -32,7 +34,7 @@ export function mount({container,initial}){
  `;shadow.append(style);
  const frame=d.createElement('section');frame.className='frame';frame.innerHTML='<header><div><small>TEACH ARCADE · BOARDWALK PIER</small><h2>Bumper Boats</h2></div><div class="stats"><span id="score">0 tickets</span><span id="clock">45s</span></div></header><canvas width="600" height="650" aria-label="Shared bumper boat arena. Collect tickets and bump rivals toward the center spill ring."></canvas><div class="foot"><p class="notice" aria-live="polite"></p><div class="bar"><div class="pad"><button data-x="0" data-y="-1" aria-label="Steer up">↑</button><button data-x="-1" data-y="0" aria-label="Steer left">←</button><button data-x="0" data-y="1" aria-label="Steer down">↓</button><button data-x="1" data-y="0" aria-label="Steer right">→</button></div><button class="boost">BOOST · SPACE</button></div><p class="hint">Steer with arrows/WASD or drag · Boost into rivals · Collect shared tickets</p></div>';
  shadow.append(frame);
- const motion=createMiniMotion();
+ const motion=createMiniMotion({advanceLocal:steerBoat});
  const pad=frame.querySelector('.pad');
  if(!initial.canPlay){pad.hidden=true;pad.style.display='none';frame.querySelector('.boost').hidden=true;}
  const canvas=frame.querySelector('canvas'),ctx=canvas.getContext('2d'),score=frame.querySelector('#score'),clock=frame.querySelector('#clock'),notice=frame.querySelector('.notice'),boostButton=frame.querySelector('.boost');
@@ -67,7 +69,7 @@ export function mount({container,initial}){
    const leaders=[...s.boats].sort((a,b)=>b.score-a.score).slice(0,4);const steering=context.canPlay?direction():null;
    const elapsed=Math.min(.08,Math.max(0,(now-(lastFrame??now))/1000));
    lastFrame=now;
-   for(const boat of motion.draw(s.boats,now,context.playerId,steering,100,()=>s.phase!=='playing')){
+   for(const boat of motion.draw(s.boats,now,context.playerId,steering,178,()=>s.phase!=='playing')){
      if(boat.id===context.playerId&&steering){
        localHeading??=boat.angle;
        const target=steering.x||steering.y?Math.atan2(steering.y,steering.x):boat.angle;
@@ -89,15 +91,13 @@ export function mount({container,initial}){
  on(canvas,'pointerdown',e=>{e.preventDefault();canvas.setPointerCapture(e.pointerId);const r=canvas.getBoundingClientRect();target={x:clamp((e.clientX-r.left)*600/r.width,0,600),y:clamp((e.clientY-r.top)*650/r.height,0,650)}});on(canvas,'pointermove',e=>{if(canvas.hasPointerCapture(e.pointerId)){const r=canvas.getBoundingClientRect();target={x:clamp((e.clientX-r.left)*600/r.width,0,600),y:clamp((e.clientY-r.top)*650/r.height,0,650)}}});on(canvas,'pointercancel',()=>target=null);
  for(const button of frame.querySelectorAll('.pad button')){const down=e=>{e.preventDefault();button.setPointerCapture(e.pointerId);touches.set(e.pointerId,[Number(button.dataset.x),Number(button.dataset.y)])};const up=e=>touches.delete(e.pointerId);on(button,'pointerdown',down);for(const type of ['pointerup','pointercancel','lostpointercapture'])on(button,type,up)}
  on(boostButton,'pointerdown',e=>{e.preventDefault();queueBoost()});on(d.defaultView,'keydown',e=>{if(!context.canPlay||(e.composedPath()[0]?.matches?.('input, select, textarea, button')&&e.key!==' '))return;const key=e.key.toLowerCase();if(['arrowleft','arrowright','arrowup','arrowdown','w','a','s','d',' '].includes(key)){e.preventDefault();if(key===' '&&!e.repeat)queueBoost();else keys.add(key)}});on(d.defaultView,'keyup',e=>keys.delete(e.key.toLowerCase()));on(d.defaultView,'blur',()=>{keys.clear();touches.clear();target=null});
- let stopSeq=null;
- function update(next){if(next.snapshot!==context.snapshot)motion.receive(performance.now());context=next;const p=next.snapshot?.boats.find(p=>p.id===next.playerId);seq=Math.max(seq,p?.seq??-1)}
+ const sampleSteering=createSteeringSampler();
+ function update(next){if(next.snapshot&&(next.snapshot!==context.snapshot||next===initial))motion.receive(performance.now(),next.snapshot.elapsed,next.snapshot.boats);context=next;const p=next.snapshot?.boats.find(p=>p.id===next.playerId);seq=Math.max(seq,p?.seq??-1)}
  update(initial);frameId=requestAnimationFrame(render);
  return{update,pollInterval:100,input(){if(!context.canPlay||context.snapshot?.phase!=='playing')return null;const dir=direction();
-   const idle=!dir.x&&!dir.y&&!boostQueued;
    const me=context.snapshot.boats.find(p=>p.id===context.playerId);
-   if(idle && stopSeq!==null && me?.seq>=stopSeq)return null;
+   if(!sampleSteering(dir,{now:performance.now(),acknowledged:me?.seq>=seq,boost:boostQueued}))return null;
    const packet={seq:++seq,...dir,boost:boostQueued};
-   stopSeq=idle?seq:null;
    boostQueued=false;
    return packet;},destroy(){dead=true;abort.abort();cancelAnimationFrame(frameId);host.remove();keys.clear();touches.clear()}};
 }

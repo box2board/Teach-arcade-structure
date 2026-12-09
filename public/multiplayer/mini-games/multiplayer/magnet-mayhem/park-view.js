@@ -158,17 +158,20 @@ function miniMap(ctx,canvasWidth,s,me,camera){
 export function parkRenderer(doc){
   const artwork=doc.createElement('img');
   artwork.src=new URL('./fairgrounds-art.png',import.meta.url).href;
+  const ready=artwork.decode().catch(()=>null);
   let backdrop;
-  let usedArtwork=false;
+  let settled=false;
+  ready.then(()=>{settled=true;});
   return function draw(ctx,w,h,s,players,playerId){
     const me=players.find(m=>m.id===playerId);
-    if(playerId && !me)return park.cameraFor({x:park.width/2,y:park.height/2},w/h);
-    const artReady=artwork.complete&&artwork.naturalWidth>0;
-    if(!backdrop||artReady!==usedArtwork){
-      backdrop=buildBackdrop(doc,artReady?artwork:null);
-      usedArtwork=artReady;
-    }
     const cam=park.cameraFor(me,w/h),scale=w/cam.w;
+    if(!settled || (playerId && !me)){
+      ctx.fillStyle='#152235';ctx.fillRect(0,0,w,h);
+      ctx.fillStyle='#ffe4aa';ctx.font='bold 16px system-ui';ctx.textAlign='center';
+      ctx.fillText('Loading fairgrounds…',w/2,h/2);
+      return cam;
+    }
+    backdrop??=buildBackdrop(doc,artwork.naturalWidth>0?artwork:null);
     ctx.save();ctx.fillStyle='#152235';ctx.fillRect(0,0,w,h);
     ctx.scale(scale,scale);ctx.translate(-cam.x,-cam.y);ctx.drawImage(backdrop,0,0);ctx.textAlign='center';
     for(const m of players){

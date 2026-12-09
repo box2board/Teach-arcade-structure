@@ -1,8 +1,9 @@
+import {createSteeringSampler} from '../../../lib/steering-samples.js';
 import {createMiniMotion} from '../../../lib/mini-motion.js';
 import {horizonUrl} from './horizon.js';
 import {drawCharacterToken} from '../../../lib/character-tokens.js';
 import {midwayArt} from './art.js';
-import {booths,lightAngle,beamHalfAngle,beamRange,visibleRayLength} from './engine.js';
+import {steerWalker,booths,lightAngle,beamHalfAngle,beamRange,visibleRayLength} from './engine.js';
 export function mount({container,initial,now}){
  const d=container.ownerDocument,host=d.createElement('div'),shadow=host.attachShadow({mode:'open'});container.append(host);
  const style=d.createElement('style');style.textContent=`
@@ -34,7 +35,7 @@ export function mount({container,initial,now}){
  `;
  const wrap=d.createElement('section');wrap.className='wrap';wrap.innerHTML='<header><div><small>TEACH ARCADE · MOONLIT MIDWAY</small><h2>Spotlight Sneak</h2></div><div class="stats"><span id="score">0 tickets</span><span id="clock">35s</span></div></header><canvas width="600" height="700" tabindex="0" aria-label="Shared moonlit midway; sneak around booths and collect tickets while avoiding the spotlights"></canvas><footer><p class="notice" aria-live="polite"></p><div class="controls"><button data-x="-1" aria-label="Move left">←</button><button data-y="-1" aria-label="Move up">↑</button><button data-y="1" aria-label="Move down">↓</button><button data-x="1" aria-label="Move right">→</button></div></footer>';
  shadow.append(style,wrap);
- const motion=createMiniMotion();
+ const motion=createMiniMotion({advanceLocal:steerWalker});
  wrap.querySelector('.controls').hidden=!initial.canPlay;
  const canvas=wrap.querySelector('canvas'),ctx=canvas.getContext('2d'),score=wrap.querySelector('#score'),clock=wrap.querySelector('#clock'),notice=wrap.querySelector('.notice');
  let context=initial,keys=new Set(),touches=new Map(),seq=-1,frame,dead=false,target=null;
@@ -73,7 +74,7 @@ export function mount({container,initial,now}){
     ctx.closePath();ctx.fill();
    }
    for(const l of s.lights)scene.lamp(l,l.on,lightAngle(l,elapsed));
-   for(const p of motion.draw(s.players,now,context.playerId,context.canPlay?direction():null,95,p=>s.phase!=='playing'||Boolean(p.stun))){
+   for(const p of motion.draw(s.players,now,context.playerId,context.canPlay?direction():null,205,p=>s.phase!=='playing'||Boolean(p.stun))){
     const local=p.id===context.playerId;
     if(local){ctx.strokeStyle=p.seen?'#ff997b':'#adffde';ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(p.x,p.y+10,18,7,0,0,7);ctx.stroke()}
     drawCharacterToken(ctx,p,shirts[(Number(p.team)||0)%4]);
@@ -90,14 +91,13 @@ export function mount({container,initial,now}){
  on(canvas,'pointerdown',e=>{e.preventDefault();canvas.setPointerCapture(e.pointerId);setTarget(e)});on(canvas,'pointermove',e=>{if(canvas.hasPointerCapture(e.pointerId))setTarget(e)});on(canvas,'pointercancel',()=>{target=null});
  on(d.defaultView,'keydown',e=>{if(context.canPlay&&['arrowleft','arrowright','arrowup','arrowdown','w','a','s','d'].includes(e.key.toLowerCase())){e.preventDefault();keys.add(e.key.length===1?e.key.toLowerCase():e.key)}});on(d.defaultView,'keyup',e=>keys.delete(e.key.length===1?e.key.toLowerCase():e.key));
  on(d.defaultView,'blur',()=>{keys.clear();touches.clear();target=null});for(const b of wrap.querySelectorAll('[data-x],[data-y]')){const down=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);touches.set(e.pointerId,[Number(b.dataset.x||0),Number(b.dataset.y||0)])};const up=e=>touches.delete(e.pointerId);on(b,'pointerdown',down);for(const type of ['pointerup','pointercancel','lostpointercapture'])on(b,type,up)}
- let stopSeq=null;
- function update(next){if(next.snapshot!==context.snapshot)motion.receive(performance.now());context=next;const p=next.snapshot?.players.find(p=>p.id===next.playerId);seq=Math.max(seq,p?.seq??-1)}
+ const sampleSteering=createSteeringSampler();
+ function update(next){if(next.snapshot&&(next.snapshot!==context.snapshot||next===initial))motion.receive(performance.now(),next.snapshot.elapsed,next.snapshot.players);context=next;const p=next.snapshot?.players.find(p=>p.id===next.playerId);seq=Math.max(seq,p?.seq??-1)}
  update(initial);frame=requestAnimationFrame(render);
  return{update,pollInterval:100,input(){if(!context.canPlay||context.snapshot?.phase!=='playing')return null;const dir=direction();
-   const idle=!dir.x&&!dir.y;
    const me=context.snapshot.players.find(p=>p.id===context.playerId);
-   if(idle && stopSeq!==null && me?.seq>=stopSeq)return null;
+   if(!sampleSteering(dir,{now:performance.now(),acknowledged:me?.seq>=seq}))return null;
    const packet={seq:++seq,...dir};
-   stopSeq=idle?seq:null;
+
    return packet;},destroy(){dead=true;abort.abort();cancelAnimationFrame(frame);host.remove();keys.clear();touches.clear()}}
 }

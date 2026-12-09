@@ -29,3 +29,9 @@ assert.deepEqual(attendantsAt(snapshot(next).elapsed),attendantsAt(snapshot(adva
 assert.equal(snapshot(next).fairgroundHazards,true);
 assert.deepEqual(results(next),[{playerId:'fox',score:0}]);
 console.log('Passed crate collisions, attendant deflection, deterministic patrols, legacy rooms and student-only results.');
+
+state=newRoom();
+const move={x:0,y:1,seq:0,attract:true,lease:true};
+state=input(state,'fox',move,0).state;
+assert.equal(advance(state,500).magnets[0].input.attract,true);
+assert.deepEqual(advance(state,1240).magnets[0].input,{x:0,y:0,attract:false});

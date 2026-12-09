@@ -3,7 +3,7 @@ import { FIELD } from './rules.js';
 import { makeMidwayAvatar } from './midway-avatar.js';
 
 export function createArena(canvas, { makeAvatar = makeMidwayAvatar } = {}) {
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'low-power' });
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, failIfMajorPerformanceCaveat: true, powerPreference: 'low-power' });
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.35));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   const scene = new THREE.Scene();

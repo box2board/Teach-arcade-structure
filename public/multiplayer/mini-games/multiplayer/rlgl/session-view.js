@@ -1,3 +1,4 @@
+import {createRemoteMotion} from '../../../lib/remote-motion.js';
 import { createArena } from './arena.js';
 import { createCanvasArena } from './arena-2d.js';
 import { characters } from '../../../lib/characters.js';
@@ -54,10 +55,15 @@ export function mountSession(root, { initial, now: serverNow, makeAvatar, avatar
     touches.clear();
     sendInput();
   }
+  const remoteMotion = createRemoteMotion();
   function sync(snapshot) {
     if (!snapshot?.phase || !room) return;
     state = snapshot;
     received = view.performance.now();
+    if(round!==state.roundId)remoteMotion.reset();
+    remoteMotion.receive(state.now,received,[...state.players.values()].map(player=>({
+      id:player.id,x:player.x,y:player.z,vx:player.vx,vy:player.vz
+    })));
     const me = state.players.get(room.sessionId);
     inputSeq = Math.max(inputSeq, me?.seq ?? -1);
     const changed = phase !== state.phase || round !== state.roundId;
@@ -133,7 +139,15 @@ export function mountSession(root, { initial, now: serverNow, makeAvatar, avatar
     select.replaceChildren(...options.map(([id, name]) => Object.assign(doc.createElement('option'),{textContent:name,value:id})));
     if (options.some(([id]) => id === selected)) select.value = selected;
   }
+  let using3d=false, previousFrame, slowFrames=0, slowTime=0;
   function draw(now) {
+    if(using3d && !doc.hidden){
+      const dt=now-(previousFrame ?? now);
+      if(dt>40 && dt<1000){slowFrames++;slowTime+=dt;}
+      else {slowFrames=0;slowTime=0;}
+      if(slowFrames>=4 && slowTime>=700)useCanvasField();
+    }
+    previousFrame=now;
     if (state) {
       const estimated = state.now + Math.max(0, now - received);
       const watched=el('watch').value;
@@ -153,7 +167,16 @@ export function mountSession(root, { initial, now: serverNow, makeAvatar, avatar
       content('points', (player?.points ?? 0) + ' pts');
       const local = active && observed === room?.sessionId && player
         ? movementPreview.sample(player, state, direction(), now, now - received) : undefined;
-      arena?.render(state, observed, now, local);
+      if(arena){
+        const position = remoteMotion.at(now);
+        const players = new Map();
+        for(const [id,actor] of state.players){
+          const pose = local&&id===observed ? null : position(actor,state.phase==='green'&&actor.status==='racing');
+          players.set(id,pose ? {...actor,x:Math.max(-FIELD.width/2+.6,Math.min(FIELD.width/2-.6,pose.x)),
+            z:Math.max(-10,Math.min(FIELD.finish,pose.y))} : actor);
+        }
+        arena.render({...state,players},observed,now,local);
+      }
     } else {
       arena?.render(null, '', now);
     }
@@ -162,6 +185,7 @@ export function mountSession(root, { initial, now: serverNow, makeAvatar, avatar
   updateOptions(el('character'), avatars.map(avatar => [avatar.id, avatar.name + (avatar.species ? ' · ' + avatar.species : '')]));
   const field = el('field');
   function useCanvasField() {
+    using3d=false;
     arena?.dispose();
     const canvas=el('field').cloneNode(false);
     canvas.setAttribute('aria-label','Top-down race field');
@@ -172,6 +196,7 @@ export function mountSession(root, { initial, now: serverNow, makeAvatar, avatar
     if(!initial.canPlay)useCanvasField();
     else {
       arena = arenaFactory(field, { makeAvatar });
+      using3d=true;
       on(field,'webglcontextlost',event=>{event.preventDefault();useCanvasField();});
     }
   } catch {

@@ -1,3 +1,4 @@
+import {openArenaFeed} from '../lib/arena-feed.js';
 import {openBoatTransport} from '../lib/boat-transport.js';
 import {readDuringSlowPoll} from './slow-poll.js';
 import {createMiniGameHost} from '../lib/minigame-host.js';
@@ -68,22 +69,51 @@ function syncBoatTransport(next){
 }
 async function miniCall(packet,signal){
   const reply=boatTransport?.request(packet);
-  if(!reply)return call(packet,signal);
+  if(!reply)return call({...packet, compactMini:true},signal);
   try{return await reply;}catch{return call({action:'state'},signal);}
 }
 window.addEventListener('pagehide',()=>{boatTransport?.stop();boatTransport=null;boatRound=null;});
+let arenaFeed, feedRound, steeringTimer, fallbackTimer, latestArenaTime = -Infinity;
+function closeFeed() {
+  clearInterval(steeringTimer);
+  clearTimeout(fallbackTimer);
+  arenaFeed?.stop();
+  arenaFeed = feedRound = undefined;
+  latestArenaTime = -Infinity;
+}
+function syncFeed(next) {
+  const round = next.phase === 'mini' ? next.since : undefined;
+  if (feedRound === round) return;
+  closeFeed();
+  if (round === undefined) return;
+  feedRound = round;
+  // On a buffering proxy, stagger one extra read halfway through a slow
+  // round trip. Limit concurrency and defer to regular polling after errors.
+  fallbackReadMs = 300;
+  if (next.player?.qualified) steeringTimer = setInterval(sendSteering,100);
+  arenaFeed = openArenaFeed(credentials,round,frame=>{
+    if (state?.phase !== 'mini' || state.since !== round || frame.now <= latestArenaTime) return;
+    latestArenaTime = frame.now;
+    miniHost.update({...miniContext(state),snapshot:frame.minigame});
+  });
+}
+window.addEventListener('pagehide',closeFeed);
 function accept(next){
   if(state&&(next.revision<state.revision||(next.revision===state.revision&&next.now<state.now)))return;
   clockOffset=next.now-Date.now();
   state=next;
   syncBoatTransport(next);
-  miniHost.update(miniContext(next));
+  syncFeed(next);
+  if (next.phase !== 'mini' || next.now >= latestArenaTime) {
+    latestArenaTime = next.now;
+    miniHost.update(miniContext(next));
+  }
   $('entry').hidden=true;
   $('session').hidden=false;
   $('room-label').textContent='Room '+state.code+' · Round '+state.round+'/'+state.rounds;
   const nextMapKey=state.phase+'|'+state.turn+'|'+state.teams.map(team=>team.position).join(',');
   const playingMini=state.phase==='mini';
-  if(!playingMini&&!board3d&&mapKey!==nextMapKey){mapKey=nextMapKey;refreshMap();}
+  if(!playingMini&&!$('map').hidden&&mapKey!==nextMapKey){mapKey=nextMapKey;refreshMap();}
   $('stage').hidden=playingMini;
   $('world').hidden=playingMini||!board3d;
   $('session').classList.toggle('mini-round',playingMini);
@@ -114,20 +144,81 @@ async function command(action,fields={}){
     error(r.error||'');
   }catch{error('Connection interrupted. Reconnecting…');}finally{busy=false;}
 }
+let lastRoomRead = -Infinity, fallbackReadMs = 300;
+let extraRead = false, retryExtraAt = 0;
+async function readBetweenSlowUpdates() {
+  const now = performance.now();
+  if (!polling || busy || extraRead || !credentials || arenaFeed?.fresh() ||
+      now < retryExtraAt) return;
+  extraRead = true;
+  const round = feedRound;
+  try {
+    const reply = await call({action:'state',compactMini:true});
+    if (reply.status === 200 && reply.state) {
+      if (!busy && feedRound === round) accept(reply.state);
+    } else retryExtraAt = performance.now()+5000;
+  } catch { retryExtraAt = performance.now()+5000; }
+  finally { extraRead = false; }
+}
+let inputsInFlight = 0, orderedInput = false, pendingSteerRound;
+async function sendSteering(changed=false) {
+  if (busy || state?.phase !== 'mini' || !state.player?.qualified) return;
+  const since = state.since;
+  // Reserve the third slot for a fresh control event. Periodic refreshes
+  // cannot occupy it. Keep only the latest controls when every slot is busy.
+  if (orderedInput || inputsInFlight >= (changed ? 3 : 2)) {
+    if (changed) pendingSteerRound = since;
+    return;
+  }
+  // Preserve one-shot presses and boosts while permitting pure steering to
+  // supersede older steering. All four room engines validate packet sequence.
+  if (inputsInFlight && (state.game === 'red-light-green-light' || state.game === 'bumper-boats')) {
+    if (changed) pendingSteerRound = since;
+    return;
+  }
+  pendingSteerRound = undefined;
+  const input = miniHost.input();
+  if (!input) return;
+  inputsInFlight++;
+  const ordered = Boolean(input.boost || input.press);
+  if (ordered) orderedInput = true;
+  try {
+    const reply = await readDuringSlowPoll(miniCall,{action:'mini-input',phase:'mini',since,packet:input});
+    if (!busy && state.since === since && reply.state) accept(reply.state);
+  } catch { /* State polling handles reconnect and error reporting. */ }
+  finally {
+    inputsInFlight--;
+    if (ordered) orderedInput = false;
+    if (pendingSteerRound === state?.since && pendingSteerRound !== undefined) void sendSteering(true);
+  }
+}
 async function poll(){
-  if(!credentials||busy||polling)return;
+  if(!credentials||busy)return;
+  if(polling)return;
+  if(arenaFeed?.fresh() && performance.now()-lastRoomRead < 1000)return;
+  lastRoomRead = performance.now();
   polling=true;
+  const timedRound=feedRound;
+  if (timedRound !== undefined && !arenaFeed?.fresh()) {
+    clearTimeout(fallbackTimer);
+    fallbackTimer=setTimeout(readBetweenSlowUpdates,Math.max(75,fallbackReadMs/2));
+  }
   try{
-    const input=state?.phase==='mini'?miniHost.input():null;
-    const packet=input?{action:'mini-input',phase:state.phase,since:state.since,packet:input}:{action:'state'};
-    const r=state?.phase==='mini' ? await readDuringSlowPoll(miniCall,packet,{
-      onSnapshot:next=>{if(!busy)accept(next);}
-    }) : await call(packet);
+    const r=state?.phase==='mini' ? await miniCall({action:'state'}) : await call({action:'state'});
+    if (timedRound !== undefined && feedRound === timedRound && r.status===200) {
+      const duration=Math.min(900,performance.now()-lastRoomRead);
+      fallbackReadMs += .3*(duration-fallbackReadMs);
+    }
     if(r.status>=500||r.status===429){error('Connection interrupted. Reconnecting…');return false;}
     if(busy)return;
     if(r.state&&(!state||r.state.revision>=state.revision)){accept(r.state);error('');}
     else if([403,404].includes(r.status)){credentials=null;sessionStorage.removeItem(savedKey);$('entry').hidden=false;$('session').hidden=true;error(r.error);}
-  }catch{error('Connection interrupted. Reconnecting…');return false;}finally{polling=false;}
+  }catch{
+    error('Connection interrupted. Reconnecting…');
+    return false;
+  }finally{
+    polling=false;
+  }
 }
 const button=(label,fn,disabled=false)=>{const b=node('button',label);b.type='button';b.disabled=disabled;b.onclick=fn;return b;};
 const pipSlots={1:[5],2:[1,9],3:[1,5,9],4:[1,3,7,9],5:[1,3,5,7,9],6:[1,3,4,6,7,9]};
@@ -301,22 +392,35 @@ setInterval(()=>{
   if($('clock').textContent!==label)$('clock').textContent=label;
 },150);
 const livePolling=createLivePolling(poll,()=>state?.phase==='mini'
-  ? (state.player?.qualified ? miniHost.interval() : 250)
+  ? miniHost.interval()
   : state?.phase==='finished' ? 5000 : 225);
-for(const type of ['keydown','keyup','pointerdown','pointerup','pointercancel']){
+for(const type of ['keydown','keyup','pointerdown','pointerup','pointercancel','lostpointercapture','blur']){
   window.addEventListener(type,event=>{
     if(state?.phase!=='mini'||!state.player?.qualified||event.repeat)return;
     if(type.startsWith('key')&&!/^(Arrow(Up|Down|Left|Right)|Key[WASD]|Space)$/.test(event.code))return;
-    livePolling.wake();
+    if(type.startsWith('pointer')&&!event.composedPath().includes($('content')))return;
+    setTimeout(()=>sendSteering(true),0);
   });
 }
-window.addEventListener('pagehide',event=>{if(!event.persisted)livePolling.stop();});
+window.addEventListener('pagehide',event=>{if(!event.persisted){livePolling.stop();clearInterval(steeringTimer);}});
 if(!credentials)error('Open the multiplayer lobby to enter a room.');
+function showBoardFallback(){
+  $('world').hidden=true;
+  $('map').hidden=false;
+  refreshMap();
+  $('board-loading').hidden=true;
+}
 function loadBoard(){
-  if(boardLoading||!window.WebGLRenderingContext)return;
+  if(boardLoading)return;
   boardLoading=true;
+  if(!window.WebGLRenderingContext){
+    showBoardFallback();
+    return;
+  }
   import('./board3d.js').then(module=>{
-    board3d=module.mount($('world'),()=>state,serverNow);
-    $('map').hidden=true;
-  }).catch(()=>{$('world').hidden=true;$('map').hidden=false;if(state)refreshMap();});
+    board3d=module.mount($('world'),()=>state,serverNow,()=>{
+      $('board-loading').hidden=true;
+    });
+    $('world').hidden=state?.phase==='mini';
+  }).catch(showBoardFallback);
 }
