@@ -176,13 +176,13 @@ async function sendSteering(changed=false) {
   }
   // Preserve one-shot presses and boosts while permitting pure steering to
   // supersede older steering. All four room engines validate packet sequence.
-  if (inputsInFlight && (state.game === 'red-light-green-light' || state.game === 'bumper-boats')) {
+  if (inputsInFlight && state.game === 'red-light-green-light') {
     if (changed) pendingSteerRound = since;
     return;
   }
   pendingSteerRound = undefined;
   const input = miniHost.input();
-  if (!input) return;
+  if (!input || (!inputsInFlight && arenaFeed?.sendSteering(input))) return;
   inputsInFlight++;
   const ordered = Boolean(input.boost || input.press);
   if (ordered) orderedInput = true;

@@ -7,11 +7,11 @@ test('switches per viewer after live frames, falls back on stall and recovers in
   let clock=0, streams=0, closed=0, socket, httpHealthy=false;
   const advance=ms=>{clock+=ms;t.mock.timers.tick(ms);};
   const credentials={code:'123456',token:'seat'};
-  const seen=[];
+  const seen=[], messages=[];
   const feed=openArenaFeed(credentials,42,f=>seen.push(f.now),{
     now:()=>clock,
     http:()=>{streams++;return {fresh:()=>httpHealthy,stop:()=>closed++};},
-    makeSocket:()=>socket={send:data=>assert.deepEqual(JSON.parse(data),{...credentials,since:42,action:'subscribe'}),close(){}}
+    makeSocket:()=>socket={readyState:1,bufferedAmount:0,send:data=>messages.push(JSON.parse(data)),close(){}}
   });
   const frame=n=>socket.onmessage({data:JSON.stringify({now:n,minigame:{}})});
   assert.equal(socket,undefined);
@@ -19,14 +19,21 @@ test('switches per viewer after live frames, falls back on stall and recovers in
   httpHealthy=true;
   assert.equal(feed.fresh(),true);
   feed.enableSocket();socket.onopen();
+  assert.deepEqual(messages.shift(),{...credentials,since:42,action:'subscribe'});
+  const packet={seq:3,x:1,y:0};
+  assert.equal(feed.sendSteering(packet),false);
   frame(100);frame(166);
   assert.equal(closed,0);
   advance(66);frame(232);
   assert.equal(closed,1);
   assert.equal(feed.fresh(),true);
+  assert.equal(feed.sendSteering(packet),true);
+  assert.deepEqual(messages.shift(),{action:'input',packet});
+  assert.equal(feed.sendSteering({...packet,boost:true}),false);
   httpHealthy=false;
   advance(401);
   assert.equal(streams,2);
+  assert.equal(feed.sendSteering(packet),false);
   assert.equal(feed.fresh(),false);
   httpHealthy=true;
   assert.equal(feed.fresh(),true);

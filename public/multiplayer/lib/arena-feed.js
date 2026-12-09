@@ -109,6 +109,22 @@ export function openArenaFeed(credentials, since, receive, {
   startStream();
   return {
     fresh: () => (socketReady && now()-lastSocket < 400) || Boolean(stream?.fresh()),
+    sendSteering(packet) {
+      // One-shot actions keep their acknowledged HTTP delivery. Ordinary
+      // steering is superseded by the next sample and confirmed in snapshots.
+      if (packet.boost || packet.press || !socketReady || now()-lastSocket >= 400) return false;
+      if (socket.readyState !== 1 || socket.bufferedAmount > 2048) {
+        fallback();
+        return false;
+      }
+      try {
+        socket.send(JSON.stringify({action:'input',packet}));
+        return true;
+      } catch {
+        fallback();
+        return false;
+      }
+    },
     enableSocket() {
       if (advertised || stopped) return;
       advertised = true;
