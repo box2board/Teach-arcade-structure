@@ -8,9 +8,11 @@ export async function updateAvailability(formData) {
   const { user } = await requireAdmin();
   const id = formData.get('feature');
   const status = formData.get('status');
-  const search = formData.get('q');
   const query = new URLSearchParams();
-  if (typeof search === 'string' && search) query.set('q', search.slice(0, 100));
+  for (const name of ['q', 'section', 'state']) {
+    const value = formData.get(name);
+    if (typeof value === 'string' && value) query.set(name, value.slice(0, 100));
+  }
   if (typeof id !== 'string' || typeof status !== 'string' ||
       !Object.hasOwn(catalog, id) || !Object.hasOwn(statuses, status)) {
     query.set('result', 'invalid');
