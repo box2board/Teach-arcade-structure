@@ -405,7 +405,10 @@
     "title": "The Long Road West",
     "path": "/escape/rooms/long-road-west/",
     "section": "Escape Rooms",
-    "aliases": []
+    "aliases": [
+      "/escape/?room=long-road-west",
+      "/escape/play.html?room=long-road-west"
+    ]
   },
   "games-american-revolution-breaking-point": {
     "title": "American Revolution Breaking Point",
@@ -669,13 +672,9 @@
     "title": "Snow Day Defenders · Review Lab",
     "path": "/review-lab/snow-day-defenders/",
     "section": "Review Lab",
-    "aliases": []
-  },
-  "review-lab-snow-day-defenders-legacy-": {
-    "title": "Snow Day Defenders · Review Lab",
-    "path": "/review-lab/snow-day-defenders/legacy-",
-    "section": "Review Lab",
-    "aliases": []
+    "aliases": [
+      "/review-lab/snow-day-defenders/legacy-index.html"
+    ]
   },
   "review-lab-treasure-trail": {
     "title": "Treasure Trail",
@@ -939,19 +938,25 @@
     "title": "World War I Escape Room",
     "section": "Escape Rooms",
     "path": "/escape/play.html?room=wwi",
-    "aliases": []
+    "aliases": [
+      "/escape/?room=wwi"
+    ]
   },
   "escape-rooms-scientific-method": {
     "title": "Scientific Method Escape Room",
     "section": "Escape Rooms",
     "path": "/escape/play.html?room=scientific-method",
-    "aliases": []
+    "aliases": [
+      "/escape/?room=scientific-method"
+    ]
   },
   "escape-rooms-equation-vault": {
     "title": "Equation Vault Escape Room",
     "section": "Escape Rooms",
     "path": "/escape/play.html?room=equation-vault",
-    "aliases": []
+    "aliases": [
+      "/escape/?room=equation-vault"
+    ]
   },
   "science-lab-exploration-pendulum": {
     "title": "Build a pendulum",

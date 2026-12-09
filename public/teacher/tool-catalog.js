@@ -18,7 +18,7 @@ export const TOOLS=Object.freeze(validateCatalog([
     "description": "Create comics with 500 library items, editable panels, covers, and up to 32 pages. Import images and download PNGs, PDFs, or editable project files.",
     "symbol": "✦",
     "collection": "Teacher Tools",
-    "image": "/assets/images/tools/comic-studio-flat-768.webp",
+    "image": "/assets/images/tools/comic-studio-banner.svg",
     "imageAlt": "Comic Studio Beta"
   },
   {
@@ -28,7 +28,7 @@ export const TOOLS=Object.freeze(validateCatalog([
     "description": "Build picture-based timelines with event cards, eras, and direct PDF or image downloads.",
     "symbol": "✦",
     "collection": "Teacher Tools",
-    "image": "/assets/images/tools/timeline-creator-flat-768.webp",
+    "image": "/assets/images/tools/timeline-creator-banner.svg",
     "imageAlt": "Timeline Creator"
   },
   {
@@ -38,7 +38,7 @@ export const TOOLS=Object.freeze(validateCatalog([
     "description": "Create, shuffle, and mark known cards; project or share.",
     "symbol": "✦",
     "collection": "Teacher Tools",
-    "image": "/assets/images/tools/flashcard-studio-flat-768.webp",
+    "image": "/assets/images/tools/flashcard-studio-banner.svg",
     "imageAlt": "Flashcard Studio"
   },
   {
@@ -75,9 +75,11 @@ export const TOOLS=Object.freeze(validateCatalog([
     "id": "mystery-pick",
     "title": "Mystery Pick Board",
     "url": "/tools/mystery-pick/",
-    "description": "Create a numbered mystery board, reveal random assigned topics or names, and eliminate picks without repeats.",
+    "description": "Choose a number, reveal a randomly assigned topic or name, and play without repeats.",
     "symbol": "✦",
-    "collection": "Teacher Tools"
+    "collection": "Teacher Tools",
+    "image": "/assets/images/tools/mystery-pick-flat.svg",
+    "imageAlt": "Mystery Pick Board"
   },
   {
     "id": "name-picker",

@@ -33,6 +33,7 @@ const aliases = {
   'arcade-review-games/category-clash/french-revolution/index.html': 'review-lab/category-clash/index.html',
   'review-lab/category-clash/french-revolution/index.html': 'review-lab/category-clash/index.html',
   'mini-games/games/skeeball/index.html': 'mini-games/games/magnet-mayhem/index.html',
+  'review-lab/snow-day-defenders/legacy-index.html': 'review-lab/snow-day-defenders/index.html',
   'brain-arcade/crossword.html': 'brain-arcade/crossword/index.html',
   'brain-arcade/slide-and-snap/game.html': 'brain-arcade/slide-and-snap/index.html',
   'brain-arcade/sequence-breaker/game.html': 'brain-arcade/sequence-breaker/index.html',
@@ -40,7 +41,7 @@ const aliases = {
   'arcade-review-games/social-studies/cold-war-shadow-run/game.html': 'arcade-review-games/social-studies/cold-war-shadow-run/index.html',
 };
 
-const launchPath = file => '/' + file.replace(/index\.html$/, '');
+const launchPath = file => '/' + file.replace(/(^|\/)index\.html$/, '$1');
 const featureId = file => launchPath(file).replace(/^\/|\/$|\.html$/g, '').replaceAll('/', '-')
   .replace(/^brain-arcade-/, 'brain-');
 const entity = { amp: '&', quot: '"', apos: "'", '#39': "'", nbsp: ' ', ndash: '–', mdash: '—' };
@@ -79,9 +80,10 @@ for (const [slug, title] of Object.entries({
   'equation-vault': 'Equation Vault Escape Room',
 })) {
   catalog['escape-rooms-' + slug] = {
-    title, section: 'Escape Rooms', path: '/escape/play.html?room=' + slug, aliases: [],
+    title, section: 'Escape Rooms', path: '/escape/play.html?room=' + slug, aliases: ['/escape/?room=' + slug],
   };
 }
+catalog['escape-rooms-long-road-west'].aliases.push('/escape/?room=long-road-west', '/escape/play.html?room=long-road-west');
 const science = { LABS: {}, module: { exports: {} } };
 runInNewContext(await readFile(join(publicRoot, 'science-lab/catalog.js'), 'utf8'), science, { timeout: 1000 });
 for (const [slug, lab] of Object.entries(science.module.exports.INVESTIGATIONS)) {

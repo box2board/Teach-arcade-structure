@@ -32,4 +32,16 @@ async function wire(dir) {
   }));
 }
 
+const index = JSON.parse(await readFile(join(root, 'search-index.json'), 'utf8'));
+const listingPages = new Set(['/arcade-review-games/', '/escape/', '/print-play-games/', '/tools/']);
+const missing = index.filter(item => ['game', 'tool', 'simulation'].includes(item.type)).filter(({ url }) => {
+  const target = new URL(url, origin);
+  if (target.origin !== origin || /^\/(?:.*\/)?tests?\.html$/.test(target.pathname)) return false;
+  if (listingPages.has(target.pathname) && !target.search) return false;
+  return !availabilityId(target.pathname, target.searchParams);
+});
+if (missing.length) {
+  throw new Error('Availability catalog is missing launch URLs: ' + missing.map(item => item.url).join(', '));
+}
+
 await wire(root);

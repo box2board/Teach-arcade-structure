@@ -9,6 +9,8 @@
     location.hostname === "localhost" ||
     location.hostname === "127.0.0.1";
 
+  const loadTracking = !isLocal && !document.documentElement.hasAttribute('data-disable-third-party-tracking');
+
   const GA4_ID = "G-NBQHSPW9GH";
   const ADSENSE_CLIENT = "ca-pub-7899890641544647";
 
@@ -24,7 +26,7 @@
   };
 
   // GA4 (site-wide)
-  if (!isLocal) {
+  if (loadTracking) {
     loadScriptOnce(`https://www.googletagmanager.com/gtag/js?id=${GA4_ID}`, { async: "" });
 
     window.dataLayer = window.dataLayer || [];
@@ -36,7 +38,7 @@
   }
 
   // AdSense loader script only (no ad units injected)
-  if (!isLocal) {
+  if (loadTracking) {
     loadScriptOnce(
       `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`,
       { async: "", crossorigin: "anonymous" }
@@ -60,7 +62,7 @@
     LINKS.push({ label: "My Cabinet", href: "/teacher/" });
   }
 
-  const LOGO_SRC = "/assets/images/teach-arcade-logo.png";
+  const LOGO_SRC = document.getElementById("site-header")?.hasAttribute("data-compact-logo") ? "/assets/images/homepage/header-logo.webp" : "/assets/images/teach-arcade-logo.png";
   const BRAND_TEXT = "Teach\nArcade";
 
 
@@ -391,6 +393,7 @@
         <li><a href="/contact.html">Contact</a></li>
         <li><a href="/privacy.html">Privacy Policy</a></li>
         <li><a href="/terms.html">Terms</a></li>
+        <li><a href="https://buymeacoffee.com/TeachArcade" target="_blank" rel="noopener noreferrer">Support Teach Arcade</a></li>
       </ul>
       <small>© ${new Date().getFullYear()} Teach Arcade. Built by teachers for teachers.</small>
   `;

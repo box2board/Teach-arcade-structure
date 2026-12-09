@@ -33,6 +33,9 @@ try {
   assert.equal(availabilityId('/escape/play.html', new URLSearchParams('room=equation-vault')), 'escape-rooms-equation-vault');
   assert.equal(availabilityId('/science-lab/index.html', new URLSearchParams('exploration=pendulum')), 'science-lab-exploration-pendulum');
   assert.equal(availabilityId('/search.html'), undefined);
+  assert.equal(availabilityId('/escape/', new URLSearchParams('room=equation-vault')), 'escape-rooms-equation-vault');
+  assert.equal(availabilityId('/escape/', new URLSearchParams('room=long-road-west')), 'escape-rooms-long-road-west');
+  assert.equal(availabilityId('/review-lab/snow-day-defenders/legacy-index.html'), 'review-lab-snow-day-defenders');
 
   process.env.TA_SITE_AVAILABILITY_ENABLED = '1';
   assert.equal((await request(builder)).status, 503, 'missing reader configuration should be explicit');

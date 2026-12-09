@@ -1,11 +1,14 @@
 // Shared same-origin transport. Mutations are never automatically retried:
 // a lost response does not imply that the server rejected the action.
-export async function postSession(path, payload, {headers={}, timeout=10000, fetchImpl=globalThis.fetch}={}) {
+export async function postSession(path, payload, {headers={}, timeout=10000, signal, fetchImpl=globalThis.fetch}={}) {
   const base=globalThis.location?.origin ?? 'https://local.invalid';
   const url=new URL(path,base);
   if(url.origin!==base)throw new Error('Session requests must use the same origin.');
   const controller=new AbortController();
-  const timer=setTimeout(()=>controller.abort(),timeout);
+  const abort=()=>controller.abort();
+  if(signal?.aborted)abort();
+  else signal?.addEventListener('abort',abort,{once:true});
+  const timer=setTimeout(abort,timeout);
   try {
     const response=await fetchImpl(url.pathname+url.search,{
       method:'POST',credentials:'same-origin',cache:'no-store',signal:controller.signal,
@@ -13,7 +16,7 @@ export async function postSession(path, payload, {headers={}, timeout=10000, fet
     });
     const data=await response.json();
     return {status:response.status,ok:response.ok,data};
-  } finally {clearTimeout(timer);}
+  } finally {clearTimeout(timer);signal?.removeEventListener('abort',abort);}
 }
 
 // Schedule after completion so slow networks cannot accumulate requests.
@@ -32,4 +35,40 @@ export function startSessionPolling(task,{interval=1000,maxDelay=8000,
   }
   void tick();
   return ()=>{stopped=true;cancel(timer);};
+}
+
+/** Poll at a start-to-start cadence, with one request in flight. */
+export function createLivePolling(task, interval, timers = {}) {
+  const schedule = timers.schedule ?? setTimeout;
+  const cancel = timers.cancel ?? clearTimeout;
+  const now = timers.now ?? (() => performance.now());
+  let timer, running=false, stopped=false, immediate=false, failures=0;
+
+  function queue(ms) {
+    cancel(timer);
+    timer=schedule(tick,ms);
+  }
+  async function tick() {
+    if(stopped || running)return;
+    const started=now();
+    running=true;
+    try { failures=await task()===false ? failures+1 : 0; }
+    catch { failures++; }
+    running=false;
+    if(stopped)return;
+    const cadence=interval();
+    const delay=failures ? Math.max(300,Math.min(6000,cadence*2**Math.min(failures,6))) :
+      immediate ? 0 : Math.max(12,cadence-(now()-started));
+    immediate=false;
+    queue(delay);
+  }
+  void tick();
+  return {
+    wake() {
+      if(stopped||failures)return;
+      if(running)immediate=true;
+      else queue(0);
+    },
+    stop() { stopped=true;cancel(timer); }
+  };
 }
