@@ -41,12 +41,23 @@ function parkStep(s){
   function distanceSquared(a,b){
     return (a.x-b.x)**2+(a.y-b.y)**2;
   }
+  // Resolve exact distance ties with the round seed, public ID, and item
+  // coordinates. Joining earlier never wins a tie by array position.
+  function tieRank(player,item){
+    let rank=(s.seed^Math.round(item.x*31+item.y*37))>>>0;
+    for(const char of player.id)rank=Math.imul(rank^char.charCodeAt(0),16777619)>>>0;
+    return rank;
+  }
+  function winsTie(player,winner,item){
+    const rank=tieRank(player,item),previous=tieRank(winner,item);
+    return rank<previous || (rank===previous && player.id<winner.id);
+  }
   function nearest(item,radius=Infinity){
     let winner;
     let best=radius**2;
     for(const player of s.magnets){
       const distance=distanceSquared(player,item);
-      if(distance<best){
+      if(distance<best || (winner && distance===best && winsTie(player,winner,item))){
         best=distance;
         winner=player;
       }

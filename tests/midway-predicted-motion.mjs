@@ -54,3 +54,18 @@ test('a remote walker reverses once and comes to rest during an outage',()=>{
     last=pose;
   }
 });
+
+test('a spectator sees an acknowledged walking reversal before the next physics snapshot',()=>{
+  const motion=createMiniMotion({predictWalking:true});
+  const player={id:'p',x:50,y:10,vx:300,vy:0,input:{x:1,y:0}};
+  motion.receive(0,0,[player]);
+  motion.draw([player],0,null,null,300);
+  const before=motion.draw([player],16,null,null,300)[0];
+  const reversed={...player,input:{x:-1,y:0}};
+  motion.receive(17,0,[reversed]);
+  const after=motion.draw([reversed],32,null,null,300)[0];
+  assert.ok(after.x<before.x);
+  const blocked={...reversed,x:after.x,vx:0};
+  motion.receive(33,.033,[blocked]);
+  assert.equal(motion.draw([blocked],48,null,null,300)[0].x,after.x);
+});

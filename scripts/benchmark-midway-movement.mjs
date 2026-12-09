@@ -17,7 +17,19 @@ const { apiHandler } = await at('lib/multiplayer/vercel.js');
 const db = openRoomDatabase(':memory:'),
   origin = 'http://127.0.0.1:8488',
   blocked = process.argv.includes('fallback');
+const runtime=process.argv.includes('--continuous');
+const backend='http://127.0.0.1:8490';
+let worker;
+if(runtime){
+  worker=spawn(process.execPath,['lib/multiplayer/serve.js'],{env:{...process.env,PORT:'8490',MIDWAY_DB:':memory:',MIDWAY_REVIEW:'true',MIDWAY_CONTINUOUS:'true',MULTIPLAYER_SERVICE_SECRET:''}});
+  for(let i=0;i<100;i++){try{if((await fetch(backend+'/health')).ok)break;}catch{}await sleep(25);}
+  process.env.MIDWAY_CONTINUOUS_RELAY='true';
+}
 const room = async (path, body) => {
+  if(runtime){
+    const response=await fetch(backend+path,{method:'POST',body:JSON.stringify(body)});
+    return {status:response.status,...await response.json()};
+  }
   const r = await serveSession(
     new Request(origin + path, { method: 'POST', body: JSON.stringify(body) }),
     db,
@@ -32,11 +44,28 @@ async function body(req) {
 }
 // Correlate the controlled seat's input sequence across the local relay,
 // authoritative room and recipient. All browser clocks run on this host.
+const oneWay=Number(process.env.ONE_WAY_MS??150);
+const impaired=process.argv.includes('--impaired');
+let requests=0, omittedFrames=0;
+function latency(){
+  return oneWay+(impaired?(++requests*43%87):0);
+}
 const slowAck = process.argv.includes('--slow-ack');
 let controlledSeat;
 const steering = new Map();
+let shuttingDown=false;
 const upstream = createServer(async (req, res) => {
+  try {
   const { request } = await body(req);
+  if(runtime && request.action==='arena-feed'){
+    const abort=new AbortController();res.on('close',()=>abort.abort());
+    try{
+      const stream=await fetch(backend+req.url,{method:'POST',body:JSON.stringify(request),signal:abort.signal});
+      res.writeHead(stream.status,{'Content-Type':stream.headers.get('Content-Type')});
+      for await(const chunk of stream.body)res.write(chunk);
+    }catch{ /* client closed */ }finally{res.end();}
+    return;
+  }
   const { status, ...data } = await room(req.url, request);
   if (request.action === 'mini-input' && status === 200) {
     acceptedInputs++;
@@ -44,6 +73,10 @@ const upstream = createServer(async (req, res) => {
   }
   res.writeHead(status, { 'content-type': 'application/json' });
   res.end(JSON.stringify(data));
+  } catch(error){
+    if(!shuttingDown) console.error('Benchmark upstream failed',error.message);
+    res.destroy();
+  }
 }).listen(8489, '127.0.0.1');
 process.env.MULTIPLAYER_SERVICE_URL = 'http://127.0.0.1:8489';
 process.env.MULTIPLAYER_SERVICE_SECRET = 'local-benchmark';
@@ -55,7 +88,7 @@ const server = createServer(async (req, res) => {
     req.body = await body(req);
     const controlled = req.body.action === 'mini-input' && req.body.token === controlledSeat;
     if (controlled) steering.set(req.body.packet.seq,{sent:Date.now(),dir:req.body.packet.x});
-    await sleep(150);
+    await sleep(latency());
     delete req.headers.origin;
     res.status = (status) => {
       res.statusCode = status;
@@ -63,7 +96,7 @@ const server = createServer(async (req, res) => {
     };
     res.json = (data) => {
       res.setHeader('Content-Type', 'application/json');
-      setTimeout(() => res.end(JSON.stringify(data)), slowAck && controlled ? 530 : 150);
+      setTimeout(() => res.end(JSON.stringify(data)), slowAck && controlled ? 530 : latency());
     };
     if (req.body.action === 'arena-feed') {
       feeds++;
@@ -74,9 +107,10 @@ const server = createServer(async (req, res) => {
       const write = res.write.bind(res);
       res.write = (chunk) => {
         frames++;
+        if(impaired && frames%17===0){omittedFrames++;return true;}
         setTimeout(() => {
           if (!res.destroyed && !res.writableEnded) write(chunk);
-        }, 150);
+        }, oneWay);
         return true;
       };
     }
@@ -202,6 +236,7 @@ try {
     });
     const send = (method, params) => cdp(method, params, sessionId);
     await send('Page.enable');
+    if(process.argv.includes('--throttle'))await send('Emulation.setCPUThrottlingRate',{rate:4});
     await send('Page.addScriptToEvaluateOnNewDocument', {
       source:
         'window.updates=[];window.trace=[];window.WebSocket=class{constructor(){throw Error("blocked")}};sessionStorage.setItem(' +
@@ -394,7 +429,7 @@ try {
         }
       }
     }
-    console.log(['student', 'peer', 'teacher'][i], JSON.stringify({...samples,steadyFrames,jumps,reversals,freezes,frameP95:frameGaps[Math.ceil(frameGaps.length*.95)-1],frameMax:frameGaps.at(-1)}));
+    console.log(['student', 'peer', 'teacher'][i], JSON.stringify({...samples,jsHeapMiB:Math.round(await pages[i].evalJs('performance.memory.usedJSHeapSize')/1048576),frameP50:frameGaps[Math.ceil(frameGaps.length*.5)-1],frameP99:frameGaps[Math.ceil(frameGaps.length*.99)-1],steadyFrames,jumps,reversals,freezes,frameP95:frameGaps[Math.ceil(frameGaps.length*.95)-1],frameMax:frameGaps.at(-1)}));
     assert.ok(steadyFrames > 0, 'no sustained movement was sampled');
     assert.equal(jumps, 0, 'character jumped during held steering');
     assert.equal(reversals, 0, 'character reversed during held steering');
@@ -410,9 +445,11 @@ try {
     blocked ? frames === 0 : feeds >= 31 && frames > 2000,
     'classroom feed load was missing',
   );
-  console.log({ feeds, frames, acceptedInputs, blocked });
+  console.log({ feeds, frames, acceptedInputs, blocked, oneWay, omittedFrames });
   sock.close();
 } finally {
+  shuttingDown=true;
+  worker?.kill();
   proc.kill('SIGKILL');
   server.closeAllConnections();
   server.close();

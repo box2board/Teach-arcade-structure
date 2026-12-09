@@ -1,0 +1,4 @@
+student {"start":[16,3,2,1,4,2,6,8,4,3,10,13],"stop":[22,32,33,24,33,34],"steadyFrames":656,"jumps":0,"reversals":0,"freezes":0,"frameP95":16.7001953125,"frameMax":33.400146484375}
+peer {"start":[383,387,319,335,337,336,356,325,337,353,377,330],"stop":[338,365,383,357,333,368],"steadyFrames":410,"jumps":0,"reversals":0,"freezes":0,"frameP95":16.7001953125,"frameMax":33.39990234375}
+teacher {"start":[383,387,319,335,337,336,356,375,337,353,377,329],"stop":[338,365,383,357,333,368],"steadyFrames":407,"jumps":0,"reversals":0,"freezes":0,"frameP95":16.7001953125,"frameMax":33.300048828125}
+{ feeds: 31, frames: 8771, acceptedInputs: 1187, blocked: false }

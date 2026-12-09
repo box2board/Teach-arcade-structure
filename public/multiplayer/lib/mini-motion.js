@@ -4,7 +4,7 @@ export function createMiniMotion({predictWalking=false,advanceLocal} = {}) {
   const poses = new Map();
   const remote = createRemoteMotion();
   let lastFrame;
-  let receivedAt = 0;
+  let receivedAt = 0, receivedTick;
   let lastControl, lastSeq = -1, sentAt, oneWay = 0.1, reconciled;
   let dynamicPose, dynamicSnapshot;
   let correctionX = 0, correctionY = 0;
@@ -16,6 +16,7 @@ export function createMiniMotion({predictWalking=false,advanceLocal} = {}) {
     },
     receive(now, elapsed, players) {
       receivedAt = now;
+      receivedTick = elapsed;
       if (players) remote.receive(Math.round(elapsed*1000), now, players);
     },
     draw(players, now, playerId, direction, speed, stopped = () => false, constrain = () => {}) {
@@ -61,7 +62,17 @@ export function createMiniMotion({predictWalking=false,advanceLocal} = {}) {
         if (walking && !local) {
           // Follow the confirmed velocity, with bounded corrections. Buffering
           // across a reversal can otherwise briefly send a walker backwards.
-          const vx = player.vx ?? 0, vy = player.vy ?? 0;
+          // An input acknowledgment can share a tick with the previous
+          // velocity. Use the new heading for that tick only. The next physics
+          // snapshot owns collisions, even when it reports zero velocity.
+          const heading = player.input;
+          const changed = heading && previous.heading &&
+            (heading.x !== previous.heading.x || heading.y !== previous.heading.y);
+          const turnTick = changed ? receivedTick : previous.turnTick;
+          const useHeading = heading && turnTick !== undefined && turnTick === receivedTick;
+          const length = useHeading ? Math.max(1,Math.hypot(heading.x,heading.y)) : 1;
+          const vx = useHeading ? speed*heading.x/length : player.vx ?? 0;
+          const vy = useHeading ? speed*heading.y/length : player.vy ?? 0;
           const age = Math.max(0,(now-receivedAt)/1000);
           const step = Math.min(elapsed,Math.max(0,.45-age+elapsed));
           const pose = {...player,x:previous.x+vx*step,y:previous.y+vy*step};
@@ -75,7 +86,7 @@ export function createMiniMotion({predictWalking=false,advanceLocal} = {}) {
             pose.y += ey*correction;
           }
           constrain(pose);
-          poses.set(player.id,{x:pose.x,y:pose.y});
+          poses.set(player.id,{x:pose.x,y:pose.y,heading,turnTick});
           return pose;
         }
         if (predictWalking && local && direction && !stopped(player)) {

@@ -1,0 +1,6 @@
+student {"start":[6,2,5,3,15,1,14,2,4,0,1,1],"stop":[23,34,21,34,30,22],"steadyFrames":657,"jumps":0,"reversals":0,"freezes":0,"frameP95":16.7998046875,"frameMax":33.300048828125}
+peer {"start":[456,452,388,403,498,367,330,335,387,417,351,368],"stop":[356,434,388,367,480,439],"steadyFrames":375,"jumps":0,"reversals":0,"freezes":0,"frameP95":16.7001953125,"frameMax":33.39990234375}
+slow movement (ms from input) { sent: 3, applied: 154, received: 630, drawn: 684 }
+slow movement (ms from input) { sent: 4, applied: 155, received: 519, drawn: 518 }
+teacher {"start":[456,352,405,470,348,367,464,335,370,350,384,518],"stop":[423,450,388,684,446,439],"steadyFrames":364,"jumps":0,"reversals":0,"freezes":0,"frameP95":16.800048828125,"frameMax":33.5}
+{ feeds: 12, frames: 0, acceptedInputs: 1194, blocked: true }

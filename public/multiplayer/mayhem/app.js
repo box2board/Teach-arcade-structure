@@ -76,7 +76,7 @@ window.addEventListener('pagehide',()=>{boatTransport?.stop();boatTransport=null
 let arenaFeed, feedRound, steeringTimer, fallbackTimer, latestArenaTime = -Infinity;
 function closeFeed() {
   clearInterval(steeringTimer);
-  clearInterval(fallbackTimer);
+  clearTimeout(fallbackTimer);
   arenaFeed?.stop();
   arenaFeed = feedRound = undefined;
   latestArenaTime = -Infinity;
@@ -89,7 +89,7 @@ function syncFeed(next) {
   feedRound = round;
   // On a buffering proxy, stagger one extra read halfway through a slow
   // round trip. Limit concurrency and defer to regular polling after errors.
-  fallbackTimer = setInterval(readBetweenSlowUpdates,75);
+  fallbackReadMs = 300;
   if (next.player?.qualified) steeringTimer = setInterval(sendSteering,100);
   arenaFeed = openArenaFeed(credentials,round,frame=>{
     if (state?.phase !== 'mini' || state.since !== round || frame.now <= latestArenaTime) return;
@@ -144,12 +144,12 @@ async function command(action,fields={}){
     error(r.error||'');
   }catch{error('Connection interrupted. Reconnecting…');}finally{busy=false;}
 }
-let lastRoomRead = -Infinity;
+let lastRoomRead = -Infinity, fallbackReadMs = 300;
 let extraRead = false, retryExtraAt = 0;
 async function readBetweenSlowUpdates() {
   const now = performance.now();
   if (!polling || busy || extraRead || !credentials || arenaFeed?.fresh() ||
-      now-lastRoomRead < 145 || now < retryExtraAt) return;
+      now < retryExtraAt) return;
   extraRead = true;
   const round = feedRound;
   try {
@@ -198,8 +198,17 @@ async function poll(){
   if(arenaFeed?.fresh() && performance.now()-lastRoomRead < 1000)return;
   lastRoomRead = performance.now();
   polling=true;
+  const timedRound=feedRound;
+  if (timedRound !== undefined && !arenaFeed?.fresh()) {
+    clearTimeout(fallbackTimer);
+    fallbackTimer=setTimeout(readBetweenSlowUpdates,Math.max(75,fallbackReadMs/2));
+  }
   try{
     const r=state?.phase==='mini' ? await miniCall({action:'state'}) : await call({action:'state'});
+    if (timedRound !== undefined && feedRound === timedRound && r.status===200) {
+      const duration=Math.min(900,performance.now()-lastRoomRead);
+      fallbackReadMs += .3*(duration-fallbackReadMs);
+    }
     if(r.status>=500||r.status===429){error('Connection interrupted. Reconnecting…');return false;}
     if(busy)return;
     if(r.state&&(!state||r.state.revision>=state.revision)){accept(r.state);error('');}
