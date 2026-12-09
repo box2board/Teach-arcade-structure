@@ -7,6 +7,9 @@ import {setTimeout as wait} from 'node:timers/promises';
 import WebSocket from 'ws';
 
 const base='http://127.0.0.1:18397';
+const game=process.env.BENCH_GAME||'magnet-mayhem';
+assert.ok(['magnet-mayhem','bumper-boats'].includes(game));
+const actors=snapshot=>game==='bumper-boats'?snapshot.boats:snapshot.magnets;
 const duration=Number(process.env.BENCH_MS||3000);
 const sizes=(process.env.BENCH_SEATS||'2,10,20,30,40,64,30+30').split(',');
 const modes=(process.env.BENCH_MODES||'legacy,continuous').split(',');
@@ -33,7 +36,7 @@ async function post(path,data){
 }
 async function classroom(n){
   const lobby=input=>post('/api/multiplayer',input);
-  const created=await lobby({action:'create',game:'midway-mayhem',bank:'demo',teams:2,rounds:1,magnetPilot:true});
+  const created=await lobby({action:'create',game:'midway-mayhem',bank:'demo',teams:Math.min(4,n),rounds:1,reviewGame:game});
   const code=created.state.code,seats=[];
   for(let i=0;i<n;i++){
     const join={code,action:'join',name:'Seat'+i,characterId:'fox',joinId:crypto.randomUUID()};
@@ -42,12 +45,12 @@ async function classroom(n){
   await lobby({code,action:'start',token:created.token});
   const host={token:created.token};
   const {state}=await post('/api/mayhem',{code,...host,action:'state'});
-  assert.equal(state.minigame.magnets.length,n);
-  return {code,seats,host,since:state.since};
+  assert.equal(actors(state.minigame).length,n);
+  return {code,seats,host,since:state.since,deadline:state.deadline,initialScores:state.teams.map(t=>t.score)};
 }
 async function run(mode,groups){
   const child=fork('lib/multiplayer/serve.js',[],{silent:true,execArgv:['--import','data:text/javascript,'+encodeURIComponent(probe)],
-    env:{...process.env,PORT:'18397',MIDWAY_CONTINUOUS:String(mode!=='legacy'),MIDWAY_DB:':memory:',MIDWAY_REVIEW:'true',MULTIPLAYER_SERVICE_SECRET:''}});
+    env:{...process.env,PORT:'18397',MIDWAY_CONTINUOUS:String(mode!=='legacy'),MIDWAY_CONTINUOUS_BOATS:'true',MIDWAY_DB:':memory:',MIDWAY_REVIEW:'true',MULTIPLAYER_SERVICE_SECRET:''}});
   const stop=new AbortController(),sockets=[];
   const metrics=async()=>{const msg=once(child,'message');child.send('metrics');return (await msg)[0];};
   try{
@@ -60,7 +63,7 @@ async function run(mode,groups){
       let last;const seen=new Set(room.seats.map(s=>s.id));
       function receive(line){
         const f=JSON.parse(line);
-        assert.ok(f.minigame.magnets.every(p=>seen.has(p.id)));
+        assert.ok(actors(f.minigame).every(p=>seen.has(p.id)));
         assert.ok(!line.includes(seat.token));
         if(collect){const t=performance.now();if(last!==undefined)gaps.push(t-last);last=t;bytes+=Buffer.byteLength(line);frames++;}
       }
@@ -84,18 +87,36 @@ async function run(mode,groups){
       let seq=0;await wait(i%20*7);
       while(performance.now()-start<duration){
         const at=performance.now();const {state}=await post('/api/mayhem',{code:r.code,token:s.token,since:r.since,
-          phase:'mini',compactMini:true,action:'mini-input',packet:{seq:++seq,x:seq%6<3?1:-1,y:0,attract:seq%3===0,lease:true}});
-        assert.equal(state.minigame.magnets.find(p=>p.id===s.id).seq,seq);
+          phase:'mini',compactMini:true,action:'mini-input',packet:{seq:++seq,x:seq%6<3?1:-1,y:0,...(game==='bumper-boats'?{boost:seq%13===1}:{attract:seq%3===0}),lease:true}});
+        assert.equal(actors(state.minigame).find(p=>p.id===s.id).seq,seq);
         latency.push(performance.now()-at);await wait(200);
       }
     })));
     const seconds=(performance.now()-start)/1000;collect=false;const after=await metrics();
+    const finalScores=[];
     for(const r of rooms){
       const rejoined=await post('/api/multiplayer',r.seats[0].join);
       assert.equal(rejoined.token,r.seats[0].token);
+      if(process.env.BENCH_FINISH==='true'){
+        await wait(Math.max(0,r.deadline-Date.now()+500));
+        const read=async token=>(await post('/api/mayhem',{action:'state',code:r.code,token})).state;
+        const teacher=await read(r.host.token);
+        assert.equal(teacher.phase,'finished');
+        const scores=[...r.initialScores];
+        const views=await Promise.all(r.seats.map(s=>read(s.token)));
+        for(const state of views){
+          assert.equal(state.phase,'finished');
+          scores[state.player.team]+=state.player.lastAward;
+          assert.deepEqual(state.teams,teacher.teams);
+        }
+        assert.ok(views.some(s=>s.player.lastAward>0),'no scoring interaction observed');
+        assert.deepEqual(scores,teacher.teams.map(t=>t.score));
+        assert.deepEqual((await read(r.host.token)).teams,teacher.teams);
+        finalScores.push(scores);
+      }
     }
     stop.abort();for(const s of sockets)s.close();await Promise.all(views);
-    return {mode,students:groups,seconds:+seconds.toFixed(2),inputs:latency.length,frames,
+    return {game,mode,...(finalScores.length?{finalScores}:{}),students:groups,seconds:+seconds.toFixed(2),inputs:latency.length,frames,
       frameHz:+(frames/seconds/groups.reduce((a,n)=>a+n+1,0)).toFixed(1),read:after.reads-before.reads,write:after.writes-before.writes,
       cpuMsPerSecond:Math.round((after.cpu.user+after.cpu.system-before.cpu.user-before.cpu.system)/1000/seconds),
       rssMiB:Math.round(after.rss/1048576),payloadKiBPerSecond:Math.round(bytes/1024/seconds),httpStreamWireKiBPerSecond:Math.round((after.wire-before.wire)/1024/seconds),

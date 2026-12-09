@@ -155,5 +155,6 @@ export function input(saved,playerId,packet,now=saved.tickAt,inPlace=false){
 }
 export function snapshot(s){return s?{phase:s.phase,elapsed:s.elapsed,ball:s.ball,gate:s.gate,park:s.park===true,fairgroundHazards:s.fairgroundHazards===true,ticketReady:s.ticketReady,goldTaken:s.goldTaken,barriers:s.park?park.bumpers(s.elapsed):barriersAt(s.elapsed),gates:s.gates,
   magnets:s.magnets.map(({id,name,characterId,team,x,y,vx,vy,seq,score,input})=>({id,name,characterId,team,x,y,vx,vy,seq,score,input})),effects:s.effects}:null;}
+export const checkpointKey=state=>state.magnets.reduce((points,p)=>points+p.score,0);
 export function finished(s){return s?.phase==='finished';}
 export function results(s){return s.magnets.map(p=>({playerId:p.id,score:p.score}));}

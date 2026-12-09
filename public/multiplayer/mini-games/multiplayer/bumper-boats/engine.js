@@ -49,6 +49,25 @@ export function steerBoat(b,input,dt){
   dx0=b.x-300;dy0=b.y-315;r=length(dx0,dy0);
   if(r<CENTER_R+BOAT_R){const nx=r>.001?dx0/r:1,ny=r>.001?dy0/r:0;b.x=300+nx*(CENTER_R+BOAT_R);b.y=315+ny*(CENTER_R+BOAT_R);const inward=b.vx*nx+b.vy*ny;if(inward<0){b.vx-=inward*1.45*nx;b.vy-=inward*1.45*ny;}return 'center';}
 }
+function pickupWinner(boats,ticket,seed){
+ let best=(BOAT_R+8)**2,winner;
+ // Use a deterministic item-specific rank only for exact distance ties.
+ function rank(id){
+  let hash=(seed^ticket.id)>>>0;
+  for(const ch of id)hash=Math.imul(hash^ch.charCodeAt(0),16777619)>>>0;
+  return hash;
+ }
+ for(const boat of boats){
+  const distance=(boat.x-ticket.x)**2+(boat.y-ticket.y)**2;
+  if(distance<best){
+   best=distance;winner=boat;
+  }else if(winner && distance===best){
+   const candidate=rank(boat.id),current=rank(winner.id);
+   if(candidate<current || (candidate===current && boat.id<winner.id))winner=boat;
+  }
+ }
+ return winner;
+}
 function step(s){
  const dt=STEP;s.elapsed=Math.min(durationMs/1000,s.elapsed+dt);
  s.spawnAt-=dt;
@@ -71,7 +90,7 @@ function step(s){
   if(a.boost>0&&!a.hitCool){b.vx+=nx*360;b.vy+=ny*360;b.marked=1.6;a.hitCool=.65;effect(s,b.x,b.y,'BOOST BUMP');}
   else if(b.boost>0&&!b.hitCool){a.vx-=nx*360;a.vy-=ny*360;a.marked=1.6;b.hitCool=.65;effect(s,a.x,a.y,'BOOST BUMP');}
  }
- for(const t of s.tickets){t.lock=Math.max(0,t.lock-dt);if(t.lock)continue;const b=s.boats.find(p=>length(p.x-t.x,p.y-t.y)<BOAT_R+8);if(b){b.score+=t.value;t.gone=true;effect(s,t.x,t.y,'+'+t.value+' TICKETS');}}
+ for(const t of s.tickets){t.lock=Math.max(0,t.lock-dt);if(t.lock)continue;const b=pickupWinner(s.boats,t,s.rng);if(b){b.score+=t.value;t.gone=true;effect(s,t.x,t.y,'+'+t.value+' TICKETS');}}
  s.tickets=s.tickets.filter(t=>!t.gone);
  for(const e of s.effects)e.age+=dt;s.effects=s.effects.filter(e=>e.age<1);
  if(s.elapsed>=durationMs/1000)s.phase='finished';
@@ -82,5 +101,7 @@ export function advance(saved,now,inPlace=false){const s=inPlace?saved:structure
 export function input(saved,id,packet,now=saved.tickAt,inPlace=false){const s=inPlace?saved:structuredClone(saved),b=s.boats.find(p=>p.id===id);if(!b||s.phase!=='playing'||b.status!=='playing'||!packet||!Number.isSafeInteger(packet.seq)||packet.seq<=b.seq||!Number.isFinite(packet.x)||!Number.isFinite(packet.y)||Math.abs(packet.x)>1||Math.abs(packet.y)>1||packet.boost!==undefined&&typeof packet.boost!=='boolean')return{accepted:false,state:s};
  b.seq=packet.seq;b.lastInputAt=now;b.input={x:packet.x,y:packet.y};if(packet.boost&&!b.cool){b.boost=.48;b.cool=2.6;b.vx+=Math.cos(b.angle)*155;b.vy+=Math.sin(b.angle)*155;}return{accepted:true,state:s};}
 export function snapshot(state){return state?clean(state):null;}
+// A spill and a pickup in the same tick may leave the total score unchanged.
+export const checkpointKey=state=>Number(state.goldSpawned)+'/'+state.boats.map(b=>b.score).join(',');
 export function finished(state){return state?.phase==='finished';}
 export function results(state){return state.boats.map(b=>({playerId:b.id,score:b.score}));}

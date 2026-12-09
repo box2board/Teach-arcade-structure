@@ -85,3 +85,18 @@ Tested application tree `3204d16d` from PR #326 commit `b66efe99`. A teacher ope
 The 30-seat healthy-network fallback trial blocked both sockets and streams with 20 ms one-way simulated delay and 4× Chromium CPU throttling. The local student's longest start was 16 ms and longest stop was 67 ms. The peer's longest transition was 167 ms; the teacher's was 186 ms. No sustained freeze of 100 ms or more was detected in the sampled trajectories. Snapshot streaming supplied zero frames, confirming this run exercised polling. Compare browser-healthy-fallback.log with browser-healthy.log and browser-continuous-fallback.log.
 
 Hosted verification on the same commit reached the Vercel preview but a POST to /api/multiplayer with the catalog action returned HTTP 503 (multiplayer hosting unavailable). The three Railway review services are assigned to RLGL, Flagship Scale and Flagship World. A classroom link requires a reachable, isolated Node upstream and preview-only relay configuration.
+
+## Second engine trial: Bumper Boats
+
+With MIDWAY_CONTINUOUS=true and MIDWAY_CONTINUOUS_BOATS=true, an ordinary Midway Boats round uses the same owner, clock, checkpoints, authenticated feed, fallback reads and completion path as Magnet. The original connection-comparison pilot retains its legacy transport and diagnostics. For a direct local review launch use MIDWAY_REVIEW=true and open `/multiplayer/?game=midway-mayhem&review=bumper-boats` on the review host. Students enter through `/join`.
+
+The six required game methods are unchanged. Engines opted into continuous ownership additionally expose a synchronous checkpointKey(state), a comparable value that changes on events requiring an early save. Magnet tracks points. Boats tracks individual scores and whether the one-time golden ticket spawned, so simultaneous spills and pickups cannot mask a change to ownership. The owner also saves at its regular interval. Midway's reward module converts the engine's raw results to team scores.
+
+The benchmark supports BENCH_GAME=bumper-boats and BENCH_FINISH=true. In a direct localhost comparison, 30 independently connected riders and a teacher received 10.8 updates/sec on legacy and 15.0 on continuous HTTPS. P95 frame delivery gaps were 95.33 and 69.78 ms. P99 input acknowledgments were 10.32 and 24.92 ms. These are network samples from seven seconds of steering, not measurements of input-to-pixel latency. For the full scoring check the harness sends inputs for 35 seconds of a 45-second round, rejoins a seat, and checks that every student's final award adds up to the teacher's standings. Raw results are in boats-network.jsonl.
+
+```sh
+BENCH_GAME=bumper-boats BENCH_SEATS=30 BENCH_MODES=legacy,continuous BENCH_MS=7000 node scripts/benchmark-arena-runtime.mjs
+BENCH_GAME=bumper-boats BENCH_SEATS=30 BENCH_MODES=mixed BENCH_MS=35000 BENCH_FINISH=true node scripts/benchmark-arena-runtime.mjs
+```
+
+A separate local Chromium playthrough used the actual teacher form, two student contexts, six-digit join, fox and frog characters, keyboard steering and a touch-emulated boost. Both controls produced accepted server inputs. A rider refreshed during the game and returned to the arena. Both students and the teacher reached final standings. School devices and hosted network latency still need a dedicated trial.
