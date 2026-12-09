@@ -3,10 +3,10 @@ import { signOut } from './actions';
 
 const navigation = [
   { label: 'Overview', href: '/' },
+  { label: 'Work board', href: '/#tasks' },
   { label: 'Feature availability', href: '/availability' },
-  { label: 'Task queue', href: '/#tasks' },
   { label: 'Project areas', href: '/#projects' },
-  { label: 'Integrations', href: '/#integrations' },
+  { label: 'Connections', href: '/connections' },
 ];
 
 export default function HqFrame({ current, children }) {
