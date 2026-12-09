@@ -2,14 +2,14 @@
 function openHttpFeed(credentials, since, receive) {
   let attempt;
   let last = -Infinity, stopped = false, retry, watchdog;
-  function arm(abort) {
+  function arm(abort, timeout = 1400) {
     clearTimeout(watchdog);
-    watchdog = setTimeout(abort, 1400);
+    watchdog = setTimeout(abort, timeout);
   }
   async function connect() {
     attempt = new AbortController();
     const {signal} = attempt;
-    arm(()=>attempt.abort());
+    arm(()=>attempt.abort(), 6500);
     try {
       const response = await fetch('/api/mayhem',{
         method:'POST',credentials:'same-origin',cache:'no-store',signal,
@@ -103,7 +103,8 @@ export function openArenaFeed(credentials, since, receive, {
         previousArrival = arrival;
       };
       socket.onclose = socket.onerror = fallback;
-      watchdog = setTimeout(fallback, 1400);
+      // Polling and the HTTP feed remain live while a proxy negotiates TLS.
+      watchdog = setTimeout(fallback, 6500);
     } catch { fallback(); }
   }
   startStream();

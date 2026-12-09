@@ -18,7 +18,7 @@ test('switches per viewer after live frames, falls back on stall and recovers in
   assert.equal(feed.fresh(),false);
   httpHealthy=true;
   assert.equal(feed.fresh(),true);
-  feed.enableSocket();socket.onopen();
+  feed.enableSocket();advance(2400);socket.onopen();
   assert.deepEqual(messages.shift(),{...credentials,since:42,action:'subscribe'});
   const packet={seq:3,x:1,y:0};
   assert.equal(feed.sendSteering(packet),false);
