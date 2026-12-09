@@ -65,13 +65,17 @@ function roll(room, now, random) {
   room.roll = room.remaining = 1+randomIndex(random,6);
   move(room,now,random);
 }
-function launchMini(room, now, random) {
+function launchMini(room, now, random, miniOpen) {
   room.game = null;
   if (!room.players.some(p=>p.qualified>=2)) {
     finishRound(room,now);
     return;
   }
-  const pool=room.miniPool;
+  const pool=room.miniPool.filter(miniOpen);
+  if (!pool.length) {
+    phase(room,'round-result',now,6000);
+    return;
+  }
   let options=pool.filter(id=>!room.playedGames?.includes(id));
   if(!options.length){room.playedGames=[];options=pool;}
   room.game = options[randomIndex(random,options.length)];
@@ -94,7 +98,7 @@ function openBoard(room, now, random) {
   nextTurn(room,now,random);
 }
 
-export function advance(room, now, random) {
+export function advance(room, now, random, miniOpen = () => true) {
   const engine=getMiniGame(room.game);
   if(room.phase==='mini'&&engine){
     room.miniState=engine.advance(room.miniState,now);
@@ -108,7 +112,7 @@ export function advance(room, now, random) {
       case 'roll': roll(room,at,random); break;
       case 'route': move(room,at,random,nodes[active(room).position].next[0]); break;
       case 'landing': nextTurn(room,at,random); break;
-      case 'qualifier': launchMini(room,at,random); break;
+      case 'qualifier': launchMini(room,at,random,miniOpen); break;
       case 'mini': {
         const engine=getMiniGame(room.game);
         room.miniState=engine.advance(room.miniState,at);
@@ -127,8 +131,8 @@ export function advance(room, now, random) {
 export function questionIndex(room, player) {
   return (room.round*7 + player.answers + (room.phase==='qualifier'?13:0)) % room.questions.length;
 }
-export function act(room, actor, input, now, random=Math.random, advanced=false) {
-  if(!advanced) advance(room,now,random);
+export function act(room, actor, input, now, random=Math.random, advanced=false, miniOpen = () => true) {
+  if(!advanced) advance(room,now,random,miniOpen);
   if (input.action === 'start' && actor === room.host && room.phase==='lobby' && room.players.length>=room.teamCount) {
     const roster = [...room.players];
     for (let i=roster.length-1;i>0;i--) {
@@ -139,7 +143,7 @@ export function act(room, actor, input, now, random=Math.random, advanced=false)
     roster.forEach((p,i)=>{p.team=i%room.teamCount;p.turns=0;});
     if(room.reviewGame){
       for(const player of roster) player.qualified=2;
-      launchMini(room,now,random);
+      launchMini(room,now,random,miniOpen);
     }else lightning(room,now);
     return true;
   }
@@ -164,7 +168,7 @@ export function act(room, actor, input, now, random=Math.random, advanced=false)
     }
     else {
       player.qualified+=Number(correct);
-      if(room.players.every(p=>p.answers===3)) launchMini(room,now,random);
+      if(room.players.every(p=>p.answers===3)) launchMini(room,now,random,miniOpen);
     }
     return true;
   }
