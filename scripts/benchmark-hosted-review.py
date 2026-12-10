@@ -25,7 +25,13 @@ class Client:
         response = self.connection.getresponse()
         body = response.read()
         if response.status >= 300:
-            raise RuntimeError(f"{message['action']} returned HTTP {response.status}")
+            # Preserve attribution evidence without logging room tokens or arbitrary bodies.
+            names = ("Server", "Via", "Retry-After", "X-Railway-Request-Id",
+                     "X-RateLimit-Limit", "X-RateLimit-Remaining", "Content-Type")
+            headers = {name: response.getheader(name) for name in names
+                       if response.getheader(name) is not None}
+            raise RuntimeError(f"{message['action']} on /api/{api} returned HTTP "
+                               f"{response.status}, response headers {headers!r}")
         return json.loads(body)
 
 
