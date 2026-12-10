@@ -80,6 +80,7 @@ function closeFeed() {
   arenaFeed?.stop();
   arenaFeed = feedRound = undefined;
   latestArenaTime = -Infinity;
+  lastSteeringSnapshot = -Infinity;
 }
 function syncFeed(next) {
   const round = next.phase === 'mini' ? next.since : undefined;
@@ -149,11 +150,16 @@ async function command(action,fields={}){
   }catch{error('Connection interrupted. Reconnecting…');}finally{busy=false;}
 }
 let lastRoomRead = -Infinity, fallbackReadMs = 300;
-let extraRead = false, retryExtraAt = 0;
+let extraRead = false, retryExtraAt = 0, lastSteeringSnapshot = -Infinity;
+// A successful HTTPS steering response includes the peer and teacher arena
+// snapshot too. Count it toward the regular read cadence on polling networks.
+function steeringSnapshotFresh(now) {
+  return now - lastSteeringSnapshot < miniHost.interval();
+}
 async function readBetweenSlowUpdates() {
   const now = performance.now();
   if (!polling || busy || extraRead || !credentials || arenaFeed?.fresh() ||
-      now < retryExtraAt) return;
+      inputsInFlight || steeringSnapshotFresh(now) || now < retryExtraAt) return;
   extraRead = true;
   const round = feedRound;
   try {
@@ -188,7 +194,10 @@ async function sendSteering(changed=false) {
   if (ordered) orderedInput = true;
   try {
     const reply = await readDuringSlowPoll(miniCall,{action:'mini-input',phase:'mini',since,packet:input});
-    if (!busy && state.since === since && reply.state) accept(reply.state);
+    if (!busy && state.since === since && reply.state) {
+      if (reply.status === 200 && reply.state.now >= latestArenaTime) lastSteeringSnapshot = performance.now();
+      accept(reply.state);
+    }
   } catch { /* State polling handles reconnect and error reporting. */ }
   finally {
     inputsInFlight--;
@@ -198,7 +207,7 @@ async function sendSteering(changed=false) {
 }
 async function poll(){
   if(!credentials||busy)return;
-  if(polling)return;
+  if(polling || (feedRound !== undefined && steeringSnapshotFresh(performance.now())))return;
   if(arenaFeed?.fresh() && performance.now()-lastRoomRead < 1000)return;
   lastRoomRead = performance.now();
   polling=true;
