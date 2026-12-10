@@ -1,3 +1,4 @@
+import { getWorkItems } from '../lib/work-queries';
 import { requireAdmin } from '../lib/neon';
 import { createTask, updateProject, createProject } from './actions';
 import WorkBoard from './WorkBoard';
@@ -11,16 +12,7 @@ export default async function Home({ searchParams }) {
   const { user, sql } = await requireAdmin();
   let tasks = [], projects = [], databaseError = false, projectDatabaseError = false;
   try {
-    tasks = await sql`SELECT t.id, COALESCE(p.name, t.project) AS project, t.project_id,
-        t.category, t.description, t.status,
-        to_jsonb(t) ? 'work_title' AS work_fields,
-        to_jsonb(t)->>'work_title' AS work_title, to_jsonb(t)->>'assigned_to' AS assigned_to,
-        to_jsonb(t)->>'pull_request_url' AS pull_request_url, to_jsonb(t)->>'test_plan' AS test_plan,
-        to_jsonb(t)->>'review_notes' AS review_notes, to_jsonb(t)->>'reviewed_commit' AS reviewed_commit,
-        to_jsonb(t)->>'test_decision' AS test_decision
-      FROM devhq_tasks t LEFT JOIN devhq_projects p ON p.id=t.project_id AND p.owner_id=t.owner_id
-      WHERE t.owner_id=${user.id} AND t.status <> 'archived'
-      ORDER BY t.created_at DESC LIMIT 100`;
+    tasks = await getWorkItems(sql, user);
   } catch {
     databaseError = true;
   }
@@ -63,9 +55,10 @@ export default async function Home({ searchParams }) {
       <div className="project-grid">{projects.map(project=>{
         const projectTaskCount=tasks.filter(task=>task.project_id===project.id).length;
         return <article className="project-card" key={project.id}>
-          <div className="project-title"><h3>{project.name}</h3><span className={`pill ${project.lifecycle==='active'?'connected':''}`}>{project.lifecycle}</span></div>
+          <div className="project-title"><h3>{projectDatabaseError ? project.name : <a href={'/projects/' + project.id}>{project.name}</a>}</h3><span className={`pill ${project.lifecycle==='active'?'connected':''}`}>{project.lifecycle}</span></div>
           <div className="project-count"><strong>{projectTaskCount}</strong><span>{projectTaskCount===1?'task':'tasks'} in queue</span></div>
           {project.description && <p>{project.description}</p>}
+          {!projectDatabaseError && <a className="hq-button" href={'/projects/' + project.id}>Open workspace</a>}
           <details className="project-editor" open={q?.editProject===project.id}>
             <summary>Edit project details</summary>
             <form action={updateProject}>
