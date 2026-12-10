@@ -1,3 +1,4 @@
+import {arenaHttp} from '../lib/arena-http.js';
 import {openArenaFeed} from '../lib/arena-feed.js';
 import {openBoatTransport} from '../lib/boat-transport.js';
 import {readDuringSlowPoll} from './slow-poll.js';
@@ -21,7 +22,7 @@ window.addEventListener('pagehide',()=>miniHost.destroy());
 window.addEventListener('pageshow',e=>{if(e.persisted&&state){delete $('content').dataset.miniRound;render();}});
 const error=message=>{$('error').hidden=!message;$('error').textContent=message;};
 async function call(input,signal){
-  const res=await postSession('/api/mayhem',{...credentials,...input},{signal});
+  const res=await postSession('/api/mayhem',{...credentials,...input},{signal,fetchImpl:arenaHttp.request});
   return {...res.data,status:res.status};
 }
 let boatTransport, boatRound, reportedMode, reportOrder=0, lastReport=0;
@@ -172,7 +173,7 @@ async function readBetweenSlowUpdates() {
 }
 let inputsInFlight = 0, orderedInput = false, pendingSteerRound;
 async function sendSteering(changed=false) {
-  if (busy || state?.phase !== 'mini' || !state.player?.qualified) return;
+  if (busy || state?.phase !== 'mini' || !state.player?.qualified || arenaHttp.remaining()) return;
   const since = state.since;
   // Reserve the third slot for a fresh control event. Periodic refreshes
   // cannot occupy it. Keep only the latest controls when every slot is busy.
@@ -206,7 +207,7 @@ async function sendSteering(changed=false) {
   }
 }
 async function poll(){
-  if(!credentials||busy)return;
+  if(!credentials||busy||arenaHttp.remaining())return;
   if(polling || (feedRound !== undefined && steeringSnapshotFresh(performance.now())))return;
   if(arenaFeed?.fresh() && performance.now()-lastRoomRead < 1000)return;
   lastRoomRead = performance.now();

@@ -1,3 +1,4 @@
+import {arenaHttp} from './arena-http.js';
 // A buffered or interrupted stream automatically gives way to regular HTTPS reads.
 function openHttpFeed(credentials, since, receive) {
   let attempt;
@@ -11,7 +12,7 @@ function openHttpFeed(credentials, since, receive) {
     const {signal} = attempt;
     arm(()=>attempt.abort(), 6500);
     try {
-      const response = await fetch('/api/mayhem',{
+      const response = await arenaHttp.request('/api/mayhem',{
         method:'POST',credentials:'same-origin',cache:'no-store',signal,
         headers:{'Content-Type':'application/json'},
         body:JSON.stringify({...credentials,action:'arena-feed',since})

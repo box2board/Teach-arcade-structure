@@ -14,6 +14,8 @@ export async function postSession(path, payload, {headers={}, timeout=10000, sig
       method:'POST',credentials:'same-origin',cache:'no-store',signal:controller.signal,
       headers:{...headers,'Content-Type':'application/json'},body:JSON.stringify(payload)
     });
+    // Gateways can send an empty or HTML 429. Preserve its status for callers.
+    if (response.status===429) return {status:429,ok:false,data:{error:'Too many requests. Please wait.'}};
     const data=await response.json();
     return {status:response.status,ok:response.ok,data};
   } finally {clearTimeout(timer);signal?.removeEventListener('abort',abort);}
