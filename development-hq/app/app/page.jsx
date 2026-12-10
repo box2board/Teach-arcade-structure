@@ -41,8 +41,8 @@ export default async function Home({ searchParams }) {
   const deliveries = new Map(await Promise.all(linked.map(async link => [link, await getWorkDelivery(link)])));
 
   return <HqFrame current="/">
-    <header className="hq-page-header">
-      <div><h1>Overview</h1><p>See what’s moving, what you can test, and what needs your attention.</p></div>
+    <header className="hq-page-header hq-arcade-hero">
+      <div><h1>Development HQ</h1><p>Pick up work, open a preview, or decide what’s ready.</p></div>
       <a className="hq-button" href="#new-task">New work item</a>
     </header>
     <WorkBoard tasks={tasks} deliveries={deliveries} params={q} databaseError={databaseError} />

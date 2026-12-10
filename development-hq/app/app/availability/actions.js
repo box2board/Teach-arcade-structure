@@ -9,7 +9,7 @@ export async function updateAvailability(formData) {
   const id = formData.get('feature');
   const status = formData.get('status');
   const query = new URLSearchParams();
-  for (const name of ['q', 'section', 'state']) {
+  for (const name of ['q', 'category', 'section', 'state']) {
     const value = formData.get(name);
     if (typeof value === 'string' && value) query.set(name, value.slice(0, 100));
   }
