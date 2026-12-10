@@ -33,3 +33,25 @@ python scripts/benchmark-hosted-review.py bumper-boats
 Use one teacher laptop to host and project the round. Join from two school Chromebooks first, then repeat with a full class on school Wi-Fi. Have two students steer beside each other, reverse direction and compete for the same object. Have one reload during play. Compare what the teacher and both students see during the interaction and at final standings. Record device, selected transport, stalls, and whether steering, release and the other student's movement appear promptly. Avoid recording student names.
 
 The 150 ms typical authoritative-confirmation target remains open. Physical Chromebook and school-network performance, classroom-size browser rendering, delivered snapshot timing by transport, and a complete hosted three-round educational session still need separate verification before a production decision.
+
+## Steering transport and hosted movement retest
+
+Review source `48b68c44e18e95ee49f9a4b6340e6185c61505cb`, deployment `f11d2936-8f8e-42f7-9e48-abe26622c70a`. The preceding review deployment was `02a103fd-7040-482a-ab66-ff48e84e0583`; the pre-fix comparison was `e8692aed-45f4-46ab-9592-b217aea6a582`.
+
+The original hosted browser test showed the socket handshake being cancelled by the client. Steering also continued to use HTTP even after a socket became healthy. The review build gives the connection time to open while polling continues, sends ordinary steering on a confirmed healthy socket, uses acknowledged delivery for boosts, and reuses HTTP steering snapshots during fallback. A fresh boat direction can supersede an outstanding ordinary steering request.
+
+The browser probe samples the position passed to the Magnet renderer. Six left/right starts were issued from one student browser. The clock starts immediately before sending the keyboard event. A change must move the pose more than half a world unit in the commanded direction between consecutive renders. This measures the render path and includes test driver overhead. A missing sample can also occur at an obstacle. The probe does not measure physical display latency or guarantee that every measured character is inside the camera view.
+
+* Pre-fix, two students plus teacher, automatic transport: peer 153–542 ms, teacher 182–575 ms. No socket frames reached the controlling browser. A second pre-fix run gave 153–302 ms for the peer.
+* Final review build, thirty independently authenticated students plus teacher: two student browsers and one teacher browser rendered the game. Twenty-eight HTTP clients supplied 450 additional confirmed inputs. For six direction changes the controlling player took 3–19 ms, the peer took 173–236 ms and the teacher took 143–252 ms. The controlling browser recovered from a failed socket attempt, received 37 socket snapshots, sent six socket inputs, and used HTTP for thirteen inputs.
+* With both push transports deliberately blocked, a full-class trial returned HTTP 429 on a background input. The browser observed four of six peer direction changes, taking 163–368 ms for those four. This trial failed. A separate two-student test under overlapping load also missed two peer direction changes.
+* Bumper Boats reached final standings in the teacher and both student browsers after directional steering and a boost request. Socket use varies by connection. This Boats playthrough used HTTPS. A school Chromebook and a physical school network remain untested.
+
+The production release gate remains open. The healthy full-class result is a short sample; it cannot establish tail latency over a class period. The earlier HTTP acknowledgment benchmark and this direction-to-render benchmark measure different events.
+
+To repeat the two-student browser probe, install Python Playwright and its Chromium browser, or set CHROMIUM_BIN to an installed Chromium binary. Run either command from the repository root. Use --test-proxy only in an isolated test environment with an intercepting proxy.
+
+```sh
+python scripts/benchmark-hosted-movement.py
+python scripts/benchmark-hosted-movement.py --poll
+```
