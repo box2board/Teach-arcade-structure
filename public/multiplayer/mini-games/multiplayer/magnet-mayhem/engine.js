@@ -44,6 +44,15 @@ function award(s,player,points,x,y){
   player.score+=points;
   s.effects.push({x,y,text:'+'+points,at:s.elapsed});
 }
+function teamBumpers(s){
+  if(s.elapsed<5)return [];
+  const t=Math.max(0,s.elapsed-8);
+  return [-1,1].map(side=>({
+    x:s.arena.width/2+side*95,
+    y:s.arena.height/2+side*(43+36*Math.sin(t*1.5)),
+    vy:t>0?side*54*Math.cos(t*1.5):0,r:19,warning:s.elapsed<8
+  }));
+}
 function teamStep(s){
   const {width,height}=s.arena;
   for(const m of s.magnets){
@@ -56,6 +65,12 @@ function teamStep(s){
   const ball=s.ball;
   const nearby=s.magnets.filter(m=>Math.hypot(m.x-ball.x,m.y-ball.y)<350);
   advanceBall(ball,nearby,STEP,s.elapsed,[['x',26,width-26],['y',26,height-26]]);
+  for(const bumper of teamBumpers(s)){
+    if(bumper.warning)continue;
+    ball.vy-=bumper.vy;
+    resolveBarriers(ball,[bumper]);
+    ball.vy+=bumper.vy;
+  }
   const goal=s.teamGoals.find(g=>gateContains(ball,g));
   if(goal){
     goal.tickets+=25;s.gates++;
@@ -197,7 +212,7 @@ export function input(saved,playerId,packet,now=saved.tickAt,inPlace=false){
   else delete m.controlUntil;
   return {accepted:true,state:s};
 }
-export function snapshot(s){return s?{phase:s.phase,elapsed:s.elapsed,ball:s.ball,gate:s.gate,park:s.park===true,fairgroundHazards:s.fairgroundHazards===true,ticketReady:s.ticketReady,goldTaken:s.goldTaken,arena:s.arena,goalHistory:s.goalHistory,teamGoals:s.teamGoals,barriers:s.teamGoals?[]:s.park?park.bumpers(s.elapsed):barriersAt(s.elapsed),gates:s.gates,
+export function snapshot(s){return s?{phase:s.phase,elapsed:s.elapsed,ball:s.ball,gate:s.gate,park:s.park===true,fairgroundHazards:s.fairgroundHazards===true,ticketReady:s.ticketReady,goldTaken:s.goldTaken,arena:s.arena,goalHistory:s.goalHistory,teamGoals:s.teamGoals,barriers:s.teamGoals?teamBumpers(s):s.park?park.bumpers(s.elapsed):barriersAt(s.elapsed),gates:s.gates,
   magnets:s.magnets.map(({id,name,characterId,team,x,y,vx,vy,seq,score,input})=>({id,name,characterId,team,x,y,vx,vy,seq,score,input})),effects:s.effects}:null;}
 export const checkpointKey=state=>state.teamGoals?state.gates:state.magnets.reduce((points,p)=>points+p.score,0);
 export function finished(s){return s?.phase==='finished';}
