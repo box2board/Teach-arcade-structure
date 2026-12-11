@@ -118,6 +118,7 @@ export function advance(room, now, random) {
           room.teams[player.team].score += player.lastAward;
         }
         if(room.game==='magnet-mayhem' && room.miniState.teamGoals){
+          room.lastMagnetGoals={round:room.round,teams:room.miniState.goalHistory??[]};
           for(const goal of room.miniState.teamGoals)room.teams[goal.team].score+=goal.tickets;
         }
         finishRound(room,at);
