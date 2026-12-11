@@ -16,7 +16,7 @@ export function mount({container,initial,now}){
  .controls[hidden]{display:none}.status{font-weight:700;font-variant-numeric:tabular-nums}
  .ride{width:100%;max-width:1500px}canvas{height:clamp(260px,65dvh,760px);aspect-ratio:auto}header,footer{padding:7px 14px;flex-wrap:wrap}h2{font-size:21px}.status{white-space:nowrap}
  `;
- const ride=d.createElement('section');ride.className='ride';ride.innerHTML='<header><div><small>TEACH ARCADE · CARNIVAL MIDWAY</small><h2>Magnet Mayhem</h2><p>Guide the steel ball through a ring for 25 tickets.</p></div><p class="status"></p></header><canvas width="600" height="650" aria-label="Shared carnival magnet table"></canvas><footer><p>Explore for tickets · WASD or arrows to steer · hold Space or PULL to attract</p><div class="controls"><button data-x="-1" aria-label="Move left">←</button><button data-y="-1" aria-label="Move up">↑</button><button data-y="1" aria-label="Move down">↓</button><button data-x="1" aria-label="Move right">→</button><button data-pull aria-label="Hold to pull">PULL</button></div></footer>';
+ const ride=d.createElement('section');ride.className='ride';ride.innerHTML='<header><div><small>TEACH ARCADE · CARNIVAL MIDWAY</small><h2>Magnet Mayhem</h2><p>Guide the steel ball through a ring for 25 tickets.</p></div><p class="status"></p></header><canvas width="600" height="650" aria-label="Shared carnival magnet table"></canvas><footer><p>Steer with WASD or arrows. Hold Space or the on-screen PULL button to attract the ball. Release to push it away.</p><div class="controls"><button data-x="-1" aria-label="Move left">←</button><button data-y="-1" aria-label="Move up">↑</button><button data-y="1" aria-label="Move down">↓</button><button data-x="1" aria-label="Move right">→</button><button data-pull aria-label="Hold to attract the ball. Release to push it away.">PULL</button></div></footer>';
  shadow.append(style,ride);const canvas=ride.querySelector('canvas'),ctx=canvas.getContext('2d'),status=ride.querySelector('.status'),controls=ride.querySelector('.controls');controls.hidden=!initial.canPlay;
  let context=initial,seq=-1,frame,dead=false,drag=null;const keys=new Set(),touches=new Map(),pulls=new Set(),abort=new AbortController(),motion=createMiniMotion({predictWalking:true}),sampleSteering=createSteeringSampler({refreshMs:450});
  const on=(el,type,fn)=>el.addEventListener(type,fn,{signal:abort.signal});
@@ -49,8 +49,8 @@ export function mount({container,initial,now}){
   return move;
  }
  function constrainPark(player){
-  player.x=Math.max(26,Math.min(width-26,player.x));
-  player.y=Math.max(26,Math.min(height-26,player.y));
+  player.x=Math.max(26,Math.min((context.snapshot.arena?.width??width)-26,player.x));
+  player.y=Math.max(26,Math.min((context.snapshot.arena?.height??height)-26,player.y));
   if(context.snapshot.fairgroundHazards)keepPlayerOutsideCrates(player);
  }
  function render(t){if(dead)return;const s=context.snapshot,me=s?.magnets.find(m=>m.id===context.playerId);
@@ -61,7 +61,7 @@ export function mount({container,initial,now}){
     ctx.setTransform(ratio,0,0,ratio,0,0);
     const players=motion.draw(s.magnets,t,context.playerId,context.canPlay?steering(me):null,speed,()=>s.phase!=='playing',constrainPark);
     camera=paintPark(ctx,w/ratio,h/ratio,s,players,context.canPlay?context.playerId:null);
-    const label=(me?me.score+' tickets · ':'')+Math.ceil(40-s.elapsed)+'s';
+    const label=s.teamGoals?(me?s.teamGoals[me.team].name+' · '+s.teamGoals[me.team].tickets+' tickets':s.teamGoals.map(g=>g.name+' '+g.tickets).join(' · '))+' · '+Math.ceil(40-s.elapsed)+'s':(me?me.score+' tickets · ':'')+Math.ceil(40-s.elapsed)+'s';
     if(status.textContent!==label)status.textContent=label;
     frame=d.defaultView.requestAnimationFrame(render);return;
   }
@@ -80,7 +80,7 @@ export function mount({container,initial,now}){
   frame=d.defaultView.requestAnimationFrame(render);
  }
  function update(next){if(next.snapshot&&(next.snapshot!==context.snapshot||next===initial))motion.receive(performance.now(),next.snapshot.elapsed,next.snapshot.magnets);
-  const tip=next.snapshot?.fairgroundHazards
+  const tip=next.snapshot?.teamGoals?"Guide the ball into your team’s numbered, matching-color target for 25 tickets.":next.snapshot?.fairgroundHazards
     ?'Guide the ball into a 25-ticket ring. Crates block paths and attendants deflect the ball.'
     :standardInstruction;
   if(instruction.textContent!==tip)instruction.textContent=tip;
