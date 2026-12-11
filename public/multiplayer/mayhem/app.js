@@ -185,12 +185,12 @@ let extraRead = false, retryExtraAt = 0, lastSteeringSnapshot = -Infinity;
 // A successful HTTPS steering response includes the peer and teacher arena
 // snapshot too. Count it toward the regular read cadence on polling networks.
 function steeringSnapshotFresh(now) {
-  return now - lastSteeringSnapshot < miniHost.interval();
+  return now - lastSteeringSnapshot < arenaPollInterval();
 }
 async function readBetweenSlowUpdates() {
   const now = performance.now();
   if (!polling || busy || extraRead || !credentials || arenaFeed?.fresh() ||
-      inputsInFlight || steeringSnapshotFresh(now) || now < retryExtraAt) return;
+      inputsInFlight || arenaHttp.underPressure() || steeringSnapshotFresh(now) || now < retryExtraAt) return;
   extraRead = true;
   const round = feedRound;
   try {
@@ -238,14 +238,15 @@ async function sendSteering(changed=false) {
 }
 async function poll(){
   if(!credentials||busy||arenaHttp.remaining())return;
+  if(feedRound!==undefined && inputsInFlight && performance.now()-lastRoomRead<600)return;
   if(polling || (feedRound !== undefined && steeringSnapshotFresh(performance.now())))return;
   if(arenaFeed?.fresh() && performance.now()-lastRoomRead < 1000)return;
   lastRoomRead = performance.now();
   polling=true;
   const timedRound=feedRound;
-  if (timedRound !== undefined && !arenaFeed?.fresh()) {
+  if (timedRound !== undefined && !arenaFeed?.fresh() && !arenaHttp.underPressure()) {
     clearTimeout(fallbackTimer);
-    fallbackTimer=setTimeout(readBetweenSlowUpdates,Math.max(75,fallbackReadMs/2));
+    fallbackTimer=setTimeout(readBetweenSlowUpdates,Math.max(450,fallbackReadMs*1.5));
   }
   try{
     const r=state?.phase==='mini' ? await miniCall({action:'state'}) : await call({action:'state'});
@@ -435,8 +436,11 @@ setInterval(()=>{
   const label=state.deadline&&['lightning','qualifier','roll','route'].includes(state.phase)?Math.ceil(remaining/1000)+' seconds':'';
   if($('clock').textContent!==label)$('clock').textContent=label;
 },150);
+function arenaPollInterval(){
+  return Math.max(miniHost.interval(),arenaHttp.underPressure()?500:150);
+}
 const livePolling=createLivePolling(poll,()=>state?.phase==='mini'
-  ? miniHost.interval()
+  ? arenaPollInterval()
   : state?.phase==='finished' ? 5000 : 225);
 for(const type of ['keydown','keyup','pointerdown','pointerup','pointercancel','lostpointercapture','blur']){
   window.addEventListener(type,event=>{
