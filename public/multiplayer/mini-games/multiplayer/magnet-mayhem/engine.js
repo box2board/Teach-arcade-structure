@@ -24,16 +24,23 @@ export function create({players=[],teams,now,seed=1}){
   s.magnets.forEach((m,i)=>Object.assign(m,park.spawn(i,players.length)));
   s.gate=park.rings[0];
   if(teams?.length){
-    s.arena={width:840,height:560};
+    const scale=Math.min(2.2,Math.sqrt(Math.max(10,players.length)/10));
+    s.arena={width:Math.round(840*scale),height:Math.round(560*scale)};
+    const goalRadius=200*scale;
     const cx=s.arena.width/2,cy=s.arena.height/2;
     s.goalHistory=[];
     s.teamGoals=teams.map(({name,color},team)=>{
       const angle=TAU*team/teams.length-Math.PI/2;
-      return {team,name,color,x:cx+200*Math.cos(angle),y:cy+200*Math.sin(angle),r:42,tickets:0};
+      return {team,name,color,x:cx+goalRadius*Math.cos(angle),y:cy+goalRadius*Math.sin(angle),r:42,tickets:0};
     });
     s.magnets.forEach((m,i)=>{
-      const angle=TAU*i/s.magnets.length;
-      Object.assign(m,{x:cx+110*Math.cos(angle),y:cy+110*Math.sin(angle)});
+      // Stagger large kickoffs across concentric lanes around the shared ball.
+      const lanes=Math.ceil(players.length/24);
+      const lane=i%lanes;
+      const count=Math.ceil((players.length-lane)/lanes);
+      const angle=TAU*(Math.floor(i/lanes)+lane/lanes)/count;
+      const radius=110*scale+lane*64;
+      Object.assign(m,{x:cx+radius*Math.cos(angle),y:cy+radius*Math.sin(angle)});
     });
     Object.assign(s.ball,{x:cx,y:cy});
     s.gate=s.teamGoals[0];s.fairgroundHazards=false;
