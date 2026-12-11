@@ -52,10 +52,10 @@ function parkStep(s){
     const rank=tieRank(player,item),previous=tieRank(winner,item);
     return rank<previous || (rank===previous && player.id<winner.id);
   }
-  function nearest(item,radius=Infinity){
+  function nearest(item,radius=Infinity,players=s.magnets){
     let winner;
     let best=radius**2;
-    for(const player of s.magnets){
+    for(const player of players){
       const distance=distanceSquared(player,item);
       if(distance<best || (winner && distance===best && winsTie(player,winner,item))){
         best=distance;
@@ -83,6 +83,7 @@ function parkStep(s){
   for(const rail of park.rails){
     if(Math.abs(b.x-rail.x)<62 && Math.abs(b.y-rail.y)<20)b.vx+=rail.dx*650*STEP;
   }
+  for(const m of nearby)if(m.input.attract)m.lastPullAt=s.elapsed;
   advanceBall(b,nearby,STEP,s.elapsed,park.bounds);
   resolveBarriers(b,park.bumpers(s.elapsed));
   if(s.fairgroundHazards){
@@ -101,7 +102,14 @@ function parkStep(s){
   }
   const ring=park.rings.find(r=>gateContains(b,r));
   if(ring){
-    award(s,nearest(b),25,b.x,b.y);s.gates++;
+    const active=nearby.filter(m=>m.input.attract);
+    const scorer=nearest(b,350,active.length?active:s.magnets.filter(m=>s.elapsed-m.lastPullAt<=0.5));
+    if(scorer){
+      scorer.score+=25;
+      s.effects.push({x:b.x,y:b.y,text:scorer.name+' +25',at:s.elapsed});
+    }
+    for(const m of s.magnets)delete m.lastPullAt;
+    s.gates++;
     const district=park.districts[(s.gates+s.seed)%park.districts.length];
     Object.assign(b,{x:district.x,y:district.y,vx:0,vy:0});
   }
