@@ -21,6 +21,7 @@ function ticket(ctx,item,gold=false){
 }
 function marquee(ctx,g){
   ctx.save();ctx.translate(g.x,g.y);
+  for(const [size,color] of [[.93,'#163c4a'],[.68,'#eec778'],[.60,'#286773'],[.36,'#e16c52'],[.24,'#ffe4a9']])circle(ctx,0,0,g.r*size,color);
   ctx.beginPath();ctx.arc(0,3,g.r-1,0,2*Math.PI);
   ctx.strokeStyle='#261914b5';ctx.lineWidth=15;ctx.stroke();
   ctx.beginPath();ctx.arc(0,0,g.r-2,0,2*Math.PI);
@@ -32,12 +33,13 @@ function marquee(ctx,g){
     circle(ctx,(g.r-3)*Math.cos(angle),(g.r-3)*Math.sin(angle),2.3,'#fff1a5');
   }
   ctx.fillStyle='#ffdb8c';ctx.beginPath();ctx.roundRect(-32,-g.r-10,64,17,7);ctx.fill();
-  ctx.font='bold 10px system-ui';ctx.fillStyle='#4f2834';ctx.fillText('25 TICKETS',0,-g.r+2);
+  ctx.font='bold 10px system-ui';ctx.fillStyle='#4f2834';ctx.fillText(g.name||'25 TICKETS',0,-g.r+2);
+  if(g.color){circle(ctx,0,0,g.r*.71,g.color);circle(ctx,0,0,g.r*.43,'#223243');ctx.fillStyle='#fff';ctx.font='bold 18px system-ui';ctx.fillText(g.team+1,0,6);}
   ctx.restore();
 }
 function steelBall(ctx,x,y){
   circle(ctx,x+2,y+5,15,'#09182299');
-  const metal=ctx.createLinearGradient(x-6,y-16,x+5,y+16);
+  const metal=ctx.createRadialGradient(x-6,y-8,1,x,y,16);
   for(const [stop,color] of [[0,'#ffffff'],[.34,'#d6f4ff'],[.49,'#829eb7'],[.5,'#263b58'],[.8,'#627e94'],[1,'#def9ff']])metal.addColorStop(stop,color);
   circle(ctx,x,y,16,'#e1f8ff');circle(ctx,x,y,14.5,metal);
   circle(ctx,x-5,y-8,3,'#fff');
@@ -125,7 +127,7 @@ function drawAttendant(ctx,{x,y,r,vx}){
   ctx.fillText('ATTENDANT',x,y-27);
 }
 
-function buildBackdrop(doc,artwork){
+function buildBackdrop(doc,artwork,teamMode){
   const layer=doc.createElement('canvas');layer.width=park.width;layer.height=park.height;
   const ctx=layer.getContext('2d');ctx.textAlign='center';
   if(artwork)ctx.drawImage(artwork,0,0,park.width,park.height);
@@ -141,7 +143,7 @@ function buildBackdrop(doc,artwork){
     const rail=park.rails[i];ctx.fillStyle='#102b40';ctx.fillRect(rail.x-62,rail.y-15,124,30);
     ctx.fillStyle='#8edbd0';ctx.font='bold 18px system-ui';ctx.fillText(rail.dx>0?'›  ›  ›':'‹  ‹  ‹',rail.x,rail.y+6);
   }
-  for(const ring of park.rings)marquee(ctx,ring);
+  if(!teamMode)for(const ring of park.rings)marquee(ctx,ring);
   ctx.strokeStyle='#e4aa68';ctx.lineWidth=12;ctx.strokeRect(6,6,park.width-12,park.height-12);
   return layer;
 }
@@ -162,26 +164,40 @@ export function parkRenderer(doc){
   let backdrop;
   let settled=false;
   ready.then(()=>{settled=true;});
+  let previous, visible, lastElapsed, received, duration;
   return function draw(ctx,w,h,s,players,playerId){
+    const now=performance.now();
+    if(lastElapsed!==s.elapsed){
+      previous=lastElapsed!==undefined && s.elapsed>lastElapsed && s.elapsed-lastElapsed<=.6 ? visible : null;
+      duration=Math.max(16,Math.min(220,(s.elapsed-lastElapsed)*1000||16));received=now;lastElapsed=s.elapsed;
+    }
+    const blend=Math.min(1,(now-received)/duration);
+    function position(b,a){return a && Math.hypot(a.x-b.x,a.y-b.y)<180 ? {...b,x:a.x+(b.x-a.x)*blend,y:a.y+(b.y-a.y)*blend}:b;}
+    const visualTime=previous?previous.time+(s.elapsed-previous.time)*blend:s.elapsed;
+    visible={time:visualTime,ball:position(s.ball,previous?.ball),barriers:s.barriers.map((b,i)=>position(b,previous?.barriers[i]))};
+    s={...s,ball:visible.ball,barriers:visible.barriers};
     const me=players.find(m=>m.id===playerId);
-    const cam=park.cameraFor(me,w/h),scale=w/cam.w;
+    const arena=s.arena;
+    const scale=arena?Math.min(w/arena.width,h/arena.height):w/park.cameraFor(me,w/h).w;
+    const cam=arena?{x:(arena.width-w/scale)/2,y:(arena.height-h/scale)/2,w:w/scale,h:h/scale}:park.cameraFor(me,w/h);
     if(!settled || (playerId && !me)){
       ctx.fillStyle='#152235';ctx.fillRect(0,0,w,h);
       ctx.fillStyle='#ffe4aa';ctx.font='bold 16px system-ui';ctx.textAlign='center';
       ctx.fillText('Loading fairgrounds…',w/2,h/2);
       return cam;
     }
-    backdrop??=buildBackdrop(doc,artwork.naturalWidth>0?artwork:null);
+    backdrop??=buildBackdrop(doc,artwork.naturalWidth>0?artwork:null,!!arena);
     ctx.save();ctx.fillStyle='#152235';ctx.fillRect(0,0,w,h);
-    ctx.scale(scale,scale);ctx.translate(-cam.x,-cam.y);ctx.drawImage(backdrop,0,0);ctx.textAlign='center';
+    ctx.scale(scale,scale);ctx.translate(-cam.x,-cam.y);if(arena)ctx.drawImage(backdrop,0,0,arena.width,arena.height);else ctx.drawImage(backdrop,0,0);ctx.textAlign='center';
+    if(arena)for(const goal of s.teamGoals)marquee(ctx,goal);
     for(const m of players){
       if(!m.input.attract || Math.hypot(m.x-s.ball.x,m.y-s.ball.y)>=350)continue;
       ctx.save();ctx.strokeStyle='#93fff1aa';ctx.lineWidth=2;
-      ctx.setLineDash([5,9]);ctx.lineDashOffset=-s.elapsed*24;
+      ctx.setLineDash([5,9]);ctx.lineDashOffset=-visualTime*24;
       ctx.beginPath();ctx.moveTo(s.ball.x,s.ball.y);ctx.lineTo(m.x,m.y);ctx.stroke();ctx.restore();
     }
-    park.tickets.forEach((p,i)=>{if(s.ticketReady[i]<=s.elapsed)ticket(ctx,p);});
-    if(!s.goldTaken&&s.elapsed>=20)ticket(ctx,park.golden,true);
+    if(!arena)park.tickets.forEach((p,i)=>{if(s.ticketReady[i]<=s.elapsed)ticket(ctx,p);});
+    if(!arena&&!s.goldTaken&&s.elapsed>=20)ticket(ctx,park.golden,true);
     for(const b of s.barriers){
       circle(ctx,b.x,b.y+4,b.r+2,'#162534');
       circle(ctx,b.x,b.y,b.r,'#692f45');circle(ctx,b.x,b.y-3,b.r-2,'#e77b68');
@@ -191,19 +207,23 @@ export function parkRenderer(doc){
     const inView=({x,y})=>x>=cam.x-40&&x<=cam.x+cam.w+40&&y>=cam.y-40&&y<=cam.y+cam.h+40;
     if(s.fairgroundHazards){
       for(const crate of prizeCrates)if(inView(crate))drawPrizeCrate(ctx,crate);
-      for(const attendant of attendantsAt(s.elapsed))if(inView(attendant))drawAttendant(ctx,attendant);
+      for(const attendant of attendantsAt(visualTime))if(inView(attendant))drawAttendant(ctx,attendant);
     }
     for(const m of players){
       if(!inView(m))continue;
-      const color=teamColors[m.team%8]??'#ace';
-      circle(ctx,m.x,m.y,21,'#142b38');
+      const color=s.teamGoals?.[m.team]?.color??teamColors[m.team%8]??'#ace';
+      circle(ctx,m.x,m.y,22,color);
       circle(ctx,m.x,m.y,19,m.input.attract?'#b65a71':'#3e7392');drawCharacterToken(ctx,m,color);
+      ctx.save();ctx.translate(m.x,m.y);ctx.rotate(Math.atan2(s.ball.y-m.y,s.ball.x-m.x));ctx.translate(20,0);
+      ctx.beginPath();ctx.moveTo(8,-6);ctx.lineTo(0,-6);ctx.arc(0,0,6,-Math.PI/2,-3*Math.PI/2,true);ctx.lineTo(8,6);
+      ctx.strokeStyle='#182a40';ctx.lineWidth=8;ctx.stroke();ctx.strokeStyle='#e94e51';ctx.lineWidth=5;ctx.stroke();
+      ctx.fillStyle=m.input.attract?'#acfaff':'#fff2d6';ctx.fillRect(4,-8.5,4,5);ctx.fillRect(4,3.5,4,5);ctx.restore();
       if(m.id===playerId){ctx.font='bold 10px system-ui';ctx.fillStyle='#fff';ctx.fillText('YOU',m.x,m.y-31);}
     }
-    steelBall(ctx,s.ball.x,s.ball.y);
+    ctx.save();ctx.translate(s.ball.x,s.ball.y);ctx.scale(1.3,1.3);steelBall(ctx,0,0);ctx.restore();
     ctx.font='bold 20px system-ui';ctx.fillStyle='#fff1a0';
     for(const e of s.effects)ctx.fillText(e.text,e.x,e.y-23-(s.elapsed-e.at)*25);
-    ctx.restore();if(me){miniMap(ctx,w,s,me,cam);ballGuide(ctx,w,h,cam,s.ball);}
+    ctx.restore();if(me&&!arena){miniMap(ctx,w,s,me,cam);ballGuide(ctx,w,h,cam,s.ball);}
     return cam;
   };
 }
