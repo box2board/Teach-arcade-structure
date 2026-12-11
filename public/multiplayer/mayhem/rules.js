@@ -78,7 +78,7 @@ function launchMini(room, now, random) {
   (room.playedGames ??= []).push(room.game);
   room.seed = randomIndex(random,4294967296);
   const engine=getMiniGame(room.game);
-  room.miniState=engine.create({players:room.players.filter(p=>p.qualified>=2).map(p=>({id:p.lobbyId,name:p.name,characterId:p.characterId,team:p.team})),now,seed:room.seed});
+  room.miniState=engine.create({teams:room.teams,players:room.players.filter(p=>p.qualified>=2).map(p=>({id:p.lobbyId,name:p.name,characterId:p.characterId,team:p.team})),now,seed:room.seed});
   phase(room,'mini',now,engine.durationMs);
 }
 function finishRound(room, now) {
@@ -116,6 +116,9 @@ export function advance(room, now, random) {
         for (const player of room.players.filter(p=>p.qualified>=2)) {
           player.lastAward = rewards.get(player.lobbyId)??0;
           room.teams[player.team].score += player.lastAward;
+        }
+        if(room.game==='magnet-mayhem' && room.miniState.teamGoals){
+          for(const goal of room.miniState.teamGoals)room.teams[goal.team].score+=goal.tickets;
         }
         finishRound(room,at);
         break;
