@@ -9,7 +9,7 @@ const STEP=1/30;
 const TAU=Math.PI*2;
 function random(s){s.seed=(Math.imul(s.seed,1664525)+1013904223)>>>0;return s.seed/4294967296;}
 const nextGate=s=>{s.gate=createGate(()=>random(s),s.ball,s.gates);};
-export function create({players=[],now,seed=1}){
+export function create({players=[],teams,now,seed=1}){
   if(!players.length||players.length>capacity||new Set(players.map(p=>p.id)).size!==players.length)throw new RangeError('Magnet Mayhem needs 1–64 distinct players.');
   const s={phase:'playing',elapsed:0,tickAt:now,seed:seed>>>0||1,gate:null,gates:0,
     ball:{x:300,y:325,vx:0,vy:0},magnets:players.map((p,i)=>({id:p.id,name:p.name,characterId:p.characterId,team:p.team,
@@ -23,11 +23,44 @@ export function create({players=[],now,seed=1}){
   s.goldTaken=false;
   s.magnets.forEach((m,i)=>Object.assign(m,park.spawn(i,players.length)));
   s.gate=park.rings[0];
+  if(teams?.length){
+    s.arena={width:840,height:560};
+    const cx=s.arena.width/2,cy=s.arena.height/2;
+    s.teamGoals=teams.map(({name,color},team)=>{
+      const angle=TAU*team/teams.length-Math.PI/2;
+      return {team,name,color,x:cx+200*Math.cos(angle),y:cy+200*Math.sin(angle),r:42,tickets:0};
+    });
+    s.magnets.forEach((m,i)=>{
+      const angle=TAU*i/s.magnets.length;
+      Object.assign(m,{x:cx+110*Math.cos(angle),y:cy+110*Math.sin(angle)});
+    });
+    Object.assign(s.ball,{x:cx,y:cy});
+    s.gate=s.teamGoals[0];s.fairgroundHazards=false;
+  }
   return s;
 }
 function award(s,player,points,x,y){
   player.score+=points;
   s.effects.push({x,y,text:'+'+points,at:s.elapsed});
+}
+function teamStep(s){
+  const {width,height}=s.arena;
+  for(const m of s.magnets){
+    const length=Math.max(1,Math.hypot(m.input.x,m.input.y));
+    const x=m.x,y=m.y;
+    m.x=clamp(x+park.speed*STEP*m.input.x/length,26,width-26);
+    m.y=clamp(y+park.speed*STEP*m.input.y/length,26,height-26);
+    m.vx=(m.x-x)/STEP;m.vy=(m.y-y)/STEP;
+  }
+  const ball=s.ball;
+  const nearby=s.magnets.filter(m=>Math.hypot(m.x-ball.x,m.y-ball.y)<350);
+  advanceBall(ball,nearby,STEP,s.elapsed,[['x',26,width-26],['y',26,height-26]]);
+  const goal=s.teamGoals.find(g=>gateContains(ball,g));
+  if(goal){
+    goal.tickets+=25;s.gates++;
+    s.effects.push({x:goal.x,y:goal.y,text:goal.name+' +25',at:s.elapsed});
+    Object.assign(ball,{x:width/2,y:height/2,vx:0,vy:0});
+  }
 }
 function parkStep(s){
   for(const m of s.magnets){
@@ -122,7 +155,8 @@ function step(s){
     }
   }
   s.elapsed+=STEP;
-  if(s.park)parkStep(s);
+  if(s.teamGoals)teamStep(s);
+  else if(s.park)parkStep(s);
   else legacyStep(s);
   s.effects=s.effects.filter(e=>s.elapsed-e.at<1.3);
   if(s.elapsed>=40){s.elapsed=40;s.phase='finished';}
@@ -161,8 +195,8 @@ export function input(saved,playerId,packet,now=saved.tickAt,inPlace=false){
   else delete m.controlUntil;
   return {accepted:true,state:s};
 }
-export function snapshot(s){return s?{phase:s.phase,elapsed:s.elapsed,ball:s.ball,gate:s.gate,park:s.park===true,fairgroundHazards:s.fairgroundHazards===true,ticketReady:s.ticketReady,goldTaken:s.goldTaken,barriers:s.park?park.bumpers(s.elapsed):barriersAt(s.elapsed),gates:s.gates,
+export function snapshot(s){return s?{phase:s.phase,elapsed:s.elapsed,ball:s.ball,gate:s.gate,park:s.park===true,fairgroundHazards:s.fairgroundHazards===true,ticketReady:s.ticketReady,goldTaken:s.goldTaken,arena:s.arena,teamGoals:s.teamGoals,barriers:s.teamGoals?[]:s.park?park.bumpers(s.elapsed):barriersAt(s.elapsed),gates:s.gates,
   magnets:s.magnets.map(({id,name,characterId,team,x,y,vx,vy,seq,score,input})=>({id,name,characterId,team,x,y,vx,vy,seq,score,input})),effects:s.effects}:null;}
-export const checkpointKey=state=>state.magnets.reduce((points,p)=>points+p.score,0);
+export const checkpointKey=state=>state.teamGoals?state.gates:state.magnets.reduce((points,p)=>points+p.score,0);
 export function finished(s){return s?.phase==='finished';}
 export function results(s){return s.magnets.map(p=>({playerId:p.id,score:p.score}));}
