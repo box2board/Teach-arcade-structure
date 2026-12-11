@@ -99,15 +99,45 @@ function syncFeed(next) {
   arenaFeed = openArenaFeed(credentials,round,frame=>{
     if (state?.phase !== 'mini' || state.since !== round || frame.now <= latestArenaTime) return false;
     latestArenaTime = frame.now;
+    showGoals(state,state.round,frame.minigame?.goalHistory);
     miniHost.update({...miniContext(state),snapshot:frame.minigame});
   });
   if(next.arenaSocketAvailable)arenaFeed.enableSocket();
 }
 window.addEventListener('pagehide',closeFeed);
+// Array position is the goal number. A later snapshot can fill any gap.
+let goalRoundKey='',goalCount=0,goalPanel,goalList;
+function showGoals(room,round,history){
+  if(!Array.isArray(history))return;
+  const key=room.code+'|'+round;
+  if(key!==goalRoundKey){
+    goalPanel?.remove();
+    goalPanel=node('section');
+    goalPanel.dataset.magnetGoals='';
+    goalPanel.append(node('strong','Magnet Mayhem goals · Round '+round));
+    goalList=node('div');
+    goalList.setAttribute('role','log');
+    goalList.setAttribute('aria-live','polite');
+    goalList.style.cssText='max-height:5em;overflow:auto';
+    goalPanel.style.cssText='padding:.5rem 1rem;background:#172d3d;color:#fff4d8;border-left:4px solid #eec778';
+    goalPanel.append(goalList);
+    $('scores').after(goalPanel);
+    goalRoundKey=key;goalCount=0;goalPanel.hidden=true;
+  }
+  while(goalCount<history.length){
+    const team=room.teams[history[goalCount]];
+    goalCount++;
+    goalList.append(node('div','Goal '+goalCount+' · '+team.name+' +25'));
+    goalPanel.hidden=false;
+    goalList.scrollTop=goalList.scrollHeight;
+  }
+}
 function accept(next){
   if(state&&(next.revision<state.revision||(next.revision===state.revision&&next.now<state.now)))return;
   clockOffset=next.now-Date.now();
   state=next;
+  if(next.phase==='mini')showGoals(next,next.round,next.minigame?.goalHistory);
+  else if(next.lastMagnetGoals)showGoals(next,next.lastMagnetGoals.round,next.lastMagnetGoals.teams);
   syncBoatTransport(next);
   syncFeed(next);
   if (next.phase !== 'mini' || next.now >= latestArenaTime) {
