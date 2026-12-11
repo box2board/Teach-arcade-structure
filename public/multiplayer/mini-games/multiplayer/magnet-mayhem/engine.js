@@ -26,6 +26,7 @@ export function create({players=[],teams,now,seed=1}){
   if(teams?.length){
     s.arena={width:840,height:560};
     const cx=s.arena.width/2,cy=s.arena.height/2;
+    s.goalHistory=[];
     s.teamGoals=teams.map(({name,color},team)=>{
       const angle=TAU*team/teams.length-Math.PI/2;
       return {team,name,color,x:cx+200*Math.cos(angle),y:cy+200*Math.sin(angle),r:42,tickets:0};
@@ -58,6 +59,7 @@ function teamStep(s){
   const goal=s.teamGoals.find(g=>gateContains(ball,g));
   if(goal){
     goal.tickets+=25;s.gates++;
+    (s.goalHistory??=[]).push(goal.team);
     s.effects.push({x:goal.x,y:goal.y,text:goal.name+' +25',at:s.elapsed});
     Object.assign(ball,{x:width/2,y:height/2,vx:0,vy:0});
   }
@@ -195,7 +197,7 @@ export function input(saved,playerId,packet,now=saved.tickAt,inPlace=false){
   else delete m.controlUntil;
   return {accepted:true,state:s};
 }
-export function snapshot(s){return s?{phase:s.phase,elapsed:s.elapsed,ball:s.ball,gate:s.gate,park:s.park===true,fairgroundHazards:s.fairgroundHazards===true,ticketReady:s.ticketReady,goldTaken:s.goldTaken,arena:s.arena,teamGoals:s.teamGoals,barriers:s.teamGoals?[]:s.park?park.bumpers(s.elapsed):barriersAt(s.elapsed),gates:s.gates,
+export function snapshot(s){return s?{phase:s.phase,elapsed:s.elapsed,ball:s.ball,gate:s.gate,park:s.park===true,fairgroundHazards:s.fairgroundHazards===true,ticketReady:s.ticketReady,goldTaken:s.goldTaken,arena:s.arena,goalHistory:s.goalHistory,teamGoals:s.teamGoals,barriers:s.teamGoals?[]:s.park?park.bumpers(s.elapsed):barriersAt(s.elapsed),gates:s.gates,
   magnets:s.magnets.map(({id,name,characterId,team,x,y,vx,vy,seq,score,input})=>({id,name,characterId,team,x,y,vx,vy,seq,score,input})),effects:s.effects}:null;}
 export const checkpointKey=state=>state.teamGoals?state.gates:state.magnets.reduce((points,p)=>points+p.score,0);
 export function finished(s){return s?.phase==='finished';}
