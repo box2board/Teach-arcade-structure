@@ -2,10 +2,25 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
+  <meta name="referrer" content="no-referrer" />
+  <script>
+    // Discard entries from old wheel links before site scripts run.
+    (() => {
+      const url = new URL(location.href);
+      if (!url.searchParams.has('items')) return;
+      document.documentElement.setAttribute('data-disable-third-party-tracking', '');
+      url.searchParams.delete('items');
+      try {
+        history.replaceState(history.state, '', url.pathname + url.search + url.hash);
+      } catch {
+        // Keep tracking disabled even if the address bar cannot be cleaned.
+      }
+    })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Random Name Picker Wheel | Wheel of Names | Teach Arcade</title>
   <link rel="canonical" href="https://teacharcade.com/tools/wheel.html" />
-  <meta name="description" content="Free random name picker wheel for classrooms, teams, and quick decisions. Paste names, spin the wheel, remove winners, save lists, and share—no sign-up required." />
+  <meta name="description" content="Free random name picker wheel for classrooms, teams, and quick decisions. Paste names, spin the wheel, remove winners, save lists locally, and share settings. No sign-up required." />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
 
   <meta property="og:type" content="website" />
@@ -29,7 +44,7 @@
         "name": "Random Name Picker Wheel",
         "alternateName": ["Wheel of Names", "Classroom Wheel Spinner", "Random Name Wheel"],
         "url": "https://teacharcade.com/tools/wheel.html",
-        "description": "A free browser-based random name picker wheel for classrooms, teams, groups, and quick decisions. Paste names or choices, spin the wheel, remove winners, save lists, and share a wheel link.",
+        "description": "A free browser-based random name picker wheel for classrooms, teams, groups, and quick decisions. Paste names or choices, spin the wheel, remove winners, save lists locally, and share wheel settings.",
         "applicationCategory": "EducationalApplication",
         "applicationSubCategory": "Random Name Picker",
         "operatingSystem": "Any",
@@ -47,7 +62,7 @@
           "Remove winner after spin",
           "Shuffle entries",
           "Save and restore lists in the browser",
-          "Shareable wheel links",
+          "Shareable wheel settings",
           "Presentation mode",
           "Light and dark mode",
           "Keyboard controls"
@@ -114,10 +129,10 @@
           },
           {
             "@type": "Question",
-            "name": "Can I save and share my name wheel?",
+            "name": "Can I share my wheel settings?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Save List stores the list in the browser on that device, and Copy Share Link creates a link containing the current wheel entries and options."
+              "text": "Yes. Copy Settings Link shares only wheel options, not list entries. Use Save List and Restore to keep your list in this browser."
             }
           },
           {
@@ -570,9 +585,11 @@
             <button id="clear" class="btn danger" type="button">Clear</button>
             <button id="save" class="btn" type="button">Save List</button>
             <button id="restore" class="btn" type="button">Restore</button>
-            <button id="share" class="btn" type="button">Copy Share Link</button>
+            <button id="share" class="btn" type="button" aria-describedby="settingsLinkHelp">Copy Settings Link</button>
             <button id="darkToggle" class="btn" type="button" title="Toggle dark mode">Dark Mode</button>
           </div>
+
+          <p class="keyboard-note" id="settingsLinkHelp">Links share wheel settings only, not your list. Use Save List to keep entries in this browser.</p>
 
           <div class="opts" aria-label="Wheel options">
             <label><input type="checkbox" id="removeAfter" /> Remove winner after spin</label>
@@ -608,7 +625,7 @@
           <li><strong>Spin the wheel.</strong> Click the wheel, select Spin the Wheel, or focus the wheel and press Space or Enter.</li>
           <li><strong>Use the result.</strong> The selected name appears on screen. Continue with the same list or automatically remove the winner before spinning again.</li>
         </ol>
-        <p>You can also shuffle the list, save it in the current browser, restore it later, or create a share link for the current wheel. If you are projecting the random name picker, use <strong>Presentation Mode</strong> to give the wheel more screen space.</p>
+        <p>You can also shuffle the list, save it in the current browser, restore it later, or copy a link to the wheel settings without the list. If you are projecting the random name picker, use <strong>Presentation Mode</strong> to give the wheel more screen space.</p>
       </section>
 
       <section aria-labelledby="classroom-name-picker">
@@ -640,7 +657,7 @@
           <li><strong>Remove winners:</strong> automatically prevent repeat selections during a round.</li>
           <li><strong>Shuffle:</strong> rearrange the visible order of entries at any time.</li>
           <li><strong>Save and restore:</strong> store a list in the browser on the current device.</li>
-          <li><strong>Share:</strong> copy a link containing the current names and wheel options.</li>
+          <li><strong>Share settings:</strong> copy a link with the wheel options only. List entries are not included.</li>
           <li><strong>Presentation Mode:</strong> expand the wheel for classroom projectors and interactive displays.</li>
           <li><strong>Keyboard controls:</strong> press Space or Enter when the wheel is focused.</li>
           <li><strong>Color palettes and dark mode:</strong> change the presentation without changing the entries.</li>
@@ -667,8 +684,12 @@
           <p>Yes. Save List stores the current list in local browser storage on that device. Restore loads that saved list again later.</p>
         </details>
         <details>
-          <summary>Can I share a wheel of names with someone else?</summary>
-          <p>Yes. Copy Share Link creates a URL containing the current entries and wheel options. Anyone with that link can open the same wheel setup.</p>
+          <summary>Can I share my wheel settings?</summary>
+          <p>Yes. Copy Settings Link shares only wheel options, not list entries. Use Save List and Restore to keep your list in this browser.</p>
+        </details>
+        <details>
+          <summary>What about older wheel links?</summary>
+          <p>Older links may still contain list entries in the URL. The wheel no longer loads those entries. If you shared a roster link before, delete or replace the old link wherever you posted it.</p>
         </details>
         <details>
           <summary>Is the random name picker fair?</summary>
@@ -699,7 +720,7 @@
     <a href="/privacy.html">Privacy</a> • <a href="/terms.html">Terms</a>
   </footer>
 
-  <script src="/assets/scripts/wheel.js?v=8" defer></script>
+  <script src="/assets/scripts/wheel.js?v=9" defer></script>
   <script>
     (function () {
       const ta = document.getElementById('items');
