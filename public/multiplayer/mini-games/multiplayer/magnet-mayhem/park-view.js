@@ -161,7 +161,28 @@ export function parkRenderer(doc){
   const artwork=doc.createElement('img');
   artwork.src=new URL('./fairgrounds-art.png',import.meta.url).href;
   const ready=artwork.decode().catch(()=>null);
-  let backdrop;
+  let backdrop, field;
+  // The team camera is fixed. Rasterize the scenery and goal lights once
+  // at display resolution. Goal flashes and all moving objects stay live.
+  function drawField(ctx,arena,goals){
+    const {width,height}=ctx.canvas;
+    if(!field || field.width!==width || field.height!==height){
+      field=doc.createElement('canvas');
+      field.width=width;
+      field.height=height;
+      const layer=field.getContext('2d');
+      layer.fillStyle='#152235';
+      layer.fillRect(0,0,width,height);
+      layer.setTransform(ctx.getTransform());
+      layer.drawImage(backdrop,0,0,arena.width,arena.height);
+      layer.textAlign='center';
+      for(const goal of goals)marquee(layer,goal);
+    }
+    ctx.save();
+    ctx.resetTransform();
+    ctx.drawImage(field,0,0);
+    ctx.restore();
+  }
   let settled=false;
   ready.then(()=>{settled=true;});
   let spin=0, lastBall;
@@ -188,10 +209,14 @@ export function parkRenderer(doc){
       return cam;
     }
     backdrop??=buildBackdrop(doc,artwork.naturalWidth>0?artwork:null,!!arena);
-    ctx.save();ctx.fillStyle='#152235';ctx.fillRect(0,0,w,h);
-    ctx.scale(scale,scale);ctx.translate(-cam.x,-cam.y);if(arena)ctx.drawImage(backdrop,0,0,arena.width,arena.height);else ctx.drawImage(backdrop,0,0);ctx.textAlign='center';
+    ctx.save();
+    if(!arena){ctx.fillStyle='#152235';ctx.fillRect(0,0,w,h);}
+    ctx.scale(scale,scale);
+    ctx.translate(-cam.x,-cam.y);
+    if(arena)drawField(ctx,arena,s.teamGoals);
+    else ctx.drawImage(backdrop,0,0);
+    ctx.textAlign='center';
     if(arena)for(const goal of s.teamGoals){
-      marquee(ctx,goal);
       const hit=s.effects.find(e=>e.x===goal.x && e.y===goal.y);
       if(hit){
         const age=Math.max(0,visualTime-hit.at);
