@@ -47,11 +47,15 @@ function openHttpFeed(credentials, since, receive) {
 }
 
 // Polling remains active until a push transport delivers current arena data.
-// Probe only endpoints advertised for this room on the browser's own origin.
+// Probe only after the room advertises socket support.
 export function openArenaFeed(credentials, since, receive, {
   http = openHttpFeed,
   makeSocket = () => {
-    const url = new URL('/api/arena-live', location.origin);
+    // Only the school preview uses a separate host for WebSocket upgrades.
+    const origin = location.origin === 'https://preview.teacharcade.com'
+      ? 'https://flagship-scale-40-review-review.up.railway.app'
+      : location.origin;
+    const url = new URL('/api/arena-live', origin);
     url.protocol = url.protocol === 'https:' ? 'wss:' : 'ws:';
     return new WebSocket(url);
   },
