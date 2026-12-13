@@ -143,3 +143,16 @@ let last=performance.now();function frame(now){const dt=Math.min((now-last)/1000
  if(clock>toastUntil)$('toast').style.opacity=0;renderer.render(scene,camera);visualFrameMs=performance.now()-frameStart;requestAnimationFrame(frame);}requestAnimationFrame(frame);
 // Read-only diagnostics for playtest verification.
 window.snowDiagnostics=()=>({state:{...S},recruitmentCorrect,recruitmentSeconds:Math.max(0,Math.ceil((recruitmentDeadline-performance.now())/1000)),enemies:enemies.length,crates:crates.length,bullets:bullets.length,modules:fx.snapshot(),drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,visuals:{version:VERSION,quality:qualityName,reducedMotion,activeParticles:particlePool.active(),frameWorkMs:visualFrameMs,geometryCount:renderer.info.memory?.geometries,textureCount:renderer.info.memory?.textures}});
+
+// Classroom play uses one common challenge and reports only local progress.
+export function classroomRun(seed){
+  runConfig={...runConfig,randomize:false,seed,enabled:randomFive(seed)};
+  $('difficulty').value='normal';
+  $('difficulty').disabled=true;
+  const stages={recruit:'Recruiting',rebuild:'Rebuilding',review:'Review',pause:'Paused',end:'Completed'};
+  return ()=>{
+    if(S.mode==='menu')return null;
+    return {score:S.score,stage:stages[S.mode] || 'Wave '+S.wave};
+  };
+}
+
