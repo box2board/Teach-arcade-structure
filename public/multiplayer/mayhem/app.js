@@ -185,7 +185,8 @@ let extraRead = false, retryExtraAt = 0, lastSteeringSnapshot = -Infinity;
 // A successful HTTPS steering response includes the peer and teacher arena
 // snapshot too. Count it toward the regular read cadence on polling networks.
 function steeringSnapshotFresh(now) {
-  return now - lastSteeringSnapshot < arenaPollInterval();
+  const interval = state?.game==='magnet-mayhem' ? 250 : arenaPollInterval();
+  return now - lastSteeringSnapshot < interval;
 }
 async function readBetweenSlowUpdates() {
   const now = performance.now();
@@ -205,9 +206,11 @@ let inputsInFlight = 0, orderedInput = false, pendingSteerRound;
 async function sendSteering(changed=false) {
   if (busy || state?.phase !== 'mini' || !state.player?.qualified || arenaHttp.remaining()) return;
   const since = state.since;
-  // Reserve the third slot for a fresh control event. Periodic refreshes
-  // cannot occupy it. Keep only the latest controls when every slot is busy.
-  if (orderedInput || inputsInFlight >= (changed ? 3 : 2)) {
+  // Magnet controls represent the latest direction and polarity. Coalesce
+  // changes while HTTPS is busy, sampling the controls again on completion.
+  const magnet = state.game === 'magnet-mayhem';
+  const slots = changed ? 3 : 2;
+  if (orderedInput || inputsInFlight >= (magnet ? 1 : slots)) {
     if (changed) pendingSteerRound = since;
     return;
   }
@@ -224,7 +227,10 @@ async function sendSteering(changed=false) {
   const ordered = Boolean(input.boost || input.press);
   if (ordered) orderedInput = true;
   try {
-    const reply = await readDuringSlowPoll(miniCall,{action:'mini-input',phase:'mini',since,packet:input});
+    const packet = {action:'mini-input',phase:'mini',since,packet:input};
+    const reply = await readDuringSlowPoll(miniCall,packet, {
+      delay: magnet ? 1200 : 650
+    });
     if (!busy && state.since === since && reply.state) {
       if (reply.status === 200 && reply.state.now >= latestArenaTime) lastSteeringSnapshot = performance.now();
       accept(reply.state);
@@ -240,11 +246,16 @@ async function poll(){
   if(!credentials||busy||arenaHttp.remaining())return;
   if(feedRound!==undefined && inputsInFlight && performance.now()-lastRoomRead<600)return;
   if(polling || (feedRound !== undefined && steeringSnapshotFresh(performance.now())))return;
-  if(arenaFeed?.fresh() && performance.now()-lastRoomRead < 1000)return;
+  // The live feed carries goals and ends at the round boundary. While it
+  // advances, polling the same arena once per student adds no new poses.
+  if(arenaFeed?.fresh()){
+    if(state.game==='magnet-mayhem' && serverNow()<state.deadline)return;
+    if(performance.now()-lastRoomRead < 1000)return;
+  }
   lastRoomRead = performance.now();
   polling=true;
   const timedRound=feedRound;
-  if (timedRound !== undefined && !arenaFeed?.fresh() && !arenaHttp.underPressure()) {
+  if (timedRound !== undefined && state.game!=='magnet-mayhem' && !arenaFeed?.fresh() && !arenaHttp.underPressure()) {
     clearTimeout(fallbackTimer);
     fallbackTimer=setTimeout(readBetweenSlowUpdates,Math.max(450,fallbackReadMs*1.5));
   }
