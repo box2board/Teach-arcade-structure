@@ -1,7 +1,7 @@
 import {postSession,startSessionPolling} from '../lib/session-network.js';
 import {studentJoinUrl} from '../lib/join-link.js';
-import {setsForGame,gameUrl} from '../../review-lab/catalog.js';
-import {matchesSetSearch} from '../../review-lab/set-filters.js';
+import {setsForGame,gameUrl} from './content/review-lab/catalog.js';
+import {matchesSetSearch} from './content/review-lab/set-filters.js';
 
 const $=id=>document.getElementById(id);
 const params=new URLSearchParams(location.search);
@@ -67,7 +67,7 @@ function display(){
   frame.hidden=!playing || showScores;
   if(playing && !frame.classroom){
     frame.classroom={seed:room.individual.seed,connect(read){readProgress=read;}};
-    frame.src=gameUrl(room.individual.game,room.individual.bank);
+    frame.src='./content'+gameUrl(room.individual.game,room.individual.bank).replace('/?', '/index.html?');
   }
   if(!playing && frame.classroom){
     readProgress=null;
