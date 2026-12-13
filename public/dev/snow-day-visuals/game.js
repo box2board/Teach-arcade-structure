@@ -128,7 +128,11 @@ const ray=new THREE.Raycaster(),plane=new THREE.Plane(new THREE.Vector3(0,1,0),0
 canvas.addEventListener('pointerdown',e=>{if(S.mode!=='play')return;dragging=true;canvas.setPointerCapture(e.pointerId);steer(e);});canvas.addEventListener('pointermove',e=>{if(dragging)steer(e);});for(const event of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(event,()=>dragging=false);
 $('defend').onclick=()=>fx.defend();lab=window.SNOW_RELEASE?null:setupLab({pause:()=>{if(S.mode==='play')togglePause();},start:cfg=>{runConfig=cfg;start();},results:()=>({...fx.snapshot(),difficulty:S.difficulty,wave:S.wave,score:S.score})});
 syncSquad();for(let i=0;i<24;i++)addEnemy((i%6-2.5)*1.5,-22-Math.floor(i/6)*4,i%9===0?'tank':'normal');hud();
-let last=performance.now();function frame(now){const dt=Math.min((now-last)/1000,.04);last=now;clock+=dt;
+let last=performance.now();function frame(now){
+ if(window.frameElement?.classroom && !window.frameElement.classroom.started()){
+   last=now;requestAnimationFrame(frame);return;
+ }
+ const dt=Math.min((now-last)/1000,.04);last=now;clock+=dt;
  const frameStart=performance.now();if(S.mode==='recruit')recruitmentTick();if(S.mode==='play')update(dt);
  const active=S.mode==='play'||S.mode==='menu';
  if(active){particlePool.update(dt);if(!low){for(const b of bullets.slice(0,32)){b.visualTrail=(b.visualTrail||0)+dt;if(b.visualTrail>.075){b.visualTrail=0;particlePool.burst(b.x,1.3,b.z,0xd6f5ff,1);}}}weather.update(dt,clock,fx.on('weather')?1.8:1);village.update(clock,reducedMotion);

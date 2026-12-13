@@ -9,6 +9,7 @@ const student=params.has('join');
 const sessionKey='individual:'+(student?'student':'host');
 const gameId=document.body.dataset.game;
 const frame=$('game');
+let retryTimer, watchdog, attempts=0;
 let credentials, room, readProgress, pending=false, showScores=false, queuedAction;
 try { credentials=JSON.parse(sessionStorage.getItem(sessionKey)); } catch {}
 if(params.has('code') && credentials?.code!==params.get('code')) credentials=null;
@@ -27,7 +28,7 @@ function renderScores(){
   $('phase').textContent=waiting?'WAITING ROOM':finished?'FINAL STANDINGS':'LIVE STANDINGS';
   $('subject').textContent=room.questionSetTitle;
   $('heading').textContent=waiting?'Class roster':document.body.dataset.unit;
-  $('count').textContent=roster.length+' joined · '+(waiting?roster.filter(p=>p.ready).length+' ready':roster.filter(p=>p.done).length+' completed');
+  $('count').textContent=roster.length+' joined · '+(waiting?roster.filter(p=>p.ready).length+' devices ready':roster.filter(p=>p.done).length+' completed');
   $('invite').hidden=!waiting;
   $('code').textContent=room.code;
   $('join').href=studentJoinUrl(location.origin,room.code);
@@ -50,7 +51,7 @@ function renderScores(){
     };
     if(!waiting)cell('em','#'+p.rank);
     cell('b',p.name);
-    if(!finished)cell('span',waiting?(p.ready?'Ready':'Joined'):p.stage);
+    if(!finished)cell('span',waiting?(p.ready?'Game loaded':'Loading game…'):p.stage);
     if(!waiting)cell('strong',p.score);
     return row;
   });
@@ -65,17 +66,58 @@ function display(){
   $('toggle').textContent=showScores?'Back to game':'Standings';
   document.body.classList.toggle('play',playing && !showScores);
   frame.hidden=!playing || showScores;
-  if(playing && !frame.classroom){
-    frame.classroom={seed:room.individual.seed,connect(read){readProgress=read;}};
-    frame.src=gameUrl(room.individual.game,room.individual.bank).replace('/?', '/index.html?');
+  const preparing=student && room.phase==='lobby';
+  if((playing || preparing) && !frame.classroom){
+    frame.classroom={
+      seed:room.individual.seed,
+      started:()=>room.phase==='playing',
+      connect(read){
+        clearTimeout(watchdog);
+        clearTimeout(retryTimer);
+        readProgress=read;
+        if(room.phase==='lobby')void sync('ready',{ready:true});
+      },
+      failed:scheduleRetry
+    };
+    loadGame();
   }
-  if(!playing && frame.classroom){
+  if(playing && readProgress){
+    const button=frame.contentDocument?.getElementById('go');
+    if(button && !readProgress())button.disabled=false;
+  }
+  if(preparing){
+    $('identity').textContent=readProgress?'Game loaded · Waiting for teacher':'Preparing your game…';
+  }
+  if(!playing && !preparing && frame.classroom){
+    clearTimeout(watchdog);
+    clearTimeout(retryTimer);
     readProgress=null;
     frame.removeAttribute('src');
     delete frame.classroom;
   }
   renderScores();
 }
+
+function loadGame(){
+  if(readProgress || !frame.classroom)return;
+  const url=new URL(gameUrl(room.individual.game,room.individual.bank).replace('/?', '/index.html?'),location.origin);
+  if(attempts)url.searchParams.set('retry',attempts);
+  attempts++;
+  frame.src=url.href;
+  watchdog=setTimeout(scheduleRetry,120000);
+}
+
+function scheduleRetry(){
+  clearTimeout(watchdog);
+  clearTimeout(retryTimer);
+  if(readProgress || !frame.classroom)return;
+  const wait=Math.min(30000,1500*2**Math.min(attempts-1,5))+Math.random()*1500;
+  retryTimer=setTimeout(loadGame,wait);
+}
+
+frame.addEventListener('load',()=>{
+  if(!readProgress && frame.classroom && !frame.contentDocument?.getElementById('field'))scheduleRetry();
+});
 
 function forget(){
   sessionStorage.removeItem(sessionKey);
@@ -93,7 +135,11 @@ async function sync(action='state',fields={}){
   if(action==='state' && (!credentials || room?.phase==='finished'))return;
   pending=true;
   try{
-    if(action==='state' && readProgress){
+    if(action==='state' && student && room?.phase==='lobby' && Boolean(readProgress)!==room.player.ready){
+      action='ready';
+      fields={ready:Boolean(readProgress)};
+    }
+    if(action==='state' && readProgress && room?.phase==='playing'){
       const update=readProgress();
       if(update && update.score>=room.player.score && (room.player.score!==update.score || room.player.stage!==update.stage)){
         action='progress';

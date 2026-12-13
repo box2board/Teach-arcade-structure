@@ -195,7 +195,7 @@ function accept(data) {
   info=data;
   if(data.state.individual && data.state.phase==='finished'){loseRoom();notice('Your class game has ended.');return;}
   if(data.state.phase==='closed'){loseRoom();return;}
-  if(data.state.phase!=='lobby') {handoff(data);return;}
+  if(data.state.phase!=='lobby' || (mode==='student' && data.state.individual)) {handoff(data);return;}
   if(changed&&!editing) render();
 }
 
