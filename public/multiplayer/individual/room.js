@@ -67,7 +67,7 @@ function display(){
   frame.hidden=!playing || showScores;
   if(playing && !frame.classroom){
     frame.classroom={seed:room.individual.seed,connect(read){readProgress=read;}};
-    frame.src='./content'+gameUrl(room.individual.game,room.individual.bank).replace('/?', '/index.html?');
+    frame.src=gameUrl(room.individual.game,room.individual.bank).replace('/?', '/index.html?');
   }
   if(!playing && frame.classroom){
     readProgress=null;
