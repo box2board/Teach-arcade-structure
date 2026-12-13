@@ -11,7 +11,15 @@ async function load(){
  try{
   const bank=await loadQuestionSet(select.value);window.SNOW_QUESTION_SET=prepareSnowQuestions(bank);window.SNOW_RELEASE=true;
   if(loaded){location.reload();return;}
-  await import('/dev/snow-day-visuals/game.js?v=release-1');loaded=true;
+  const game=await import('/dev/snow-day-visuals/game.js?v=release-1');
+  const classroom=window.frameElement?.classroom;
+  if(classroom){
+    document.querySelector('.compare').remove();
+    document.getElementById('topic-picker').hidden=true;
+    document.querySelector('.difficulty').hidden=true;
+    classroom.connect(game.classroomRun(classroom.seed));
+  }
+  loaded=true;
   status.textContent=`${bank.title} · ${bank.questions.length} questions · 60-second recruitment`;
   const url=new URL(location.href);url.searchParams.set('set',select.value);history.replaceState(null,'',url);
   go.disabled=false;
@@ -19,3 +27,4 @@ async function load(){
  finally{busy=false;picker.setDisabled(false);}
 }
 select.addEventListener('change',()=>{if(loaded){const url=new URL(location.href);url.searchParams.set('set',select.value);location.assign(url);}else load();});retry.onclick=load;load();
+
