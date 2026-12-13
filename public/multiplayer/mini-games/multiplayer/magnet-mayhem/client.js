@@ -18,7 +18,9 @@ export function mount({container,initial,now}){
  `;
  const ride=d.createElement('section');ride.className='ride';ride.innerHTML='<header><div><small>TEACH ARCADE · CARNIVAL MIDWAY</small><h2>Magnet Mayhem</h2><p>Guide the steel ball through a ring for 25 tickets.</p></div><p class="status"></p></header><canvas width="600" height="650" aria-label="Shared carnival magnet table"></canvas><footer><p>Steer with WASD or arrows. Hold Space or the on-screen PULL button to attract the ball. Release to push it away.</p><div class="controls"><button data-x="-1" aria-label="Move left">←</button><button data-y="-1" aria-label="Move up">↑</button><button data-y="1" aria-label="Move down">↓</button><button data-x="1" aria-label="Move right">→</button><button data-pull aria-label="Hold to attract the ball. Release to push it away.">PULL</button></div></footer>';
  shadow.append(style,ride);const canvas=ride.querySelector('canvas'),ctx=canvas.getContext('2d'),status=ride.querySelector('.status'),controls=ride.querySelector('.controls');controls.hidden=!initial.canPlay;
- let context=initial,seq=-1,frame,dead=false,drag=null;const keys=new Set(),touches=new Map(),pulls=new Set(),abort=new AbortController(),motion=createMiniMotion({predictWalking:true}),sampleSteering=createSteeringSampler({refreshMs:450});
+ let context=initial,seq=-1,frame,dead=false,drag=null;const keys=new Set(),touches=new Map(),pulls=new Set(),abort=new AbortController(),motion=createMiniMotion({predictWalking:true}),sampleSteering=createSteeringSampler({refreshMs:800});
+ // Changed controls send immediately. A held direction needs one refresh
+ // before the 1200 ms lease expires, leaving 400 ms for network jitter.
  const on=(el,type,fn)=>el.addEventListener(type,fn,{signal:abort.signal});
  const circle=(x,y,r,fill)=>{ctx.fillStyle=fill;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();};
  const instruction=ride.querySelector('header div p'),standardInstruction=instruction.textContent;
