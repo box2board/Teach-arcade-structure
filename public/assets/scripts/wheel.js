@@ -618,17 +618,16 @@
 
   shareBtn?.addEventListener('click', async () => {
     const params = new URLSearchParams();
-    if (textarea.value.trim()) params.set('items', textarea.value.split('\n').map(encodeURIComponent).join('|'));
-    if (removeAfter?.checked) params.set('rm', '1');
-    if (confettiToggle?.checked) params.set('confetti', '1');
+    params.set('rm', removeAfter?.checked ? '1' : '0');
+    params.set('confetti', confettiToggle?.checked ? '1' : '0');
     params.set('palette', paletteSel?.value || 'vibrant');
     const url = `${location.origin}${location.pathname}?${params.toString()}`;
 
     try {
       await navigator.clipboard.writeText(url);
-      setStatus('Share link copied');
+      setStatus('Settings link copied. List not included.');
     } catch {
-      window.prompt('Copy this link:', url);
+      window.prompt('Copy this settings link (list not included):', url);
     } finally {
       window.setTimeout(() => setStatus('Ready'), 1200);
     }
@@ -643,16 +642,17 @@
   // Keep the classroom sample consistent even after the list is cleared.
   textarea.placeholder = SAMPLE_NAMES.join('\n');
 
-  const itemsParam = qs.get('items');
-  if (itemsParam) {
-    textarea.value = itemsParam.split('|').map(decodeURIComponent).join('\n');
-    if (removeAfter) removeAfter.checked = qs.get('rm') === '1';
-    if (confettiToggle) confettiToggle.checked = qs.get('confetti') === '1' || confettiToggle.checked;
+  const hadLegacyEntries = document.documentElement.hasAttribute('data-disable-third-party-tracking') || qs.has('items');
+  const hasSharedSettings = hadLegacyEntries || ['rm', 'confetti', 'palette'].some((key) => qs.has(key));
+  if (hasSharedSettings) {
+    textarea.value = '';
+    if (removeAfter && qs.has('rm')) removeAfter.checked = qs.get('rm') === '1';
+    if (confettiToggle && qs.has('confetti')) confettiToggle.checked = qs.get('confetti') === '1';
   } else if (!textarea.value.trim()) {
     textarea.value = SAMPLE_NAMES.join('\n');
   }
 
   readTextarea();
-  setStatus('Ready');
+  setStatus(hadLegacyEntries ? 'Older link opened without its list.' : 'Ready');
   requestAnimationFrame(resizeCanvas);
 })();
