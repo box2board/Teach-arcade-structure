@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Class challenge · Teach Arcade</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="room.js"></script>
+</head>
+<body data-game="snow-day-defenders" data-unit="Snow piles cleared">
+  <header><b>Teach Arcade</b><span id="identity">Class challenge</span><button hidden id="toggle">Standings</button></header>
+  <p id="notice" role="status" hidden></p>
+  <main>
+    <section id="setup" hidden>
+      <img src="/assets/images/homepage/snow-day-defenders-flat-768.webp" alt="">
+      <form>
+        <small>INDIVIDUAL CHALLENGE</small>
+        <h1>Snow Day Defenders</h1>
+        <p>Everyone plays their own three waves. The class scoreboard ranks students by snow piles cleared.</p>
+        <label for="search">Find a review topic</label>
+        <input type="search" id="search" placeholder="Search by subject or topic">
+        <label for="topic">Question set</label>
+        <select id="topic" required></select>
+        <button class="primary">Open classroom</button>
+      </form>
+    </section>
+    <section id="room" hidden>
+      <div class="banner">
+        <div>
+          <small id="phase"></small>
+          <h1 id="title"></h1>
+          <p id="subject"></p>
+        </div>
+        <div id="invite" hidden>
+          <a id="join"></a>
+          <strong id="code"></strong>
+        </div>
+        <div class="controls">
+          <button id="start" class="primary" hidden>Start game</button>
+          <button id="finish" hidden>End game</button>
+          <button id="again" hidden>New classroom</button>
+          <a hidden id="return" href="/join">Join another game</a>
+        </div>
+      </div>
+      <div class="heading"><h2 id="heading">Standings</h2><span id="count"></span></div>
+      <p id="empty">Students will appear here when they join.</p>
+      <ol id="scores"></ol>
+    </section>
+  </main>
+  <iframe id="game" title="Individual game" hidden allowfullscreen></iframe>
+</body>
+</html>
