@@ -146,7 +146,7 @@ async function sync(action='state',fields={}){
         fields=update;
       }
     }
-    const response=await postSession('/api/multiplayer',{...credentials,action,...fields});
+    const response=await postSession('/api/multiplayer',{...credentials,action,...fields,insideGame:true});
     if(!response.ok){
       if(credentials && [403,404].includes(response.status) && ['state','progress'].includes(action)){
         forget();
