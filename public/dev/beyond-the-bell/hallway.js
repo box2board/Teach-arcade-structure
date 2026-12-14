@@ -1,4 +1,4 @@
-// Illustrated first-floor preview. Crops are in the original 1536 × 1024 atlases.
+// Illustrated first-floor preview. Crops are in the original 1536 × 1024 atlas.
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 export function hallBlend(zone,y){
   if(zone!=='ground')return 0;
@@ -33,101 +33,87 @@ function layer(h){
 }
 
 export async function loadHall(){
-  const [wall,props]=await Promise.all([readAtlas('westwood-hall.webp'),readAtlas('westwood-props.webp')]);
+  const atlas=await readAtlas('westwood-school.webp');
   const c=layer(400);
-  const crop=(sx,sy,sw,sh,x,y,w,h)=>c.drawImage(wall,sx,sy,sw,sh,x,y,w,h);
+  const crop=(sx,sy,sw,sh,x,y,w,h)=>c.drawImage(atlas,sx,sy,sw,sh,x,y,w,h);
   const fill=(x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(x,y,w,h)};
-  const prop=(sx,sy,sw,sh,x,y,w,h)=>c.drawImage(props,sx,sy,sw,sh,x,y,w,h);
-  const plant=(x,y,size)=>prop(90,480,560,530,x,y,size,size*.95);
-  function plaque(x,y,name,w){
-    fill(x-w/2-2,y-2,w+4,19,'#40202a');
-    fill(x-w/2,y,w,15,'#f4be67');
-    fill(x-w/2+1,y+1,w-2,13,'#10323e');
-    c.fillStyle='#fff0bf';c.font='bold 9px Georgia,serif';c.textAlign='center';
-    c.fillText(name,x,y+10.6);
+  const navy='#1d3755',gold='#eabc4c';
+  function lettering(x,y,str,size,color){
+    c.font='bold '+size+'px system-ui';c.textAlign='center';c.fillStyle=color;c.fillText(str,x,y);
   }
-  fill(0,300,1600,400,'#241525');
-  // Tiles align along repeating diamond joints. Walking coordinates stay in world units.
-  for(let i=0;i<2;i++)crop(2,775,1532,245,800*i,453,800,165);
-  for(const y of [476,584]){
-    fill(0,y,1600,7,'#703e36');fill(0,y+1,1600,5,'#214748');
-    fill(0,y+3,1600,1,'#d59449');
-    for(let x=0;x<1600;x+=40)fill(x-1,y+2,3,3,'#ffdf88');
+  function sign(x,y,str){
+    const w=Math.max(59,str.length*5.8+12);
+    fill(x-w/2-1,y-1,w+2,16,'#161f2d');fill(x-w/2,y,w,14,navy);
+    fill(x-w/2,y+13,w,1,gold);
+    lettering(x,y+10,str,9,'#fffdf4');
   }
-  const bank=(x,w,offset,count)=>crop(offset,2,count,250,x,337,w,121);
-  const glass=(x,w)=>crop(1005,513,527,251,x,337,w,121);
-  const door=(x,name)=>{
-    crop(530,513,465,253,x-58,337,116,121);
-    plaque(x,369,name,78);
-    fill(x-40,456,80,3,'#874428');fill(x-39,456,78,1,'#ffe3a0');
+  // The far wall is a continuous run of painted block with a school-color stripe.
+  for(let x=0;x<1600;x+=300)crop(440,515,640,251,x,342,300,116);
+  fill(0,300,1600,42,'#d6d2c7');fill(0,327,1600,3,'#a5a5a1');
+  fill(0,330,1600,9,'#f4f1e3');fill(0,339,1600,4,'#9b998e');
+  const bank=(x,n,start)=>{
+    const width=32*n;
+    fill(x-2,360,width+4,98,'#192d41');
+    crop(start*96,1,n*96,254,x,363,width,91);
+    fill(x,360,width,2,'#7194ad');
+    fill(x,454,width,2,'#101e2e');
   };
-  glass(0,119);bank(119,83,780,246);door(260,'ROOM 101');
-  bank(318,65,1120,172);
-  crop(4,514,519,249,383,337,126,121);
-  crop(350,259,830,248,509,337,146,121);
-  bank(655,77,261,255);
-  door(790,'LIBRARY');
-  bank(848,157,2,428);
-  glass(1005,171);
-  bank(1176,86,688,257);door(1320,'MAIN OFFICE');
-  bank(1378,126,952,340);glass(1504,96);
-  // A continuous wood cornice ties the separately painted elevations together.
-  for(const [y,h,tone] of [[322,15,'#542538'],[327,4,'#9e4d2c'],[332,2,'#f4af53'],[335,4,'#351d29']])fill(0,y,1600,h,tone);
-  for(const x of [119,202,318,383,509,655,732,848,1005,1176,1262,1378,1504]){
-    fill(x-3,335,6,123,'#321d2a');fill(x-2,338,2,118,'#995029');fill(x-2,337,1,117,'#e5a854');
-    fill(x-4,451,8,7,'#543031');
+  bank(31,5,4);bank(320,2,2);bank(646,3,6);bank(848,5,1);bank(1392,6,9);
+  crop(536,258,463,251,384,365,125,75);
+  crop(29,258,480,252,509,358,136,83);
+  crop(1024,258,510,252,1009,350,160,86);
+  crop(1100,515,435,251,1170,361,92,97);
+  for(const [x,name] of [[260,'ROOM 101'],[790,'LIBRARY'],[1320,'MAIN OFFICE']]){
+    crop(95,520,331,246,x-48,352,96,106);
+    sign(x,335,name);
   }
-  const shade=c.createLinearGradient(0,457,0,491);
-  shade.addColorStop(0,'#351226a8');shade.addColorStop(1,'#35122600');fill(0,457,1600,34,shade);
-  for(const x of [0,1006,1505]){
-    c.save();c.transform(1,0,-.58,1,x,458);
-    const rays=c.createLinearGradient(0,0,0,152);rays.addColorStop(0,'#fffed6c0');rays.addColorStop(1,'#fff99e18');
-    c.beginPath();c.rect(-10,0,172,152);c.clip();
-    for(let i=0;i<3;i++)for(const y of [0,43,88])fill(4+i*55,y,46,y===88?64:37,rays);
-    c.restore();
+  // Vinyl tile and the school's two-color border. Keep the walking lane clear.
+  for(let i=0;i<2;i++)crop(1,769,1534,253,i*800,458,800,155);
+  for(const y of [466,592]){
+    fill(0,y,1600,8,navy);fill(0,y+(y===466?9:-3),1600,2,gold);
   }
-  for(const x of [124,372,512,855,1000,1174,1383,1500]){
-    c.fillStyle='#57233761';c.beginPath();c.ellipse(x,462,23,5,0,0,Math.PI*2);c.fill();
-    plant(x-28,413,56);
-  }
-  prop(48,96,672,326,679,491,220,88);
-  prop(785,531,683,440,1064,503,52,34);
+  const shade=c.createLinearGradient(0,458,0,481);
+  shade.addColorStop(0,'#15253e60');shade.addColorStop(1,'#15253e00');
+  fill(0,458,1600,23,shade);
+  c.save();c.transform(1,0,-.4,1,1013,458);
+  const light=c.createLinearGradient(0,0,0,121);
+  light.addColorStop(0,'#fff9de9a');light.addColorStop(1,'#fffaf100');
+  for(let i=0;i<3;i++)fill(52*i,0,47,121,light);
+  c.restore();
+  // Detective Club's dropped folder sits at its original interaction anchor.
+  c.save();c.translate(1090,524);c.rotate(-.18);
+  fill(-18,-11,40,25,'#37445b45');fill(-20,-15,15,4,'#bd8544');
+  fill(-20,-12,40,24,'#b77a3f');fill(-19,-11,38,22,'#edb867');
+  fill(-15,-14,29,21,'#fffdf4');
+  for(let j=0;j<4;j++)fill(-11,-10+j*4,18-j*2,1,'#99a6bb');
+  fill(-20,1,40,10,'#f4c574');fill(9,-10,2,14,navy);c.restore();
+  // Near-side wall cutaway, with the three walkable openings left clear.
   for(const [x,w] of [[0,302],[398,444],[938,354],[1388,212]]){
-    const n=Math.round(w/155);
-    for(let i=0;i<n;i++)prop(786,80,732,368,x+i*w/n-3,595,w/n+6,82);
+    crop(429,542,655,223,x,614,w,87);
+    fill(x,609,w,6,'#293c50');fill(x,610,w,2,'#8696a0');
+    fill(x,615,w,4,'#2a3a5438');
   }
-  for(const [x,label] of [[350,'GYM'],[890,'CAFETERIA'],[1340,'COURTYARD']]){
-    crop(539,511+111,450,144,x-48,611,96,78);
-    plaque(x,605,'▼  '+label,84);
+  for(const [x,name] of [[350,'GYM'],[890,'CAFETERIA'],[1340,'COURTYARD']]){
+    crop(200,769,159,253,x-48,613,96,87);
+    fill(x-48,613,96,4,'#808382');
+    sign(x,601,'▼  '+name);
   }
-  for(const x of [286,414,824,957,1277,1403])plant(x-29,592,58);
+  lettering(722,639,'WESTWOOD  HIGH',13,navy);
   return c.canvas;
 }
 
-export function showHall(c,art,weight,locker,t,animate){
+export function showHall(c,art,weight,locker){
   c.save();
   c.globalAlpha=weight;
   c.imageSmoothingEnabled=true;
   c.drawImage(art,0,300,1600,400);
   if(locker.id!=='plain'){
-    c.globalAlpha=weight*.65;c.fillStyle=locker.color;c.fillRect(682,368,23,87);c.globalAlpha=weight;
+    c.globalAlpha=weight*.64;c.fillStyle=locker.color;c.fillRect(680,365,28,87);c.globalAlpha=weight;
   }
-  c.fillStyle=locker.color;c.fillRect(683,385,21,14);
-  c.fillStyle='#142a3a';c.fillRect(684,386,19,12);
-  c.textAlign='center';c.fillStyle='#fff4ce';c.font='bold 8px system-ui';
-  c.fillText('108',693.5,395);
-  if(locker.id==='stars'){c.fillStyle='#ffdf65';c.fillText('★',694,412);}
-  if(animate){
-    for(let i=0;i<14;i++){
-      const x=960+i*13+5*Math.sin(i+t/1800),y=445+(i*47+t/95)%122;
-      c.fillStyle='rgba(255,255,220,'+(.46+.38*Math.sin(i+t/640))+')';
-      c.fillRect(x,y,1.6,1.6);
-    }
-    for(const [x,y,i] of [[576,381,0],[614,425,1],[533,409,2]]){
-      const v=Math.max(0,Math.sin(t/800+i*2.1)-.78)*15;
-      if(v>0){c.fillStyle='#fff9d0';c.fillRect(x-v,y,v*2,1);c.fillRect(x,y-v,1,v*2);}
-    }
-  }
+  c.fillStyle='#172e48';c.fillRect(682,366,24,12);
+  c.textAlign='center';c.fillStyle='#fff';c.font='bold 8px system-ui';
+  c.fillText('108',694,375);
+  if(locker.id==='stars'){c.fillStyle='#ffe188';c.fillText('★',694,411);}
   c.restore();
 }
 
@@ -143,8 +129,8 @@ export function sceneOpacity(previous,state,dt,instant){
 // hit area after checking that the player can reach the target normally.
 const hitAreas=[
   ['personal-locker',680,708,363,458],
-  ['trophies',509,655,338,458],
-  ['bulletin',383,509,338,458],
+  ['trophies',509,646,358,441],
+  ['bulletin',384,509,365,440],
   ['detective-notes',1064,1116,503,538]
 ];
 export function hallObjectAt(p){

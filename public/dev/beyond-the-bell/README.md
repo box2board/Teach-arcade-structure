@@ -62,3 +62,7 @@ The camera, minimap and pointer use the same world-space zoom. Light graphics re
 ### 0.13.1 • Walkthrough corrections
 
 A short timed transition prevents the original and illustrated walls remaining superimposed when the player stops on a threshold. Click areas include the raised cabinet, pinboard and locker as well as the detective satchel. A click still requires normal proximity and line of sight. A gold arrow points toward off-screen chapter objectives in the main hall.
+
+## 0.13.2 • Public school hallway
+
+The single westwood-school.webp atlas replaces the two decorative sheets in the running game. Generated with OpenAI image generation for this project on 2026-12-14, then encoded as WebP. The ground floor uses painted block, blue lockers, a refill station, sports case, classroom doors and vinyl tile. The hallway fern stamps have also been removed from the fallback rendering. Exterior landscaping is unchanged.
