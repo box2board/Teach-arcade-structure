@@ -168,8 +168,10 @@ async function createClassroom(){
   const set=by(sid);
   let questions=set.qs;
   if(!set.private){
-   const {loadQuestionSet}=await import('./content/review-lab/catalog.js');
-   const bank=await loadQuestionSet(set.id.replaceAll('/','--'));
+   const {loadQuestionSet,QUESTION_SETS}=await import('./content/review-lab/catalog.js');
+   const entry=QUESTION_SETS.find(bank=>bank.file===set.id+'.json');
+   if(!entry)throw Error('Question set unavailable. Choose another set.');
+   const bank=await loadQuestionSet(entry.id);
    questions=bank.questions.map(q=>({q:q.question,a:q.choices,correct:q.answer,explanation:q.explanation}));
   }
   const customSet={title:set.title,subject:({History:'Social Studies',English:'ELA'})[set.subject]||set.subject,
