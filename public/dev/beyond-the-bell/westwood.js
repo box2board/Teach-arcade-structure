@@ -153,3 +153,92 @@ export function dressCampus(c,zone,rooms,props){
   for(const p of props)box(p.x+6,p.y+6,p.w,p.h,'#39204336');
   c.restore();
 }
+
+// Details are baked into the zone once, using existing furniture footprints.
+export function finishRooms(c,zone,rooms,props){
+  const ink='#24253b',brass='#ffcb60',paper='#fff2c8',oak='#8d452e';
+  const r=(x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(x,y,w,h)};
+  function lamp(x,y){
+    const light=c.createRadialGradient(x,y,3,x,y,59);
+    light.addColorStop(0,'#fff59a99');light.addColorStop(1,'#ffad3000');
+    r(x-60,y-60,120,120,light);
+    r(x-8,y+10,16,5,ink);r(x-5,y+10,10,2,brass);
+    r(x-2,y-3,4,14,ink);r(x-1,y-3,2,14,brass);
+    for(let i=0;i<5;i++){
+      r(x-7-i,y-11+2*i,14+2*i,2,ink);
+      r(x-5-i,y-11+2*i,10+2*i,2,i===4?paper:'#26836b');
+    }
+    r(x-5,y-10,3,6,'#74cf9b');
+  }
+  function stack(x,y){
+    for(let i=0;i<3;i++){
+      const a=x+(i%2)*3,b=y-i*6;
+      r(a,b,20,7,ink);r(a+1,b+1,18,5,['#c14744','#357e87','#d38134'][i]);
+      r(a+4,b+2,15,2,paper);
+    }
+  }
+  c.save();
+  for(const {type,x,y,w,h} of props){
+    if(type==='desk'||type==='club'){
+      r(x+2,y+h-10,w-4,8,oak);r(x+4,y+h-10,w-8,2,'#ffb964');
+      for(let i=x+6;i<x+w-20;i+=24)r(i,y+h-6,16,2,'#5b3133');
+      if(w>=90){lamp(x+w-14,y+9);stack(x+w-52,y+13);}
+      if(w>100){
+        r(x+12,y+16,26,20,ink);r(x+14,y+17,22,16,'#326279');
+        r(x+16,y+19,18,2,'#79c9be');r(x+16,y+24,11,2,paper);
+        r(x+10,y+35,30,4,'#dad9bf');
+      }
+    }
+    if(type==='table'){
+      for(let i=0;i<4;i++){
+        const a=x+12+i*33;
+        r(a,y+h-23,25,13,'#764736');r(a+1,y+h-22,23,10,'#afcfbf');
+        r(a+3,y+h-20,10,6,i%2?'#edb248':'#cc5b3a');
+        r(a+16,y+h-20,6,6,'#508b43');
+        r(a+20,y+h-32,6,10,'#f6efe0');r(a+21,y+h-29,4,5,'#3687b4');
+      }
+    }
+    if(type==='shelf'||type==='books'){
+      r(x+2,y-2,w-4,5,'#f5b65a');
+      r(x+3,y+3,3,h-8,'#eda458');
+      if(x%3===0)stack(x+10,y-5);
+      else stamp(c,'fern',x+w-34,y-25);
+    }
+  }
+  for(const room of rooms){
+    const {x,y,w,id}=room;
+    if(id==='courtyard')continue;
+    for(const u of [x+25,x+w-97]){
+      r(u,y+19,72,4,oak);
+      for(const a of [u,u+60]){
+        r(a,y+22,12,35,'#863349');r(a+2,y+22,3,34,'#d66450');
+        r(a,y+42,12,3,brass);
+      }
+    }
+    if(room.side==='bottom'){
+      for(const u of [x+20,x+w-45]){
+        const v=y+room.h-110;
+        r(u-2,v-1,30,5,ink);
+        for(let i=0;i<7;i++)r(u+2*i,v+4+i*5,26-i*4,5,'#1a4c65');
+        r(u,v+4,26,3,brass);
+        c.font='900 13px system-ui';c.fillStyle=paper;c.textAlign='center';c.fillText('W',u+13,v+19);
+      }
+    }
+  }
+  if(zone==='ground'){
+    // Chalk scoreboard and painted free throw lines.
+    r(160,642,102,42,ink);r(163,645,96,36,'#194258');
+    c.textAlign='center';c.font='bold 10px monospace';c.fillStyle=paper;c.fillText('HOME   GUEST',211,657);
+    c.fillStyle=brass;c.font='bold 17px monospace';c.fillText('24   18',211,675);
+    c.strokeStyle='#ffedbd';c.lineWidth=3;
+    for(const [x,start] of [[186,-.5],[501,.5]]){
+      c.beginPath();c.arc(x,780,58,start*Math.PI,(start+1)*Math.PI);c.stroke();
+    }
+    for(let i=0;i<4;i++){
+      const a=1172+i*100;
+      r(a,728,76,8,'#3b7551');r(a+5,722,63,9,'#599946');
+      for(let j=0;j<7;j++)r(a+8+j*9,721+j%3*3,5,5,j%2?'#fff4ba':'#fa8261');
+    }
+  }
+  c.restore();
+}

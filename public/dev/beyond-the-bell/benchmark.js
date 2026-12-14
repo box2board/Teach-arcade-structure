@@ -1,0 +1,36 @@
+// Preview-only diagnostic. Use a disposable local character and never touch saves.
+export function compareFrames(run,status){
+  let phase=0,start=null,previous,work=[],gaps=[],results=[];
+  const labels=['Empty screen','Walking','Empty screen again'];
+  const percentile=a=>a.slice().sort((a,b)=>a-b)[Math.ceil(a.length*.95)-1].toFixed(1);
+  const note=document.createElement('div');
+  note.className='bench-note';
+  document.body.append(note);
+  function show(){
+    note.textContent=[...results,labels[phase]?labels[phase]+' · measuring…':'Finished · no save changes'].join(' | ');
+  }
+  document.addEventListener('visibilitychange',()=>{start=null;work=[];gaps=[];});
+  function frame(t){
+    if(document.hidden){requestAnimationFrame(frame);return;}
+    if(start===null){
+      start=previous=t;show();
+      document.body.classList.toggle('control',phase!==1);
+    }else gaps.push(t-previous);
+    previous=t;
+    const begin=performance.now();
+    if(phase===1)run(t,(t-start)%4000<2000?'right':'left');
+    work.push(performance.now()-begin);
+    if(t-start>=6000){
+      const rate=(1000*gaps.length/(t-start)).toFixed(1);
+      results.push(labels[phase]+' '+rate+' FPS, p95 gap '+percentile(gaps)+' ms, JS '+percentile(work)+' ms');
+      phase++;start=null;work=[];gaps=[];
+      if(phase===labels.length){
+        document.body.classList.remove('control');show();
+        status.textContent=results.join(' | ');
+        return;
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}

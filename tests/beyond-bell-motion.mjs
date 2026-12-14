@@ -1,0 +1,34 @@
+import assert from 'node:assert/strict';
+import {createWalker,mapPoint} from '../public/dev/beyond-the-bell/motion.js';
+import {bindMovement} from '../public/dev/beyond-the-bell/input.js';
+const pos={x:0,y:0},right=new Set(['right']),idle=new Set();
+const walk=createWalker(()=>pos,(x,y)=>x>=240&&x<254);
+const near=(a,b)=>assert.ok(Math.abs(a-b)<.0001,a+' vs '+b);
+for(const rate of [5,10,15,30,60,120]){
+  pos.x=pos.y=0;
+  walk.clear();walk.advance(0,idle);
+  for(let i=1;i<=rate;i++)walk.advance(1000*i/rate,right);
+  near(pos.x,220);
+  walk.advance(2000,right);
+  assert.ok(pos.x<240&&pos.x>=234);
+}
+pos.x=pos.y=0;
+walk.clear();walk.advance(0,idle);walk.advance(100,new Set(['down','left']));
+near(Math.hypot(pos.x,pos.y),22);
+walk.clear();walk.advance(30000,right);near(Math.hypot(pos.x,pos.y),22);
+const rect={width:1200,height:540,left:5,top:10},cam={x:30,y:50};
+assert.equal(mapPoint(rect,100,50,960,540,cam),null);
+assert.deepEqual(mapPoint(rect,125,10,960,540,cam),cam);
+assert.deepEqual(mapPoint({...rect,width:960,height:640},485,330,960,540,cam),{x:510,y:320});
+globalThis.window=new EventTarget();globalThis.document=new EventTarget();
+const button=new EventTarget(),held=new Set(),touch=new Map();
+button.dataset={dir:'right'};
+let t=0;
+pos.x=pos.y=0;walk.clear();
+const flush=()=>walk.advance(t,new Set([...held,...touch.values()]));
+bindMovement({canvas:{focus(){}},buttons:[button],held,touch,canMove:()=>true,flush,cancel:walk.clear});
+const fire=(target,type)=>target.dispatchEvent(Object.assign(new Event(type),{code:'KeyD',key:'d',pointerId:1}));
+t=10;fire(window,'keydown');t=35;fire(window,'keyup');t=100;flush();near(pos.x,5.5);
+t=110;fire(button,'pointerdown');t=160;fire(window,'pointerup');t=200;flush();near(pos.x,16.5);
+t=220;fire(window,'keydown');fire(window,'blur');t=400;flush();near(pos.x,16.5);
+console.log('Movement at 5–120 Hz, taps, pointer release, blur, wall and letterbox checks passed');

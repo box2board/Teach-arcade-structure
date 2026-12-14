@@ -1,4 +1,4 @@
-import {dressCampus} from './westwood.js';
+import {dressCampus,finishRooms} from './westwood.js';
 // Westwood environment art kit. Deterministic, original pixel assets, rendered into static zone canvases.
 const tileCache=new Map(),propCache=new Map();
 const colors={hall:['#aebeb5','#bac8bc','#8c9e98'],wood:['#d99455','#edaf6a','#987b60'],library:['#c67847','#de9053','#87654e'],lab:['#b0c7c5','#c5d4cc','#879e9d'],art:['#c4b2a0','#d8c5ab','#a28f80'],stone:['#d5c4a3','#ecd7b2','#8f9a87'],grass:['#70ac55','#8ac35e','#52774f'],archive:['#9f805f','#b3946d','#795e48'],theater:['#aa887e','#b99a87','#82665e']};
@@ -38,5 +38,5 @@ for(const wall of walls){r(wall.x,wall.y,wall.w,wall.h,'#232d45');r(wall.x,wall.
 for(const room of rooms){const y=room.side==='top'?room.y:room.y+room.h-14;r(room.door-48,y,96,14,'#d5b37b');r(room.door-48,y+5,96,3,'#aa895e');r(room.door-48,y-2,5,18,'#526b6c');r(room.door+43,y-2,5,18,'#526b6c');t(room.name.toUpperCase(),room.door,room.side==='top'?y-9:y+24,11,'#2e494b');}
 }
 else if(zone==='outside')grounds(c);else{r(395,195,810,490,'#6d5d4e');floor(c,'archive',410,210,780,460);r(620,240,360,310,'#8b6d60');r(632,252,336,286,'#a7866c');t('WESTWOOD ARCHIVE',800,230,19);}
-dressCampus(c,zone,rooms,props);for(const prop of props){const v=seed(prop.x,prop.y)%4;c.drawImage(furnitureAsset(prop.type,prop.w,prop.h,v),prop.x-2,prop.y-2);}return a;}
+dressCampus(c,zone,rooms,props);for(const prop of props){const v=seed(prop.x,prop.y)%4;c.drawImage(furnitureAsset(prop.type,prop.w,prop.h,v),prop.x-2,prop.y-2);}finishRooms(c,zone,rooms,props);return a;}
 export function environmentStats(){return {tiles:tileCache.size,props:propCache.size};}

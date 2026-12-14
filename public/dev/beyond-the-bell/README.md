@@ -46,3 +46,9 @@ Keyboard capture uses physical key codes, focusable canvas, explicit reset on ov
 See [design, evidence and integration roadmap](../../../docs/beyond-the-bell.md). The preview uses indexed sprite layers, capped costume caching, a shared live ID portrait, selectable hair and cap, campus decorations, a compact header and expanded view. All new artwork is original. Existing saves default to Sweep. Progress remains browser-local and separate per deployment origin. For local timing samples, append ?perf to the game URL and play with panels closed. No measurements are transmitted.
 
 From the repository root run `node tests/beyond-bell-frame.mjs` and `node tests/beyond-bell-character.mjs`. The second test exercises state transitions and pixel definitions, not a browser playthrough.
+
+## 0.12.2 • input and frame comparison
+
+Tap durations are accumulated on input transitions as well as frames. Keep the 200 ms stall guard and 25 ms collision steps. The canvas hit test excludes letterboxing. The light overlay is cached by tint, and room details are painted at zone creation. Run `node tests/beyond-bell-motion.mjs` for movement, blur and hit testing.
+
+Open the preview with `?bench` in a visible tab to compare two six-second empty-screen requestAnimationFrame controls around six seconds of scripted hall movement. It uses a disposable state, makes no save writes and reports locally. Reload without the query for ordinary play. JS time covers synchronous frame work, excluding asynchronous GPU presentation. Compare with `?perf` in ordinary play and repeat on target hardware before drawing device conclusions.
