@@ -197,7 +197,7 @@ async function editSet(id){
   editing=set;
   rememberSavedSet();
  }else{
-  editing={title:'',description:'',subject:'Social Studies',topic:'',primary_grade:'',grade_band:'',difficulty:'',visibility:'public',questions:[blank()]};
+  editing={title:'',description:'',subject:'Social Studies',topic:'',primary_grade:'',grade_band:'',difficulty:'',visibility:classroomPicker?'private':'public',questions:[blank()]};
   resetUrl();
  }
  dirty=false;show('set-editor');$('set-title').value=editing.title;$('set-description').value=editing.description;$('set-subject').value=editing.subject;$('set-topic').value=editing.topic||'';$('set-primary-grade').value=editing.primary_grade||'';$('set-grade-band').value=editing.grade_band||'';$('set-difficulty').value=editing.difficulty||'';
