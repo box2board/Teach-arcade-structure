@@ -1,3 +1,4 @@
+import {actorDirection,loadStudents} from './student-art.js';
 import {loadHall,hallBlend,hallCamera,showHall,sceneOpacity,hallObjectAt} from './hallway.js';
 import {createWalker,mapPoint} from './motion.js';
 import {styles} from './character.js';
@@ -165,8 +166,8 @@ for(const p of [...currentActors()].sort((a,b)=>a.y-b.y)){
 if(hallOpacity>.55&&(p.y<407||p.y>612))continue;
 const player=false;if(p.x<cam.x-80||p.x>cam.x+viewW+80||p.y<cam.y-80||p.y>cam.y+viewH+80)continue;
 const quest=p.id==='principal'&&(state.stage===0||state.stage===3)||p.id==='jordan'&&state.stage===1||p.id==='riley'&&(state.side===0||state.side===2);
-drawAvatar(c,p,{player,dir:player?facing:p.dir,walk:player?walk:p.walk,quest});
-if(!player&&!quest&&dist(state,p)<125&&dist(state,p)>40){c.font='bold 12px system-ui';const width=c.measureText(p.name).width+12;rect(p.x-width/2,p.y-77,width,16,'#243a40dd');text(p.name,p.x,p.y-65,12,'#fff4d8','center');}}
+drawAvatar(c,p,{player,dir:actorDirection(p,state),walk:p.walk,quest});
+if(!player&&!quest&&dist(state,p)<125&&dist(state,p)>40){c.font='bold 12px system-ui';const width=c.measureText(p.name).width+12;rect(p.x-width/2,p.y-89,width,16,'#243a40dd');text(p.name,p.x,p.y-77,12,'#fff4d8','center');}}
 if(frameTime-guideAt>250||guideZone!==state.zone){guide=routeGuide(state,currentActors(),currentRooms(),portals);guideAt=frameTime;guideZone=state.zone;}if(guide){const p=guide.marker;
 if(hallOpacity>.5&&Math.abs(p.x-state.x)>viewW*.45){
   const sign=Math.sign(p.x-state.x);
@@ -207,9 +208,11 @@ expanded.onclick=async()=>{
 };
 document.addEventListener('fullscreenchange',()=>{expanded.textContent=document.fullscreenElement?'Exit view':'Full screen';});
 setupJournal();hud();
+const studentsReady=loadStudents().catch(error=>console.warn('Using classic characters',error));
 try{hallArt=await loadHall();}
 catch(error){console.warn('Using standard hallway artwork',error);}
 
+await studentsReady;
 if(benchmark){
   $('shell').inert=true;
   import('./benchmark.js').then(({compareFrames})=>compareFrames((time,direction)=>{

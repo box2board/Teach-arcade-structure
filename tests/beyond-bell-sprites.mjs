@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {actorDirection,stride} from '../public/dev/beyond-the-bell/student-art.js';
+assert.equal(stride(0),0);
+assert.equal(stride(NaN),0);
+for(let i=0;i<16;i++)assert.equal(stride((i+.25)*Math.PI/4),1+i%8);
+const actor={x:50,y:40,dir:'up',walk:0};
+assert.equal(actorDirection(actor,{x:100,y:40}),'right');
+assert.equal(actorDirection(actor,{x:0,y:40}),'left');
+assert.equal(actorDirection(actor,{x:140,y:40}),'down');
+assert.equal(actorDirection({...actor,walk:1},{x:10,y:40}),'up');
+console.log('Eight poses and nearby character facing passed');
