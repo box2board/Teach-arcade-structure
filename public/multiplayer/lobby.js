@@ -101,7 +101,7 @@ async function useGame(game) {
 function setup() {
   if (mode==='student') {
     const code=info?.code??selectedCode??'';
-    if (stage==='name') return '<section class="panel narrow"><h1>Join '+text(info.game)+'</h1><p class="muted">Enter a nickname for room '+text(code)+'.</p><form id="nickname"><label>Nickname<input name="name" maxlength="24" autocomplete="off" required></label><label>Character<select name="characterId">'+characterOptions+'</select></label><button class="primary">Join game</button> '+button('Change code','change-code')+'</form></section>';
+    if (stage==='name') return '<section class="panel narrow"><h1>Join '+text(info.game)+'</h1><p class="muted">Enter a nickname for room '+text(code)+'.</p><form id="nickname"><label>Nickname<input name="name" maxlength="24" autocomplete="off" required></label>'+(info.credentialNamespace==='individual'?'':'<label>Character<select name="characterId">'+characterOptions+'</select></label>')+'<button class="primary">Join game</button> '+button('Change code','change-code')+'</form></section>';
     return '<section class="panel narrow"><h1>Join a game</h1><p class="muted">Enter the six-digit code from your teacher.</p><form id="lookup"><label>Game code<input name="code" maxlength="7" inputmode="numeric" value="'+text(code)+'" required></label><button class="primary">Continue</button></form></section>';
   }
   if(!selectedGame)return '<section class="panel"><h1>Host a game</h1><p>Game catalog unavailable. Reload to try again.</p></section>';
@@ -193,8 +193,9 @@ function accept(data) {
   const visible=state=>state&&[state.code,state.phase,state.locked,state.settingsSummary,state.roster,state.player?.name,state.player?.ready];
   const changed=JSON.stringify(visible(info?.state))!==JSON.stringify(visible(data.state));
   info=data;
+  if(data.state.individual && data.state.phase==='finished'){loseRoom();notice('Your class game has ended.');return;}
   if(data.state.phase==='closed'){loseRoom();return;}
-  if(data.state.phase!=='lobby') {handoff(data);return;}
+  if(data.state.phase!=='lobby' || (mode==='student' && data.state.individual)) {handoff(data);return;}
   if(changed&&!editing) render();
 }
 
@@ -379,3 +380,4 @@ if(mode==='host'){
 render();
 if(mode==='student'&&!current&&selectedCode) await run(()=>lookUp(selectedCode));
 startSessionPolling(refresh);
+
