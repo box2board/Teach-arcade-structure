@@ -12,40 +12,6 @@
   <header><b>Teach Arcade</b><span id="identity">Class challenge</span><b id="clock" hidden></b><button hidden id="toggle">Standings</button></header>
   <p id="notice" role="status" hidden></p>
   <main>
-    <section id="setup" hidden>
-      <div class="setupHead"><h1>Host a classroom game</h1>
-        <nav aria-label="Classroom setup"><span aria-current="step">Questions</span> › <span>Game mode</span> › <span>Options</span> › <span>Lobby</span></nav></div>
-      <form>
-        <section id="questionsStep"><h2 tabindex="-1">Choose questions</h2>
-        <div class="cabinetActions"><button id="mySets" type="button">My question sets</button><button id="newSet" type="button">Create a question set</button></div>
-        <details id="cabinetImport"><summary>Use a set from an existing Cabinet tab</summary>
-          <label for="cabinetUrl">Paste the link to your saved set</label>
-          <input id="cabinetUrl" type="url" placeholder="https://www.teacharcade.com/teacher/sets/?id=…">
-          <a id="exportSet" hidden target="_blank" rel="noopener">Open saved question data in Cabinet</a>
-          <label for="cabinetData">Copy the question data from that tab and paste it here</label>
-          <textarea id="cabinetData" rows="2"></textarea><button type="button" id="importSet">Use these questions</button>
-        </details><p id="cabinetStatus" role="status"></p>
-        <label for="search">Search the question library</label>
-        <input type="search" id="search" placeholder="Try ecosystems, fractions, or a subject">
-        <label for="topic">Matching sets</label>
-        <select id="topic" required size="4"></select>
-        <p id="matches" role="status"></p>
-        <div id="preview" aria-live="polite"><h3 id="setTitle"></h3><p id="meta"></p>
-          <ol id="samples"></ol></div>
-        <div id="reviewControls"><button type="button" id="more">Browse all questions</button>
-          <label><input type="checkbox" id="answers"> Show answers</label></div>
-        <button type="button" id="nextGame" class="primary" disabled>Choose game mode</button></section>
-        <section id="gamesStep" hidden><h2 tabindex="-1">Choose a game mode</h2><p class="selection"></p>
-          <div id="modes"></div><button type="button" id="backQuestions">Back to questions</button>
-        </section>
-        <section id="optionsStep" hidden><h2 tabindex="-1">Game options</h2><p class="selection"></p>
-          <label for="standings">When can students see the class standings?</label>
-          <select id="standings"><option value="live">During play and at the end</option><option value="final">At the end only</option></select>
-          <div class="setupActions"><button type="button" id="backGames">Back to game modes</button>
-          <button id="openRoom" class="primary">Open lobby</button></div>
-        </section>
-      </form>
-    </section>
     <section id="room" hidden>
       <div class="banner">
         <div>

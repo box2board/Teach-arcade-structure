@@ -1,8 +1,6 @@
-import {teacherBank,teacherSetId,setInput} from './content/teacher/set-contract.js';
 import {postSession,startSessionPolling} from '../lib/session-network.js';
 import {studentJoinUrl} from '../lib/join-link.js';
-import {QUESTION_SETS,gameUrl,loadQuestionSet} from './content/review-lab/catalog.js';
-import {matchesSetSearch} from './content/review-lab/set-filters.js';
+import {gameUrl} from './content/review-lab/catalog.js';
 
 const $=id=>document.getElementById(id);
 const params=new URLSearchParams(location.search);
@@ -22,7 +20,6 @@ function renderScores(){
   const waiting=room.phase==='lobby';
   const finished=room.phase==='finished';
   const roster=room.roster;
-  $('setup').hidden=true;
   $('room').hidden=false;
   $('title').textContent=room.title;
   $('phase').textContent=waiting?'WAITING ROOM':finished?'FINAL STANDINGS':'LIVE STANDINGS';
@@ -186,6 +183,7 @@ async function sync(action='state',fields={}){
     if(action==='create'){
       credentials={code:state.code,token};
       sessionStorage.setItem(sessionKey,JSON.stringify(credentials));
+      history.replaceState(null,'',location.pathname+'?code='+encodeURIComponent(state.code));
     }
     notice();
     if(action==='create' || !room || state.revision>room.revision){
@@ -241,173 +239,6 @@ $('finish').onclick=()=>{
 if(!credentials && student){
   location.replace('/join');
 }else if(!credentials){
-  const response=await postSession('/api/multiplayer',{action:'individual-modes'}).catch(()=>null);
-  const modes=response?.data?.modes || [];
-  const available=new Set(modes.flatMap(mode=>mode.topics));
-  const sets=QUESTION_SETS.filter(set=>available.has(set.id));
-  let mode, step=0, cabinetWindow, pickedSet;
-  const cabinetOrigin='https://teach-arcade-structure-git-previe-162e5c-ash-christies-projects.vercel.app';
-  function openCabinet(create){
-    const url=new URL('/teacher/sets/',cabinetOrigin);
-    url.searchParams.set('classroom','1');
-    url.searchParams.set(create?'create':'view',create?'1':'mine');
-    cabinetWindow=window.open(url,'teachArcadeClassroomCabinet');
-    $('cabinetImport').open=false;
-    $('cabinetStatus').textContent=cabinetWindow?'Choose or save a set in Cabinet, then select Use in this classroom.':'Allow the Cabinet tab to open, or use a saved set link.';
-  }
-  $('mySets').onclick=()=>openCabinet(false);
-  $('newSet').onclick=()=>openCabinet(true);
-  function acceptSet(raw){
-    if(!teacherSetId(raw?.id))throw Error('Choose a saved Cabinet question set.');
-    const clean=setInput({...raw,visibility:'private'});
-    const bank=teacherBank({...clean,id:raw.id});
-    if(pickedSet)sets.splice(sets.indexOf(pickedSet),1);
-    pickedSet={...bank,id:'classroom-set',gradeBand:raw.grade_band};
-    sets.unshift(pickedSet);
-    $('search').value='';
-    filter();
-    $('topic').value=pickedSet.id;
-    choose();
-    $('cabinetData').value='';
-    $('cabinetImport').open=false;
-    $('cabinetStatus').textContent='Selected from Cabinet: '+bank.title;
-  }
-  window.addEventListener('message',event=>{
-    if(!cabinetWindow || event.source!==cabinetWindow || event.origin!==cabinetOrigin || event.data?.type!=='teach-arcade-classroom-set')return;
-    try{acceptSet(event.data.set);cabinetWindow.postMessage({type:'teach-arcade-set-accepted'},cabinetOrigin);}
-    catch(error){$('cabinetStatus').textContent=error.message;}
-  });
-  $('cabinetUrl').oninput=()=>{
-    const link=$('exportSet');
-    link.hidden=true;
-    try{
-      const url=new URL($('cabinetUrl').value);
-      const id=url.searchParams.get('id') || url.searchParams.get('edit');
-      if(![cabinetOrigin,'https://www.teacharcade.com'].includes(url.origin) || !teacherSetId(id))return;
-      link.href=url.origin+'/api/teacher-sets?action=detail&id='+encodeURIComponent(id);
-      link.hidden=false;
-    }catch{}
-  };
-  $('importSet').onclick=()=>{
-    try{acceptSet(JSON.parse($('cabinetData').value).set);}
-    catch(error){$('cabinetStatus').textContent=error instanceof SyntaxError?'Paste the complete question data from Cabinet.':error.message;}
-  };
-  const panels=['questionsStep','gamesStep','optionsStep'];
-  function showStep(next){
-    step=next;
-    panels.forEach((id,index)=>{$(id).hidden=index!==step;});
-    document.querySelectorAll('#setup nav span').forEach((item,index)=>{
-      if(index===step)item.setAttribute('aria-current','step');
-      else item.removeAttribute('aria-current');
-    });
-    $(panels[step]).querySelector('h2').focus();
-  }
-  function chooseMode(){
-    const topic=$('topic').value;
-    const label=$('setTitle').textContent;
-    $('gamesStep').querySelector('.selection').textContent=label;
-    $('modes').replaceChildren(...modes.filter(item=>(topic==='classroom-set'?item.teacherSets:item.topics.includes(topic))).map(item=>{
-      const button=document.createElement('button');
-      button.type='button';
-      const image=document.createElement('img');
-      image.src=item.image;
-      image.alt='';
-      const content=document.createElement('div');
-      const title=document.createElement('strong');
-      title.textContent=item.title;
-      const detail=document.createElement('p');
-      detail.textContent=item.description;
-      content.append(title,detail);
-      button.append(image,content);
-      button.onclick=()=>{
-        mode=item;
-        $('optionsStep').querySelector('.selection').textContent=label+' · '+mode.title;
-        showStep(2);
-      };
-      return button;
-    }));
-    showStep(1);
-  }
-  $('nextGame').onclick=chooseMode;
-  $('backQuestions').onclick=()=>showStep(0);
-  $('backGames').onclick=()=>showStep(1);
-  let questions=[], expanded=false, selection=0;
-  function renderPreview(){
-    const list=expanded?questions:questions.slice(0,3);
-    $('samples').replaceChildren(...list.map(q=>{
-      const item=document.createElement('li');
-      item.textContent=q.question;
-      if($('answers').checked){
-        const answer=document.createElement('p');
-        const indices=Array.isArray(q.answer)?q.answer:[q.answer];
-        answer.textContent='Answer: '+indices.map(i=>q.choices[i]).join(' • ');
-        item.append(answer);
-      }
-      return item;
-    }));
-    $('more').textContent=expanded?'Show three samples':'Browse all '+questions.length+' questions';
-    $('reviewControls').hidden=!questions.length;
-  }
-  async function choose(){
-    const revision=++selection;
-    const set=sets.find(set=>set.id===$('topic').value);
-    expanded=false;
-    questions=[];
-    $('answers').checked=false;
-    $('nextGame').disabled=true;
-    $('setTitle').textContent=set?.title||'';
-    $('meta').textContent=set?[set.subject,set.gradeBand && 'Grades '+set.gradeBand,set.questionCount+' questions'].filter(Boolean).join(' · '):'';
-    renderPreview();
-    if(!set)return;
-    $('samples').textContent='Loading sample questions…';
-    try{
-      const bank=set===pickedSet?pickedSet:await loadQuestionSet(set.id);
-      if(revision!==selection)return;
-      questions=bank.questions;
-      renderPreview();
-      $('nextGame').disabled=false;
-    }catch{
-      if(revision===selection){
-        const retry=document.createElement('button');
-        retry.type='button';
-        retry.textContent='Retry loading questions';
-        retry.onclick=choose;
-        $('samples').replaceChildren(retry);
-      }
-    }
-  }
-  function filter(){
-    const current=$('topic').value;
-    const options=sets.filter(set=>matchesSetSearch(set,$('search').value))
-      .map(set=>new Option(set.title+' · '+set.subject,set.id));
-    $('topic').replaceChildren(...options);
-    $('topic').selectedIndex=Math.max(0,options.findIndex(opt=>opt.value===current));
-    $('matches').textContent=options.length?options.length+' matching sets':'No matching sets. Try another topic or subject.';
-    choose();
-  }
-  $('topic').onchange=choose;
-  $('answers').onchange=renderPreview;
-  $('more').onclick=()=>{expanded=!expanded;renderPreview();};
-  $('search').oninput=filter;
-  filter();
-  $('setup').hidden=false;
-  if(!modes.length){
-    $('matches').textContent='The game list is unavailable.';
-    const retry=document.createElement('button');
-    retry.type='button';
-    retry.textContent='Reload game list';
-    retry.onclick=()=>location.reload();
-    $('questionsStep').append(retry);
-  }
-  document.querySelector('form').onsubmit=event=>{
-    event.preventDefault();
-    if(step===0 && questions.length){chooseMode();return;}
-    if(step!==2 || pending || !mode)return;
-    $('openRoom').disabled=$('backGames').disabled=true;
-    sync('create',{game:mode.id,bank:$('topic').value,standings:$('standings').value,
-      ...($('topic').value==='classroom-set'?{customSet:{title:pickedSet.title,subject:pickedSet.subject,questions:pickedSet.questions}}:{})}).finally(()=>{
-      $('openRoom').disabled=$('backGames').disabled=false;
-    });
-  };
+  location.replace('studio.html?classroom=1');
 }
 startSessionPolling(()=>sync(),{interval:()=>student?1800:1400});
