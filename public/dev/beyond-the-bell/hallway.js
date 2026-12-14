@@ -100,7 +100,7 @@ export async function loadHall(){
     crop(539,511+111,450,144,x-48,611,96,78);
     plaque(x,605,'▼  '+label,84);
   }
-  for(const x of [298,402,837,945,1290,1390])plant(x-29,592,58);
+  for(const x of [286,414,824,957,1277,1403])plant(x-29,592,58);
   return c.canvas;
 }
 
@@ -109,6 +109,9 @@ export function showHall(c,art,weight,locker,t,animate){
   c.globalAlpha=weight;
   c.imageSmoothingEnabled=true;
   c.drawImage(art,0,300,1600,400);
+  if(locker.id!=='plain'){
+    c.globalAlpha=weight*.65;c.fillStyle=locker.color;c.fillRect(682,368,23,87);c.globalAlpha=weight;
+  }
   c.fillStyle=locker.color;c.fillRect(683,385,21,14);
   c.fillStyle='#142a3a';c.fillRect(684,386,19,12);
   c.textAlign='center';c.fillStyle='#fff4ce';c.font='bold 8px system-ui';
@@ -126,4 +129,24 @@ export function showHall(c,art,weight,locker,t,animate){
     }
   }
   c.restore();
+}
+
+// Separate a short time-based transition from camera position. Stopping
+// anywhere at a threshold must leave exactly one finished scene visible.
+export function sceneOpacity(previous,state,dt,instant){
+  const goal=state.zone==='ground'&&state.y>=410&&state.y<=610?1:0;
+  if(instant||state.zone!=='ground')return goal;
+  return previous+clamp(goal-previous,-dt*6,dt*6);
+}
+
+// Art is higher than the interaction anchor on the floor. Only use this
+// hit area after checking that the player can reach the target normally.
+const hitAreas=[
+  ['personal-locker',680,708,363,458],
+  ['trophies',509,655,338,458],
+  ['bulletin',383,509,338,458],
+  ['detective-notes',1064,1116,503,538]
+];
+export function hallObjectAt(p){
+  return hitAreas.find(([,x1,x2,y1,y2])=>p.x>=x1&&p.x<x2&&p.y>=y1&&p.y<=y2)?.[0];
 }

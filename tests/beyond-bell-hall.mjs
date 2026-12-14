@@ -17,3 +17,14 @@ for(const x of [25,100,260,350,451,587,696,790,890,1090,1320,1340,1500,1575]){
   }
 }
 console.log('Hallway camera bounds and 2,548 click projections passed');
+import {sceneOpacity,hallObjectAt} from '../public/dev/beyond-the-bell/hallway.js';
+for(let y=340;y<680;y++){
+  let v=.35;
+  for(let i=0;i<15;i++)v=sceneOpacity(v,{zone:'ground',y},1/60,false);
+  assert.equal(v,y>=410&&y<=610?1:0);
+}
+assert.equal(hallObjectAt({x:694,y:391}),'personal-locker');
+assert.equal(hallObjectAt({x:790,y:390}),undefined);
+assert.equal(hallObjectAt({x:570,y:390}),'trophies');
+assert.equal(hallObjectAt({x:451,y:397}),'bulletin');
+assert.equal(hallObjectAt({x:1090,y:520}),'detective-notes');

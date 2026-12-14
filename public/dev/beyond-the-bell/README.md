@@ -58,3 +58,7 @@ Open the preview with `?bench` in a visible tab to compare four seconds each of 
 Only the ground-floor main hall uses the new scene. The two 1536×1024 source sheets westwood-hall.webp and westwood-props.webp were generated specifically for Teach Arcade using OpenAI image generation on 2026-12-14 and encoded as WebP. No third-party game art. Combined transfer about 884 KiB before HTTP overhead. The decoded layers are composited once into a 3200×800 canvas. If an image fails the existing map stays playable. Original character sprites, saves, quests and collision geometry remain in use.
 
 The camera, minimap and pointer use the same world-space zoom. Light graphics retain the illustration. Reduced motion suppresses motes and trophy glints. Run `node tests/beyond-bell-hall.mjs` alongside the existing movement, frame and character tests. Verify the office, library and gym thresholds visually and check locker 108 before broadening the style.
+
+### 0.13.1 • Walkthrough corrections
+
+A short timed transition prevents the original and illustrated walls remaining superimposed when the player stops on a threshold. Click areas include the raised cabinet, pinboard and locker as well as the detective satchel. A click still requires normal proximity and line of sight. A gold arrow points toward off-screen chapter objectives in the main hall.
