@@ -1,3 +1,4 @@
+import {teacherBank,teacherSetId,setInput} from './content/teacher/set-contract.js';
 import {postSession,startSessionPolling} from '../lib/session-network.js';
 import {studentJoinUrl} from '../lib/join-link.js';
 import {QUESTION_SETS,gameUrl,loadQuestionSet} from './content/review-lab/catalog.js';
@@ -83,6 +84,11 @@ function display(){
   if((playing || preparing) && !frame.classroom){
     frame.classroom={
       seed:room.individual.seed,
+      loadBank:room.individual.bank==='classroom-set'?async()=>{
+        const response=await postSession('/api/multiplayer',{...credentials,action:'room-questions'});
+        if(!response.ok)throw Error('Classroom questions unavailable.');
+        return response.data.bank;
+      }:null,
       started:()=>room.phase==='playing',
       connect(read){
         clearTimeout(watchdog);
@@ -119,7 +125,7 @@ function display(){
 
 function loadGame(){
   if(readProgress || !frame.classroom)return;
-  const url=new URL(gameUrl(room.individual.game,room.individual.bank).replace('/?', '/index.html?'),location.origin);
+  const url=new URL(gameUrl(room.individual.game,room.individual.bank==='classroom-set'?null:room.individual.bank).replace(/\/(?=\?|$)/,'/index.html'),location.origin);
   if(attempts)url.searchParams.set('retry',attempts);
   attempts++;
   frame.src=url.href;
@@ -225,7 +231,53 @@ if(!credentials && student){
   const modes=response?.data?.modes || [];
   const available=new Set(modes.flatMap(mode=>mode.topics));
   const sets=QUESTION_SETS.filter(set=>available.has(set.id));
-  let mode, step=0;
+  let mode, step=0, cabinetWindow, pickedSet;
+  const cabinetOrigin='https://www.teacharcade.com';
+  function openCabinet(create){
+    const url=new URL('/teacher/sets/',cabinetOrigin);
+    url.searchParams.set('classroom','1');
+    url.searchParams.set(create?'create':'view',create?'1':'mine');
+    cabinetWindow=window.open(url,'teachArcadeClassroomCabinet');
+    $('cabinetImport').open=true;
+    $('cabinetStatus').textContent=cabinetWindow?'Choose or save a set in Cabinet. If your Cabinet has no classroom button yet, bring the saved set back using its link below.':'Allow the Cabinet tab to open, or use a saved set link.';
+  }
+  $('mySets').onclick=()=>openCabinet(false);
+  $('newSet').onclick=()=>openCabinet(true);
+  function acceptSet(raw){
+    if(!teacherSetId(raw?.id))throw Error('Choose a saved Cabinet question set.');
+    const clean=setInput({...raw,visibility:'private'});
+    const bank=teacherBank({...clean,id:raw.id});
+    if(pickedSet)sets.splice(sets.indexOf(pickedSet),1);
+    pickedSet={...bank,id:'classroom-set',gradeBand:raw.grade_band};
+    sets.unshift(pickedSet);
+    $('search').value='';
+    filter();
+    $('topic').value=pickedSet.id;
+    choose();
+    $('cabinetData').value='';
+    $('cabinetImport').open=false;
+    $('cabinetStatus').textContent='Selected from Cabinet: '+bank.title;
+  }
+  window.addEventListener('message',event=>{
+    if(!cabinetWindow || event.source!==cabinetWindow || event.origin!==cabinetOrigin || event.data?.type!=='teach-arcade-classroom-set')return;
+    try{acceptSet(event.data.set);cabinetWindow.postMessage({type:'teach-arcade-set-accepted'},cabinetOrigin);}
+    catch(error){$('cabinetStatus').textContent=error.message;}
+  });
+  $('cabinetUrl').oninput=()=>{
+    const link=$('exportSet');
+    link.hidden=true;
+    try{
+      const url=new URL($('cabinetUrl').value);
+      const id=url.searchParams.get('id') || url.searchParams.get('edit');
+      if(url.origin!==cabinetOrigin || !teacherSetId(id))return;
+      link.href=cabinetOrigin+'/api/teacher-sets?action=detail&id='+encodeURIComponent(id);
+      link.hidden=false;
+    }catch{}
+  };
+  $('importSet').onclick=()=>{
+    try{acceptSet(JSON.parse($('cabinetData').value).set);}
+    catch(error){$('cabinetStatus').textContent=error instanceof SyntaxError?'Paste the complete question data from Cabinet.':error.message;}
+  };
   const panels=['questionsStep','gamesStep','optionsStep'];
   function showStep(next){
     step=next;
@@ -240,7 +292,7 @@ if(!credentials && student){
     const topic=$('topic').value;
     const label=$('setTitle').textContent;
     $('gamesStep').querySelector('.selection').textContent=label;
-    $('modes').replaceChildren(...modes.filter(item=>item.topics.includes(topic)).map(item=>{
+    $('modes').replaceChildren(...modes.filter(item=>(topic==='classroom-set'?item.teacherSets:item.topics.includes(topic))).map(item=>{
       const button=document.createElement('button');
       button.type='button';
       const image=document.createElement('img');
@@ -295,7 +347,7 @@ if(!credentials && student){
     if(!set)return;
     $('samples').textContent='Loading sample questions…';
     try{
-      const bank=await loadQuestionSet(set.id);
+      const bank=set===pickedSet?pickedSet:await loadQuestionSet(set.id);
       if(revision!==selection)return;
       questions=bank.questions;
       renderPreview();
@@ -338,7 +390,8 @@ if(!credentials && student){
     if(step===0 && questions.length){chooseMode();return;}
     if(step!==2 || pending || !mode)return;
     $('openRoom').disabled=$('backGames').disabled=true;
-    sync('create',{game:mode.id,bank:$('topic').value,standings:$('standings').value}).finally(()=>{
+    sync('create',{game:mode.id,bank:$('topic').value,standings:$('standings').value,
+      ...($('topic').value==='classroom-set'?{customSet:{title:pickedSet.title,subject:pickedSet.subject,questions:pickedSet.questions}}:{})}).finally(()=>{
       $('openRoom').disabled=$('backGames').disabled=false;
     });
   };

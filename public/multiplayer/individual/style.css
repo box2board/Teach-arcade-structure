@@ -87,3 +87,9 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 #modes strong{font-size:1.35rem}
 #modes p{font-weight:400}
 .setupActions{display:flex;gap:12px}
+.cabinetActions{display:flex;gap:10px;flex-wrap:wrap}
+.cabinetActions button,#importSet{width:auto;margin:12px 0}
+#cabinetImport{margin:.75rem 0;padding:.65rem .85rem;background:#f0f7fc;border-radius:10px}
+#cabinetImport summary{cursor:pointer}
+#cabinetData{width:100%;font:inherit}
+#exportSet{display:block;margin:.7rem 0}

@@ -8,6 +8,22 @@ const $=id=>document.getElementById(id),el=(tag,text)=>{const n=document.createE
 let user=null,view='browse',offset=0,communityOffset=0,communityDone=false,version=0,editing=null,dirty=false,busy=false,search='',lastList=[];
 const originals=QUESTION_SETS.filter(s=>!s.id.startsWith('teacher:'));
 const query=new URLSearchParams(location.search);
+// Keep the handoff in this Cabinet tab across its normal sign-in redirect.
+const playOrigin='https://play.teacharcade.com';
+if(query.get('classroom')==='1' && window.opener)sessionStorage.setItem('cabinet-classroom','1');
+const classroomPicker=window.opener && sessionStorage.getItem('cabinet-classroom')==='1';
+function useInClass(set){
+ if(!classroomPicker || window.opener.closed)throw Error('Reopen My Sets from the classroom setup.');
+ teacherBank(set);
+ const {id,title,subject,grade_band,questions}=set;
+ window.opener.postMessage({type:'teach-arcade-classroom-set',set:{id,title,subject,grade_band,
+   questions:questions.map(({question,choices,answer,explanation})=>({question,choices,answer,explanation}))}},playOrigin);
+}
+window.addEventListener('message',event=>{
+ if(classroomPicker && event.origin===playOrigin && event.source===window.opener && event.data?.type==='teach-arcade-set-accepted'){
+   sessionStorage.removeItem('cabinet-classroom');window.close();
+ }
+});
 const filters=mountSetFilters($('original-filters'),originals,['primaryGrade','gradeBand','subject','category','difficulty'],
  ()=>list(),{gradeBand:query.get('band')});
 const discoveryView=()=>['browse','public','originals'].includes(view);
@@ -153,6 +169,7 @@ async function openSet(id){
  try{const {set}=await api('detail',null,{id});if(request!==version)return;dirty=false;show('set-detail');history.replaceState(null,'','?id='+encodeURIComponent(id));
   sourceLabel($('set-source-label'),false);$('teacher-set-title').textContent=set.title;$('teacher-set-meta').textContent=`${set.subject} · ${set.visibility} · ${set.questions.length} questions`;$('teacher-set-description').textContent=set.description;
   const controls=$('teacher-set-actions');controls.replaceChildren();
+  if(classroomPicker && set.questions.length && set.questions.every(completeQuestion))controls.append(action('Use in this classroom',()=>useInClass(set)));
   if(user?.id===set.owner_id)controls.append(action('Edit this set',()=>editSet(set.id)));
   if(set.visibility==='public'&&!set.moderation_hidden)controls.append(action('Copy to My Sets',()=>copyTeacherSet(set.id)));
   controls.append(action('Save to My Question Sets',async()=>{if(!signedIn())return;await api('save',{id:set.id});status('Saved to your collection. This shortcut follows the creator’s updates.');}));
@@ -188,6 +205,14 @@ async function editSet(id){
 }
 function syncMetadata(){editing.title=$('set-title').value;editing.description=$('set-description').value;editing.subject=$('set-subject').value;editing.topic=$('set-topic').value;editing.primary_grade=$('set-primary-grade').value;editing.grade_band=$('set-grade-band').value;editing.difficulty=$('set-difficulty').value;}
 function editorState(){
+ if(classroomPicker){
+   let use=$('use-in-classroom');
+   if(!use){
+     use=action('Use in this classroom',()=>useInClass(editing));
+     use.id='use-in-classroom';$('view-my-sets').after(use);
+   }
+   use.disabled=busy || dirty || !editing.id || !editing.questions.length || !editing.questions.every(completeQuestion);
+ }
  $('view-my-sets').hidden=!editing.id;
  const isPublic=editing.visibility==='public';$('visibility-note').textContent=isPublic?'Public · New sets are shared with other teachers when saved.':'Private · Only you can access this draft.';
  $('save-set').textContent=isPublic?(editing.id?'Save public changes':'Save & share with teachers'):'Save private draft';$('publish-set').hidden=isPublic||!editing.id;$('private-set').hidden=!isPublic&&!!editing.id;$('private-set').textContent=isPublic?(editing.id?'Make private':'Save as private draft'):'Publish for other teachers';

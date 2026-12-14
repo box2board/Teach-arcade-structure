@@ -9,7 +9,8 @@ const picker=enhanceTopicPicker(select,sets);let busy=false,loaded=false;
 async function load(){
  if(busy)return;busy=true;go.disabled=true;picker.setDisabled(true);status.textContent='Loading review questions…';retry.hidden=true;
  try{
-  const bank=await loadQuestionSet(select.value);window.SNOW_QUESTION_SET=prepareSnowQuestions(bank);window.SNOW_RELEASE=true;
+  const loadBank=window.frameElement?.classroom?.loadBank;
+  const bank=loadBank?await loadBank():await loadQuestionSet(select.value);window.SNOW_QUESTION_SET=prepareSnowQuestions(bank);window.SNOW_RELEASE=true;
   if(loaded){location.reload();return;}
   const classroom=window.frameElement?.classroom;
   const game=classroom ? await import('/dev/snow-day-visuals/classroom-game.js') : await import('/dev/snow-day-visuals/game.js?v=release-1');

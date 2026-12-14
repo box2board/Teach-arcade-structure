@@ -17,6 +17,14 @@
         <nav aria-label="Classroom setup"><span aria-current="step">Questions</span> › <span>Game mode</span> › <span>Options</span> › <span>Lobby</span></nav></div>
       <form>
         <section id="questionsStep"><h2 tabindex="-1">Choose questions</h2>
+        <div class="cabinetActions"><button id="mySets" type="button">My question sets</button><button id="newSet" type="button">Create a question set</button></div>
+        <details id="cabinetImport"><summary>Use a set from an existing Cabinet tab</summary>
+          <label for="cabinetUrl">Paste the link to your saved set</label>
+          <input id="cabinetUrl" type="url" placeholder="https://www.teacharcade.com/teacher/sets/?id=…">
+          <a id="exportSet" hidden target="_blank" rel="noopener">Open saved question data in Cabinet</a>
+          <label for="cabinetData">Copy the question data from that tab and paste it here</label>
+          <textarea id="cabinetData" rows="2"></textarea><button type="button" id="importSet">Use these questions</button>
+        </details><p id="cabinetStatus" role="status"></p>
         <label for="search">Search the question library</label>
         <input type="search" id="search" placeholder="Try ecosystems, fractions, or a subject">
         <label for="topic">Matching sets</label>
