@@ -32,7 +32,7 @@ export async function run(project, env = process.env) {
   });
   if (!response.ok) return false;
   const pr = await response.json();
-  const expectedBase = project === 'hq' ? 'main' : 'prototype/development-hq-two-mode-foundation';
+  const expectedBase = env.VERCEL_GIT_COMMIT_REF === 'test/vercel-filter-wheel' ? 'test/vercel-filter-baseline' : project === 'hq' ? 'main' : 'prototype/development-hq-two-mode-foundation';
   if (pr.state !== 'open' || pr.head?.sha !== head ||
       pr.head?.repo?.full_name !== 'box2board/Teach-arcade-structure' ||
       pr.base?.repo?.full_name !== 'box2board/Teach-arcade-structure' ||
