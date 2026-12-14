@@ -52,3 +52,9 @@ From the repository root run `node tests/beyond-bell-frame.mjs` and `node tests/
 Tap durations are accumulated on input transitions as well as frames. Keep the 200 ms stall guard and 25 ms collision steps. The canvas hit test excludes letterboxing. The light overlay is cached by tint, and room details are painted at zone creation. Run `node tests/beyond-bell-motion.mjs` for movement, blur and hit testing.
 
 Open the preview with `?bench` in a visible tab to compare four seconds each of full graphics, an empty screen and light graphics. Add `&reverse` to start with light graphics. The same timed inputs and initial state are used in both walking passes. Light mode uses a 720×405 backing canvas and skips atmosphere and ambient effects. It uses a disposable state, makes no save writes and reports locally. Reload without the query for ordinary play. JS time covers synchronous frame work, excluding asynchronous GPU presentation. Compare with `?perf` in ordinary play and repeat on target hardware before drawing device conclusions.
+
+## 0.13.0 • Illustrated main hall study
+
+Only the ground-floor main hall uses the new scene. The two 1536×1024 source sheets westwood-hall.webp and westwood-props.webp were generated specifically for Teach Arcade using OpenAI image generation on 2026-12-14 and encoded as WebP. No third-party game art. Combined transfer about 884 KiB before HTTP overhead. The decoded layers are composited once into a 3200×800 canvas. If an image fails the existing map stays playable. Original character sprites, saves, quests and collision geometry remain in use.
+
+The camera, minimap and pointer use the same world-space zoom. Light graphics retain the illustration. Reduced motion suppresses motes and trophy glints. Run `node tests/beyond-bell-hall.mjs` alongside the existing movement, frame and character tests. Verify the office, library and gym thresholds visually and check locker 108 before broadening the style.

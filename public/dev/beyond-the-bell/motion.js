@@ -27,5 +27,5 @@ export function mapPoint(rect,x,y,w,h,camera){
   if(!scale)return null;
   const u=(x-rect.left-rect.width/2)/scale+w/2;
   const v=(y-rect.top-rect.height/2)/scale+h/2;
-  return u<0||u>w||v<0||v>h?null:{x:u+camera.x,y:v+camera.y};
+  return u<0||u>w||v<0||v>h?null:{x:u/(camera.zoom||1)+camera.x,y:v/(camera.zoom||1)+camera.y};
 }
