@@ -8,15 +8,15 @@
   <link rel="stylesheet" href="style.css">
   <script type="module" src="room.js"></script>
 </head>
-<body data-game="snow-day-defenders" data-unit="Snow piles cleared">
+<body>
   <header><b>Teach Arcade</b><span id="identity">Class challenge</span><button hidden id="toggle">Standings</button></header>
   <p id="notice" role="status" hidden></p>
   <main>
     <section id="setup" hidden>
-      <div class="cover"><div><small>INDIVIDUAL CHALLENGE</small><h1>Snow Day Defenders</h1>
-        <p>Answer questions to recruit defenders. Play three waves and compete on snow piles cleared.</p></div></div>
+      <div class="setupHead"><h1>Host a classroom game</h1>
+        <nav aria-label="Classroom setup"><span aria-current="step">Questions</span> › <span>Game mode</span> › <span>Options</span> › <span>Lobby</span></nav></div>
       <form>
-        <h2>Choose your questions</h2>
+        <section id="questionsStep"><h2 tabindex="-1">Choose questions</h2>
         <label for="search">Search the question library</label>
         <input type="search" id="search" placeholder="Try ecosystems, fractions, or a subject">
         <label for="topic">Matching sets</label>
@@ -26,7 +26,16 @@
           <ol id="samples"></ol></div>
         <div id="reviewControls"><button type="button" id="more">Browse all questions</button>
           <label><input type="checkbox" id="answers"> Show answers</label></div>
-        <button id="openRoom" class="primary" disabled>Open classroom</button>
+        <button type="button" id="nextGame" class="primary" disabled>Choose game mode</button></section>
+        <section id="gamesStep" hidden><h2 tabindex="-1">Choose a game mode</h2><p class="selection"></p>
+          <div id="modes"></div><button type="button" id="backQuestions">Back to questions</button>
+        </section>
+        <section id="optionsStep" hidden><h2 tabindex="-1">Game options</h2><p class="selection"></p>
+          <label for="standings">When can students see the class standings?</label>
+          <select id="standings"><option value="live">During play and at the end</option><option value="final">At the end only</option></select>
+          <div class="setupActions"><button type="button" id="backGames">Back to game modes</button>
+          <button id="openRoom" class="primary">Open lobby</button></div>
+        </section>
       </form>
     </section>
     <section id="room" hidden>

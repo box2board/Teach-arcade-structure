@@ -1,13 +1,12 @@
 import {postSession,startSessionPolling} from '../lib/session-network.js';
 import {studentJoinUrl} from '../lib/join-link.js';
-import {setsForGame,gameUrl,loadQuestionSet} from './content/review-lab/catalog.js';
+import {QUESTION_SETS,gameUrl,loadQuestionSet} from './content/review-lab/catalog.js';
 import {matchesSetSearch} from './content/review-lab/set-filters.js';
 
 const $=id=>document.getElementById(id);
 const params=new URLSearchParams(location.search);
 const student=params.has('join');
 const sessionKey='individual:'+(student?'student':'host');
-const gameId=document.body.dataset.game;
 const frame=$('game');
 let retryTimer, watchdog, attempts=0;
 let credentials, room, readProgress, pending=false, showScores=false, queuedAction;
@@ -27,7 +26,7 @@ function renderScores(){
   $('title').textContent=room.title;
   $('phase').textContent=waiting?'WAITING ROOM':finished?'FINAL STANDINGS':'LIVE STANDINGS';
   $('subject').textContent=room.questionSetTitle;
-  $('heading').textContent=waiting?'Class roster':document.body.dataset.unit;
+  $('heading').textContent=waiting?'Class roster':room.individual.unit || 'Score';
   $('count').textContent=roster.length+' joined · '+(waiting?roster.filter(p=>p.ready).length+' devices ready':roster.filter(p=>p.done).length+' completed');
   const ready=roster.filter(p=>p.ready).length;
   $('room').classList.toggle('waiting',waiting);
@@ -74,7 +73,9 @@ function display(){
   const player=room.player;
   const playing=student && room.phase==='playing' && !player.done;
   $('identity').textContent=student?player.name+' · #'+player.rank+' · '+player.score+' points':'Class challenge';
-  $('toggle').hidden=!playing;
+  const finalOnly=student && room.individual.standings==='final' && room.phase==='playing';
+  if(finalOnly)$('identity').textContent=player.name+' · '+player.score+' points';
+  $('toggle').hidden=!playing || finalOnly;
   $('toggle').textContent=showScores?'Back to game':'Standings';
   document.body.classList.toggle('play',playing && !showScores);
   frame.hidden=!playing || showScores;
@@ -108,6 +109,12 @@ function display(){
     delete frame.classroom;
   }
   renderScores();
+  if(finalOnly && player.done){
+    $('phase').textContent='FINISHED';
+    $('heading').textContent='Your result';
+    $('count').textContent='Class standings appear when the round ends.';
+    $('scores').textContent=player.name+' · '+player.score+' points';
+  }
 }
 
 function loadGame(){
@@ -214,7 +221,50 @@ $('finish').onclick=()=>{
 if(!credentials && student){
   location.replace('/join');
 }else if(!credentials){
-  const sets=setsForGame(gameId);
+  const response=await postSession('/api/multiplayer',{action:'individual-modes'}).catch(()=>null);
+  const modes=response?.data?.modes || [];
+  const available=new Set(modes.flatMap(mode=>mode.topics));
+  const sets=QUESTION_SETS.filter(set=>available.has(set.id));
+  let mode, step=0;
+  const panels=['questionsStep','gamesStep','optionsStep'];
+  function showStep(next){
+    step=next;
+    panels.forEach((id,index)=>{$(id).hidden=index!==step;});
+    document.querySelectorAll('#setup nav span').forEach((item,index)=>{
+      if(index===step)item.setAttribute('aria-current','step');
+      else item.removeAttribute('aria-current');
+    });
+    $(panels[step]).querySelector('h2').focus();
+  }
+  function chooseMode(){
+    const topic=$('topic').value;
+    const label=$('setTitle').textContent;
+    $('gamesStep').querySelector('.selection').textContent=label;
+    $('modes').replaceChildren(...modes.filter(item=>item.topics.includes(topic)).map(item=>{
+      const button=document.createElement('button');
+      button.type='button';
+      const image=document.createElement('img');
+      image.src=item.image;
+      image.alt='';
+      const content=document.createElement('div');
+      const title=document.createElement('strong');
+      title.textContent=item.title;
+      const detail=document.createElement('p');
+      detail.textContent=item.description;
+      content.append(title,detail);
+      button.append(image,content);
+      button.onclick=()=>{
+        mode=item;
+        $('optionsStep').querySelector('.selection').textContent=label+' · '+mode.title;
+        showStep(2);
+      };
+      return button;
+    }));
+    showStep(1);
+  }
+  $('nextGame').onclick=chooseMode;
+  $('backQuestions').onclick=()=>showStep(0);
+  $('backGames').onclick=()=>showStep(1);
   let questions=[], expanded=false, selection=0;
   function renderPreview(){
     const list=expanded?questions:questions.slice(0,3);
@@ -238,7 +288,7 @@ if(!credentials && student){
     expanded=false;
     questions=[];
     $('answers').checked=false;
-    $('openRoom').disabled=true;
+    $('nextGame').disabled=true;
     $('setTitle').textContent=set?.title||'';
     $('meta').textContent=set?[set.subject,set.gradeBand && 'Grades '+set.gradeBand,set.questionCount+' questions'].filter(Boolean).join(' · '):'';
     renderPreview();
@@ -249,7 +299,7 @@ if(!credentials && student){
       if(revision!==selection)return;
       questions=bank.questions;
       renderPreview();
-      $('openRoom').disabled=false;
+      $('nextGame').disabled=false;
     }catch{
       if(revision===selection){
         const retry=document.createElement('button');
@@ -275,9 +325,22 @@ if(!credentials && student){
   $('search').oninput=filter;
   filter();
   $('setup').hidden=false;
+  if(!modes.length){
+    $('matches').textContent='The game list is unavailable.';
+    const retry=document.createElement('button');
+    retry.type='button';
+    retry.textContent='Reload game list';
+    retry.onclick=()=>location.reload();
+    $('questionsStep').append(retry);
+  }
   document.querySelector('form').onsubmit=event=>{
     event.preventDefault();
-    if(questions.length)sync('create',{game:gameId,bank:$('topic').value});
+    if(step===0 && questions.length){chooseMode();return;}
+    if(step!==2 || pending || !mode)return;
+    $('openRoom').disabled=$('backGames').disabled=true;
+    sync('create',{game:mode.id,bank:$('topic').value,standings:$('standings').value}).finally(()=>{
+      $('openRoom').disabled=$('backGames').disabled=false;
+    });
   };
 }
 startSessionPolling(()=>sync(),{interval:()=>student?1800:1400});
