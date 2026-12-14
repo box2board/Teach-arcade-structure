@@ -14,7 +14,8 @@ import {ZONES,GROUND_PORTALS,CHAPTER_STEPS,initWorld,chapterAction,visitObject,t
 import {CLUBS,RANKS,CLUB_STATION,CLUB_POSTS,initClubs,clubRank,nextClubGoal,joinClub,clubActivity,clubMission} from './clubs.js';
 import {EVENTS,todayEvent,weekNumber,eventStation,initEvents,finishEvent,SCIENCE_QUESTIONS} from './events.js';
 import {selectTarget,routeGuide,drawAtmosphere,setupJournal} from './polish.js';
-import {paintPortrait,drawWorldMotion,drawPlayerLabel} from './assets.js';
+import {choices,studentLook} from './looks.js';
+import {previewStudent,paintPortrait,drawWorldMotion,drawPlayerLabel} from './assets.js';
 import {createCampusAudio} from './audio.js';
 import {bindMovement} from './input.js';
 const $=id=>document.getElementById(id), canvas=$('world'),c=canvas.getContext('2d',{alpha:false}),W=canvas.width,H=canvas.height,KEY='ta.beyond-bell.v1';
@@ -84,7 +85,7 @@ function candidates(){return (state.zone==='ground'?[...life.actors,...items.fil
 const isQuestTarget=o=>((state.stage===0||state.stage===3)&&o.id==='principal')||(state.stage===1&&o.id==='jordan')||(state.stage===2&&o.id==='slip')||((state.side===0||state.side===2)&&o.id==='riley')||(state.side===1&&o.id==='notebook')||(state.chapter===1&&o.id==='archive-door')||(state.chapter===2&&o.id==='founders-journal')||(state.chapter===3&&o.id==='principal');
 function nearby(){return selectTarget(state,candidates(),isQuestTarget,state.zone==='ground'?walls:geo[state.zone].walls);}
 function interact(){interactWith(nearby());}
-function interactWith(o){if(panelMode)return;if(dialog){close();return;}if(!o)return;if(o.to){const next=transit(state,o);if(next!==state){state=next;audio.effect('portal');input?.reset();held.clear();touch.clear();firstFrame=true;lastRoom='';hud();save();return;}}if(o.station){openPanel(o.station);return;}if(o.club){const result=clubMission(state,o);state=result.state;hud();save();dialog=true;input?.reset();held.clear();touch.clear();paintPortrait($('portrait'),o);audio.effect('interact');$('speaker').textContent=o.name;$('speech').textContent=o.description+' '+result.message;$('dialogue').hidden=false;return;}const priorXP=state.xp,chapter=chapterAction(state,o.id),side=sideInteraction(state,o.id);const line=chapter.message||side.message||(o.to?'The archive is locked. Find the key first.':null)||o.description||dialogueFor(state.stage,o.id)||o.lines?.[0]||'See you around!';state=chapter.message?chapter.state:side.message?side.state:o.description?(state.zone==='ground'?discover(state,o.id):visitObject(state,o)):advance(state,o.id);state=initWorld(state);state=socialize(state,o.id);hud();save();dialog=true;input?.reset();held.clear();touch.clear();paintPortrait($('portrait'),o);audio.effect(state.xp>priorXP?'quest':'interact');$('speaker').textContent=o.name;$('speech').textContent=line;$('dialogue').hidden=false;}
+function interactWith(o){if(panelMode)return;if(dialog){close();return;}if(!o)return;if(o.to){const next=transit(state,o);if(next!==state){state=next;audio.effect('portal');input?.reset();held.clear();touch.clear();firstFrame=true;lastRoom='';hud();save();return;}}if(o.station){openPanel(o.station);return;}if(o.club){const result=clubMission(state,o);state=result.state;hud();save();dialog=true;input?.reset();held.clear();touch.clear();paintPortrait($('portrait'),o);audio.effect('interact');$('speaker').textContent=o.name;$('speech').textContent=o.description+' '+result.message;$('dialogue').hidden=false;return;}const priorXP=state.xp,chapter=chapterAction(state,o.id),side=sideInteraction(state,o.id);const line=chapter.message||side.message||(o.to?'The archive is locked. Find the key first.':null)||o.description||dialogueFor(state.stage,o.id)||o.lines?.[0]||'See you around!';state=chapter.message?chapter.state:side.message?side.state:o.description?(state.zone==='ground'?discover(state,o.id):visitObject(state,o)):advance(state,o.id);state=initWorld(state);state=socialize(state,o.id);hud();save();dialog=true;input?.reset();held.clear();touch.clear();paintPortrait($('portrait'),{...o,speaking:true});audio.effect(state.xp>priorXP?'quest':'interact');$('speaker').textContent=o.name;$('speech').textContent=line;$('dialogue').hidden=false;}
 function close(){dialog=false;$('dialogue').hidden=true;input?.reset();input?.focus();}
 function makeButton(label,action,disabled=false){const b=document.createElement('button');b.type='button';b.textContent=label;b.disabled=disabled;b.onclick=action;return b;}
 function openPanel(mode){activityUI.stop();eventRun=null;panelMode=mode;panelReturn=document.activeElement;input?.reset();held.clear();touch.clear();dialog=true;$('dialogue').hidden=true;$('profile-panel').hidden=false;$('shell').inert=true;renderPanel();$('panel-close').focus();}
@@ -95,10 +96,14 @@ photo.width=96;photo.height=96;photo.setAttribute('aria-label','Current appearan
 card.className='id-card';card.append(photo);
 const info=document.createElement('div'),student=document.createElement('strong');
 info.append('WESTWOOD HIGH',student,'Student ID • Year 1');card.append(info);
+const selection=studentLook(p),model=document.createElement('canvas');
+model.width=93;model.height=134;model.className='student-model';
+model.setAttribute('aria-label','Full body preview');card.append(model);
 body.prepend(card);
 function preview(){
   student.textContent=name.value.trim()||'New student';
-  paintPortrait(photo,{...appearance(state),skin,hair,style});
+  const actor={...appearance(state),skin,hair,style,...selection};
+  paintPortrait(photo,actor);previewStudent(model,actor);
 }
 name.addEventListener('input',preview);preview();
 const options=document.createElement('div');options.className='cuts';
@@ -110,7 +115,17 @@ for(const [idx,cut] of styles.entries()){
   button.setAttribute('aria-pressed',String(idx===style));options.append(button);
 }
 body.append(options);
-for(const [label,colors,selected,set] of [['Skin tone',SKINS,skin,v=>skin=v],['Hair color',HAIR,hair,v=>hair=v]]){const row=document.createElement('div');row.className='palette';const heading=document.createElement('span');heading.textContent=label;row.append(heading);for(const [idx,color] of colors.entries()){const b=makeButton(String(idx+1),()=>{set(color);preview();for(const peer of row.querySelectorAll('button'))peer.setAttribute('aria-pressed',String(peer===b));});b.style.background=color;b.setAttribute('aria-label',label+' '+(idx+1));b.setAttribute('aria-pressed',String(color===selected));row.append(b);}body.append(row);}body.append(makeButton('Save student',()=>{state=editProfile(state,{name:name.value,skin,hair,style});hud();save();closePanel();}));}
+const controls=document.createElement('div');controls.className='student-choices';
+for(const [key,values] of Object.entries(choices)){
+  const label=document.createElement('label'),select=document.createElement('select');
+  label.textContent=key[0].toUpperCase()+key.slice(1);
+  for(const value of values)select.add(new Option(value,value));
+  select.value=selection[key];
+  select.onchange=()=>{selection[key]=select.value;preview();};
+  label.append(select);controls.append(label);
+}
+body.append(controls);
+for(const [label,colors,selected,set] of [['Skin tone',SKINS,skin,v=>skin=v],['Hair color',HAIR,hair,v=>hair=v]]){const row=document.createElement('div');row.className='palette';const heading=document.createElement('span');heading.textContent=label;row.append(heading);for(const [idx,color] of colors.entries()){const b=makeButton(String(idx+1),()=>{set(color);preview();for(const peer of row.querySelectorAll('button'))peer.setAttribute('aria-pressed',String(peer===b));});b.style.background=color;b.setAttribute('aria-label',label+' '+(idx+1));b.setAttribute('aria-pressed',String(color===selected));row.append(b);}body.append(row);}body.append(makeButton('Save student',()=>{state=editProfile(state,{name:name.value,skin,hair,style,...selection});hud();save();closePanel();}));}
 $('panel-close').onclick=()=>{if(!state.profile.created){state=editProfile(state,{});hud();save();}closePanel();};$('edit-profile').onclick=()=>openPanel('create');
 // Only actual visible overlays pause input. Journal focus cannot disable WASD or arrow controls.
 function canMove(){return !document.hidden&&!panelMode&&$('profile-panel').hidden&&$('dialogue').hidden;}

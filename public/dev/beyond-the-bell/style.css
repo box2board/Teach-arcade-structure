@@ -75,3 +75,8 @@ footer{font-size:11px}
 #detail{font:700 12px system-ui;padding:8px 10px;background:#1a3048;border-color:#405771}
 #detail[aria-pressed=true]{background:#27625d}
 @media(max-width:1320px){.keyboard{display:none}}
+.id-card .student-model{width:78px;height:112px;aspect-ratio:auto;border:0;margin-left:auto;flex-shrink:0}
+.student-choices{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.student-choices label{display:grid;gap:4px;flex:1;font-size:13px;font-weight:700;color:#fee8bd}
+.student-choices select{width:100%;min-width:102px}
+@media(max-width:480px){.id-card .student-model{width:56px;height:80px}.id-card{padding:8px;gap:7px}.id-card canvas{flex-shrink:0}}
