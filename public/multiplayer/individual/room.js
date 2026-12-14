@@ -26,7 +26,7 @@ function renderScores(){
   $('room').hidden=false;
   $('title').textContent=room.title;
   $('phase').textContent=waiting?'WAITING ROOM':finished?'FINAL STANDINGS':'LIVE STANDINGS';
-  $('subject').textContent=room.questionSetTitle;
+  $('subject').textContent=[room.questionSetTitle,room.individual.ending].filter(Boolean).join(' · ');
   $('heading').textContent=waiting?'Class roster':room.individual.unit || 'Score';
   $('count').textContent=roster.length+' joined · '+(waiting?roster.filter(p=>p.ready).length+' devices ready':roster.filter(p=>p.done).length+' completed');
   const ready=roster.filter(p=>p.ready).length;
@@ -48,6 +48,7 @@ function renderScores(){
   $('start').disabled=!room.canStart;
   $('finish').hidden=student || finished;
   $('finish').textContent=waiting?'Close classroom':'End game';
+  $('newSetup').hidden=student || !finished;
   $('again').hidden=student || !finished;
   $('return').hidden=!student || !finished;
   $('empty').hidden=roster.length>0;
@@ -74,7 +75,8 @@ function display(){
   const player=room.player;
   const playing=student && room.phase==='playing' && !player.done;
   $('identity').textContent=student?player.name+' · #'+player.rank+' · '+player.score+' points':'Class challenge';
-  const finalOnly=student && room.individual.standings==='final' && room.phase==='playing';
+  const personal=student && room.individual.standings==='personal';
+  const finalOnly=personal || (student && room.individual.standings==='final' && room.phase==='playing');
   if(finalOnly)$('identity').textContent=player.name+' · '+player.score+' points';
   $('toggle').hidden=!playing || finalOnly;
   $('toggle').textContent=showScores?'Back to game':'Standings';
@@ -83,7 +85,7 @@ function display(){
   const preparing=student && room.phase==='lobby';
   if((playing || preparing) && !frame.classroom){
     frame.classroom={
-      seed:room.individual.seed,
+      seed:room.individual.seed,options:room.individual.options,
       loadBank:room.individual.bank==='classroom-set'?async()=>{
         const response=await postSession('/api/multiplayer',{...credentials,action:'room-questions'});
         if(!response.ok)throw Error('Classroom questions unavailable.');
@@ -115,10 +117,10 @@ function display(){
     delete frame.classroom;
   }
   renderScores();
-  if(finalOnly && player.done){
+  if(finalOnly && (player.done || room.phase==='finished')){
     $('phase').textContent='FINISHED';
     $('heading').textContent='Your result';
-    $('count').textContent='Class standings appear when the round ends.';
+    $('count').textContent=personal?'Personal results only':'Class standings appear when the round ends.';
     $('scores').textContent=player.name+' · '+player.score+' points';
   }
 }
@@ -186,7 +188,7 @@ async function sync(action='state',fields={}){
       sessionStorage.setItem(sessionKey,JSON.stringify(credentials));
     }
     notice();
-    if(!room || state.revision>room.revision){
+    if(action==='create' || !room || state.revision>room.revision){
       room={...state,title:game};
       display();
     }
@@ -218,7 +220,19 @@ $('copy').onclick=async()=>{
     setTimeout(()=>{$('copy').textContent='Copy join link';},2000);
   }catch{prompt('Copy the student join link', $('join').href);}
 };
-$('again').onclick=()=>{forget();location.reload();};
+$('again').onclick=async()=>{
+  $('again').disabled=true;
+  await sync('create',{game:room.individual.game,repeat:true});
+  $('again').disabled=false;
+};
+setInterval(()=>{
+ const active=room?.phase==='playing' && room.individual.deadline;
+ $('clock').hidden=!active;
+ if(active){
+  const left=Math.max(0,Math.ceil((room.individual.deadline-Date.now())/1000));
+  $('clock').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');
+ }
+},250);
 $('return').onclick=forget;
 $('start').onclick=()=>sync('start');
 $('finish').onclick=()=>{
@@ -232,14 +246,14 @@ if(!credentials && student){
   const available=new Set(modes.flatMap(mode=>mode.topics));
   const sets=QUESTION_SETS.filter(set=>available.has(set.id));
   let mode, step=0, cabinetWindow, pickedSet;
-  const cabinetOrigin='https://www.teacharcade.com';
+  const cabinetOrigin='https://teach-arcade-structure-git-previe-162e5c-ash-christies-projects.vercel.app';
   function openCabinet(create){
     const url=new URL('/teacher/sets/',cabinetOrigin);
     url.searchParams.set('classroom','1');
     url.searchParams.set(create?'create':'view',create?'1':'mine');
     cabinetWindow=window.open(url,'teachArcadeClassroomCabinet');
-    $('cabinetImport').open=true;
-    $('cabinetStatus').textContent=cabinetWindow?'Choose or save a set in Cabinet. If your Cabinet has no classroom button yet, bring the saved set back using its link below.':'Allow the Cabinet tab to open, or use a saved set link.';
+    $('cabinetImport').open=false;
+    $('cabinetStatus').textContent=cabinetWindow?'Choose or save a set in Cabinet, then select Use in this classroom.':'Allow the Cabinet tab to open, or use a saved set link.';
   }
   $('mySets').onclick=()=>openCabinet(false);
   $('newSet').onclick=()=>openCabinet(true);
@@ -269,8 +283,8 @@ if(!credentials && student){
     try{
       const url=new URL($('cabinetUrl').value);
       const id=url.searchParams.get('id') || url.searchParams.get('edit');
-      if(url.origin!==cabinetOrigin || !teacherSetId(id))return;
-      link.href=cabinetOrigin+'/api/teacher-sets?action=detail&id='+encodeURIComponent(id);
+      if(![cabinetOrigin,'https://www.teacharcade.com'].includes(url.origin) || !teacherSetId(id))return;
+      link.href=url.origin+'/api/teacher-sets?action=detail&id='+encodeURIComponent(id);
       link.hidden=false;
     }catch{}
   };

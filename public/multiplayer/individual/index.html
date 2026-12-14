@@ -9,7 +9,7 @@
   <script type="module" src="room.js"></script>
 </head>
 <body>
-  <header><b>Teach Arcade</b><span id="identity">Class challenge</span><button hidden id="toggle">Standings</button></header>
+  <header><b>Teach Arcade</b><span id="identity">Class challenge</span><b id="clock" hidden></b><button hidden id="toggle">Standings</button></header>
   <p id="notice" role="status" hidden></p>
   <main>
     <section id="setup" hidden>
@@ -61,8 +61,8 @@
           <button id="project" hidden>Project lobby</button><button id="copy" hidden>Copy join link</button>
           <button id="start" class="primary" hidden>Start game</button>
           <button id="finish" hidden>End game</button>
-          <button id="again" hidden>New classroom</button>
-          <a hidden id="return" href="/join">Join another game</a>
+          <button id="again" hidden>Host again</button>
+          <a hidden id="newSetup" href="studio.html?classroom=1">New setup</a><a hidden id="return" href="/join">Join another game</a>
         </div>
       </div>
       <div class="heading"><h2 id="heading">Standings</h2><span id="count"></span></div>
