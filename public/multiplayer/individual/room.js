@@ -1,6 +1,6 @@
 import {postSession,startSessionPolling} from '../lib/session-network.js';
 import {studentJoinUrl} from '../lib/join-link.js';
-import {setsForGame,gameUrl} from './content/review-lab/catalog.js';
+import {setsForGame,gameUrl,loadQuestionSet} from './content/review-lab/catalog.js';
 import {matchesSetSearch} from './content/review-lab/set-filters.js';
 
 const $=id=>document.getElementById(id);
@@ -29,6 +29,17 @@ function renderScores(){
   $('subject').textContent=room.questionSetTitle;
   $('heading').textContent=waiting?'Class roster':document.body.dataset.unit;
   $('count').textContent=roster.length+' joined · '+(waiting?roster.filter(p=>p.ready).length+' devices ready':roster.filter(p=>p.done).length+' completed');
+  const ready=roster.filter(p=>p.ready).length;
+  $('room').classList.toggle('waiting',waiting);
+  $('project').hidden=$('copy').hidden=student || !waiting;
+  $('projectTitle').textContent=room.title;
+  $('projectTopic').textContent=room.questionSetTitle;
+  $('projectCount').textContent=$('count').textContent;
+  $('projectCode').textContent=room.code;
+  $('projectUrl').textContent=location.host+'/join';
+  $('qr').hidden=location.hostname!=='play.teacharcade.com';
+  if(!waiting && $('projection').open)$('projection').close();
+  $('start').textContent=waiting && ready<roster.length?'Start now ('+ready+' of '+roster.length+' ready)':'Start game';
   $('invite').hidden=!waiting;
   $('code').textContent=room.code;
   $('join').href=studentJoinUrl(location.origin,room.code);
@@ -51,7 +62,8 @@ function renderScores(){
     };
     if(!waiting)cell('em','#'+p.rank);
     cell('b',p.name);
-    if(!finished)cell('span',waiting?(p.ready?'Game loaded':'Loading game…'):p.stage);
+    if(!finished)cell('span',waiting?(p.ready?'Ready':'Still loading…'):p.stage);
+    row.classList.toggle('ready',waiting && p.ready);
     if(!waiting)cell('strong',p.score);
     return row;
   });
@@ -184,6 +196,15 @@ $('toggle').onclick=()=>{
   display();
   if(!showScores)frame.contentWindow.focus();
 };
+$('project').onclick=()=>$('projection').showModal();
+$('exitProject').onclick=()=>$('projection').close();
+$('copy').onclick=async()=>{
+  try{
+    await navigator.clipboard.writeText($('join').href);
+    $('copy').textContent='Link copied';
+    setTimeout(()=>{$('copy').textContent='Copy join link';},2000);
+  }catch{prompt('Copy the student join link', $('join').href);}
+};
 $('again').onclick=()=>{forget();location.reload();};
 $('return').onclick=forget;
 $('start').onclick=()=>sync('start');
@@ -194,17 +215,69 @@ if(!credentials && student){
   location.replace('/join');
 }else if(!credentials){
   const sets=setsForGame(gameId);
-  const filter=()=>{
+  let questions=[], expanded=false, selection=0;
+  function renderPreview(){
+    const list=expanded?questions:questions.slice(0,3);
+    $('samples').replaceChildren(...list.map(q=>{
+      const item=document.createElement('li');
+      item.textContent=q.question;
+      if($('answers').checked){
+        const answer=document.createElement('p');
+        const indices=Array.isArray(q.answer)?q.answer:[q.answer];
+        answer.textContent='Answer: '+indices.map(i=>q.choices[i]).join(' • ');
+        item.append(answer);
+      }
+      return item;
+    }));
+    $('more').textContent=expanded?'Show three samples':'Browse all '+questions.length+' questions';
+    $('reviewControls').hidden=!questions.length;
+  }
+  async function choose(){
+    const revision=++selection;
+    const set=sets.find(set=>set.id===$('topic').value);
+    expanded=false;
+    questions=[];
+    $('answers').checked=false;
+    $('openRoom').disabled=true;
+    $('setTitle').textContent=set?.title||'';
+    $('meta').textContent=set?[set.subject,set.gradeBand && 'Grades '+set.gradeBand,set.questionCount+' questions'].filter(Boolean).join(' · '):'';
+    renderPreview();
+    if(!set)return;
+    $('samples').textContent='Loading sample questions…';
+    try{
+      const bank=await loadQuestionSet(set.id);
+      if(revision!==selection)return;
+      questions=bank.questions;
+      renderPreview();
+      $('openRoom').disabled=false;
+    }catch{
+      if(revision===selection){
+        const retry=document.createElement('button');
+        retry.type='button';
+        retry.textContent='Retry loading questions';
+        retry.onclick=choose;
+        $('samples').replaceChildren(retry);
+      }
+    }
+  }
+  function filter(){
+    const current=$('topic').value;
     const options=sets.filter(set=>matchesSetSearch(set,$('search').value))
-      .map(set=>new Option(set.subject+' · '+set.title,set.id));
+      .map(set=>new Option(set.title+' · '+set.subject,set.id));
     $('topic').replaceChildren(...options);
-  };
+    $('topic').selectedIndex=Math.max(0,options.findIndex(opt=>opt.value===current));
+    $('matches').textContent=options.length?options.length+' matching sets':'No matching sets. Try another topic or subject.';
+    choose();
+  }
+  $('topic').onchange=choose;
+  $('answers').onchange=renderPreview;
+  $('more').onclick=()=>{expanded=!expanded;renderPreview();};
   $('search').oninput=filter;
   filter();
   $('setup').hidden=false;
   document.querySelector('form').onsubmit=event=>{
     event.preventDefault();
-    sync('create',{game:gameId,bank:$('topic').value});
+    if(questions.length)sync('create',{game:gameId,bank:$('topic').value});
   };
 }
 startSessionPolling(()=>sync(),{interval:()=>student?1800:1400});

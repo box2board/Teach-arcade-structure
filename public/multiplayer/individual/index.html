@@ -13,16 +13,20 @@
   <p id="notice" role="status" hidden></p>
   <main>
     <section id="setup" hidden>
-      <img src="./content/assets/images/homepage/snow-day-defenders-flat-768.webp" alt="">
+      <div class="cover"><div><small>INDIVIDUAL CHALLENGE</small><h1>Snow Day Defenders</h1>
+        <p>Answer questions to recruit defenders. Play three waves and compete on snow piles cleared.</p></div></div>
       <form>
-        <small>INDIVIDUAL CHALLENGE</small>
-        <h1>Snow Day Defenders</h1>
-        <p>Everyone plays their own three waves. The class scoreboard ranks students by snow piles cleared.</p>
-        <label for="search">Find a review topic</label>
-        <input type="search" id="search" placeholder="Search by subject or topic">
-        <label for="topic">Question set</label>
-        <select id="topic" required></select>
-        <button class="primary">Open classroom</button>
+        <h2>Choose your questions</h2>
+        <label for="search">Search the question library</label>
+        <input type="search" id="search" placeholder="Try ecosystems, fractions, or a subject">
+        <label for="topic">Matching sets</label>
+        <select id="topic" required size="4"></select>
+        <p id="matches" role="status"></p>
+        <div id="preview" aria-live="polite"><h3 id="setTitle"></h3><p id="meta"></p>
+          <ol id="samples"></ol></div>
+        <div id="reviewControls"><button type="button" id="more">Browse all questions</button>
+          <label><input type="checkbox" id="answers"> Show answers</label></div>
+        <button id="openRoom" class="primary" disabled>Open classroom</button>
       </form>
     </section>
     <section id="room" hidden>
@@ -33,10 +37,11 @@
           <p id="subject"></p>
         </div>
         <div id="invite" hidden>
-          <a id="join"></a>
+          <span>Go to </span><a id="join"></a><small>ENTER CLASS CODE</small>
           <strong id="code"></strong>
         </div>
         <div class="controls">
+          <button id="project" hidden>Project lobby</button><button id="copy" hidden>Copy join link</button>
           <button id="start" class="primary" hidden>Start game</button>
           <button id="finish" hidden>End game</button>
           <button id="again" hidden>New classroom</button>
@@ -48,6 +53,13 @@
       <ol id="scores"></ol>
     </section>
   </main>
+  <dialog id="projection" aria-labelledby="projectTitle">
+    <div class="projectContent"><small>TEACH ARCADE</small><h1 id="projectTitle"></h1>
+      <p id="projectTopic"></p><h2>Join the classroom</h2><b id="projectUrl"></b>
+      <small>ENTER CLASS CODE</small><strong id="projectCode"></strong>
+      <img id="qr" src="./join-qr.svg" alt="Scan to open the student join page" width="116" height="116">
+      <p id="projectCount"></p><button id="exitProject" autofocus>Back to teacher view</button></div>
+  </dialog>
   <iframe id="game" title="Individual game" hidden allowfullscreen></iframe>
 </body>
 </html>
