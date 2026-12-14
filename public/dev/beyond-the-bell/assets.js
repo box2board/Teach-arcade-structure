@@ -1,12 +1,12 @@
 import {head,styles} from './character.js';
 // Original pixel-art assets for Westwood. Direct actor rendering; cached dialogue portraits.
 // No external images, fonts or network dependencies.
-const portraitCache=new Map();
+const portraitCache=new Map(),poses=new Map();
 const hash=s=>[...String(s)].reduce((n,ch)=>(n*31+ch.charCodeAt(0))>>>0,7);
 function shade(hex,f){const n=parseInt(hex.slice(1),16);return '#'+[n>>16&255,n>>8&255,n&255].map(v=>Math.max(0,Math.min(255,Math.round(v*f))).toString(16).padStart(2,'0')).join('');}
 function surface(w,h){const a=document.createElement('canvas');a.width=w;a.height=h;const c=a.getContext('2d');c.imageSmoothingEnabled=false;return {a,c};}
 function painter(c){return {r:(x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(x,y,w,h);},p:(pts,color)=>{c.fillStyle=color;c.beginPath();c.moveTo(...pts[0]);for(const p of pts.slice(1))c.lineTo(...p);c.closePath();c.fill();},e:(x,y,rx,ry,color)=>{c.fillStyle=color;c.beginPath();c.ellipse(x,y,rx,ry,0,0,Math.PI*2);c.fill();}};}
-function palette(p){return {skin:p.skin||'#dfa77e',hair:p.hair||'#48343b',shirt:p.shirt||'#367ca5',bag:p.bag||'#e2bc78',style:p.style??({jordan:4,maya:3,principal:2,lee:0,avery:1,riley:3}[p.id]??hash(p.id)%styles.length)};}
+function palette(p){return {skin:p.skin||'#dfa77e',hair:p.hair||'#48343b',shirt:p.shirt||'#367ca5',bag:p.bag||'#e2bc78',style:p.style??({jordan:4,nora:0,maya:3,principal:2,lee:0,avery:1,riley:3}[p.id]??hash(p.id)%styles.length)};}
 export function poseFrame(walk){return walk===0?0:1+Math.floor(walk/Math.PI*2)%4;}
 // Draw the original sprite pixels directly into the destination context.
 // This avoids an intermediate canvas upload and makes actors independent of the map cache.
@@ -30,7 +30,17 @@ c.translate(X,Y);head(c,q,dir,shade);
 }
 function playerHalo(c,x,y){c.fillStyle='#17323ed0';c.beginPath();c.ellipse(x,y+5,20,8,0,0,Math.PI*2);c.fill();c.strokeStyle='#fff5cb';c.lineWidth=2.5;c.stroke();c.strokeStyle='#e3b557';c.lineWidth=1.5;c.beginPath();c.ellipse(x,y+5,16,5,0,0,Math.PI*2);c.stroke();}
 export function drawStudent(c,p,{player=false,dir='down',walk=0,quest=false}={}){const x=Math.round(p.x),y=Math.round(p.y);if(!Number.isFinite(x)||!Number.isFinite(y))return;const frame=poseFrame(Number.isFinite(walk)?Math.max(0,walk):0);c.save();try{c.globalAlpha=1;c.globalCompositeOperation='source-over';if(player)playerHalo(c,x,y);else{c.fillStyle='#182c3055';c.beginPath();c.ellipse(x,y+4,16,6,0,0,Math.PI*2);c.fill();}
-c.save();try{c.translate(x-24,y-58);c.scale(2,2);paintStudentPixels(c,p,dir||'down',frame,player);}finally{c.restore();}
+// Cache only the costume. The halo, labels and quest markers stay live.
+const pose=[p.id,p.style,p.hair,p.skin,p.shirt,p.bag,dir,frame,player].join('/');
+let sprite=poses.get(pose);
+if(!sprite){
+  const {a,c:ctx}=surface(24,33);
+  ctx.translate(0,1);
+  paintStudentPixels(ctx,p,dir||'down',frame,player);
+  if(poses.size>=384)poses.delete(poses.keys().next().value);
+  poses.set(pose,a);sprite=a;
+}
+c.imageSmoothingEnabled=false;c.drawImage(sprite,x-24,y-60,48,66);
 if(quest&&!player){const {p:poly,r}=painter(c);poly([[x,y-79],[x+9,y-70],[x,y-61],[x-9,y-70]],'#624c33');poly([[x,y-77],[x+7,y-70],[x,y-63],[x-7,y-70]],'#f6d58a');r(x-1,y-74,2,5,'#725634');r(x-1,y-67,2,2,'#725634');}
 }finally{c.restore();}}
 export function drawPlayerLabel(c,p){const x=Math.round(p.x),y=Math.round(p.y);c.save();try{c.globalAlpha=1;c.globalCompositeOperation='source-over';c.fillStyle='#152f3a';c.fillRect(x-20,y-78,40,15);c.strokeStyle='#ffe5a2';c.lineWidth=1;c.strokeRect(x-20,y-78,40,15);c.fillStyle='#fff3cb';c.font='bold 11px system-ui';c.textAlign='center';c.textBaseline='middle';c.fillText('YOU',x,y-70.5);c.beginPath();c.moveTo(x-4,y-63);c.lineTo(x+4,y-63);c.lineTo(x,y-59);c.closePath();c.fill();}finally{c.restore();}}
@@ -50,7 +60,7 @@ export function paintPortrait(canvas,p){
   }
   c.imageSmoothingEnabled=false;c.drawImage(portraitCache.get(key),0,0,canvas.width,canvas.height);
 }
-export function assetStats(){return {sprites:0,portraits:portraitCache.size};}
+export function assetStats(){return {sprites:poses.size,portraits:portraitCache.size};}
 // Extra detail is baked into the same static scene cache. No collision geometry changes.
 export function dressRoom(c,room){const {x,y,w,h,id}=room,{r,p,e}=painter(c);
 for(let i=0;i<Math.floor(w/110);i++){const xx=x+28+i*110;if(id==='courtyard')continue;r(xx,y+72,66,25,'#263c44');r(xx+3,y+75,60,18,'#8fb5b4');r(xx+6,y+78,54,4,'#dce8ce');r(xx+31,y+75,3,18,'#577477');r(xx-2,y+95,70,3,'#ccb99a');}

@@ -11,7 +11,7 @@ export function schoolTime(minutes){const m=Math.floor(minutes),h=Math.floor(m/6
 export function periodAt(minutes){return PERIODS.reduce((a,p,i)=>minutes>=p.start?i:a,0);}
 export function tickClock(state,dt){const total=state.minute+Math.max(0,dt)*.5;if(total>=DAY_END)return {...state,minute:DAY_START+(total-DAY_END)%(DAY_END-DAY_START),day:state.day+Math.floor((total-DAY_START)/(DAY_END-DAY_START))};return {...state,minute:total};}
 // Named destinations use free walkable floor space, never furniture.
-const P={hall:{x:800,y:525},west:{x:320,y:545},east:{x:1220,y:520},classroom:{x:260,y:350},library:{x:960,y:320},office:{x:1320,y:300},gym:{x:350,y:770},cafeteria:{x:900,y:780},yard:{x:1360,y:790},yard2:{x:1250,y:820}};
+const P={hall:{x:800,y:525},west:{x:320,y:545},east:{x:1190,y:520},classroom:{x:260,y:350},library:{x:960,y:320},office:{x:1320,y:300},gym:{x:350,y:770},cafeteria:{x:900,y:780},yard:{x:1360,y:790},yard2:{x:1250,y:820}};
 export const extraPeople=[
 {id:'nora',name:'Nora',x:700,y:530,shirt:'#a86b86',skin:'#b98260',hair:'#51322b',lines:['I like to study in the library before lunch.']},
 {id:'eli',name:'Eli',x:1040,y:540,shirt:'#557c9c',skin:'#e5b791',hair:'#68523c',lines:['The gym is my favorite place after school.']},
@@ -19,7 +19,7 @@ export const extraPeople=[
 {id:'riley',name:'Riley',x:1220,y:550,shirt:'#c58b55',skin:'#a36c50',hair:'#322929',lines:['I keep forgetting where I leave my stuff.']}
 ];
 const routines={maya:['west','classroom','cafeteria','library','yard'],lee:['library','library','cafeteria','library','library'],sam:['hall','classroom','cafeteria','classroom','gym'],avery:['east','library','yard2','classroom','yard'],nora:['hall','library','cafeteria','library','yard2'],eli:['east','classroom','cafeteria','classroom','gym'],chen:['west','classroom','library','classroom','office'],riley:['east','classroom','yard','library','gym']};
-export function destination(id,period,stage){if(id==='principal')return P.office;if(id==='jordan')return P.gym;const place=routines[id]?.[period],p=P[place];if(!p)return null;const group=Object.keys(routines).filter(k=>routines[k][period]===place),i=group.indexOf(id);const offsets=[[0,0],[-32,0],[32,0],[0,32],[-32,32],[32,32],[0,-32],[-32,-32]];const [dx,dy]=offsets[i]||[0,0];return {x:p.x+dx,y:p.y+dy};}
+export function destination(id,period,stage){if(id==='principal')return P.office;if(id==='jordan')return P.gym;const place=routines[id]?.[period],p=P[place];if(!p)return null;const group=Object.keys(routines).filter(k=>routines[k][period]===place),i=group.indexOf(id);const offsets=[[0,0],[-55,0],[55,0],[0,45],[-55,45],[55,45],[0,-45],[-55,-45]];const [dx,dy]=offsets[i]||[0,0];return {x:p.x+dx,y:p.y+dy};}
 export function makeNavigator(collides,w,h,step=10){
 const cols=Math.ceil(w/step),rows=Math.ceil(h/step),size=cols*rows,free=new Uint8Array(size);
 const px=i=>(i%cols)*step,py=i=>Math.floor(i/cols)*step;

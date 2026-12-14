@@ -47,7 +47,9 @@ export function head(c,q,dir,shade){
   });
   if(q.style===3)paint(['.####.','#lhhh#','#hhhhh','#hhhh#','#hhh#.','#hh#..','.hh#..','..#...'],0,2);
   paint(side?profile:face);
-  if(!back)paint(haircuts[q.style]);
+  if(back&&q.style===4){
+    paint(haircuts[4].slice(0,6));paint(['...aaaa##aaaa...','...aa######aa...'],4,6);
+  }else if(!back)paint(haircuts[q.style]);
   else paint(['...llllllll.....','..ll............'],4,3);
   if(q.style===2){
     const lock=['#lh#','#hh#','#hh#','#hh#','#hh#','#hh#','#hh#','###.'];

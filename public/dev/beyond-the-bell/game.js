@@ -20,6 +20,19 @@ function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s?.v===1&&N
 let state=initEvents(initClubs(initWorld(initActivities(initProfile(initialDay(load())))))),dialog=false,last=null,saveAt=0,cam={x:0,y:0},facing='down',walk=0,firstFrame=true,lastRoom='',lastHint='';
 state.discovered=Array.isArray(state.discovered)?state.discovered.filter(id=>discoveries.some(d=>d.id===id)):[];
 const held=new Set(),touch=new Map(),walls=[], furniture=[];let input=null;
+// Local, opt-in frame sample for device QA. No network or persistent logging.
+const sample=new URLSearchParams(location.search).has('perf')?$('perf'):null;
+let samples=[];
+function measure(seconds){
+  if(!sample)return;
+  if(!seconds||document.hidden||panelMode||dialog){samples=[];return;}
+  samples.push(seconds);
+  const span=samples.reduce((a,b)=>a+b,0);
+  if(span<3)return;
+  const p95=samples.sort((a,b)=>a-b)[Math.ceil(samples.length*.95)-1];
+  sample.textContent=(samples.length/span).toFixed(1)+' FPS · p95 '+Math.round(1000*p95)+' ms';
+  samples=[];
+}
 let minimapAt=-Infinity,mapZone='',guide=null,guideAt=-Infinity,guideZone='',frameTime=0,lastDraw=-Infinity;
 const rect=(x,y,w,h,fill)=>{c.fillStyle=fill;c.fillRect(x,y,w,h);};
 const line=(x1,y1,x2,y2,color,width=2)=>{c.strokeStyle=color;c.lineWidth=width;c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();};
@@ -104,7 +117,7 @@ const quest=p.id==='principal'&&(state.stage===0||state.stage===3)||p.id==='jord
 drawAvatar(c,p,{player,dir:player?facing:p.dir,walk:player?walk:p.walk,quest});
 if(!player&&!quest&&dist(state,p)<125&&dist(state,p)>40){c.font='bold 12px system-ui';const width=c.measureText(p.name).width+12;rect(p.x-width/2,p.y-77,width,16,'#243a40dd');text(p.name,p.x,p.y-65,12,'#fff4d8','center');}}
 if(frameTime-guideAt>250||guideZone!==state.zone){guide=routeGuide(state,currentActors(),currentRooms(),portals);guideAt=frameTime;guideZone=state.zone;}if(guide){const p=guide.marker;c.fillStyle='#eac477';c.beginPath();c.moveTo(p.x,p.y-31);c.lineTo(p.x+8,p.y-42);c.lineTo(p.x,p.y-53);c.lineTo(p.x-8,p.y-42);c.closePath();c.fill();}const o=nearby();if(o)highlightTarget(c,o);
-c.setTransform(1,0,0,1,0,0);drawAtmosphere(c,W,H,state.zone,state.minute);c.save();try{c.translate(-cx,-cy);drawAvatar(c,playerActor,{player:true,dir:facing,walk});drawPlayerLabel(c,playerActor);}finally{c.restore();}
+c.setTransform(1,0,0,1,0,0);drawAtmosphere(c,W,H,state.zone,state.minute);c.save();try{c.translate(-cx,-cy);drawAvatar(c,playerActor,{player:true,dir:facing,walk});if(!currentActors().some(a=>Math.abs(a.x-state.x)<42&&a.y<state.y&&a.y>state.y-94))drawPlayerLabel(c,playerActor);}finally{c.restore();}
 const room=currentRooms().find(r=>state.x>r.x&&state.x<r.x+r.w&&state.y>r.y&&state.y<r.y+r.h), name=(state.zone==='ground'?'First floor':ZONES[state.zone].name)+(room?' · '+room.name:state.zone==='ground'?' · Main Hall':''), hint=o?'E · '+o.name:guide?'◆ '+guide.label:'Explore Westwood High';if(name!==lastRoom){$('location').textContent=name;lastRoom=name;}if(hint!==lastHint){$('hint').textContent=hint;lastHint=hint;}
 if(frameTime-minimapAt>=100||mapZone!==state.zone){minimapAt=frameTime;mapZone=state.zone;const m=$('minimap'),mc=m.getContext('2d'),sx=m.width/WORLD.w,sy=m.height/WORLD.h;mc.fillStyle='#273e45';mc.fillRect(0,0,m.width,m.height);mc.fillStyle='#9caea8';if(state.zone==='ground'||state.zone==='upper')mc.fillRect(25*sx,410*sy,1550*sx,200*sy);else if(state.zone==='outside')mc.fillRect(70*sx,70*sy,1460*sx,860*sy);else mc.fillRect(405*sx,205*sy,790*sx,470*sy);for(const r of currentRooms()){mc.fillStyle=r.id===room?.id?'#e1bd77':'#75938b';mc.fillRect(r.x*sx,r.y*sy,r.w*sx,r.h*sy);}mc.strokeStyle='#f2dfab';mc.strokeRect(cam.x*sx,cam.y*sy,W*sx,H*sy);for(const actor of currentActors()){mc.fillStyle=isQuestTarget(actor)?'#ffe095':'#78d4db';mc.beginPath();mc.arc(actor.x*sx,actor.y*sy,2,0,Math.PI*2);mc.fill();}mc.fillStyle='#172f39';mc.beginPath();mc.arc(state.x*sx,state.y*sy,5,0,Math.PI*2);mc.fill();mc.fillStyle='#fff3bd';mc.beginPath();mc.arc(state.x*sx,state.y*sy,3.5,0,Math.PI*2);mc.fill();if(guide){mc.fillStyle='#ffe095';mc.fillRect(guide.marker.x*sx-2,guide.marker.y*sy-2,4,4);}}
 }
@@ -113,7 +126,7 @@ function loop(ts){
   requestAnimationFrame(loop);
   const {elapsed,motion:dt,steps,step}=frameDelta(last,ts);
   last=document.hidden?null:ts;
-  frameTime=ts;
+  frameTime=ts;measure(elapsed);
   audio.tick(!document.hidden&&!panelMode);
   if(panelMode.startsWith('activity:')&&!document.hidden)activityUI.tick(elapsed);
   if(canMove()){

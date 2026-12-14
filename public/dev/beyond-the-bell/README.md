@@ -40,3 +40,9 @@ Player and NPC sprites now paint directly to the main canvas with explicit opaci
 
 ## 0.11.2 movement hotfix
 Keyboard capture uses physical key codes, focusable canvas, explicit reset on overlays, pointer capture fallback, window pointer release, and a non-destructive Resume controls button. Movement pauses only for visible dialogs/panels; journal focus no longer disables WASD or arrows. Render errors are surfaced without permanently terminating animation scheduling. Existing saves unchanged.
+
+## 0.12.1 • Westwood art and character editor
+
+See [design, evidence and integration roadmap](../../../docs/beyond-the-bell.md). The preview uses indexed sprite layers, capped costume caching, a shared live ID portrait, selectable hair and cap, campus decorations, a compact header and expanded view. All new artwork is original. Existing saves default to Sweep. Progress remains browser-local and separate per deployment origin. For local timing samples, append ?perf to the game URL and play with panels closed. No measurements are transmitted.
+
+From the repository root run `node tests/beyond-bell-frame.mjs` and `node tests/beyond-bell-character.mjs`. The second test exercises state transitions and pixel definitions, not a browser playthrough.

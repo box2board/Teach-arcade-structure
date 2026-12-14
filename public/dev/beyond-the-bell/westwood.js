@@ -89,7 +89,7 @@ export function dressCampus(c,zone,rooms,props){
     box(539,407,98,3,cream);
     for(let i=0;i<3;i++)stamp(c,'cup',544+31*i,417);
     label(588,459,'HALL OF FAME',10,cream);
-    for(const x of [116,364,488,642,938,1140,1420])stamp(c,'fern',x,415,3);
+    for(const x of [116,364,488,633,938,1140,1420])stamp(c,'fern',x,415,3);
     for(const room of rooms){
       const upper=room.side==='bottom',x=room.door,y=upper?409:580;
       if(upper){box(x-47,410,94,54,'#ebc18a');box(x-41,410,82,54,'#ffde9b');}
@@ -136,7 +136,7 @@ export function dressCampus(c,zone,rooms,props){
           box(a+6+i*6,y+h-25,5,2,cream);
         }
         box(a+1,y+h-53,84,5,'#dc9553');box(a+2,y+h-19,82,4,'#cf7a41');
-        stamp(c,'fern',a+26,y+h-79);
+        if(id!=='classroom'&&id!=='library')stamp(c,'fern',a+26,y+h-79);
       }
     }
   }
