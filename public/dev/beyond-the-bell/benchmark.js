@@ -1,7 +1,9 @@
-// Preview-only diagnostic. Use a disposable local character and never touch saves.
-export function compareFrames(run,status){
+// Local comparison. No storage or network calls. Repeat in reverse order to
+// expose changes in browser scheduling that depend on time since navigation.
+export function compareFrames(run,reset,status){
+  const reverse=new URLSearchParams(location.search).has('reverse');
+  const labels=reverse?['Light','Empty','Full']:['Full','Empty','Light'];
   let phase=0,start=null,previous,work=[],gaps=[],results=[];
-  const labels=['Empty screen','Walking','Empty screen again'];
   const percentile=a=>a.slice().sort((a,b)=>a-b)[Math.ceil(a.length*.95)-1].toFixed(1);
   const note=document.createElement('div');
   note.className='bench-note';
@@ -12,17 +14,19 @@ export function compareFrames(run,status){
   document.addEventListener('visibilitychange',()=>{start=null;work=[];gaps=[];});
   function frame(t){
     if(document.hidden){requestAnimationFrame(frame);return;}
+    const mode=labels[phase];
     if(start===null){
       start=previous=t;show();
-      document.body.classList.toggle('control',phase!==1);
+      document.body.classList.toggle('control',mode==='Empty');
+      if(mode!=='Empty')reset(mode==='Light');
     }else gaps.push(t-previous);
     previous=t;
     const begin=performance.now();
-    if(phase===1)run(t,(t-start)%4000<2000?'right':'left');
+    if(mode!=='Empty')run(t,t-start<2000?'right':'left');
     work.push(performance.now()-begin);
-    if(t-start>=6000){
+    if(t-start>=4000){
       const rate=(1000*gaps.length/(t-start)).toFixed(1);
-      results.push(labels[phase]+' '+rate+' FPS, p95 gap '+percentile(gaps)+' ms, JS '+percentile(work)+' ms');
+      results.push(mode+' '+rate+' FPS, p95 gap '+percentile(gaps)+' ms, JS '+percentile(work)+' ms');
       phase++;start=null;work=[];gaps=[];
       if(phase===labels.length){
         document.body.classList.remove('control');show();

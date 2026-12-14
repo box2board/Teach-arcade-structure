@@ -72,3 +72,6 @@ footer{font-size:11px}
 @media(max-height:510px) and (orientation:landscape){.topbar{margin-bottom:5px}.topbar h1{font-size:19px}.topbar p,#badge,.keyboard{display:none}#world,body.wide #world,:fullscreen #world{max-height:calc(100dvh - 112px)}.controls{padding:4px}.dialogue{max-height:90%;overflow:auto}}
 .control #shell{display:none}
 .bench-note{position:fixed;bottom:0;left:0;right:0;z-index:99;background:#101e32;color:#fff2cd;padding:12px;font:14px system-ui}
+#detail{font:700 12px system-ui;padding:8px 10px;background:#1a3048;border-color:#405771}
+#detail[aria-pressed=true]{background:#27625d}
+@media(max-width:1320px){.keyboard{display:none}}

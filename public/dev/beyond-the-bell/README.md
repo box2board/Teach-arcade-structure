@@ -47,8 +47,8 @@ See [design, evidence and integration roadmap](../../../docs/beyond-the-bell.md)
 
 From the repository root run `node tests/beyond-bell-frame.mjs` and `node tests/beyond-bell-character.mjs`. The second test exercises state transitions and pixel definitions, not a browser playthrough.
 
-## 0.12.2 • input and frame comparison
+## 0.12.2–0.12.3 • input and frame comparison
 
 Tap durations are accumulated on input transitions as well as frames. Keep the 200 ms stall guard and 25 ms collision steps. The canvas hit test excludes letterboxing. The light overlay is cached by tint, and room details are painted at zone creation. Run `node tests/beyond-bell-motion.mjs` for movement, blur and hit testing.
 
-Open the preview with `?bench` in a visible tab to compare two six-second empty-screen requestAnimationFrame controls around six seconds of scripted hall movement. It uses a disposable state, makes no save writes and reports locally. Reload without the query for ordinary play. JS time covers synchronous frame work, excluding asynchronous GPU presentation. Compare with `?perf` in ordinary play and repeat on target hardware before drawing device conclusions.
+Open the preview with `?bench` in a visible tab to compare four seconds each of full graphics, an empty screen and light graphics. Add `&reverse` to start with light graphics. The same timed inputs and initial state are used in both walking passes. Light mode uses a 720×405 backing canvas and skips atmosphere and ambient effects. It uses a disposable state, makes no save writes and reports locally. Reload without the query for ordinary play. JS time covers synchronous frame work, excluding asynchronous GPU presentation. Compare with `?perf` in ordinary play and repeat on target hardware before drawing device conclusions.
