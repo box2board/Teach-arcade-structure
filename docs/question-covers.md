@@ -2,7 +2,7 @@
 
 ## Inventory and release boundary
 
-The website branch serves the Cabinet and Midway Mayhem. The host redirect points to a separate Classroom Studio service running the release/classroom-snow-day code. Its picker launches Snow Day Defenders. Review both changes together. Keep the identical covers directory and scripts in sync when promoting the two releases. The Docker changes include existing small tiles and the static handler permits those filenames. No changes to game rules, room APIs, database or uploads.
+The website branch serves the Cabinet and Midway Mayhem. The host redirect points to a separate Classroom Studio service running the release/classroom-snow-day code. Its picker launches Snow Day Defenders. Review both changes together. Keep the identical covers directory and scripts in sync when promoting the two releases. Both services serve only the new local WebPs for set covers, independently of the subject page illustrations. No changes to game rules, room APIs, database or uploads.
 
 The shared inventory is public/review-lab/catalog.js. The six source manifests under question-bank generate 487 bank entries and portable JSON copies. Three older JS packs add Scientific Method, U.S. Constitution Basics and One-Variable Linear Equations. All 490 question lists were distinct when compared by sorted prompts. Studio's four featured file IDs are aliases retained for bookmarks. The sample, teacher sets, independent game packs outside the selectable catalog and SQL question versions do not add Originals. World War I, World War II, Digital Citizenship and Digital Illustration each occur twice. Use category and ID to disambiguate.
 
@@ -15,9 +15,9 @@ The shared inventory is public/review-lab/catalog.js. The six source manifests u
 | Fine Arts |51|
 | General Knowledge and Life Skills |5|
 
-All 490 IDs have explicit assignments. 180 use an exclusive image and 310 share related artwork. No official ID depends on runtime fallback. Some shared illustrations are broad visual cues, particularly algebra, statistics, elementary literacy and life skills. They should not be used as instructional diagrams. Prioritize more specific art for these groups during future content revisions.
+All 490 IDs have explicit assignments. 103 use an exclusive image and 387 share related artwork. No official ID depends on runtime fallback. Some shared covers are conceptual cues, especially for abstract topics. The generated subject-page artwork is excluded from all picker paths including error recovery.
 
-283 local WebPs total 3,995,124 bytes, averaging 14,117 bytes. 267 are existing Teach Arcade 384×256 Flat Arcade illustrations, contained within a reserved 16:9 frame. Their prompts and provenance are in docs/design/topic-tile-art.md and topic-tile-flat-prompts.json. The 16 new 640×360 exports add 503,324 bytes. Ten use public-domain file records on Commons and six use The Met's public-domain objects under CC0. See public/multiplayer/covers/registry.json for item URLs, attribution, changes and associations. Per-image fields override defaults by license. The credits page loads this file on demand.
+221 local 640×360 WebPs total 4,837,008 bytes, averaging 21,887 bytes. The collections include 78 Art Institute of Chicago works, 16 Met works, 42 Commons files, 22 NASA images and 17 Natural Earth map crops. The registry classifies 123 as CC0 and 52 as public domain. The other 46 are original plotted diagrams. Regenerate those from the repository root with `python scripts/render-question-diagrams.py` using NumPy, Matplotlib and Pillow. Inspect exports before committing them. See public/multiplayer/covers/registry.json for item URLs, attribution, changes and associations. Per-image fields override defaults by license. The credits page loads this file on demand.
 
 ## Maintenance
 
@@ -29,15 +29,8 @@ All 490 IDs have explicit assignments. 180 use an exclusive image and 310 share 
 
 ## QA and performance
 
-Local Chromium, three fresh contexts per configuration, median milliseconds to the first 16 Studio results or Midway search control. Slow profile used 5 Mbps down, 1 Mbps up and 100 ms latency. Requests include the document. Payloads are response body bytes on the local Node services, excluding headers. Production CDN compression and hardware will differ.
+Local Chromium at 768 pixels tall. On initial load Studio requested 8 covers at 1366 pixels wide and 2 at 390 pixels, with total response bodies of 580 KB and 404 KB respectively. Midway requested 8 and 2, totaling 400 KB and 192 KB. Before adding covers, Studio had 374 KB including four embedded images and Midway had 119 KB. Layout shift was zero on all four new loads. The observer defers covers beyond 220 pixels from the viewport.
 
-| Picker and width | Local ms before → after | Slow ms before → after | Requests | Body KB | Initial images |
-|---|---:|---:|---:|---:|---:|
-| Studio 1366 |96 → 124|928 → 945|6 → 17|374 → 486|8|
-| Studio 390 |61 → 63|935 → 897|6 → 11|374 → 413|2|
-| Midway 1366 |70 → 54|947 → 1038|11 → 22|119 → 281|8|
-| Midway 390 |48 → 37|943 → 1044|11 → 16|119 → 203|2|
+Under simulated 5 Mbps down, 1 Mbps up and 100 ms latency, three fresh browser contexts per configuration gave these median milliseconds from navigation to the first 16 Studio results or Midway search field. Studio before → after was 1284 → 1212 at 1366 and 1208 → 1180 at 390. Midway was 1424 → 1443 and 1425 → 1422 respectively. These measure UI availability, not completion of all downloads. Small differences are within run variability.
 
-The old Studio embedded four images directly in HTML. The new views defer imagery beyond 220 pixels from the viewport. Search plus forced layout took at most 6.1 ms for the median six-query maximum across final configurations. Initial layout shift measured zero. Midway added about 0.1 seconds on the slow profile.
-
-Both local services decoded all 283 images. Browser checks covered keyword and subject filtering, keyboard selection, show more, no results, bookmarks, failed image replacement, room creation and the Midway select. The 30-student Midway simulation, bank validation, 15 teacher-set tests, eight editor tests and 19 Cabinet workflow tests passed. Account tests use fixtures. Real school devices, signed-in cross-origin Cabinet handoff and a live classroom remain owner acceptance checks.
+Both local services decoded all 221 images. Browser checks covered keyword and subject filtering, keyboard selection, show more, no results, bookmarks, failed image replacement, room creation and the Midway select. The 30-student Midway simulation, bank validation, 15 teacher-set tests, eight editor tests and 19 Cabinet workflow tests passed. Account tests use fixtures. Real school devices, signed-in cross-origin Cabinet handoff and a live classroom remain owner acceptance checks.
