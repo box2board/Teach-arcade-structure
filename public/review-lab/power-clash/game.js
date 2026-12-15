@@ -91,6 +91,7 @@ import {enhanceTopicPicker} from "../topic-picker.js";
     const preset = new URLSearchParams(location.search).get("set");
     if (sets.some((set) => set.id === preset)) select.value = preset;
     enhanceTopicPicker(select, sets);
+    $("topic-tools").append(document.querySelector(".bank-filters"));
     select.addEventListener("change", loadSelectedTopic);
     $("start-button").disabled = true;
     $("start-button").addEventListener("click", startGame);
@@ -132,7 +133,7 @@ import {enhanceTopicPicker} from "../topic-picker.js";
         }))
       };
       topics.splice(0, topics.length, state.topic);
-      $("topic-label").textContent = bank.title;
+      $("topic-label").textContent = state.topic.shortTitle;
       const url = new URL(location.href);
       url.searchParams.set("set", bank.id);
       history.replaceState(null, "", url);
@@ -165,8 +166,8 @@ import {enhanceTopicPicker} from "../topic-picker.js";
     $("controls-bar").classList.toggle("controls-bar--cpu", state.gameMode === "cpu");
     applyArenaTheme();
     $("hud").hidden = false;
-    $("controls-bar").hidden = false;
-    $("hud").scrollIntoView({block:"nearest"});
+
+    $("hud").scrollIntoView({block:"start"});
     showScreen("question-screen");
     askOpeningQuestion();
     syncHud();
@@ -182,6 +183,7 @@ import {enhanceTopicPicker} from "../topic-picker.js";
   function showScreen(id) {
     for (const screen of ["welcome-screen", "question-screen", "end-screen"]) $(screen).hidden = screen !== id;
     $("touch-controls").hidden = state.mode !== "fight";
+    $("controls-bar").hidden = state.mode !== "fight" && state.mode !== "countdown";
     if (id === "welcome-screen") { $("hud").hidden = true; $("controls-bar").hidden = true; state.mode = "welcome"; }
   }
 
