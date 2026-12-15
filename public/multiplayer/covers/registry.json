@@ -20,6 +20,14 @@
    "attribution": "None required",
    "changes": "Plot rendered at 16:9 and encoded as WebP",
    "licenseUrl": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-question-diagrams.py"
+  },
+  "Example": {
+   "creator": "Teach Arcade",
+   "source": "Teach Arcade worked examples and charts",
+   "accessed": "2026-12-15",
+   "attribution": "None required",
+   "changes": "Typeset or plotted from original examples and encoded as WebP",
+   "licenseUrl": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
   }
  },
  "images": [
@@ -60,10 +68,7 @@
    "sets": [
     "government--u-s-constitution",
     "constitution-basics",
-    "government--constitutional-amendments",
-    "government--federalism",
-    "government--state-government",
-    "elementary--social-studies--4--state-and-local-government"
+    "government--constitutional-amendments"
    ],
    "subjects": [],
    "topics": [],
@@ -168,8 +173,6 @@
   {
    "sets": [
     "government--legislative-branch",
-    "economics--taxes",
-    "government--checks-and-balances",
     "elementary--social-studies--k--rules-and-responsibilities",
     "elementary--social-studies--5--u-s-government-foundations"
    ],
@@ -276,7 +279,6 @@
   {
    "sets": [
     "us-history--colonial-america",
-    "us-history--french-and-indian-war",
     "elementary--social-studies--4--early-american-history",
     "elementary--social-studies--5--colonial-america"
    ],
@@ -359,12 +361,7 @@
   },
   {
    "sets": [
-    "us-history--civil-rights-movement",
-    "government--bill-of-rights",
-    "government--civil-liberties",
-    "government--electoral-college",
-    "government--citizenship",
-    "elementary--social-studies--1--citizenship"
+    "government--citizenship"
    ],
    "topics": [],
    "subjects": [],
@@ -414,9 +411,7 @@
   },
   {
    "sets": [
-    "ela--language-grammar-vocabulary--sentence-structure",
     "elementary--english-language-arts--1--sentence-structure",
-    "elementary--english-language-arts--3--grammar",
     "fine-arts--theatre--scriptwriting-dialogue"
    ],
    "topics": [],
@@ -432,8 +427,6 @@
   },
   {
    "sets": [
-    "ela--language-grammar-vocabulary--punctuation-and-capitalization",
-    "elementary--english-language-arts--2--punctuation",
     "ela--writing-composition--introductions-conclusions",
     "ela--writing-composition--writing-process-and-revision"
    ],
@@ -615,8 +608,7 @@
    "sets": [
     "ela--literature-literary-analysis--theme-and-central-meaning",
     "ela--literature-literary-analysis--symbolism-and-motifs",
-    "elementary--english-language-arts--5--theme",
-    "fine-arts--visual-arts--principles-of-design"
+    "elementary--english-language-arts--5--theme"
    ],
    "topics": [],
    "subjects": [],
@@ -818,9 +810,7 @@
    "sets": [
     "ela--research-argument-media-literacy--rhetorical-appeals-and-persuasive-techniques",
     "ela--speaking-listening--presentations-speeches",
-    "ela--speaking-listening--listening-comprehension-tasks",
-    "elementary--english-language-arts--k--beginning-sounds",
-    "elementary--english-language-arts--1--short-and-long-vowels"
+    "ela--speaking-listening--listening-comprehension-tasks"
    ],
    "topics": [],
    "subjects": [],
@@ -851,10 +841,6 @@
   },
   {
    "sets": [
-    "ela--literature-literary-analysis--literary-genres",
-    "elementary--english-language-arts--k--letter-recognition",
-    "elementary--english-language-arts--k--sight-words",
-    "elementary--english-language-arts--1--sight-words",
     "elementary--english-language-arts--1--basic-reading-comprehension",
     "elementary--english-language-arts--2--reading-comprehension",
     "elementary--english-language-arts--5--reading-comprehension"
@@ -876,13 +862,8 @@
   },
   {
    "sets": [
-    "ela--language-grammar-vocabulary--multiple-meaning-words",
     "elementary--english-language-arts--2--vocabulary",
-    "elementary--english-language-arts--4--vocabulary",
-    "ela--language-grammar-vocabulary--vocabulary-in-context",
-    "elementary--english-language-arts--3--context-clues",
-    "ela--language-grammar-vocabulary--synonyms-antonyms",
-    "elementary--english-language-arts--3--synonyms-and-antonyms"
+    "elementary--english-language-arts--4--vocabulary"
    ],
    "topics": [],
    "subjects": [],
@@ -1475,13 +1456,6 @@
   },
   {
    "sets": [
-    "math--pre-algebra--exponents-and-order-of-operations",
-    "math--algebra-2-functions--polynomials-and-operations",
-    "math--pre-algebra--scientific-notation",
-    "math--pre-algebra--square-roots-and-irrational-numbers",
-    "math--algebra-1--algebraic-exponent-rules",
-    "math--algebra-2-functions--complex-numbers",
-    "math--algebra-1--radical-expressions",
     "math--algebra-2-functions--algebra-2"
    ],
    "topics": [
@@ -1509,15 +1483,10 @@
    "path": "/multiplayer/covers/math-107.webp"
   },
   {
-   "sets": [
-    "math--algebra-2-functions--quadratic-equations",
-    "math--algebra-2-functions--exponential-functions",
-    "math--algebra-2-functions--quadratic-graphs-and-transformations",
-    "math--algebra-2-functions--logarithmic-functions",
-    "math--algebra-2-functions--exponential-and-logarithmic-equations",
-    "math--algebra-2-functions--polynomial-zeros-and-graphs"
+   "sets": [],
+   "topics": [
+    "Quadratic functions"
    ],
-   "topics": [],
    "subjects": [],
    "title": "Precalculus • diagram",
    "license": "Diagram",
@@ -1541,12 +1510,7 @@
   },
   {
    "sets": [
-    "math--statistics-probability--measures-of-center-and-spread",
-    "math--statistics-probability--sampling-and-statistical-inference",
-    "math--statistics-probability--two-way-tables-and-conditional-probability",
-    "math--statistics-probability--random-variables-and-expected-value",
-    "math--statistics-probability--normal-distributions",
-    "math--statistics-probability--standard-deviation-and-z-scores"
+    "math--statistics-probability--normal-distributions"
    ],
    "topics": [],
    "subjects": [],
@@ -1559,10 +1523,7 @@
   {
    "sets": [
     "math--pre-algebra--addition-subtraction",
-    "elementary--math--k--basic-addition-and-subtraction",
-    "elementary--math--1--subtraction-facts",
-    "elementary--math--2--two-digit-addition",
-    "elementary--math--2--two-digit-subtraction"
+    "elementary--math--k--basic-addition-and-subtraction"
    ],
    "topics": [],
    "subjects": [],
@@ -1574,11 +1535,7 @@
   },
   {
    "sets": [
-    "math--pre-algebra--factors-multiples-and-divisibility",
     "math--pre-algebra--multiplication-division",
-    "elementary--math--3--multiplication-facts",
-    "elementary--math--3--division-facts",
-    "elementary--math--4--multi-digit-multiplication",
     "elementary--math--4--division"
    ],
    "topics": [],
@@ -1591,11 +1548,8 @@
   },
   {
    "sets": [
-    "math--algebra-1--arithmetic-sequences",
-    "math--algebra-2-functions--sequences-and-series",
     "math--pre-algebra--place-value-rounding",
-    "elementary--math--1--place-value",
-    "elementary--math--2--place-value-to-1000"
+    "elementary--math--1--place-value"
    ],
    "topics": [],
    "subjects": [],
@@ -1607,8 +1561,6 @@
   },
   {
    "sets": [
-    "math--pre-algebra--fractions-and-decimals",
-    "math--algebra-2-functions--rational-expressions-and-equations",
     "math--pre-algebra--fractions-basics",
     "elementary--math--3--fractions"
    ],
@@ -1636,12 +1588,8 @@
   },
   {
    "sets": [
-    "math--statistics-probability--data-displays-and-interpretation",
-    "math--pre-algebra--measurement-and-unit-conversions",
     "math--pre-algebra--measurement-data",
-    "science--inquiry-environment--data-and-graphs",
-    "elementary--math--2--measurement",
-    "elementary--math--4--measurement-conversions"
+    "elementary--math--2--measurement"
    ],
    "topics": [],
    "subjects": [],
@@ -1671,11 +1619,7 @@
   {
    "sets": [
     "math--pre-algebra--money",
-    "elementary--math--2--money-and-time",
-    "economics--saving",
-    "economics--budgeting",
-    "economics--insurance",
-    "elementary--general-knowledge-and-life-skills--3--financial-literacy-basics"
+    "elementary--math--2--money-and-time"
    ],
    "topics": [
     "Personal Finance"
@@ -1692,10 +1636,8 @@
   },
   {
    "sets": [
-    "math--geometry--triangles-and-angle-relationships",
     "math--geometry--quadrilaterals-and-polygons",
     "math--geometry--geometry-shapes",
-    "elementary--math--k--shapes-and-patterns",
     "elementary--math--4--geometry"
    ],
    "topics": [],
@@ -1710,8 +1652,7 @@
    "sets": [
     "math--pre-algebra--word-problems-problem-solving",
     "elementary--math--1--word-problems",
-    "elementary--math--3--mixed-word-problems",
-    "elementary--math--5--multi-step-word-problems"
+    "elementary--math--3--mixed-word-problems"
    ],
    "topics": [],
    "subjects": [],
@@ -1796,10 +1737,8 @@
   {
    "sets": [
     "math--pre-algebra--integers-and-rational-numbers",
-    "math--pre-algebra--real-number-system",
     "math--pre-algebra--absolute-value-and-number-lines",
-    "math--pre-algebra--integer-operations",
-    "elementary--math--k--comparing-numbers"
+    "math--pre-algebra--integer-operations"
    ],
    "topics": [],
    "subjects": [],
@@ -1812,9 +1751,7 @@
   {
    "sets": [
     "math--pre-algebra--ratios-and-proportions",
-    "math--pre-algebra--unit-rates-and-dimensional-analysis",
-    "math--pre-algebra--proportional-relationships",
-    "math--algebra-1--direct-and-inverse-variation"
+    "math--pre-algebra--proportional-relationships"
    ],
    "topics": [],
    "subjects": [],
@@ -1840,11 +1777,7 @@
   },
   {
    "sets": [
-    "linear-equations",
-    "math--algebra-1--expressions-and-distributive-property",
-    "math--algebra-2-functions--radical-equations-and-rational-exponents",
-    "math--algebra-1--literal-equations-and-formulas",
-    "elementary--math--5--order-of-operations"
+    "linear-equations"
    ],
    "topics": [],
    "subjects": [],
@@ -1884,14 +1817,6 @@
   },
   {
    "sets": [
-    "math--algebra-1--systems-of-linear-equations",
-    "math--algebra-2-functions--functions-domain-and-range",
-    "math--algebra-1--absolute-value-equations-and-inequalities",
-    "math--algebra-1--introduction-to-quadratic-functions",
-    "math--algebra-2-functions--function-composition-and-inverses",
-    "math--algebra-2-functions--rational-function-graphs",
-    "math--statistics-probability--correlation-and-regression",
-    "math--statistics-probability--residuals-and-model-fit",
     "math--algebra-2-functions--functions-graphs"
    ],
    "topics": [],
@@ -1905,9 +1830,7 @@
   {
    "sets": [
     "math--geometry--area-and-perimeter",
-    "math--geometry--volume-and-surface-area",
-    "elementary--math--3--area-and-perimeter",
-    "elementary--math--5--volume"
+    "elementary--math--3--area-and-perimeter"
    ],
    "topics": [],
    "subjects": [],
@@ -1919,9 +1842,6 @@
   },
   {
    "sets": [
-    "math--geometry--triangle-congruence",
-    "math--geometry--similarity-and-scale-factors",
-    "math--geometry--transformations-and-symmetry",
     "math--geometry--congruence-and-rigid-motions",
     "math--geometry--transformations-congruence"
    ],
@@ -1935,12 +1855,6 @@
   },
   {
    "sets": [
-    "math--statistics-probability--basic-probability",
-    "math--statistics-probability--compound-probability",
-    "math--statistics-probability--independent-and-dependent-events",
-    "math--statistics-probability--permutations-and-combinations",
-    "math--statistics-probability--experimental-and-theoretical-probability",
-    "math--statistics-probability--experimental-design-and-causation",
     "math--statistics-probability--statistics-probability"
    ],
    "topics": [
@@ -2005,11 +1919,8 @@
   {
    "sets": [
     "scientific-method",
-    "science--inquiry-environment--scientific-investigations",
-    "science--inquiry-environment--evidence-and-scientific-argument",
     "science--inquiry-environment--sampling-and-field-research",
-    "science--life-science-biology--cell-division-mitosis-and-meiosis",
-    "science--life-science-biology--microorganisms-and-viruses"
+    "science--life-science-biology--cell-division-mitosis-and-meiosis"
    ],
    "topics": [],
    "subjects": [
@@ -2045,9 +1956,7 @@
   {
    "sets": [
     "science--life-science-biology--cell-transport-and-homeostasis",
-    "science--life-science-biology--nervous-and-endocrine-systems",
-    "science--life-science-biology--digestion-and-nutrition",
-    "elementary--science--k--five-senses"
+    "science--life-science-biology--digestion-and-nutrition"
    ],
    "topics": [],
    "subjects": [],
@@ -2181,11 +2090,8 @@
   {
    "sets": [
     "science--physical-science-chemistry--states-of-matter",
-    "science--physical-science-chemistry--gas-laws",
-    "science--physical-science-chemistry--thermochemistry",
     "science--physics--heat-and-thermal-energy",
-    "elementary--science--2--states-of-matter",
-    "elementary--science--5--matter-and-its-properties"
+    "elementary--science--2--states-of-matter"
    ],
    "topics": [],
    "subjects": [],
@@ -2308,9 +2214,7 @@
   {
    "sets": [
     "science--life-science-biology--biological-molecules-and-enzymes",
-    "science--physical-science-chemistry--organic-chemistry-fundamentals",
-    "science--physical-science-chemistry--elements-compounds-and-mixtures",
-    "science--physical-science-chemistry--chemical-formulas-and-naming"
+    "science--physical-science-chemistry--organic-chemistry-fundamentals"
    ],
    "topics": [],
    "subjects": [],
@@ -2326,8 +2230,6 @@
   {
    "sets": [
     "science--earth-space-science--plate-tectonics",
-    "science--earth-space-science--earths-interior",
-    "science--earth-space-science--earthquakes-and-seismic-waves",
     "science--earth-space-science--volcanoes",
     "elementary--science--4--earths-processes"
    ],
@@ -2346,8 +2248,6 @@
   {
    "sets": [
     "science--earth-space-science--rocks-and-the-rock-cycle",
-    "science--earth-space-science--minerals-and-their-properties",
-    "science--earth-space-science--geologic-time-and-fossils",
     "science--earth-space-science--earths-history"
    ],
    "topics": [],
@@ -2365,7 +2265,6 @@
    "sets": [
     "science--earth-space-science--weathering-erosion-and-deposition",
     "science--earth-space-science--groundwater-and-watersheds",
-    "science--inquiry-environment--water-quality",
     "elementary--science--2--earths-surface"
    ],
    "topics": [],
@@ -2384,7 +2283,6 @@
    "sets": [
     "science--earth-space-science--weather-and-the-water-cycle",
     "science--earth-space-science--atmosphere-and-air-pressure",
-    "science--earth-space-science--natural-hazards",
     "elementary--science--k--weather"
    ],
    "topics": [],
@@ -2917,7 +2815,6 @@
   {
    "sets": [
     "geography--map-skills",
-    "geography--latitude-and-longitude",
     "elementary--social-studies--1--maps-and-directions",
     "elementary--social-studies--2--geography-skills"
    ],
@@ -2970,11 +2867,7 @@
   },
   {
    "sets": [
-    "social-studies--geography--urban-geography-and-development",
-    "elementary--social-studies--k--community-helpers",
-    "elementary--social-studies--2--communities",
-    "government--local-government",
-    "elementary--social-studies--3--local-government"
+    "elementary--social-studies--2--communities"
    ],
    "topics": [],
    "subjects": [],
@@ -3533,9 +3426,7 @@
    "id": "nasa-s71-02250",
    "path": "/multiplayer/covers/nasa-s71-02250.webp",
    "sets": [
-    "science--inquiry-environment--measurement-and-si-units",
     "science--inquiry-environment--scientific-models",
-    "science--inquiry-environment--uncertainty-and-measurement-error",
     "science--physics--measurement-in-physics"
    ],
    "subjects": [],
@@ -3563,6 +3454,1476 @@
    "license": "Public domain",
    "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
    "attribution": "NASA"
+  },
+  {
+   "id": "example-powers",
+   "path": "/multiplayer/covers/example-powers.webp",
+   "sets": [
+    "math--pre-algebra--exponents-and-order-of-operations"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Exponents And Order Of Operations • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-polynomials",
+   "path": "/multiplayer/covers/example-polynomials.webp",
+   "sets": [
+    "math--algebra-2-functions--polynomials-and-operations"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Polynomials And Operations • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-notation",
+   "path": "/multiplayer/covers/example-notation.webp",
+   "sets": [
+    "math--pre-algebra--scientific-notation"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Scientific Notation • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-roots",
+   "path": "/multiplayer/covers/example-roots.webp",
+   "sets": [
+    "math--pre-algebra--square-roots-and-irrational-numbers"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Square Roots And Irrational Numbers • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-exponents",
+   "path": "/multiplayer/covers/example-exponents.webp",
+   "sets": [
+    "math--algebra-1--algebraic-exponent-rules"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Algebraic Exponent Rules • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-complex",
+   "path": "/multiplayer/covers/example-complex.webp",
+   "sets": [
+    "math--algebra-2-functions--complex-numbers"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Complex Numbers • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-radicals",
+   "path": "/multiplayer/covers/example-radicals.webp",
+   "sets": [
+    "math--algebra-1--radical-expressions"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Radical Expressions • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-quadratic",
+   "path": "/multiplayer/covers/example-quadratic.webp",
+   "sets": [
+    "math--algebra-2-functions--quadratic-equations"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Quadratic Equations • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-growth",
+   "path": "/multiplayer/covers/example-growth.webp",
+   "sets": [
+    "math--algebra-2-functions--exponential-functions"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Exponential Functions • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-translation",
+   "path": "/multiplayer/covers/example-translation.webp",
+   "sets": [
+    "math--algebra-2-functions--quadratic-graphs-and-transformations"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Quadratic Graphs And Transformations • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-logs",
+   "path": "/multiplayer/covers/example-logs.webp",
+   "sets": [
+    "math--algebra-2-functions--logarithmic-functions"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Logarithmic Functions • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-logrule",
+   "path": "/multiplayer/covers/example-logrule.webp",
+   "sets": [
+    "math--algebra-2-functions--exponential-and-logarithmic-equations"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Exponential And Logarithmic Equations • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-zeros",
+   "path": "/multiplayer/covers/example-zeros.webp",
+   "sets": [
+    "math--algebra-2-functions--polynomial-zeros-and-graphs"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Polynomial Zeros And Graphs • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-median",
+   "path": "/multiplayer/covers/example-median.webp",
+   "sets": [
+    "math--statistics-probability--measures-of-center-and-spread"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Measures Of Center And Spread • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-sample",
+   "path": "/multiplayer/covers/example-sample.webp",
+   "sets": [
+    "math--statistics-probability--sampling-and-statistical-inference"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Sampling And Statistical Inference • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-twoway",
+   "path": "/multiplayer/covers/example-twoway.webp",
+   "sets": [
+    "math--statistics-probability--two-way-tables-and-conditional-probability"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Two Way Tables And Conditional Probability • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-expectation",
+   "path": "/multiplayer/covers/example-expectation.webp",
+   "sets": [
+    "math--statistics-probability--random-variables-and-expected-value"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Random Variables And Expected Value • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-zscore",
+   "path": "/multiplayer/covers/example-zscore.webp",
+   "sets": [
+    "math--statistics-probability--standard-deviation-and-z-scores"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Standard Deviation And Z Scores • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-subtraction",
+   "path": "/multiplayer/covers/example-subtraction.webp",
+   "sets": [
+    "elementary--math--1--subtraction-facts"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Subtraction Facts • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-addition",
+   "path": "/multiplayer/covers/example-addition.webp",
+   "sets": [
+    "elementary--math--2--two-digit-addition"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Two Digit Addition • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-difference",
+   "path": "/multiplayer/covers/example-difference.webp",
+   "sets": [
+    "elementary--math--2--two-digit-subtraction"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Two Digit Subtraction • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-factors",
+   "path": "/multiplayer/covers/example-factors.webp",
+   "sets": [
+    "math--pre-algebra--factors-multiples-and-divisibility"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Factors Multiples And Divisibility • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-times",
+   "path": "/multiplayer/covers/example-times.webp",
+   "sets": [
+    "elementary--math--3--multiplication-facts"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Multiplication Facts • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-division",
+   "path": "/multiplayer/covers/example-division.webp",
+   "sets": [
+    "elementary--math--3--division-facts"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Division Facts • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-product",
+   "path": "/multiplayer/covers/example-product.webp",
+   "sets": [
+    "elementary--math--4--multi-digit-multiplication"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Multi Digit Multiplication • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-sequence",
+   "path": "/multiplayer/covers/example-sequence.webp",
+   "sets": [
+    "math--algebra-1--arithmetic-sequences"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Arithmetic Sequences • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-series",
+   "path": "/multiplayer/covers/example-series.webp",
+   "sets": [
+    "math--algebra-2-functions--sequences-and-series"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Sequences And Series • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-hundreds",
+   "path": "/multiplayer/covers/example-hundreds.webp",
+   "sets": [
+    "elementary--math--2--place-value-to-1000"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Place Value To 1000 • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-rational",
+   "path": "/multiplayer/covers/example-rational.webp",
+   "sets": [
+    "math--algebra-2-functions--rational-expressions-and-equations"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Rational Expressions And Equations • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-decimal",
+   "path": "/multiplayer/covers/example-decimal.webp",
+   "sets": [
+    "math--pre-algebra--fractions-and-decimals"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Fractions And Decimals • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-displays",
+   "path": "/multiplayer/covers/example-displays.webp",
+   "sets": [
+    "math--statistics-probability--data-displays-and-interpretation"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Data Displays And Interpretation • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-units",
+   "path": "/multiplayer/covers/example-units.webp",
+   "sets": [
+    "math--pre-algebra--measurement-and-unit-conversions"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Measurement And Unit Conversions • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-graphs",
+   "path": "/multiplayer/covers/example-graphs.webp",
+   "sets": [
+    "science--inquiry-environment--data-and-graphs"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Data And Graphs • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-conversion",
+   "path": "/multiplayer/covers/example-conversion.webp",
+   "sets": [
+    "elementary--math--4--measurement-conversions"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Measurement Conversions • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-triangle",
+   "path": "/multiplayer/covers/example-triangle.webp",
+   "sets": [
+    "math--geometry--triangles-and-angle-relationships"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Triangles And Angle Relationships • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-patterns",
+   "path": "/multiplayer/covers/example-patterns.webp",
+   "sets": [
+    "elementary--math--k--shapes-and-patterns"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Shapes And Patterns • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-steps",
+   "path": "/multiplayer/covers/example-steps.webp",
+   "sets": [
+    "elementary--math--5--multi-step-word-problems"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Multi Step Word Problems • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-real",
+   "path": "/multiplayer/covers/example-real.webp",
+   "sets": [
+    "math--pre-algebra--real-number-system"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Real Number System • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-compare",
+   "path": "/multiplayer/covers/example-compare.webp",
+   "sets": [
+    "elementary--math--k--comparing-numbers"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Comparing Numbers • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-rates",
+   "path": "/multiplayer/covers/example-rates.webp",
+   "sets": [
+    "math--pre-algebra--unit-rates-and-dimensional-analysis"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Unit Rates And Dimensional Analysis • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-variation",
+   "path": "/multiplayer/covers/example-variation.webp",
+   "sets": [
+    "math--algebra-1--direct-and-inverse-variation"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Direct And Inverse Variation • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-distribute",
+   "path": "/multiplayer/covers/example-distribute.webp",
+   "sets": [
+    "math--algebra-1--expressions-and-distributive-property"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Expressions And Distributive Property • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-rootrule",
+   "path": "/multiplayer/covers/example-rootrule.webp",
+   "sets": [
+    "math--algebra-2-functions--radical-equations-and-rational-exponents"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Radical Equations And Rational Exponents • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-formulas",
+   "path": "/multiplayer/covers/example-formulas.webp",
+   "sets": [
+    "math--algebra-1--literal-equations-and-formulas"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Literal Equations And Formulas • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-order",
+   "path": "/multiplayer/covers/example-order.webp",
+   "sets": [
+    "elementary--math--5--order-of-operations"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Order Of Operations • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-systems",
+   "path": "/multiplayer/covers/example-systems.webp",
+   "sets": [
+    "math--algebra-1--systems-of-linear-equations"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Systems Of Linear Equations • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-domain",
+   "path": "/multiplayer/covers/example-domain.webp",
+   "sets": [
+    "math--algebra-2-functions--functions-domain-and-range"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Functions Domain And Range • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-absolute",
+   "path": "/multiplayer/covers/example-absolute.webp",
+   "sets": [
+    "math--algebra-1--absolute-value-equations-and-inequalities"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Absolute Value Equations And Inequalities • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-parabola",
+   "path": "/multiplayer/covers/example-parabola.webp",
+   "sets": [
+    "math--algebra-1--introduction-to-quadratic-functions"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Introduction To Quadratic Functions • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-inverse",
+   "path": "/multiplayer/covers/example-inverse.webp",
+   "sets": [
+    "math--algebra-2-functions--function-composition-and-inverses"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Function Composition And Inverses • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-reciprocal",
+   "path": "/multiplayer/covers/example-reciprocal.webp",
+   "sets": [
+    "math--algebra-2-functions--rational-function-graphs"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Rational Function Graphs • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-regression",
+   "path": "/multiplayer/covers/example-regression.webp",
+   "sets": [
+    "math--statistics-probability--correlation-and-regression"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Correlation And Regression • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-residuals",
+   "path": "/multiplayer/covers/example-residuals.webp",
+   "sets": [
+    "math--statistics-probability--residuals-and-model-fit"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Residuals And Model Fit • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-surface",
+   "path": "/multiplayer/covers/example-surface.webp",
+   "sets": [
+    "math--geometry--volume-and-surface-area"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Volume And Surface Area • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-volume",
+   "path": "/multiplayer/covers/example-volume.webp",
+   "sets": [
+    "elementary--math--5--volume"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Volume • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-congruent",
+   "path": "/multiplayer/covers/example-congruent.webp",
+   "sets": [
+    "math--geometry--triangle-congruence"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Triangle Congruence • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-scale",
+   "path": "/multiplayer/covers/example-scale.webp",
+   "sets": [
+    "math--geometry--similarity-and-scale-factors"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Similarity And Scale Factors • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-reflection",
+   "path": "/multiplayer/covers/example-reflection.webp",
+   "sets": [
+    "math--geometry--transformations-and-symmetry"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Transformations And Symmetry • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-chance",
+   "path": "/multiplayer/covers/example-chance.webp",
+   "sets": [
+    "math--statistics-probability--basic-probability"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Basic Probability • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-coin-pairs",
+   "path": "/multiplayer/covers/example-coin-pairs.webp",
+   "sets": [
+    "math--statistics-probability--compound-probability"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Compound Probability • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-independent",
+   "path": "/multiplayer/covers/example-independent.webp",
+   "sets": [
+    "math--statistics-probability--independent-and-dependent-events"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Independent And Dependent Events • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-permutation",
+   "path": "/multiplayer/covers/example-permutation.webp",
+   "sets": [
+    "math--statistics-probability--permutations-and-combinations"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Permutations And Combinations • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-trials",
+   "path": "/multiplayer/covers/example-trials.webp",
+   "sets": [
+    "math--statistics-probability--experimental-and-theoretical-probability"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Experimental And Theoretical Probability • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-experiment",
+   "path": "/multiplayer/covers/example-experiment.webp",
+   "sets": [
+    "math--statistics-probability--experimental-design-and-causation"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Experimental Design And Causation • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-grammar",
+   "path": "/multiplayer/covers/example-grammar.webp",
+   "sets": [
+    "elementary--english-language-arts--3--grammar"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Grammar • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-structure",
+   "path": "/multiplayer/covers/example-structure.webp",
+   "sets": [
+    "ela--language-grammar-vocabulary--sentence-structure"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Sentence Structure • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-capitals",
+   "path": "/multiplayer/covers/example-capitals.webp",
+   "sets": [
+    "ela--language-grammar-vocabulary--punctuation-and-capitalization"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Punctuation And Capitalization • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-marks",
+   "path": "/multiplayer/covers/example-marks.webp",
+   "sets": [
+    "elementary--english-language-arts--2--punctuation"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Punctuation • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-design",
+   "path": "/multiplayer/covers/example-design.webp",
+   "sets": [
+    "fine-arts--visual-arts--principles-of-design"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Principles Of Design • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-sounds",
+   "path": "/multiplayer/covers/example-sounds.webp",
+   "sets": [
+    "elementary--english-language-arts--k--beginning-sounds"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Beginning Sounds • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-vowels",
+   "path": "/multiplayer/covers/example-vowels.webp",
+   "sets": [
+    "elementary--english-language-arts--1--short-and-long-vowels"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Short And Long Vowels • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-letters",
+   "path": "/multiplayer/covers/example-letters.webp",
+   "sets": [
+    "elementary--english-language-arts--k--letter-recognition"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Letter Recognition • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-sight",
+   "path": "/multiplayer/covers/example-sight.webp",
+   "sets": [
+    "elementary--english-language-arts--k--sight-words"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Sight Words • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-sight-two",
+   "path": "/multiplayer/covers/example-sight-two.webp",
+   "sets": [
+    "elementary--english-language-arts--1--sight-words"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Sight Words • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-genres",
+   "path": "/multiplayer/covers/example-genres.webp",
+   "sets": [
+    "ela--literature-literary-analysis--literary-genres"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Literary Genres • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-meaning",
+   "path": "/multiplayer/covers/example-meaning.webp",
+   "sets": [
+    "ela--language-grammar-vocabulary--multiple-meaning-words"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Multiple Meaning Words • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-context",
+   "path": "/multiplayer/covers/example-context.webp",
+   "sets": [
+    "ela--language-grammar-vocabulary--vocabulary-in-context"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Vocabulary In Context • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-synonyms",
+   "path": "/multiplayer/covers/example-synonyms.webp",
+   "sets": [
+    "ela--language-grammar-vocabulary--synonyms-antonyms"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Synonyms Antonyms • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-antonyms",
+   "path": "/multiplayer/covers/example-antonyms.webp",
+   "sets": [
+    "elementary--english-language-arts--3--synonyms-and-antonyms"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Synonyms And Antonyms • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-clues",
+   "path": "/multiplayer/covers/example-clues.webp",
+   "sets": [
+    "elementary--english-language-arts--3--context-clues"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Context Clues • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-budget",
+   "path": "/multiplayer/covers/example-budget.webp",
+   "sets": [
+    "economics--budgeting"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Budgeting • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-insurance",
+   "path": "/multiplayer/covers/example-insurance.webp",
+   "sets": [
+    "economics--insurance"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Insurance • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-finance",
+   "path": "/multiplayer/covers/example-finance.webp",
+   "sets": [
+    "elementary--general-knowledge-and-life-skills--3--financial-literacy-basics"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Financial Literacy Basics • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-gas",
+   "path": "/multiplayer/covers/example-gas.webp",
+   "sets": [
+    "science--physical-science-chemistry--gas-laws"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Gas Laws • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-heat",
+   "path": "/multiplayer/covers/example-heat.webp",
+   "sets": [
+    "science--physical-science-chemistry--thermochemistry"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Thermochemistry • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-phases",
+   "path": "/multiplayer/covers/example-phases.webp",
+   "sets": [
+    "elementary--science--5--matter-and-its-properties"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Matter And Its Properties • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-naming",
+   "path": "/multiplayer/covers/example-naming.webp",
+   "sets": [
+    "science--physical-science-chemistry--chemical-formulas-and-naming"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Chemical Formulas And Naming • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-compound",
+   "path": "/multiplayer/covers/example-compound.webp",
+   "sets": [
+    "science--physical-science-chemistry--elements-compounds-and-mixtures"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Elements Compounds And Mixtures • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-uncertainty",
+   "path": "/multiplayer/covers/example-uncertainty.webp",
+   "sets": [
+    "science--inquiry-environment--uncertainty-and-measurement-error"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Uncertainty And Measurement Error • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-si",
+   "path": "/multiplayer/covers/example-si.webp",
+   "sets": [
+    "science--inquiry-environment--measurement-and-si-units"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Measurement And Si Units • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-seismic",
+   "path": "/multiplayer/covers/example-seismic.webp",
+   "sets": [
+    "science--earth-space-science--earthquakes-and-seismic-waves"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Earthquakes And Seismic Waves • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-interior",
+   "path": "/multiplayer/covers/example-interior.webp",
+   "sets": [
+    "science--earth-space-science--earths-interior"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Earths Interior • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-coordinates",
+   "path": "/multiplayer/covers/example-coordinates.webp",
+   "sets": [
+    "geography--latitude-and-longitude"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Latitude And Longitude • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-federalism",
+   "path": "/multiplayer/covers/example-federalism.webp",
+   "sets": [
+    "government--federalism"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Federalism • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-branches",
+   "path": "/multiplayer/covers/example-branches.webp",
+   "sets": [
+    "government--checks-and-balances"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Checks And Balances • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-electoral",
+   "path": "/multiplayer/covers/example-electoral.webp",
+   "sets": [
+    "government--electoral-college"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Electoral College • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-taxes",
+   "path": "/multiplayer/covers/example-taxes.webp",
+   "sets": [
+    "economics--taxes"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Taxes • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-impulse",
+   "path": "/multiplayer/covers/example-impulse.webp",
+   "sets": [
+    "science--life-science-biology--nervous-and-endocrine-systems"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Nervous And Endocrine Systems • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-senses",
+   "path": "/multiplayer/covers/example-senses.webp",
+   "sets": [
+    "elementary--science--k--five-senses"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Five Senses • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-evidence",
+   "path": "/multiplayer/covers/example-evidence.webp",
+   "sets": [
+    "science--inquiry-environment--evidence-and-scientific-argument"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Evidence And Scientific Argument • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "archive-march",
+   "path": "/multiplayer/covers/archive-march.webp",
+   "sets": [
+    "us-history--civil-rights-movement"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "March on Washington, 1963",
+   "license": "Public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:View_of_Crowd_at_1963_March_on_Washington.jpg",
+   "creator": "U.S. Information Agency, Press and Publications Service.",
+   "source": "Wikimedia Commons",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/File:View_of_Crowd_at_1963_March_on_Washington.jpg#Licensing"
+  },
+  {
+   "id": "archive-amendments",
+   "path": "/multiplayer/covers/archive-amendments.webp",
+   "sets": [
+    "government--bill-of-rights"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Bill of Rights, 1789",
+   "license": "Public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Bill_of_Rights.jpg",
+   "creator": "First Congress of the United States, National Archives",
+   "source": "Wikimedia Commons",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/File:Bill_of_Rights.jpg#Licensing"
+  },
+  {
+   "id": "archive-supreme-court",
+   "path": "/multiplayer/covers/archive-supreme-court.webp",
+   "sets": [
+    "government--civil-liberties"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "United States Supreme Court",
+   "license": "Public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:U.S._Supreme_Court_building-m.jpg",
+   "creator": "Carol M. Highsmith",
+   "source": "Wikimedia Commons",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/File:U.S._Supreme_Court_building-m.jpg#Licensing"
+  },
+  {
+   "id": "archive-flag",
+   "path": "/multiplayer/covers/archive-flag.webp",
+   "sets": [
+    "elementary--social-studies--1--citizenship"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "American flag above the Capitol",
+   "license": "Public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Waving_Flag_American.jpg",
+   "creator": "Scrumshus",
+   "source": "Wikimedia Commons",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/File:Waving_Flag_American.jpg#Licensing"
+  },
+  {
+   "id": "archive-chicago",
+   "path": "/multiplayer/covers/archive-chicago.webp",
+   "sets": [
+    "social-studies--geography--urban-geography-and-development"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Chicago skyline",
+   "license": "Public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Chicago_Skyline_Illinois.jpg",
+   "creator": "Gian Marco Leonardi",
+   "source": "Wikimedia Commons",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/File:Chicago_Skyline_Illinois.jpg#Licensing"
+  },
+  {
+   "id": "archive-fire-engine",
+   "path": "/multiplayer/covers/archive-fire-engine.webp",
+   "sets": [
+    "elementary--social-studies--k--community-helpers"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Community fire engine",
+   "license": "CC0",
+   "url": "https://commons.wikimedia.org/wiki/File:Volvo_FL614_fire_truck.JPG",
+   "creator": "Alf van Beem",
+   "source": "Wikimedia Commons",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+   "id": "archive-city-hall",
+   "path": "/multiplayer/covers/archive-city-hall.webp",
+   "sets": [
+    "government--local-government"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Columbus City Hall, Ohio",
+   "license": "Public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Columbus-ohio-city-hall.jpg",
+   "creator": "Derek Jensen",
+   "source": "Wikimedia Commons",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/File:Columbus-ohio-city-hall.jpg#Licensing"
+  },
+  {
+   "id": "archive-historic-hall",
+   "path": "/multiplayer/covers/archive-historic-hall.webp",
+   "sets": [
+    "elementary--social-studies--3--local-government"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Old Columbus City Hall, 1873 engraving",
+   "license": "Public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Old_Columbus_City_Hall.jpg",
+   "creator": "Unknown, reproduced in Jacob Henry Studer, Columbus, Ohio (1873)",
+   "source": "Wikimedia Commons",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/File:Old_Columbus_City_Hall.jpg#Licensing"
+  },
+  {
+   "id": "archive-columbus",
+   "path": "/multiplayer/covers/archive-columbus.webp",
+   "sets": [
+    "government--state-government"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Columbus, Ohio’s state capital",
+   "license": "Public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Columbus_Skyline_from_OSU.JPG",
+   "creator": "Ibagli",
+   "source": "Wikimedia Commons",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/File:Columbus_Skyline_from_OSU.JPG#Licensing"
+  },
+  {
+   "id": "archive-fort-duquesne",
+   "path": "/multiplayer/covers/archive-fort-duquesne.webp",
+   "sets": [
+    "us-history--french-and-indian-war"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Site of Fort Duquesne, Pittsburgh",
+   "license": "CC0",
+   "url": "https://commons.wikimedia.org/wiki/File:Fort-Duquesne.jpg",
+   "creator": "MartinThoma",
+   "source": "Wikimedia Commons",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+   "id": "archive-piggy-bank",
+   "path": "/multiplayer/covers/archive-piggy-bank.webp",
+   "sets": [
+    "economics--saving"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Ceramic savings bank",
+   "license": "Public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Sparschwein_Haspa03.jpg",
+   "creator": "GeorgHH",
+   "source": "Wikimedia Commons",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/File:Sparschwein_Haspa03.jpg#Licensing"
+  },
+  {
+   "id": "archive-quartz",
+   "path": "/multiplayer/covers/archive-quartz.webp",
+   "sets": [
+    "science--earth-space-science--minerals-and-their-properties"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Quartz crystals",
+   "license": "Public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Quartz_3354.jpg",
+   "creator": "Dave Dyet",
+   "source": "Wikimedia Commons",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/File:Quartz_3354.jpg#Licensing"
+  },
+  {
+   "id": "archive-fossil",
+   "path": "/multiplayer/covers/archive-fossil.webp",
+   "sets": [
+    "science--earth-space-science--geologic-time-and-fossils"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Trilobite fossil",
+   "license": "CC0",
+   "url": "https://commons.wikimedia.org/wiki/File:Trilobite_Fossil_(20416871346).jpg",
+   "creator": "Joe deSousa",
+   "source": "Wikimedia Commons",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+   "id": "archive-laboratory",
+   "path": "/multiplayer/covers/archive-laboratory.webp",
+   "sets": [
+    "science--inquiry-environment--scientific-investigations"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "USGS water analysis laboratory, Washington, DC",
+   "license": "Public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:USGS_laboratory_in_Washington_DC_where_water_samples_1883-87_from_Yellowstone_National_Park_were_analyzed.jpg",
+   "creator": "U.S. Geological Survey",
+   "source": "Wikimedia Commons",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/File:USGS_laboratory_in_Washington_DC_where_water_samples_1883-87_from_Yellowstone_National_Park_were_analyzed.jpg#Licensing"
+  },
+  {
+   "id": "archive-virus",
+   "path": "/multiplayer/covers/archive-virus.webp",
+   "sets": [
+    "science--life-science-biology--microorganisms-and-viruses"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Colorized SARS-CoV-2 scanning electron micrograph",
+   "license": "Public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Coronavirus_disease.jpg",
+   "creator": "NIAID",
+   "source": "Wikimedia Commons",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/File:Coronavirus_disease.jpg#Licensing"
+  },
+  {
+   "id": "archive-sampling",
+   "path": "/multiplayer/covers/archive-sampling.webp",
+   "sets": [
+    "science--inquiry-environment--water-quality"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Mississippi River water sampling",
+   "license": "Public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:USGS_Mississippi_River_water_sample_Baton_Rouge.png",
+   "creator": "Scott Dennis/USGS",
+   "source": "Wikimedia Commons",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/File:USGS_Mississippi_River_water_sample_Baton_Rouge.png#Licensing"
+  },
+  {
+   "id": "archive-storm",
+   "path": "/multiplayer/covers/archive-storm.webp",
+   "sets": [
+    "science--earth-space-science--natural-hazards"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Storm in Louisville, Kentucky",
+   "license": "Public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Tornadic_gustnado.jpg",
+   "creator": "NWS",
+   "source": "Wikimedia Commons",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/File:Tornadic_gustnado.jpg#Licensing"
+  },
+  {
+   "id": "archive-town-hall",
+   "path": "/multiplayer/covers/archive-town-hall.webp",
+   "sets": [
+    "elementary--social-studies--4--state-and-local-government"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Charlestown City Hall, Massachusetts, circa 1870",
+   "license": "Public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:City_square_1870.jpg",
+   "creator": "Daderot",
+   "source": "Wikimedia Commons",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/File:City_square_1870.jpg#Licensing"
   }
  ]
 }
