@@ -96,3 +96,7 @@ The gym has a marked door to the athletic grounds. Use Interact at either side t
 Locker 108 has two display shelves and a free Westwood pennant. Use the labeled controls to place decorations, swap shelves, or put an item back in the collection. The existing outfit and locker style controls remain in the same panel.
 
 After watering a greenhouse crop, take one clipping of that variety to decorate your locker. Collecting leaves the greenhouse plant intact. Older saves receive the starter pennant and empty shelves. The collection and placement save locally with the student.
+
+## 0.21.0 • Five close-up discoveries
+
+Look for the small interaction marker in Room 101, the library, science lab, art studio, and auditorium. The puzzle desk, bookshelf, lens workbench, print table, and stage light board use the same close-up panel. Choices and discoveries save locally. Auditorium lighting also changes the stage in the walkable world. The Campus tab shows discovered names and keeps unvisited spots unnamed. These are optional and leave XP and story progress alone.
