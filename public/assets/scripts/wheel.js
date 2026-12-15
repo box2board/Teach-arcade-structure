@@ -656,3 +656,4 @@
   setStatus(hadLegacyEntries ? 'Older link opened without its list.' : 'Ready');
   requestAnimationFrame(resizeCanvas);
 })();
+/* Isolated mixed filter test. */
