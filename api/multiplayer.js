@@ -49,7 +49,7 @@ export default async function handler(req,res){
   if(req.method!=='POST')return res.status(405).json({error:'Use POST.'});
   if(!req.headers['content-type']?.startsWith('application/json') || !req.body?.action || JSON.stringify(req.body).length>250000)return res.status(400).json({error:'Invalid request.'});
   const connectionString=process.env.SLIME_PREVIEW_DATABASE_URL;
-  if(process.env.VERCEL_ENV!=='preview'||!connectionString)return res.status(503).json({error:'Preview database is disconnected.'});
+  if(process.env.VERCEL_ENV!=='preview'||process.env.VERCEL_GIT_COMMIT_REF!=='preview/slime-classroom-neon'||!connectionString)return res.status(503).json({error:'Preview database is disconnected.'});
   if(!pool){pool=new pg.Pool({connectionString,max:4,idleTimeoutMillis:5000,connectionTimeoutMillis:5000,statement_timeout:5000});
   pool.on('error',()=>console.warn('Idle preview connection closed'));}
   for(let attempt=0;attempt<3;attempt++){
