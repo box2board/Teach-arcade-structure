@@ -4,6 +4,18 @@ import {setsForGame,loadQuestionSet} from '../catalog.js';
 import {enhanceTopicPicker} from '../topic-picker.js';
 import {prepareQuestionDeck} from '../question-decks.js';
 
+const classroom=window.frameElement?.classroom;
+function seededRandom(seed){
+  if(!classroom)return Math.random;
+  let value=seed>>>0;
+  return ()=>{
+    value=(Math.imul(value,1664525)+1013904223)>>>0;
+    return value/4294967296;
+  };
+}
+const questionRandom=seededRandom(classroom?.seed);
+const targetRandom=seededRandom(classroom?.seed);
+const targetRange=(min,max)=>min+targetRandom()*(max-min);
 const $=id=>document.getElementById(id);
 const canvas=$('stage'),ctx=canvas.getContext('2d',{alpha:false});
 const arenaBackground=new Image();arenaBackground.src='./assets/slime-falls-arena-bg.webp';
@@ -28,7 +40,7 @@ const targetTypes=[
 const specialTypes={
   golden:{id:'golden',label:'GOLDEN',color:'#ffd84f',scale:.75,speed:1.42,value:1400,icon:'★'},
   refill:{id:'refill',label:'+2 SLIME',color:'#77ff5b',scale:.92,speed:1.08,value:175,icon:'+'},
-  clock:{id:'clock',label:'+5 SEC',color:'#68d8ff',scale:.88,speed:1.18,value:225,icon:'◷'},
+  clock:{id:'clock',label:classroom?'+500 PTS':'+5 SEC',color:'#68d8ff',scale:.88,speed:1.18,value:225,icon:'◷'},
   decoy:{id:'decoy',label:'DECOY',color:'#ff6673',scale:1,speed:.95,value:-300,icon:'×'}
 };
 
@@ -51,8 +63,8 @@ function formatTime(seconds){seconds=Math.max(0,Math.ceil(seconds));return `${Ma
 function setStatus(text){$('status').textContent=text;}
 function roundPoints(n){return Math.max(50,Math.round(n/25)*25);}
 function comboMultiplier(){if(streak>=12)return 3;if(streak>=8)return 2.5;if(streak>=5)return 2;if(streak>=3)return 1.5;return 1;}
-function chooseTargetType(){let roll=Math.random()*targetTypes.reduce((sum,t)=>sum+t.weight,0);for(const type of targetTypes){roll-=type.weight;if(roll<=0)return type;}return targetTypes[1];}
-function chooseSpecial(){const rush=performance.now()<bonusRushUntil,roll=Math.random();if(roll<(rush?.17:.05))return specialTypes.golden;if(roll<(rush?.29:.095))return specialTypes.refill;if(roll<(rush?.39:.135))return specialTypes.clock;if(roll<(rush?.49:.18))return specialTypes.decoy;return null;}
+function chooseTargetType(){let roll=targetRandom()*targetTypes.reduce((sum,t)=>sum+t.weight,0);for(const type of targetTypes){roll-=type.weight;if(roll<=0)return type;}return targetTypes[1];}
+function chooseSpecial(){const rush=performance.now()<bonusRushUntil,roll=targetRandom();if(roll<(rush?.17:.05))return specialTypes.golden;if(roll<(rush?.29:.095))return specialTypes.refill;if(roll<(rush?.39:.135))return specialTypes.clock;if(roll<(rush?.49:.18))return specialTypes.decoy;return null;}
 function beep(freq=520,d=.06){if(!sound)return;audio??=new (window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume();const o=audio.createOscillator(),g=audio.createGain();o.type='triangle';o.frequency.value=freq;g.gain.setValueAtTime(.07,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+d);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+d);}
 function hud(){$('time').textContent=formatTime(remaining);$('score').textContent=score.toLocaleString();$('ammo').textContent=ammo;$('hits').textContent=streak?`${streak} ×${comboMultiplier()}`:'0';const playable=state==='playing';$('throw').disabled=!playable||ammo<=0||shotCamera;$('questions').disabled=!playable||shotCamera;$('empty-ammo').hidden=!playable||ammo>0;document.querySelectorAll('[data-lane]').forEach(b=>b.classList.toggle('active',Number(b.dataset.lane)===aimLane));}
 function announce(text,durationMs=900){$('callout').textContent=text;$('callout').classList.add('show');clearTimeout(calloutTimer);calloutTimer=setTimeout(()=>$('callout').classList.remove('show'),durationMs);}
@@ -67,25 +79,73 @@ function setup(){
  const preset=new URLSearchParams(location.search).get('set');if(sets.some(s=>s.id===preset))$('question-set').value=preset;topicPicker=enhanceTopicPicker($('question-set'),sets);$('start-load').onclick=beginLoad;setStatus('Choose a topic to enter Slime Falls.');
 }
 async function beginLoad(){const button=$('start-load');button.disabled=true;button.textContent='Loading questions…';topicPicker.setDisabled(true);try{const selected=sets.find(s=>s.id===$('question-set').value);selectedSet=selected.title;duration=Number($('duration').value);remaining=duration;bank=await loadQuestionSet(selected.id);deck=[];deckIndex=0;ammo=0;preloadAsked=0;academicStreak=0;perfectLoadBonus=false;state='preload';hud();nextQuestion('preload');}catch(err){button.disabled=false;button.textContent='Try again';topicPicker.setDisabled(false);const p=document.createElement('p');p.textContent=err.message;panel.append(p);}}
-function freshQuestion(){if(deckIndex>=deck.length){deck=prepareQuestionDeck(bank);deckIndex=0;}return deck[deckIndex++];}
-function nextQuestion(origin='playing'){clearAimInputs();questionOrigin=origin;current=freshQuestion();answered=false;if(origin==='preload')preloadAsked++;const heading=origin==='preload'?`LOAD THE CANNON · ${preloadAsked} / ${preloadGoal}`:'EARN MORE SLIME';const clockNote=origin==='playing'?`<p><strong>The round clock is still running.</strong> Correct answers earn slime; every third correct answer in a row earns one bonus slime.</p>`:'<p>Correct answers earn slime. Build a three-answer academic streak for bonus ammo.</p>';showPanel(`<p class="eyebrow">${heading}</p><h2 id="panel-title"></h2>${clockNote}<div class="load-meter"><span>Slime ready</span><strong>● ${ammo}</strong></div><div class="answers" id="answers"></div><p class="feedback" id="feedback" role="status"></p><button class="primary" id="continue" hidden></button>${origin==='playing'?'<button class="secondary" id="back-arena">Back to Slime Falls</button>':''}`);$('panel-title').textContent=current.question;current.choices.forEach((text,i)=>{const b=document.createElement('button');b.type='button';b.textContent=`${i+1}. ${text}`;$('answers').append(b);});bindAnswerChoices($('answers'),current,answer);if(origin==='playing')$('back-arena').onclick=()=>{hidePanel();state='playing';hud();setStatus(ammo?`${ammo} slime ready. Choose a lane and lead the target.`:'No slime left. Answer a question to reload.');};$('answers').firstElementChild?.focus();}
-function answer(index){if(answered||!current)return;answered=true;attempts++;const right=isCorrectAnswer(current,index);let earned=0,bonus=0;if(right){correct++;academicStreak++;earned=1;ammo++;if(academicStreak%3===0){bonus=1;ammo++;}beep(880,.12);}else{academicStreak=0;beep(185,.12);}if(questionOrigin==='preload'&&preloadAsked>=preloadGoal&&right&&correct===preloadGoal&&!perfectLoadBonus){perfectLoadBonus=true;ammo+=2;bonus+=2;}[...$('answers').children].forEach((b,i)=>{b.disabled=true;if(answerIndices(current).includes(i))b.classList.add('correct');else if(selectedIndices(index).includes(i))b.classList.add('wrong');});const reward=right?`Correct — +${earned} slime${bonus?` +${bonus} bonus slime!`:'!'}`:`Not this time. Correct answer: ${answerText(current)}.`;$('feedback').textContent=reward+(current.explanation?` ${current.explanation}`:'');const cont=$('continue');cont.hidden=false;if(questionOrigin==='preload'&&preloadAsked>=preloadGoal){cont.textContent=`Open the range with ${ammo} slime`;cont.onclick=startRound;}else if(questionOrigin==='preload'){cont.textContent='Next load-up question';cont.onclick=()=>nextQuestion('preload');}else{cont.textContent='Answer another question';cont.onclick=()=>remaining<=0?endRound():nextQuestion('playing');}const meter=panel.querySelector('.load-meter strong');if(meter)meter.textContent=`● ${ammo}`;hud();cont.focus();}
-function startRound(){hidePanel();state='playing';remaining=duration;endAt=performance.now()+duration*1000;nextRushAt=performance.now()+rand(26000,39000);bonusRushUntil=0;resetCamera();aimX=0;aimLane=2;spawnTargets();startTimer();hud();announce('SLIME FALLS RANGE OPEN!',1200);setStatus(ammo?`${ammo} slime loaded. Near, middle, or far — pick your shot.`:'No slime earned yet — answer a question to load up.');}
-function startTimer(){stopTimer();timerId=setInterval(()=>{if(state==='ended'||!endAt)return;remaining=Math.max(0,(endAt-performance.now())/1000);hud();if(remaining<=0)endRound();},100);}
+const retries=[];
+let lastQuestionId;
+function freshQuestion(){
+  if(retries.length && retries[0].id!==lastQuestionId){
+    const retry=retries.shift();
+    lastQuestionId=retry.id;
+    return retry;
+  }
+  if(deckIndex>=deck.length){
+    deck=prepareQuestionDeck(bank,questionRandom);
+    deckIndex=0;
+    if(classroom && deck.length>1 && deck[0].id===lastQuestionId){
+      [deck[0],deck[1]]=[deck[1],deck[0]];
+    }
+  }
+  lastQuestionId=deck[deckIndex].id;
+  return deck[deckIndex++];
+}
+function nextQuestion(origin='playing'){clearAimInputs();questionOrigin=origin;current=freshQuestion();answered=false;if(origin==='preload')preloadAsked++;const heading=origin==='preload'?`LOAD THE CANNON · ${preloadAsked} / ${preloadGoal}`:'EARN MORE SLIME';const clockNote=classroom?'<p>Each correct answer earns slime. Tap a target or use the arrows and Space. Avoid red decoys (−300).</p>':origin==='playing'?`<p><strong>The round clock is still running.</strong> Correct answers earn slime; every third correct answer in a row earns one bonus slime.</p>`:'<p>Correct answers earn slime. Build a three-answer academic streak for bonus ammo.</p>';showPanel(`<p class="eyebrow">${heading}</p><h2 id="panel-title"></h2>${clockNote}<div class="load-meter"><span>Slime ready</span><strong>● ${ammo}</strong></div><div class="answers" id="answers"></div><p class="feedback" id="feedback" role="status"></p><button class="primary" id="continue" hidden></button>${origin==='playing'?'<button class="secondary" id="back-arena">Back to Slime Falls</button>':''}`);$('panel-title').textContent=current.question;current.choices.forEach((text,i)=>{const b=document.createElement('button');b.type='button';b.textContent=`${i+1}. ${text}`;$('answers').append(b);});bindAnswerChoices($('answers'),current,answer);if(origin==='playing')$('back-arena').onclick=()=>{hidePanel();state='playing';hud();setStatus(ammo?`${ammo} slime ready. Choose a lane and lead the target.`:'No slime left. Answer a question to reload.');};$('answers').firstElementChild?.focus();}
+function answer(index){if(answered||!current||state==='ended')return;answered=true;attempts++;const right=isCorrectAnswer(current,index);let earned=0,bonus=0;if(right){correct++;academicStreak++;earned=1;ammo++;if(academicStreak%3===0){bonus=1;ammo++;}beep(880,.12);}else{academicStreak=0;beep(185,.12);}if(questionOrigin==='preload'&&preloadAsked>=preloadGoal&&right&&correct===preloadGoal&&!perfectLoadBonus){perfectLoadBonus=true;ammo+=2;bonus+=2;}
+ const reveal=!classroom || classroom.options.feedback==='explain';
+ if(!right && classroom?.options.feedback==='retry' && bank.questions.length>1)retries.push(current);
+ [...$('answers').children].forEach((b,i)=>{b.disabled=true;if((right || reveal) && answerIndices(current).includes(i))b.classList.add('correct');else if(selectedIndices(index).includes(i))b.classList.add('wrong');});const reward=right?`Correct — +${earned} slime${bonus?` +${bonus} bonus slime!`:'!'}`:reveal?`Not this time. Correct answer: ${answerText(current)}.`:'Not quite. No slime earned.';$('feedback').textContent=reward+(reveal && current.explanation?` ${current.explanation}`:'');const cont=$('continue');cont.hidden=false;if(questionOrigin==='preload'&&preloadAsked>=preloadGoal){cont.textContent=`Open the range with ${ammo} slime`;cont.onclick=startRound;}else if(questionOrigin==='preload'){cont.textContent='Next load-up question';cont.onclick=()=>nextQuestion('preload');}else{cont.textContent='Answer another question';cont.onclick=()=>remaining<=0?endRound():nextQuestion('playing');}const meter=panel.querySelector('.load-meter strong');if(meter)meter.textContent=`● ${ammo}`;hud();cont.focus();}
+function startRound(){
+ if(state==='ended')return;
+ hidePanel();
+ state='playing';
+ if(!classroom){
+   remaining=duration;
+   endAt=performance.now()+duration*1000;
+   startTimer();
+ }
+ nextRushAt=performance.now()+rand(26000,39000);bonusRushUntil=0;resetCamera();aimX=0;aimLane=2;spawnTargets();hud();announce('SLIME FALLS RANGE OPEN!',1200);setStatus(ammo?`${ammo} slime loaded. Near, middle, or far — pick your shot.`:'No slime earned yet — answer a question to load up.');}
+function startTimer(){
+ stopTimer();
+ timerId=setInterval(()=>{
+   if(state==='ended')return;
+   remaining=Math.max(0,(endAt-performance.now())/1000);
+   hud();
+   if(remaining<=0)endRound();
+ },100);
+}
 function stopTimer(){if(timerId){clearInterval(timerId);timerId=null;}}
-function endRound(){if(state==='ended'||state==='setup')return;remaining=0;stopTimer();state='ended';shotCamera=false;hud();clearAimInputs();const accuracy=attempts?Math.round(correct/attempts*100):0,rank=rankForScore(score),key='teachArcadeSlimeSlingerBest';let previousBest=0;try{previousBest=Number(localStorage.getItem(key)||0);}catch{}const newBest=score>previousBest;if(newBest){try{localStorage.setItem(key,String(score));}catch{}}const best=Math.max(score,previousBest);showPanel(`<p class="eyebrow">CARNIVAL ROUND COMPLETE</p><h2 id="panel-title">${score.toLocaleString()} points</h2><p><strong>${rank}</strong>${newBest?' · NEW HIGH SCORE!':''}</p><div class="rules"><div><strong>${hits}</strong><span>Targets hit</span></div><div><strong>${bestStreak}</strong><span>Best streak</span></div><div><strong>${accuracy}%</strong><span>Academic accuracy</span></div></div><div class="rules"><div><strong>${goldenHits}</strong><span>Golden targets</span></div><div><strong>${best.toLocaleString()}</strong><span>Best score</span></div><div><strong>${ammo}</strong><span>Slime left</span></div></div><p>${selectedSet} · ${correct}/${attempts} review answers correct.</p><button class="primary" id="again">Play Slime Falls again</button><a class="secondary" style="display:block;text-align:center;text-decoration:none" href="/review-lab/">Back to Review Lab</a>`);$('again').onclick=setup;setStatus(`Round complete — ${score.toLocaleString()} points · ${rank}.`);}
+function endRound(){if(state==='ended'||state==='setup')return;remaining=0;stopTimer();state='ended';shotCamera=false;hud();clearAimInputs();
+ if(classroom){
+   showPanel('<h2 id="panel-title">Time’s up!</h2><p>Waiting for class results…</p>');
+   classroom.scoreChanged();
+   return;
+ }
+ const accuracy=attempts?Math.round(correct/attempts*100):0,rank=rankForScore(score),key='teachArcadeSlimeSlingerBest';let previousBest=0;try{previousBest=Number(localStorage.getItem(key)||0);}catch{}const newBest=score>previousBest;if(newBest){try{localStorage.setItem(key,String(score));}catch{}}const best=Math.max(score,previousBest);showPanel(`<p class="eyebrow">CARNIVAL ROUND COMPLETE</p><h2 id="panel-title">${score.toLocaleString()} points</h2><p><strong>${rank}</strong>${newBest?' · NEW HIGH SCORE!':''}</p><div class="rules"><div><strong>${hits}</strong><span>Targets hit</span></div><div><strong>${bestStreak}</strong><span>Best streak</span></div><div><strong>${accuracy}%</strong><span>Academic accuracy</span></div></div><div class="rules"><div><strong>${goldenHits}</strong><span>Golden targets</span></div><div><strong>${best.toLocaleString()}</strong><span>Best score</span></div><div><strong>${ammo}</strong><span>Slime left</span></div></div><p>${selectedSet} · ${correct}/${attempts} review answers correct.</p><button class="primary" id="again">Play Slime Falls again</button><a class="secondary" style="display:block;text-align:center;text-decoration:none" href="/review-lab/">Back to Review Lab</a>`);$('again').onclick=setup;setStatus(`Round complete — ${score.toLocaleString()} points · ${rank}.`);}
 
 function spawnTargets(){targets=[];laneConfig.forEach((lane,laneIndex)=>{const count=laneIndex===0?5:laneIndex===1?4:3;for(let i=0;i<count;i++)targets.push(makeTarget(laneIndex,i));});}
-function makeTarget(lane,index){const c=laneConfig[lane],special=chooseSpecial(),type=chooseTargetType(),dir=Math.random()<.5?-1:1,scale=special?.scale||1,speed=rand(...c.speed)*type.speed*(special?.speed||1),value=special?special.value:roundPoints(c.points*type.multiplier*rand(.9,1.11));return {lane,z:c.z,type,special,x:rand(-520,520),vx:dir*speed,r:c.baseSize*type.scale*scale,phase:rand(0,Math.PI*2),variant:Math.floor(Math.random()*targetSprites.length),spawnAge:0,hitTime:0,hitDuration:.52,hitKick:0,pendingRespawn:false,value};}
+function makeTarget(lane,index){const c=laneConfig[lane],special=chooseSpecial(),type=chooseTargetType(),dir=targetRandom()<.5?-1:1,scale=special?.scale||1,speed=targetRange(...c.speed)*type.speed*(special?.speed||1),value=special?special.value:roundPoints(c.points*type.multiplier*targetRange(.9,1.11));return {lane,z:c.z,type,special,x:targetRange(-520,520),vx:dir*speed,r:c.baseSize*type.scale*scale,phase:targetRange(0,Math.PI*2),variant:Math.floor(targetRandom()*targetSprites.length),spawnAge:0,hitTime:0,hitDuration:.52,hitKick:0,pendingRespawn:false,value};}
 function updateRoundEvents(now){if(!nextRushAt||state!=='playing')return;if(now>=nextRushAt&&now>=bonusRushUntil){bonusRushUntil=now+8000;nextRushAt=now+rand(34000,47000);rushFlash=1;announce('BONUS RUSH! · 8 SECONDS',1300);beep(980,.16);targets.forEach((target,i)=>{if(i%2===0)Object.assign(target,makeTarget(target.lane,i));});}if(bonusRushUntil&&now>bonusRushUntil&&bonusRushUntil>now-150)announce('RUSH COMPLETE',900);}
-function updateTargets(dt,t){const rush=performance.now()<bonusRushUntil;for(const target of targets){target.spawnAge+=dt;if(target.hitTime>0){target.hitTime=Math.max(0,target.hitTime-dt);if(target.hitTime<=0&&target.pendingRespawn){const lane=target.lane,stationX=target.x,respawn=makeTarget(lane,Math.floor(Math.random()*5));respawn.x=stationX;Object.assign(target,respawn);}continue;}target.x+=target.vx*dt*(rush?1.25:1);if(target.type.motion==='wave')target.x+=Math.sin(t*4+target.phase)*20*dt;if(target.type.motion==='zigzag')target.x+=Math.sin(t*8+target.phase)*36*dt;if(target.x<-570){target.x=-570;target.vx=Math.abs(target.vx);}if(target.x>570){target.x=570;target.vx=-Math.abs(target.vx);}}}
+function updateTargets(dt,t){const rush=performance.now()<bonusRushUntil;for(const target of targets){target.spawnAge+=dt;if(target.hitTime>0){target.hitTime=Math.max(0,target.hitTime-dt);if(target.hitTime<=0&&target.pendingRespawn){const lane=target.lane,stationX=target.x,respawn=makeTarget(lane,Math.floor(targetRandom()*5));respawn.x=stationX;Object.assign(target,respawn);}continue;}target.x+=target.vx*dt*(rush?1.25:1);if(target.type.motion==='wave')target.x+=Math.sin(t*4+target.phase)*20*dt;if(target.type.motion==='zigzag')target.x+=Math.sin(t*8+target.phase)*36*dt;if(target.x<-570){target.x=-570;target.vx=Math.abs(target.vx);}if(target.x>570){target.x=570;target.vx=-Math.abs(target.vx);}}}
 
 function rawProject(x,z,height=0,camDepth=cameraDepth,camSide=cameraSide){const denom=Math.max(.08,1-camDepth),rz=clamp((z-camDepth)/denom,0,1),scale=1.18-.91*rz,groundY=548-rz*365;return{x:VP.x+(x-camSide)*scale,y:groundY-height*scale,scale,rz};}
 function project(x,z,height=0){const p=rawProject(x,z,height);p.y+=cameraYOffset;return p;}
 function projectileWorldAt(p,n){n=clamp(n,0,1);const peak=.56,e=smooth(n),z=lerp(.04,p.z,e),x=lerp(0,p.x,e);let loft;if(n<=peak)loft=Math.sin((n/peak)*Math.PI/2);else loft=Math.cos(((n-peak)/(1-peak))*Math.PI/2);const height=Math.max(0,loft)*laneConfig[p.lane].arc+90*(1-e);return{x,z,height,n};}
 function projectileWorld(p){return projectileWorldAt(p,clamp(p.t/p.duration,0,1));}
 function throwSlime(){if(state!=='playing'||shotCamera)return;clearAimInputs();if(ammo<=0){setStatus('Out of slime — answer a question to reload.');$('empty-ammo').hidden=false;beep(160,.08);return;}ammo--;const c=laneConfig[aimLane];projectiles.push({lane:aimLane,x:aimX,z:c.z,t:0,duration:c.flight,done:false});shotCamera=true;shotStage='flight';impactFocus=null;recoil=1;shotGlow=1;beep(330,.05);hud();setStatus(`${ammo} slime remaining · following the throw through Slime Falls.`);}
-function resolveThrow(p){const candidates=targets.filter(t=>t.lane===p.lane&&!t.pendingRespawn).sort((a,b)=>Math.abs(a.x-p.x)-Math.abs(b.x-p.x));const hit=candidates[0],laneFactor=p.lane===2?.85:p.lane===1?.68:.52,forgiveness=hit?hit.r*laneFactor+8:0;let focus={x:p.x,z:p.z,hit:false,color:'#d7fbff'};if(hit&&Math.abs(hit.x-p.x)<=forgiveness){hit.hitTime=hit.hitDuration;hit.pendingRespawn=true;hit.hitKick=p.x>=hit.x?1:-1;const special=hit.special;focus={x:hit.x,z:hit.z,hit:true,color:special?.color||hit.type.color};if(special?.id==='decoy'){score=Math.max(0,score-300);streak=0;addFloat('DECOY −300',hit.x,hit.z,'#ff6b75',true);announce('DECOY! −300 · STREAK LOST',1050);beep(145,.14);}else{hits++;streak++;bestStreak=Math.max(bestStreak,streak);const mult=comboMultiplier(),earned=Math.round(hit.value*mult);score+=earned;if(special?.id==='golden'){goldenHits++;addFloat(`JACKPOT +${earned}`,hit.x,hit.z,'#ffe46a',true);announce(`GOLDEN JACKPOT! +${earned}${mult>1?` · ×${mult}`:''}`,1150);beep(1180,.16);}else if(special?.id==='refill'){ammo+=2;addFloat(`+${earned} · +2 SLIME`,hit.x,hit.z,'#8cff6b',true);announce(`SLIME REFILL! +2 · ×${mult}`,1050);beep(940,.12);}else if(special?.id==='clock'){endAt+=5000;remaining+=5;addFloat(`+${earned} · +5 SEC`,hit.x,hit.z,'#72dcff',true);announce(`TIME BONUS! +5 SEC · ×${mult}`,1050);beep(1040,.12);}else{const praise=p.lane===0?'LONG SHOT!':earned>=900?'GREAT SHOT!':streak>=5?'HOT STREAK!':`${hit.type.label} SPLAT!`;addFloat(`+${earned}${mult>1?` ×${mult}`:''}`,hit.x,hit.z,hit.type.color,earned>=900);announce(`${praise} +${earned}${mult>1?` · ×${mult}`:''}`,900);beep(760+hit.lane*80+Math.min(streak,8)*20,.09);}}splats.push({x:hit.x,z:hit.z,r:hit.r*.78,t:0,color:special?.color||hit.type.color});const dropletCount=special?24:18;for(let i=0;i<dropletCount;i++){const angle=i/dropletCount*Math.PI*2+rand(-.16,.16),speed=rand(90,225);particles.push({x:hit.x,z:hit.z,dx:Math.cos(angle)*speed,dy:Math.sin(angle)*speed-48,age:0,life:rand(.38,.72),r:rand(3,9),color:special?.color||hit.type.color});}}else{missSplashes.push({x:p.x,z:p.z,age:0,life:.72});streak=0;addFloat('SPLASH! · STREAK RESET',p.x,p.z,'#d7fbff');announce('MISS · STREAK RESET');beep(210,.05);}impactFocus=focus;shotStage='impact';shotImpactUntil=performance.now()+560;hud();}
+function resolveThrow(p){if(classroom && (state==='ended'||performance.now()>=endAt))return;const candidates=targets.filter(t=>t.lane===p.lane&&!t.pendingRespawn).sort((a,b)=>Math.abs(a.x-p.x)-Math.abs(b.x-p.x));const hit=candidates[0],laneFactor=p.lane===2?.85:p.lane===1?.68:.52,forgiveness=hit?hit.r*laneFactor+8:0;let focus={x:p.x,z:p.z,hit:false,color:'#d7fbff'};if(hit&&Math.abs(hit.x-p.x)<=forgiveness){hit.hitTime=hit.hitDuration;hit.pendingRespawn=true;hit.hitKick=p.x>=hit.x?1:-1;const special=hit.special;focus={x:hit.x,z:hit.z,hit:true,color:special?.color||hit.type.color};if(special?.id==='decoy'){score=Math.max(0,score-300);streak=0;addFloat('DECOY −300',hit.x,hit.z,'#ff6b75',true);announce('DECOY! −300 · STREAK LOST',1050);beep(145,.14);}else{hits++;streak++;bestStreak=Math.max(bestStreak,streak);const mult=comboMultiplier(),earned=Math.round(hit.value*mult);score+=earned;if(special?.id==='golden'){goldenHits++;addFloat(`JACKPOT +${earned}`,hit.x,hit.z,'#ffe46a',true);announce(`GOLDEN JACKPOT! +${earned}${mult>1?` · ×${mult}`:''}`,1150);beep(1180,.16);}else if(special?.id==='refill'){ammo+=2;addFloat(`+${earned} · +2 SLIME`,hit.x,hit.z,'#8cff6b',true);announce(`SLIME REFILL! +2 · ×${mult}`,1050);beep(940,.12);}else if(special?.id==='clock' && classroom){
+ score+=500;
+ addFloat('+'+(earned+500),hit.x,hit.z,'#72dcff',true);
+ announce('CLOCK BONUS! +500',1050);
+ beep(1040,.12);
+}else if(special?.id==='clock'){endAt+=5000;remaining+=5;addFloat(`+${earned} · +5 SEC`,hit.x,hit.z,'#72dcff',true);announce(`TIME BONUS! +5 SEC · ×${mult}`,1050);beep(1040,.12);}else{const praise=p.lane===0?'LONG SHOT!':earned>=900?'GREAT SHOT!':streak>=5?'HOT STREAK!':`${hit.type.label} SPLAT!`;addFloat(`+${earned}${mult>1?` ×${mult}`:''}`,hit.x,hit.z,hit.type.color,earned>=900);announce(`${praise} +${earned}${mult>1?` · ×${mult}`:''}`,900);beep(760+hit.lane*80+Math.min(streak,8)*20,.09);}}splats.push({x:hit.x,z:hit.z,r:hit.r*.78,t:0,color:special?.color||hit.type.color});const dropletCount=special?24:18;for(let i=0;i<dropletCount;i++){const angle=i/dropletCount*Math.PI*2+rand(-.16,.16),speed=rand(90,225);particles.push({x:hit.x,z:hit.z,dx:Math.cos(angle)*speed,dy:Math.sin(angle)*speed-48,age:0,life:rand(.38,.72),r:rand(3,9),color:special?.color||hit.type.color});}}else{missSplashes.push({x:p.x,z:p.z,age:0,life:.72});streak=0;addFloat('SPLASH! · STREAK RESET',p.x,p.z,'#d7fbff');announce('MISS · STREAK RESET');beep(210,.05);}impactFocus=focus;shotStage='impact';shotImpactUntil=performance.now()+560;hud();if(focus.hit)classroom?.scoreChanged();}
 function updateEffects(dt){projectiles.forEach(p=>p.t+=dt);for(const p of projectiles.filter(p=>p.t>=p.duration&&!p.done)){p.done=true;resolveThrow(p);}projectiles=projectiles.filter(p=>!p.done||p.t<p.duration+.08);splats.forEach(s=>s.t+=dt);splats=splats.filter(s=>s.t<.58);missSplashes.forEach(s=>s.age+=dt);missSplashes=missSplashes.filter(s=>s.age<s.life);particles.forEach(p=>{p.age+=dt;p.x+=p.dx*dt;p.dy+=260*dt;p.dropY=(p.dropY||0)+p.dy*dt;});particles=particles.filter(p=>p.age<p.life);floatingTexts.forEach(f=>f.age+=dt);floatingTexts=floatingTexts.filter(f=>f.age<f.life);recoil=Math.max(0,recoil-dt*6);shotGlow=Math.max(0,shotGlow-dt*6.5);rushFlash=Math.max(0,rushFlash-dt*2.4);}
 function updateCamera(dt,now){if(shotCamera&&shotStage==='flight'&&projectiles.length){const p=projectiles[projectiles.length-1],q=projectileWorld(p),lead=smooth(clamp(q.n/.14,0,1));const targetDepth=Math.max(0,q.z-.10);cameraDepth=lerp(cameraDepth,targetDepth,Math.min(1,dt*8.5));cameraSide=lerp(cameraSide,q.x*.52,Math.min(1,dt*9));const raw=rawProject(q.x,q.z,q.height,cameraDepth,cameraSide),anchorY=lerp(H*.35,H*.50,smooth(q.n));cameraYOffset=lerp(cameraYOffset,(anchorY-raw.y)*lead,Math.min(1,dt*8.5));}else if(shotCamera&&shotStage==='impact'&&impactFocus){cameraDepth=lerp(cameraDepth,Math.max(0,impactFocus.z-.12),Math.min(1,dt*7));cameraSide=lerp(cameraSide,impactFocus.x*.56,Math.min(1,dt*8));const raw=rawProject(impactFocus.x,impactFocus.z,0,cameraDepth,cameraSide);cameraYOffset=lerp(cameraYOffset,H*.50-raw.y,Math.min(1,dt*8));if(now>=shotImpactUntil)shotStage='return';}else if(shotCamera&&shotStage==='return'){cameraDepth=lerp(cameraDepth,0,Math.min(1,dt*3.8));cameraSide=lerp(cameraSide,0,Math.min(1,dt*4.5));cameraYOffset=lerp(cameraYOffset,0,Math.min(1,dt*4.5));if(cameraDepth<.006&&Math.abs(cameraSide)<1&&Math.abs(cameraYOffset)<1){resetCamera();hud();setStatus(`${ammo} slime remaining · pick another carnival target.`);}}else{cameraDepth=lerp(cameraDepth,0,Math.min(1,dt*6));cameraSide=lerp(cameraSide,0,Math.min(1,dt*6));cameraYOffset=lerp(cameraYOffset,0,Math.min(1,dt*6));}}
 function keyboardAim(dt){if(state!=='playing'||shotCamera)return;const left=keys.has('arrowleft')||keys.has('a')||[...heldAimPointers.values()].includes('left'),right=keys.has('arrowright')||keys.has('d')||[...heldAimPointers.values()].includes('right');const direction=left&&right?lastAimDirection:left?-1:right?1:0;aimX=clamp(aimX+direction*420*dt,-560,560);}
@@ -367,4 +427,33 @@ window.addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));
 $('sound').onclick=()=>{sound=!sound;$('sound').textContent=sound?'Sound on':'Sound off';$('sound').setAttribute('aria-pressed',String(sound));beep(560,.05);};
 $('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{setStatus('Full screen is unavailable in this browser.');}};
 
-setup();hud();requestAnimationFrame(loop);
+async function prepareClassroom(){
+ document.body.classList.add('classroom');
+ showPanel('<h2 id="panel-title">Loading Slime Slinger…</h2>');
+ try{
+   const topic=new URLSearchParams(location.search).get('set');
+   bank=classroom.loadBank?await classroom.loadBank():await loadQuestionSet(topic);
+   preloadGoal=classroom.options.loadQuestions;
+   score=classroom.initialScore;
+   duration=classroom.options.minutes*60;
+   remaining=duration;
+   hud();
+   classroom.connect(()=>{
+     if(state==='setup')return null;
+     const stage=state==='preload'?'Loading slime':overlay.hidden?'At the range':'Reloading';
+     return {score,stage};
+   },deadline=>{
+     state='preload';
+     remaining=Math.max(0,(deadline-Date.now())/1000);
+     endAt=performance.now()+remaining*1000;
+     startTimer();
+     nextQuestion('preload');
+   });
+ }catch{
+   classroom.failed();
+ }
+}
+if(classroom)prepareClassroom();
+else setup();
+hud();
+requestAnimationFrame(loop);
