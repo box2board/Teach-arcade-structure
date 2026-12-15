@@ -29,6 +29,21 @@
 .home-brand-button.secondary { background: #fffaf0; }
 .home-brand-button:hover { background: #ffe48d; }
 .home-brand-button.secondary:hover { background: #fff; }
+.home-brand-button.host-game { background: #076a63; color: white; }
+.home-brand-button.host-game:hover { background: #07564f; }
+@media (max-width: 900px) {
+  .home-brand-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 450px;
+    margin-inline: auto;
+  }
+  .home-brand-actions .home-brand-button { box-sizing: border-box; padding-inline: 6px; gap: 5px; }
+}
+@media (max-width: 440px) {
+  .home-brand-actions .home-brand-button { font-size: 13px; }
+  .home-brand-actions .home-brand-button span { display: none; }
+}
 .home-brand-button:focus-visible { outline: 3px solid #0f766e; outline-offset: 4px; }
 .hero-cloud { position: absolute; z-index: -1; display: block; width: 150px; height: 66px; background: #fff; opacity: .8; pointer-events: none; clip-path: polygon(0 65%, 16% 65%, 16% 35%, 32% 35%, 32% 0, 60% 0, 60% 25%, 80% 25%, 80% 60%, 100% 60%, 100% 100%, 0 100%); }
 .cloud-one { left: 25px; top: 42px; }

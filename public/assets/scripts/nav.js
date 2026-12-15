@@ -50,6 +50,8 @@
      ========================= */
   const LINKS = [
     { label: "Home", href: "/" },
+    { label: "Host a Game", href: "/host" },
+    { label: "Join a Game", href: "https://play.teacharcade.com/join" },
     { label: "Subjects", href: "/subjects/" },
     { label: "Arcade Games", href: "/arcade-review-games/" },
     { label: "Escape Rooms", href: "/escape/" },
@@ -263,7 +265,10 @@
         background: rgba(255,255,255,.10);
       }
 
-      @media (max-width: 860px){
+      @media (max-width: 1200px){
+        .ta-links{ gap: 4px; }
+      }
+      @media (max-width: 1020px){
         .ta-links{ display: none; }
         .ta-burger{ display: block; }
       }
