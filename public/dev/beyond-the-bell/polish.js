@@ -1,3 +1,5 @@
+import {mascotLead,mascotObjects} from './mascot.js';
+
 // Shared presentation and interaction utilities.
 export function selectTarget(player,objects,active,wallRects=[],radius=70){
 let best=null,bestDist=Infinity,bestExact=false,bestActive=false;
@@ -8,7 +10,18 @@ return best;
 }
 export function routeGuide(s,actors,rooms,portals){
 const portalTo=z=>portals.find(p=>p.to===z),npc=id=>actors.find(a=>a.id===id);let target=null,label='';
-if(s.stage<4){label=['Principal Rivera','Jordan','Library checkout slip','Principal Rivera'][s.stage];target=s.zone==='ground'?(s.stage===2?{x:790,y:307}:npc(s.stage===1?'jordan':'principal')):portalTo(s.zone==='archive'?'upper':'ground');}
+if(s.stage<4){
+  const lead=mascotLead(s);
+  if(s.zone===lead.zone){
+    const objects=mascotObjects(s,s.zone);
+    target=lead.ids.map(id=>npc(id)||objects.find(o=>o.id===id)).filter(Boolean)
+      .sort((a,b)=>Math.hypot(a.x-s.x,a.y-s.y)-Math.hypot(b.x-s.x,b.y-s.y))[0];
+  }else{
+    const nextZone=s.zone==='archive'?'upper':s.zone==='outside'||s.zone==='upper'?'ground':'upper';
+    target=portalTo(nextZone);
+  }
+  label=target?.name||'';
+}
 else if(s.chapter<4){label=['','Archive door upstairs','Founders journal','Principal Rivera'][s.chapter];if(s.chapter===1)target=s.zone==='upper'?{x:1340,y:865}:portalTo(s.zone==='archive'?'upper':s.zone==='outside'?'ground':'upper');if(s.chapter===2)target=s.zone==='archive'?{x:800,y:350}:portalTo(s.zone==='upper'?'archive':s.zone==='ground'?'upper':'ground');if(s.chapter===3)target=s.zone==='ground'?npc('principal'):portalTo(s.zone==='archive'?'upper':'ground');}
 if(!target)return null;const roomAt=p=>rooms.find(r=>p.x>r.x&&p.x<r.x+r.w&&p.y>r.y&&p.y<r.y+r.h),r=roomAt(target),from=roomAt(s);
 const marker=from&&from!==r?{x:from.door,y:from.side==='top'?from.y-35:from.y+from.h+35}:r&&from!==r?{x:r.door,y:r.side==='top'?r.y+35:r.y+r.h-35}:target;

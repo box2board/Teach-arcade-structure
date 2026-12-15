@@ -66,3 +66,9 @@ A short timed transition prevents the original and illustrated walls remaining s
 ## 0.13.2 • Public school hallway
 
 The single westwood-school.webp atlas replaces the two decorative sheets in the running game. Generated with OpenAI image generation for this project on 2026-12-14, then encoded as WebP. The ground floor uses painted block, blue lockers, a refill station, sports case, classroom doors and vinyl tile. The hallway fern stamps have also been removed from the fallback rendering. Exterior landscaping is unchanged.
+
+## 0.16.0 • The Missing Mascot investigation
+
+Interview Jordan and Mr. Lee in either order, collect the checkout slip and rack tag, then use their time and emblem to choose a trunk upstairs. Case notes retain discovered evidence. Players can turn off the route guide and decide how Rivera announces the costume's return. Wrong guesses can be retried immediately.
+
+Chapter payouts and the archive unlock remain unchanged. Earlier saves keep their progress, including saves already awaiting the hand-in. The case and route preference save on the current browser origin. Run `node tests/beyond-bell-mascot.mjs` for both endings, repeat protection and legacy saves.

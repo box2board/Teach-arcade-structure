@@ -80,3 +80,10 @@ footer{font-size:11px}
 .student-choices label{display:grid;gap:4px;flex:1;font-size:13px;font-weight:700;color:#fee8bd}
 .student-choices select{width:100%;min-width:102px}
 @media(max-width:480px){.id-card .student-model{width:56px;height:80px}.id-card{padding:8px;gap:7px}.id-card canvas{flex-shrink:0}}
+
+#case-notes { margin: 10px 0; }
+#case-notes summary { cursor: pointer; font-weight: 700; }
+.case-evidence { padding-inline-start: 1.25rem; }
+.case-evidence li + li { margin-top: .5rem; }
+.case-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+.case-actions button, #route-toggle { min-height: 44px; }

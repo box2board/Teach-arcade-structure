@@ -1,12 +1,16 @@
 import assert from 'node:assert/strict';
-import {initialState,advance} from '../public/dev/beyond-the-bell/campus.js';
+import {initialState} from '../public/dev/beyond-the-bell/campus.js';
 import {initProfile,appearance,editProfile,SKINS,HAIR,buy,levelFor} from '../public/dev/beyond-the-bell/profile.js';
 import {styles,head} from '../public/dev/beyond-the-bell/character.js';
+import {initMascot,mascotInteraction,chooseTrunk,returnMascot} from '../public/dev/beyond-the-bell/mascot.js';
 import {initWorld,chapterAction} from '../public/dev/beyond-the-bell/world.js';
 let s=initProfile({...initialState(),profile:{name:'West',created:true,owned:['red'],shirt:'red'}});
 assert.equal(s.profile.style,0);
 assert.equal(s.profile.shirt,'red');
-for(const id of ['principal','jordan','slip','principal'])s=initWorld(advance(s,id));
+s=initMascot(s);
+for(const id of ['principal','lee','jordan','rack-tag','slip'])s=mascotInteraction(s,id).state;
+s=chooseTrunk(s,'paw').state;
+s=initWorld(returnMascot(s,'reveal').state);
 assert.equal(s.chapter,1);
 assert.equal(s.xp,100);
 for(let i=0;i<styles.length;i++){
