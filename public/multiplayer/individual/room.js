@@ -8,6 +8,7 @@ const student=params.has('join');
 const sessionKey='individual:'+(student?'student':'host');
 const frame=$('game');
 let retryTimer, watchdog, attempts=0;
+let startGame;
 let credentials, room, readProgress, pending=false, showScores=false, queuedAction;
 try { credentials=JSON.parse(sessionStorage.getItem(sessionKey)); } catch {}
 if(params.has('code') && credentials?.code!==params.get('code')) credentials=null;
@@ -25,7 +26,7 @@ function renderScores(){
   $('phase').textContent=waiting?'WAITING ROOM':finished?'FINAL STANDINGS':'LIVE STANDINGS';
   $('subject').textContent=[room.questionSetTitle,room.individual.ending].filter(Boolean).join(' · ');
   $('heading').textContent=waiting?'Class roster':room.individual.unit || 'Score';
-  $('count').textContent=roster.length+' joined · '+(waiting?roster.filter(p=>p.ready).length+' devices ready':roster.filter(p=>p.done).length+' completed');
+  $('count').textContent=roster.length+' joined · '+(waiting?roster.filter(p=>p.ready).length+' devices ready':room.individual.game==='slime-slinger'?(finished?'Time over':'Playing for points'):roster.filter(p=>p.done).length+' completed');
   const ready=roster.filter(p=>p.ready).length;
   $('room').classList.toggle('waiting',waiting);
   $('project').hidden=$('copy').hidden=student || !waiting;
@@ -68,6 +69,13 @@ function renderScores(){
   $('scores').replaceChildren(...rows);
 }
 
+function startWhenReady(){
+  if(!startGame)return;
+  const begin=startGame;
+  startGame=null;
+  begin(room.individual.deadline);
+}
+
 function display(){
   const player=room.player;
   const playing=student && room.phase==='playing' && !player.done;
@@ -89,17 +97,22 @@ function display(){
         return response.data.bank;
       }:null,
       started:()=>room.phase==='playing',
-      connect(read){
+      initialScore:player.score,
+      scoreChanged:()=>sync(),
+      connect(read,onStart){
+        startGame=onStart;
         clearTimeout(watchdog);
         clearTimeout(retryTimer);
         readProgress=read;
         if(room.phase==='lobby')void sync('ready',{ready:true});
+        else if(room.phase==='playing')startWhenReady();
       },
       failed:scheduleRetry
     };
     loadGame();
   }
   if(playing && readProgress){
+    startWhenReady();
     const button=frame.contentDocument?.getElementById('go');
     if(button && !readProgress())button.disabled=false;
   }
@@ -110,6 +123,7 @@ function display(){
     clearTimeout(watchdog);
     clearTimeout(retryTimer);
     readProgress=null;
+    startGame=null;
     frame.removeAttribute('src');
     delete frame.classroom;
   }
@@ -140,7 +154,7 @@ function scheduleRetry(){
 }
 
 frame.addEventListener('load',()=>{
-  if(!readProgress && frame.classroom && !frame.contentDocument?.getElementById('field'))scheduleRetry();
+  if(!readProgress && frame.classroom && !frame.contentDocument?.querySelector('#field, #stage'))scheduleRetry();
 });
 
 function forget(){
@@ -165,9 +179,11 @@ async function sync(action='state',fields={}){
     }
     if(action==='state' && readProgress && room?.phase==='playing'){
       const update=readProgress();
-      if(update && update.score>=room.player.score && (room.player.score!==update.score || room.player.stage!==update.stage)){
+      const current=room.individual.scorePolicy==='current';
+      if(update && (current || update.score>=room.player.score) &&
+         (room.player.score!==update.score || room.player.stage!==update.stage)){
         action='progress';
-        fields=update;
+        fields=current?{...update,scoreVersion:room.player.scoreVersion}:update;
       }
     }
     const response=await postSession('/api/multiplayer',{...credentials,action,...fields,insideGame:true});
