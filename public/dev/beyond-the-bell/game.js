@@ -1,5 +1,6 @@
 import {actorDirection,loadStudents} from './student-art.js';
-import {loadHall,hallBlend,hallCamera,showHall,sceneOpacity,hallObjectAt} from './hallway.js';
+import {loadHall,showHall,showsIllustratedHall,hallObjectAt} from './hallway.js';
+import {createRoomView,doorwayFor,drawPlanDoor,drawRoomSurroundings,DOOR_HALF_WIDTH,WALL_DEPTH} from './room-view.js';
 import {createWalker,mapPoint} from './motion.js';
 import {styles} from './character.js';
 import {stamp} from './westwood.js';
@@ -11,7 +12,7 @@ import {discoveries,discover} from './exploration.js';
 import {PERIODS,schoolTime,periodAt,tickClock,createSchoolLife,initialDay,notebook,SIDE_STEPS,sideInteraction} from './school-life.js';
 import {SKINS,HAIR,CATALOG,STATIONS,FRIENDS,itemById,levelFor,nextLevelXP,initProfile,editProfile,buy,equip,socialize,achievements,attributes,appearance} from './profile.js';
 import {ACTIVITIES,initActivities,awardActivity,createActivityUI} from './activities.js';
-import {ZONES,GROUND_PORTALS,CHAPTER_STEPS,initWorld,chapterAction,visitObject,transit,zoneGeometry,paintZone} from './world.js';
+import {ZONES,GROUND_PORTALS,GROUND_EXIT,CHAPTER_STEPS,initWorld,chapterAction,visitObject,transit,zoneGeometry,paintZone} from './world.js';
 import {CLUBS,RANKS,CLUB_STATION,CLUB_POSTS,initClubs,clubRank,nextClubGoal,joinClub,clubActivity,clubMission} from './clubs.js';
 import {EVENTS,todayEvent,weekNumber,eventStation,initEvents,finishEvent,SCIENCE_QUESTIONS} from './events.js';
 import {selectTarget,routeGuide,drawAtmosphere,setupJournal} from './polish.js';
@@ -33,8 +34,13 @@ setDetail(new URLSearchParams(location.search).has('light'));
 const clamp=(v,min,max)=>Math.max(min,Math.min(max,v)), dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 const benchmark=new URLSearchParams(location.search).has("bench");
 function load(){if(benchmark)return initialState();try{const s=JSON.parse(localStorage.getItem(KEY));if(s?.v===1&&Number.isFinite(s.x)&&Number.isFinite(s.y)&&Number.isInteger(s.stage)&&s.stage>=0&&s.stage<=4&&Array.isArray(s.inventory)&&['xp','credits','rep'].every(k=>Number.isFinite(s[k])))return {...s,x:clamp(s.x,20,WORLD.w-20),y:clamp(s.y,20,WORLD.h-20)};}catch{}return initialState();}
-let state=initEvents(initClubs(initWorld(initMascot(initActivities(initProfile(initialDay(load()))))))),dialog=false,last=null,saveAt=0,cam={x:0,y:0},facing='down',walk=0,firstFrame=true,lastRoom='',lastHint='';
+let state=initEvents(initClubs(initWorld(initMascot(initActivities(initProfile(initialDay(load()))))))),dialog=false,last=null,saveAt=0,facing='down',walk=0,firstFrame=true,lastRoom='',lastHint='';
 state.discovered=Array.isArray(state.discovered)?state.discovered.filter(id=>discoveries.some(d=>d.id===id)):[];
+const roomZones={
+  ground:{rooms,view:{width:600,fixedY:495},doors:[GROUND_EXIT]},
+  ...ZONES
+};
+const roomView=createRoomView(WORLD,{w:W,h:H},roomZones),cam=roomView.camera;
 const held=new Set(),touch=new Map(),walls=[], furniture=[];let input=null;
 // Local, opt-in frame sample for device QA. No network or persistent logging.
 const sample=new URLSearchParams(location.search).has('perf')?$('perf'):null;
@@ -54,7 +60,7 @@ const rect=(x,y,w,h,fill)=>{c.fillStyle=fill;c.fillRect(x,y,w,h);};
 const line=(x1,y1,x2,y2,color,width=2)=>{c.strokeStyle=color;c.lineWidth=width;c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();};
 const text=(t,x,y,size=14,color='#223a40',align='left')=>{c.font='700 '+size+'px system-ui';c.fillStyle=color;c.textAlign=align;c.fillText(t,x,y);};
 const addWall=(x,y,w,h)=>{if(w>0&&h>0)walls.push({x,y,w,h});};
-for(const r of rooms){const {x,y,w,h,door,side}=r;const t=14;addWall(x,y,t,h);addWall(x+w-t,y,t,h);for(const [s,yy] of [['top',y],['bottom',y+h-t]]){if(s===side){addWall(x,yy,door-48-x,t);addWall(door+48,yy,x+w-door-48,t);}else addWall(x,yy,w,t);}}
+for(const r of rooms){const {x,y,w,h,door,side}=r;const t=WALL_DEPTH;addWall(x,y,t,h);addWall(x+w-t,y,t,h);for(const [s,yy] of [['top',y],['bottom',y+h-t]]){if(s===side){addWall(x,yy,door-DOOR_HALF_WIDTH-x,t);addWall(door+DOOR_HALF_WIDTH,yy,x+w-door-DOOR_HALF_WIDTH,t);}else addWall(x,yy,w,t);}}
 const put=(type,x,y,w,h)=>furniture.push({type,x,y,w,h});
 for(let a=0;a<3;a++)for(let b=0;b<2;b++)put('desk',115+a*105,132+b*65,70,40);
 for(let a=0;a<4;a++)put('books',550+a*120,106,80,105);
@@ -206,6 +212,9 @@ for(const [label,colors,selected,set] of [['Skin tone',SKINS,skin,v=>skin=v],['H
 $('panel-close').onclick=()=>{if(!state.profile.created){state=editProfile(state,{});hud();save();}closePanel();};$('edit-profile').onclick=()=>openPanel('create');
 // Only actual visible overlays pause input. Journal focus cannot disable WASD or arrow controls.
 function canMove(){return !document.hidden&&!panelMode&&$('profile-panel').hidden&&$('dialogue').hidden;}
+for(const surface of [canvas,document.querySelector('.controls')]){
+  surface.addEventListener('contextmenu',event=>event.preventDefault());
+}
 const walker=createWalker(()=>state,blocked);
 function movePlayer(){
   if(!canMove()){walker.clear();return;}
@@ -224,16 +233,17 @@ canvas.addEventListener('pointerdown',e=>{
   if(!canMove())return;
   const p=mapPoint(canvas.getBoundingClientRect(),e.clientX,e.clientY,W,H,cam);
   if(!p)return;
-  const id=hallOpacity>.5&&hallObjectAt(p);
+  const id=illustratedHall&&hallObjectAt(p);
   if(id){
     const target=selectTarget(state,candidates().filter(o=>o.id===id),isQuestTarget,walls);
     if(target)interactWith(target);
     return;
   }
-  const o=nearby();
-  if(o&&dist(o,p)<55)interactWith(o);
+    const target=selectTarget(state,candidates().filter(o=>dist(o,p)<55),isQuestTarget,
+    state.zone==='ground'?walls:geo[state.zone].walls);
+  if(target)interactWith(target);
 });
-let hallArt=null,hallWeight=0,hallOpacity=0;
+let hallArt=null,illustratedHall=false;
 const lowMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
 function draw(){
 const z=cam.zoom||1,viewW=W/z,viewH=H/z;
@@ -244,13 +254,20 @@ c.drawImage(scene,cx,cy,viewW,viewH,cx,cy,viewW,viewH);
 if(scale===1&&!lowMotion.matches)drawWorldMotion(c,state.zone,frameTime);if(state.zone==='ground'){const lk=itemById(state.profile.locker);rect(674,423,27,33,'#344e56');rect(677,426,21,27,lk.color);rect(692,438,3,6,'#e9d5a6');if(lk.id==='stars')text('★',687,438,12,'#fff2b3','center');text('108',687,421,11,'#e8d9b5','center');rect(1005,824,66,22,'#315f63');text('STORE',1038,839,12,'#f3dba4','center');for(const a of ACTIVITIES){rect(a.x-32,a.y-18,64,20,'#315f63');text(a.label,a.x,a.y-4,11,'#f3dba4','center');}
 if(state.side===1){rect(notebook.x-10,notebook.y-8,20,15,'#875a76');rect(notebook.x-7,notebook.y-6,15,11,'#bd8da8');text('!',notebook.x,notebook.y-15,16,'#805c29','center');}
 }for(const a of [...(state.zone==='upper'?[CLUB_STATION]:[]),...CLUB_POSTS.filter(p=>p.zone===state.zone)]){rect(a.x-36,a.y-18,72,22,'#735e88');text(a.id==='club-desk'?'JOIN CLUBS':'CLUB TASK',a.x,a.y-3,11,'#f4e2c6','center');}const e=todayEvent(state.day);if(e.zone===state.zone){rect(e.x-44,e.y-20,88,24,'#b98542');text('TODAY’S EVENT',e.x,e.y-4,10,'#fff2d5','center');}const portals=state.zone==='ground'?GROUND_PORTALS:ZONES[state.zone].portals;for(const p of portals){const locked=p.requires&&state.chapter<p.requires;rect(p.x-36,p.y-18,72,25,locked?'#685b57':'#365e67');text(locked?'LOCKED':p.to==='ground'?'RETURN':p.to==='upper'?'STAIRS ↑':p.to==='outside'?'OUTSIDE':'ARCHIVE',p.x,p.y-2,11,'#f2dfad','center');}if(state.zone!=='ground')for(const o of ZONES[state.zone].objects){rect(o.x-10,o.y-10,20,15,o.chapter?'#b98a4f':'#88a89f');text(o.chapter?'!':'?',o.x,o.y-13,15,'#f3d99b','center');}
-if(hallOpacity>0){
-  showHall(c,hallArt,hallOpacity,itemById(state.profile.locker));
-  if(hallOpacity>.5){
-    for(const p of GROUND_PORTALS){
-      rect(p.x-34,p.y-17,68,19,'#162c36');text(p.to==='upper'?'STAIRS ↑':'OUTSIDE',p.x,p.y-4,10,'#ffebad','center');
-    }
+if(illustratedHall){
+  showHall(c,hallArt,itemById(state.profile.locker),roomView.openness);
+  for(const p of GROUND_PORTALS){
+    rect(p.x-34,p.y-17,68,19,'#162c36');text(p.to==='upper'?'STAIRS ↑':'OUTSIDE',p.x,p.y-4,10,'#ffebad','center');
   }
+}
+for(const room of currentRooms()){
+  if(illustratedHall&&room.side==='bottom')continue;
+  const door=doorwayFor(room);
+  if(door.x<cx-53||door.x>cx+viewW+53||door.y<cy-53||door.y>cy+viewH+53)continue;
+  drawPlanDoor(c,door,roomView.openness(room.id),room.openAir);
+}
+for(const door of roomZones[state.zone].doors??[]){
+  drawPlanDoor(c,door,roomView.openness(door.id),door.openAir);
 }
 for(const clue of mascotObjects(state,state.zone)){
   rect(clue.x-12,clue.y-9,24,17,'#3b3947');
@@ -260,20 +277,26 @@ for(const clue of mascotObjects(state,state.zone)){
 }
 const playerActor={...appearance(state),id:'player',x:state.x,y:state.y};
 for(const p of [...currentActors()].sort((a,b)=>a.y-b.y)){
-if(hallOpacity>.55&&(p.y<407||p.y>612))continue;
+if(illustratedHall&&(p.y<407||p.y>612))continue;
 const player=false;if(p.x<cam.x-80||p.x>cam.x+viewW+80||p.y<cam.y-80||p.y>cam.y+viewH+80)continue;
 const quest=isQuestTarget(p);
 drawAvatar(c,p,{player,dir:actorDirection(p,state),walk:p.walk,quest});
 if(!player&&!quest&&dist(state,p)<125&&dist(state,p)>40){c.font='bold 12px system-ui';const width=c.measureText(p.name).width+12;rect(p.x-width/2,p.y-89,width,16,'#243a40dd');text(p.name,p.x,p.y-77,12,'#fff4d8','center');}}
+drawRoomSurroundings(c,roomView.focus,roomView.focusAmount,{x:cx,y:cy,w:viewW,h:viewH});
 if(frameTime-guideAt>250||guideZone!==state.zone){guide=state.mascot.guide?routeGuide(state,currentActors(),currentRooms(),portals):null;guideAt=frameTime;guideZone=state.zone;}if(guide){const p=guide.marker;
-if(hallOpacity>.5&&Math.abs(p.x-state.x)>viewW*.45){
-  const sign=Math.sign(p.x-state.x);
-  const x=cx+viewW*(sign>0 ? .955 : .045),y=519;
-  c.fillStyle='#152c39';c.beginPath();c.arc(x,y,11,0,Math.PI*2);c.fill();
-  c.fillStyle='#ffd37a';c.beginPath();c.moveTo(x+6*sign,y);c.lineTo(x-3*sign,y-6);c.lineTo(x-3*sign,y+6);c.fill();
-}else{c.fillStyle='#eac477';c.beginPath();c.moveTo(p.x,p.y-31);c.lineTo(p.x+8,p.y-42);c.lineTo(p.x,p.y-53);c.lineTo(p.x-8,p.y-42);c.closePath();c.fill();}}const o=nearby();if(o&&(!o.skin||dist(o,state)>70))highlightTarget(c,o);
-c.setTransform(scale,0,0,scale,0,0);if(scale===1)drawAtmosphere(c,W,H,state.zone,state.minute);c.save();try{c.scale(z,z);c.translate(-cx,-cy);drawAvatar(c,playerActor,{player:true,dir:facing,walk});if(!(hallOpacity>.5&&state.y<488)&&!currentActors().some(a=>Math.abs(a.x-state.x)<42&&a.y<state.y&&a.y>state.y-94))drawPlayerLabel(c,playerActor);}finally{c.restore();}
-const room=currentRooms().find(r=>state.x>r.x&&state.x<r.x+r.w&&state.y>r.y&&state.y<r.y+r.h), name=(state.zone==='ground'?'First floor':ZONES[state.zone].name)+(room?' · '+room.name:state.zone==='ground'?' · Main Hall':''), hint=o?'E · '+o.name:guide?'◆ '+guide.label:'Explore Westwood High';if(name!==lastRoom){$('location').textContent=name;lastRoom=name;}if(hint!==lastHint){$('hint').textContent=hint;lastHint=hint;}
+if(p.x<cx+22||p.x>cx+viewW-22||p.y<cy+23||p.y>cy+viewH-18){
+  const x=clamp(p.x,cx+16,cx+viewW-16),y=clamp(p.y,cy+28,cy+viewH-23);
+  c.save();c.translate(x,y);c.rotate(Math.atan2(p.y-y,p.x-x));
+  c.fillStyle='#152c39';c.beginPath();c.arc(0,0,8,0,Math.PI*2);c.fill();
+  c.fillStyle='#ffd37a';c.beginPath();c.moveTo(5,0);c.lineTo(-3,-4);c.lineTo(-3,4);c.closePath();c.fill();c.restore();
+}else{c.fillStyle='#eac477';c.beginPath();c.moveTo(p.x,p.y-31);c.lineTo(p.x+8,p.y-42);c.lineTo(p.x,p.y-53);c.lineTo(p.x-8,p.y-42);c.closePath();c.fill();}}
+const o=nearby();if(o&&(!o.skin||dist(o,state)>70))highlightTarget(c,o);
+c.setTransform(scale,0,0,scale,0,0);if(scale===1)drawAtmosphere(c,W,H,state.zone,state.minute);c.save();try{c.scale(z,z);c.translate(-cx,-cy);drawAvatar(c,playerActor,{player:true,dir:facing,walk});if(!(illustratedHall&&state.y<488)&&!currentActors().some(a=>Math.abs(a.x-state.x)<42&&a.y<state.y&&a.y>state.y-94))drawPlayerLabel(c,playerActor);}finally{c.restore();}
+const room=roomView.room, name=(state.zone==='ground'?'First floor':ZONES[state.zone].name)+(room?' · '+room.name:state.zone==='ground'?' · Main Hall':''), hint=o?'E · '+o.name:guide?'◆ '+guide.label:'Explore Westwood High';if(name!==lastRoom){
+  $('location').textContent=name;lastRoom=name;
+  $('room-exit').hidden=!room;
+  if(room)$('room-exit').textContent=room.side==='top'?'↑ Hallway':'↓ Hallway';
+}if(hint!==lastHint){$('hint').textContent=hint;lastHint=hint;}
 if(frameTime-minimapAt>=100||mapZone!==state.zone){minimapAt=frameTime;mapZone=state.zone;const m=$('minimap'),mc=m.getContext('2d'),sx=m.width/WORLD.w,sy=m.height/WORLD.h;mc.fillStyle='#273e45';mc.fillRect(0,0,m.width,m.height);mc.fillStyle='#9caea8';if(state.zone==='ground'||state.zone==='upper')mc.fillRect(25*sx,410*sy,1550*sx,200*sy);else if(state.zone==='outside')mc.fillRect(70*sx,70*sy,1460*sx,860*sy);else mc.fillRect(405*sx,205*sy,790*sx,470*sy);for(const r of currentRooms()){mc.fillStyle=r.id===room?.id?'#e1bd77':'#75938b';mc.fillRect(r.x*sx,r.y*sy,r.w*sx,r.h*sy);}mc.strokeStyle='#f2dfab';mc.strokeRect(cam.x*sx,cam.y*sy,viewW*sx,viewH*sy);for(const actor of currentActors()){mc.fillStyle=isQuestTarget(actor)?'#ffe095':'#78d4db';mc.beginPath();mc.arc(actor.x*sx,actor.y*sy,2,0,Math.PI*2);mc.fill();}mc.fillStyle='#172f39';mc.beginPath();mc.arc(state.x*sx,state.y*sy,5,0,Math.PI*2);mc.fill();mc.fillStyle='#fff3bd';mc.beginPath();mc.arc(state.x*sx,state.y*sy,3.5,0,Math.PI*2);mc.fill();if(guide){mc.fillStyle='#ffe095';mc.fillRect(guide.marker.x*sx-2,guide.marker.y*sy-2,4,4);}}
 }
 let renderFault='';document.addEventListener('visibilitychange',()=>{ last=null; });
@@ -289,9 +312,8 @@ function loop(ts){
     for(let i=0;i<steps;i++) life.update(periodAt(state.minute),state.stage,step);
   }
   if(state.day!==lastEventDay){lastEventDay=state.day;hud();}const period=periodAt(state.minute),clock=todayEvent(state.day).day+' • Day '+state.day+' • '+schoolTime(state.minute);if(clock!==lastClock){$('clock').textContent=clock;lastClock=clock;}if(period!==lastPeriod){$('period').textContent=PERIODS[period].name;$('activity').textContent=PERIODS[period].activity;if(lastPeriod!==-1){bellUntil=ts+3500;ring();}$('bell').textContent='Bell • '+PERIODS[period].name;lastPeriod=period;}$('bell').hidden=ts>=bellUntil||dialog;movePlayer();
-hallWeight=hallArt?hallBlend(state.zone,state.y):0;
-hallOpacity=hallArt?sceneOpacity(hallOpacity,state,dt,firstFrame||lowMotion.matches):0;
-hallCamera(cam,state,lowMotion.matches?hallOpacity:hallWeight,dt,firstFrame,lowMotion.matches);
+illustratedHall=Boolean(hallArt)&&showsIllustratedHall(state);
+roomView.update(state,dt,{snap:firstFrame,reduceMotion:lowMotion.matches});
 firstFrame=false;if(!document.hidden&&(!panelMode||ts-lastDraw>=200)){try{draw();lastDraw=ts;if(renderFault){renderFault='';$('runtime-status').textContent='';}}catch(error){const msg=String(error?.message||error);if(msg!==renderFault){renderFault=msg;console.error('Beyond the Bell render error',error);$('runtime-status').textContent='Rendering issue: '+msg+' — reload the page if it persists.';}}}if(ts-saveAt>5000){save();saveAt=ts;}}
 stamp($('badge').getContext('2d'),'crest',0,0,3);
 const expanded=$('expand');
@@ -306,7 +328,7 @@ expanded.onclick=async()=>{
 document.addEventListener('fullscreenchange',()=>{expanded.textContent=document.fullscreenElement?'Exit view':'Full screen';});
 setupJournal();hud();
 const studentsReady=loadStudents().catch(error=>console.warn('Using classic characters',error));
-try{hallArt=await loadHall();}
+try{hallArt=await loadHall(rooms);}
 catch(error){console.warn('Using standard hallway artwork',error);}
 
 await studentsReady;

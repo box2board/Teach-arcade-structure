@@ -1,23 +1,4 @@
 // Illustrated first-floor preview. Crops are in the original 1536 × 1024 atlas.
-const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
-export function hallBlend(zone,y){
-  if(zone!=='ground')return 0;
-  const t=clamp(Math.min((y-345)/95,(675-y)/90),0,1);
-  return t*t*(3-2*t);
-}
-
-export function hallCamera(cam,state,weight,dt,first,reduced){
-  const k=first||reduced?1:1-Math.exp(-dt*14);
-  const zoom=1+.6*weight;
-  const w=960/zoom,h=540/zoom;
-  const x=state.x,y=state.y+(495-state.y)*weight;
-  // Ease around the camera center so a change in zoom doesn't shift the player sideways.
-  const oldX=cam.x+480/(cam.zoom||1),oldY=cam.y+270/(cam.zoom||1);
-  cam.x=clamp(oldX+(x-oldX)*k-w/2,0,1600-w);
-  cam.y=clamp(oldY+(y-oldY)*k-h/2,0,1000-h);
-  cam.zoom=zoom;
-}
-
 async function readAtlas(name){
   const img=new Image();
   img.src=new URL(name,import.meta.url).href;
@@ -32,7 +13,7 @@ function layer(h){
   return c;
 }
 
-export async function loadHall(){
+export async function loadHall(rooms){
   const atlas=await readAtlas('westwood-school.webp');
   const c=layer(400);
   const crop=(sx,sy,sw,sh,x,y,w,h)=>c.drawImage(atlas,sx,sy,sw,sh,x,y,w,h);
@@ -63,9 +44,13 @@ export async function loadHall(){
   crop(29,258,480,252,509,358,136,83);
   crop(1024,258,510,252,1009,350,160,86);
   crop(1100,515,435,251,1170,361,92,97);
-  for(const [x,name] of [[260,'ROOM 101'],[790,'LIBRARY'],[1320,'MAIN OFFICE']]){
-    crop(95,520,331,246,x-48,352,96,106);
-    sign(x,335,name);
+  const north = rooms.filter(room=>room.side==='bottom');
+  for(const room of north){
+    const x=room.door;
+    fill(x-48,352,96,106,'#192838');
+    fill(x-44,405,88,53,'#3c4e51');
+    for(let i=1;i<4;i++)fill(x-44,405+i*13,88,1,'#263c45');
+    sign(x,335,room.name.toUpperCase());
   }
   // Vinyl tile and the school's two-color border. Keep the walking lane clear.
   for(let i=0;i<2;i++)crop(1,769,1534,253,i*800,458,800,155);
@@ -88,27 +73,40 @@ export async function loadHall(){
   for(let j=0;j<4;j++)fill(-11,-10+j*4,18-j*2,1,'#99a6bb');
   fill(-20,1,40,10,'#f4c574');fill(9,-10,2,14,navy);c.restore();
   // Near-side wall cutaway, with the three walkable openings left clear.
-  for(const [x,w] of [[0,302],[398,444],[938,354],[1388,212]]){
-    crop(429,542,655,223,x,614,w,87);
-    fill(x,609,w,6,'#293c50');fill(x,610,w,2,'#8696a0');
-    fill(x,615,w,4,'#2a3a5438');
+  const south = rooms.filter(room=>room.side==='top').sort((a,b)=>a.door-b.door);
+  let wallStart=0;
+  for(const room of [...south,{door:1648}]){
+    const width=room.door-48-wallStart;
+    crop(429,542,655,223,wallStart,614,width,87);
+    fill(wallStart,609,width,6,'#293c50');fill(wallStart,610,width,2,'#8696a0');
+    fill(wallStart,615,width,4,'#2a3a5438');
+    wallStart=room.door+48;
   }
-  for(const [x,name] of [[350,'GYM'],[890,'CAFETERIA'],[1340,'COURTYARD']]){
+  for(const room of south){
+    const x=room.door;
     crop(200,769,159,253,x-48,613,96,87);
     fill(x-48,613,96,4,'#808382');
-    sign(x,601,'▼  '+name);
+    sign(x,601,'▼  '+(room.id==='gym'?'GYM':room.name.toUpperCase()));
   }
   lettering(722,639,'WESTWOOD  HIGH',13,navy);
-  return c.canvas;
+  return {canvas:c.canvas,atlas,north};
 }
 
-export function showHall(c,art,weight,locker){
+export function showHall(c,art,locker,doorOpenness){
   c.save();
-  c.globalAlpha=weight;
   c.imageSmoothingEnabled=true;
-  c.drawImage(art,0,300,1600,400);
+  c.drawImage(art.canvas,0,300,1600,400);
+  for(const room of art.north){
+    const width=Math.max(4,48*Math.cos(1.48*doorOpenness(room.id)));
+    const x=room.door;
+    if(width>=47.99)c.drawImage(art.atlas,95,520,331,246,x-48,352,96,106);
+    else{
+      c.drawImage(art.atlas,95,520,165,246,x-48,352,width,106);
+      c.drawImage(art.atlas,260,520,166,246,x+48-width,352,width,106);
+    }
+  }
   if(locker.id!=='plain'){
-    c.globalAlpha=weight*.64;c.fillStyle=locker.color;c.fillRect(680,365,28,87);c.globalAlpha=weight;
+    c.globalAlpha=.64;c.fillStyle=locker.color;c.fillRect(680,365,28,87);c.globalAlpha=1;
   }
   c.fillStyle='#172e48';c.fillRect(682,366,24,12);
   c.textAlign='center';c.fillStyle='#fff';c.font='bold 8px system-ui';
@@ -117,12 +115,9 @@ export function showHall(c,art,weight,locker){
   c.restore();
 }
 
-// Separate a short time-based transition from camera position. Stopping
-// anywhere at a threshold must leave exactly one finished scene visible.
-export function sceneOpacity(previous,state,dt,instant){
-  const goal=state.zone==='ground'&&state.y>=410&&state.y<=610?1:0;
-  if(instant||state.zone!=='ground')return goal;
-  return previous+clamp(goal-previous,-dt*6,dt*6);
+// Switch complete presentations at the opening so the walls never overlap.
+export function showsIllustratedHall(state){
+  return state.zone==='ground'&&state.y>=410&&state.y<=610;
 }
 
 // Art is higher than the interaction anchor on the floor. Only use this

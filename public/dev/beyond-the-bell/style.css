@@ -87,3 +87,27 @@ footer{font-size:11px}
 .case-evidence li + li { margin-top: .5rem; }
 .case-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
 .case-actions button, #route-toggle { min-height: 44px; }
+
+#world, .controls, .controls button {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.dpad button { touch-action: none; }
+#room-exit {
+  position: absolute;
+  bottom: 9px;
+  left: 9px;
+  max-width: 28%;
+  border-radius: 5px;
+  padding: 4px 7px;
+  background: #152c39eb;
+  color: #ffe2a0;
+  font-weight: 700;
+  font-size: 11px;
+  pointer-events: none;
+}
+@media(max-width: 480px) {
+  #room-exit { font-size: 10px; bottom: 7px; left: 6px; }
+  .viewport:has(#room-exit:not([hidden])) .hint { bottom: 31px; }
+}

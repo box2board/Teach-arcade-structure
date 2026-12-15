@@ -72,3 +72,11 @@ The single westwood-school.webp atlas replaces the two decorative sheets in the 
 Interview Jordan and Mr. Lee in either order, collect the checkout slip and rack tag, then use their time and emblem to choose a trunk upstairs. Case notes retain discovered evidence. Players can turn off the route guide and decide how Rivera announces the costume's return. Wrong guesses can be retried immediately.
 
 Chapter payouts and the archive unlock remain unchanged. Earlier saves keep their progress, including saves already awaiting the hand-in. The case and route preference save on the current browser origin. Run `node tests/beyond-bell-mascot.mjs` for both endings, repeat protection and legacy saves.
+
+## 0.17.0 • Doorways and room exploration
+
+The ground and second floors share the same doorway animation and room camera. The hallway retains its close view. Inside, the camera frames the active room, follows movement within its bounds, and dims adjacent space. The exit direction stays visible, and the minimap continues to show the same floor.
+
+`room-view.js` derives doorway anchors from each room's existing geometry. To add a room, supply its usual `id`, bounds, `door` center, and doorway `side`. A room can specify `viewWidth` in world units or `openAir` for a gate. A zone can specify its corridor or open-area view and any separate portal doors. Visual leaves never block movement or grant access. Existing portal rules still apply, including the archive lock. Reduced motion uses immediate door and camera states.
+
+Run `node tests/beyond-bell-hall.mjs` to exercise approach, entry, room scrolling, exit, reduced motion, key-gated doors, and pointer projection.

@@ -6,7 +6,7 @@ export const rooms=[
 {id:'office',name:'Main Office',x:1100,y:50,w:450,h:360,color:'#a8bcb7',door:1320,side:'bottom'},
 {id:'gym',name:'Gymnasium',x:50,y:610,w:590,h:340,color:'#c6a67b',door:350,side:'top'},
 {id:'cafeteria',name:'Cafeteria',x:670,y:610,w:440,h:340,color:'#c3c4a4',door:890,side:'top'},
-{id:'courtyard',name:'Courtyard',x:1140,y:610,w:410,h:340,color:'#7da58a',door:1340,side:'top'}
+{id:'courtyard',name:'Courtyard',x:1140,y:610,w:410,h:340,color:'#7da58a',door:1340,side:'top',openAir:true}
 ];
 export const people=[
 {id:'principal',name:'Principal Rivera',x:1320,y:300,shirt:'#355e7b',skin:'#c78c65',hair:'#362f2b',lines:['Westwood is glad you are here.']},
