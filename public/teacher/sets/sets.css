@@ -38,3 +38,5 @@ textarea{display:block;box-sizing:border-box;width:100%;padding:12px;background:
 .set-collections button:nth-child(2){background:#ffe9cf}
 .set-collections button:nth-child(3){background:#d9f4ef}
 #teacher-sets .set{border-top:4px solid var(--subject-color,#acb7d3)}
+
+#teacher-sets .set-cover{border-radius:8px;margin-bottom:12px}

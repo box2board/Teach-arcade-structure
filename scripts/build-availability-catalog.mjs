@@ -19,6 +19,7 @@ const sections = {
   'teacher-tools': 'Teacher Tools', tools: 'Creation and Teacher Tools',
 };
 const exclusions = new Set([
+  'multiplayer/covers/credits.html', // Attribution only, never a playable feature.
   'arcade-review-games/index.html', 'brain-arcade/index.html', 'career-arcade/index.html',
   'escape/index.html', 'escape/play.html', 'mini-games/index.html', 'multiplayer/index.html',
   'multiplayer/join/index.html', 'review-lab/index.html', 'teacher-tools/index.html',

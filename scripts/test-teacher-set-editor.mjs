@@ -1,3 +1,4 @@
+import {coverHTML,resolveCover} from '../public/multiplayer/covers/cover.js';
 // DOM interaction regression checks; visual QA is performed separately in preview.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
@@ -10,6 +11,7 @@ import {matchesSetSearch,matchesSetFields,originalSetLine} from '../public/revie
 const html=await readFile(new URL('../public/teacher/sets/index.html',import.meta.url),'utf8');
 const source=(await readFile(new URL('../public/teacher/sets/app.js',import.meta.url),'utf8')).replace(/^import .*;\n/gm,'');
 class Element{
+ insertAdjacentHTML(position,markup){assert.equal(position,'afterbegin');assert.match(markup,/class="set-cover"/);this.cover=markup;}
  constructor(tag='div'){this.tagName=tag;this.children=[];this.value='';this.hidden=false;this.dataset={};this.attributes={};this.style={setProperty(){}};this.classList={toggle(){}};}
  append(...children){this.children.push(...children);}
  replaceChildren(...children){this.children=[...children];}
@@ -28,7 +30,7 @@ async function app(fetchImpl,search=''){
  const mountSetFilters=()=>({values:()=>({}),reset(){},updateTopics(){}});
  const mountQuestionPicker=()=>{};
  const api=async(action,body,params={})=>{const query=new URLSearchParams({action,...params});const response=await fetchImpl('/api/teacher-sets?'+query,{method:body?'POST':'GET',...(body?{body:JSON.stringify(body)}:{})});const data=await response.json();if(!response.ok){const error=new Error(data.error||'Request failed');error.status=response.status;throw error;}return data;};
- const context=vm.createContext({GAMES,QUESTION_SETS,loadQuestionSet,originalCopy,matchesSetSearch,matchesSetFields,mountSetFilters,mountQuestionPicker,originalSetLine,api,SET_SUBJECTS,teacherSetId,completeQuestion,setInput,teacherBank,MAX_QUESTIONS,correctAnswers,URLSearchParams,structuredClone,history:{replaceState(){}},location:{search,assign:url=>navigations.push(url)},window:{confirm:()=>true,addEventListener(){}},fetch:fetchImpl,document:{getElementById:id=>elements[id],createElement:tag=>new Element(tag),querySelectorAll:selector=>selector==='[data-view]'?tabs:[]}});
+ const context=vm.createContext({coverHTML,resolveCover,GAMES,QUESTION_SETS,loadQuestionSet,originalCopy,matchesSetSearch,matchesSetFields,mountSetFilters,mountQuestionPicker,originalSetLine,api,SET_SUBJECTS,teacherSetId,completeQuestion,setInput,teacherBank,MAX_QUESTIONS,correctAnswers,URLSearchParams,structuredClone,history:{replaceState(){}},location:{search,assign:url=>navigations.push(url)},window:{confirm:()=>true,addEventListener(){}},fetch:fetchImpl,document:{getElementById:id=>elements[id],createElement:tag=>new Element(tag),querySelectorAll:selector=>selector==='[data-view]'?tabs:[]}});
  const hooks=await vm.runInContext('(async()=>{'+source+';return {editSet,save,openSet,list,openOriginal,customizeOriginal,editing:()=>editing,dirty:()=>dirty};})()',context);
  return {elements,hooks,tabs,navigations};
 }
