@@ -101,3 +101,5 @@ await Promise.all(outputs.map(async (path, index) => {
 console.log('Availability catalog: ' + Object.keys(catalog).length + ' features');
 
 /* Isolated filter test. */
+
+/* Retest with open PR. */
