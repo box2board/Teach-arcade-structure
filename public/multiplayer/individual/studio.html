@@ -38,7 +38,7 @@ function cover(s){return '<img alt="" class="art" src="'+art(s)+'">'}
 function card(s){return '<article class="card">'+cover(s)+'<div class="cardbody"><span class="subject">'+esc(s.subject)+'</span><h3>'+esc(s.title)+'</h3><small>'+(s.qs?.length??s.count)+' questions</small>'+btn('View set','detail','',s.id)+'</div></article>'}
 function listRow(s){return '<article class="row"><img class="thumb" src="'+art(s)+'" alt=""><div class="info"><h3>'+esc(s.title)+'</h3><small>'+meta(s)+(s.private?' · Private':'')+'</small></div>'+btn('Preview','detail','',s.id)+btn('Host with this set','host','primary',s.id)+'</article>'}
 let resultLimit=16, pendingChoice=0;
-function results(){if(live && tab==='My sets')return btn('Open my Cabinet sets','cabinet','primary')+db.mine.map(listRow).join('');const shelf=tab==='Discover'?originals:tab==='My sets'?db.mine:all().filter(s=>db.saved.includes(s.id));const rows=shelf.filter(s=>(s.title+' '+s.subject).toLowerCase().includes(term.toLowerCase()));return rows.length?'<div class="'+(tab==='Discover'?'grid':'list')+'">'+rows.slice(0,resultLimit).map(tab==='Discover'?card:listRow).join('')+'</div>'+(rows.length>resultLimit?btn('Show more sets','moreSets'):''):'<div class="empty">'+(term?'No matching sets. Try a different search.':tab==='My sets'?'Your private sets will appear here.':'Save a ready-made set from its preview to find it here.')+'</div>'}
+function results(){if(live && tab==='My sets')return '<p class="muted">Choose a saved set in Cabinet, then select “Use in this classroom”.</p>'+btn('Open my Cabinet sets','cabinet','primary')+db.mine.filter(s=>(s.title+' '+s.subject).toLowerCase().includes(term.toLowerCase())).map(listRow).join('');const shelf=tab==='Discover'?originals:tab==='My sets'?db.mine:all().filter(s=>db.saved.includes(s.id));const rows=shelf.filter(s=>(s.title+' '+s.subject).toLowerCase().includes(term.toLowerCase()));return rows.length?'<div class="'+(tab==='Discover'?'grid':'list')+'">'+rows.slice(0,resultLimit).map(tab==='Discover'?card:listRow).join('')+'</div>'+(rows.length>resultLimit?btn('Show more sets','moreSets'):''):'<div class="empty">'+(term?'No matching sets. Try a different search.':tab==='My sets'?'Your private sets will appear here.':'Save a ready-made set from its preview to find it here.')+'</div>'}
 function library(){const last=db.last&&by(db.last.sid);return steps(0)+title('Question library','Choose a set for your class.',btn('＋ Create private set','create','primary'))+(last?'<section class="recent"><div class="row"><div class="info"><small>Recently hosted</small><h3>'+esc(last.title)+'</h3><p>'+esc(modes.find(m=>m.id===db.last.mid).name)+' · '+esc(db.last.visibility)+'</p></div>'+btn('Host again','again','primary')+'</div></section>':'<section class="feature"><div><small>Featured question set · History</small><h2>World War II</h2>'+btn('Explore this set','detail','lime',originals[0].id)+'</div><img src="'+art(originals[0])+'" alt=""></section>')+'<nav class="tabs" aria-label="Question collections">'+['Discover','My sets','Saved'].map(x=>'<button data-act="tab" data-id="'+x+'" aria-pressed="'+(tab===x)+'">'+x+'</button>').join('')+'</nav><div class="searchbar"><input id="search" type="search" aria-label="Search question sets" placeholder="Search by title or subject" value="'+esc(term)+'"></div><section id="results">'+results()+'</section>'}
 const feedbackChoices=['Continue to the next question','Show the correct answer and available explanation','Bring the question back later'];
 const standingsChoices=['During play and at the end','At the end only','Personal results only'];
@@ -140,7 +140,10 @@ app.addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if
  }
  switch(b.dataset.act){
 case 'moreSets':resultLimit+=16;render();break;
-case 'tab':resultLimit=16;tab=id;term='';render();break;
+case 'tab':
+ resultLimit=16;tab=id;term='';render();
+ if(live && tab==='My sets' && !db.mine.length)openCabinet(false);
+ break;
 case 'detail':returnTo='';if(selectionSet!==id)resetSelection(id);sid=id;answers=false;go('detail');break;
 case 'answers':answers=!answers;render();break;
 case 'bookmark':db.saved=db.saved.includes(sid)?db.saved.filter(x=>x!==sid):[...db.saved,sid];save();render();break;
@@ -183,14 +186,17 @@ function openCabinet(create){
  const path=create?'create=1':'view=mine';
  cabinetTab=window.open(cabinetOrigin+'/teacher/sets/?classroom=1&'+path,'teachArcadeCabinet');
  if(!cabinetTab)alert('Allow the Cabinet tab to open, then choose your set.');
+ else cabinetTab.focus();
 }
 window.addEventListener('message',event=>{
  if(!live || !cabinetTab || event.source!==cabinetTab || event.origin!==cabinetOrigin || event.data?.type!=='teach-arcade-classroom-set')return;
  const set=event.data.set;
  if(!set?.questions?.length || !set.title)return;
  const item={id:'cabinet:'+set.id,title:set.title,subject:set.subject,private:true,qs:set.questions.map(q=>({q:q.question,a:q.choices,correct:q.answer,explanation:q.explanation}))};
+ pendingChoice++;
  db.mine=db.mine.filter(s=>s.id!==item.id);db.mine.unshift(item);resetSelection(item.id);returnTo='';answers=false;go('detail');
  cabinetTab.postMessage({type:'teach-arcade-set-accepted'},cabinetOrigin);
+ cabinetTab=null;
 });
 let catalogModule;
 async function liveCatalog(){
