@@ -17,7 +17,8 @@
     "build:cards": "node scripts/build-cabinet-catalog.mjs && node scripts/build-resource-cards.mjs"
   },
   "dependencies": {
-    "ws": "^8.23.0"
+    "ws": "^8.23.0",
+    "pg": "8.16.3"
   },
   "devDependencies": {
     "parse5": "7.3.0"
