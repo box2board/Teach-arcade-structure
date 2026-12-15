@@ -1,0 +1,88 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Power Clash • Teach Arcade Preview</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#26375d,#080e20 75%);min-height:100vh;color:#f6f9ff;font:600 16px system-ui;text-align:center}main{width:min(960px,96vw);margin:auto;padding:14px 0}header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}header{font-size:13px;letter-spacing:2px;color:#acc4eb;margin-bottom:14px}b,.blue{color:#57d7ff}.pink{color:#ff7099}h1,h2{margin:.3em 0 .6em;line-height:1.1}h1{font:italic 1000 clamp(40px,7vw,80px)/.95 system-ui;letter-spacing:-.06em;text-shadow:0 5px #40275e}h2{font-size:clamp(20px,3vw,32px)}p{color:#bdcdeb}section{padding:clamp(14px,3vw,32px);margin:16px auto;background:#101b33ed;border:1px solid #344569;border-radius:22px;max-width:780px}button,input,select{border:1px solid #415578;border-radius:12px;background:#203254;color:white;font:inherit;padding:13px;max-width:100%;min-width:0}button{cursor:pointer;touch-action:none;user-select:none;font-weight:800}button:hover,button:focus-visible,.on{background:#355489;border-color:#81e6ff}button:active{transform:translateY(2px)}button:disabled{opacity:.6}.go{color:#101930;background:#ffdb67;border-color:#fff1aa;box-shadow:0 4px #c7873a}.go:hover{background:#fff1a5}.row>*{flex:1}label{display:grid;gap:8px;text-align:left;color:#c0d2f4}small{color:#a6bde3;font-size:14px}#stage{position:relative;margin:auto;width:min(100%,133vh)}canvas{width:100%;display:block;border-radius:16px}#hud{position:absolute;inset:4% 4% auto;font-weight:900;text-shadow:0 2px #081324}#hud>div:first-child{text-align:left}#hud>div:last-child{text-align:right}#hud strong{flex:0 0 60px;font-size:32px}meter{display:block;width:100%;height:22px}meter::-webkit-meter-optimum-value{background:#57d7ff}.pink meter::-webkit-meter-optimum-value{background:#ff7099}#banner{position:absolute;top:26%;width:100%;font-size:clamp(18px,3vw,32px);text-shadow:0 2px 6px #000}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid button{text-align:left;min-height:84px}.perks{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:18px 0}.perks span{border-radius:10px;background:#1d2b48;padding:10px;color:#a9bedf}.perks .lit{color:#ffdf78;box-shadow:inset 0 0 0 1px}.code{letter-spacing:.14em;color:#ffdb67;font-size:42px}#pad{margin:10px 0;gap:5px}#pad button{padding:10px 2px;font-size:14px}[hidden]{display:none!important}a{color:#8ddaff}#notice{color:#ffd876} @media(max-width:600px){.grid{grid-template-columns:1fr}.grid button{min-height:54px}body,#hud small{font-size:13px}.row{gap:4px}header{letter-spacing:0}#hud strong{font-size:20px}#hud{font-size:11px}#banner{top:35%}}
+</style><main>
+<header><span><b>TEACH ARCADE</b> / DUEL PREVIEW</span><span id="tag">2 PLAYERS</span></header>
+<div id="notice" role=status></div>
+<div id="panel"></div>
+<div id="stage" hidden><canvas width=960 height=540></canvas><div id="hud" class=row></div><div id="banner"></div></div>
+<div class=row id="pad" hidden></div>
+<small id="guide" hidden>A / D move · W jump · Q dash · F punch · G kick · Hold to attack</small>
+</main><script>
+const $=id=>document.getElementById(id),panel=$('panel'),canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d'),floorY=438;
+let state={topic:{arena:{sky:'#243973',glow:'#ffa182',floor:'#493e74',accent:'#75e6ff'}}},fighters=[],ws,last='',current={},room=location.hash.slice(1),retry=0;
+const titles=TITLES,keys=new Set(),names=['','Azure','Rose'],perks=n=>'<div class=perks>'+['1 · Shield +10','2 · Dash recharges 2×','3 · First hit +8'].map((x,i)=>'<span class="'+(n>i?'lit':'')+'">'+x+'</span>').join('')+'</div>';
+const send=m=>{if(ws?.readyState===1)ws.send(JSON.stringify({round:current.round,phase:current.phase,...m}))};
+function home(){
+ panel.innerHTML='<section><h1>POWER <i class=pink>CLASH</i></h1><p>Three questions. One duel. Last player with lives wins.</p><div class=row><label>Question set<select id=topic>'+titles.map(x=>'<option>'+x+'</option>').join('')+'</select></label><label>Lives<select id=lives><option>1</option><option>2</option><option selected>3</option><option>5</option></select></label><button class=go id=create>Create duel</button></div>'+perks(0)+'<small>Each correct answer adds a perk for this round. Basic moves are always available.</small></section><section><h2>Have a code?</h2><form class=row><input aria-label="Room code" placeholder="6-digit code" required inputmode=numeric pattern="[0-9]{6}" maxlength=6 id=code><button>Join duel</button></form></section>';
+ $('create').onclick=()=>send({create:true,set:$('topic').selectedIndex,lives:+$('lives').value});
+ document.querySelector('form').onsubmit=e=>{e.preventDefault();send({code:$('code').value})}
+}
+function connect(){
+ $('notice').textContent='Connecting…';
+ ws=new WebSocket(location.origin.replace('http','ws')+'/duel');
+ ws.onopen=()=>{if(room)send({code:room,token:sessionStorage.getItem(room)});else home();$('notice').textContent=''};
+ ws.onmessage=e=>{
+ const m=JSON.parse(e.data);
+ if(m.error){room='';location.hash='';home();$('notice').textContent=m.error;return}
+ if(m.token){room=m.code;sessionStorage.setItem(room,m.token);location.hash=room;retry=0;return}
+ if(m.pause){clearKeys();$('notice').textContent='Paused • Waiting for the other player to reconnect…';return}
+ $('notice').textContent='';render(m)
+ };
+ ws.onclose=e=>{keys.clear();$('notice').innerHTML='Connection lost • <a href="/">New duel</a>';if(e.code!==4000&&++retry<12)setTimeout(connect,1600)}
+}
+function render(m){
+ const {phase,id,players,round,score,sec,question}=m,me=players[id-1],other=players[2-id],battle=['count','fight'].includes(phase);
+ current=m;
+ $('tag').innerHTML='<span class="'+(id===1?'blue':'pink')+'">YOU • '+names[id]+'</span> / '+(round?'ROUND '+round:m.code);
+ $('stage').hidden=$('guide').hidden=!battle;$('pad').hidden=phase!=='fight';panel.hidden=battle;
+ if(phase!=='fight')keys.clear();
+ if(battle){
+ fighters=[null,...players.map((p,i)=>({...p,w:58,h:112,color:i?'#ff7099':'#57d7ff',dark:i?'#91385f':'#17688b'}))];
+ const bar=p=>'<div class="'+(p.id===1?'blue':'pink')+'">'+names[p.id]+(p.id===id?' (you)':'')+' · '+p.lives+' ♥ · '+p.hp+' HP<meter max=100 value='+p.hp+'></meter><small>Shield '+p.shield+' · Dash '+(p.dash?p.dash.toFixed(1)+'s':'ready')+(p.boost?' · +8':'')+'</small></div>';
+ const hud=bar(players[0])+'<strong>'+sec+'</strong>'+bar(players[1]);
+ if(hud!==last)$('hud').innerHTML=hud;last=hud;
+ $('banner').innerHTML=phase==='count'?score+'/3 correct · Fight in '+sec+perks(score)+'<small>'+me.feedback+'</small>':'';
+ return
+ }
+ const key=[phase,round,me.idx,other?.idx,me.ready,other?.ready].join('/');
+ if(key===last){if($('time'))$('time').textContent=sec;return}
+ last=key;
+ let body='';
+ if(phase==='waiting')body='<h2>Invite your opponent</h2><div class=code>'+m.code+'</div><p>'+m.title+' · '+me.lives+' lives</p><button class=go id=copy>Copy invite link</button><p>Open the invite on a second device or in another browser.</p>';
+ else if(phase==='quiz'){
+ body='<div class=row><b>'+m.title+'</b><span><span id=time>'+sec+'</span>s left</span></div>'+perks(score)+'<p>'+me.feedback+'</p>'+(question?'<small>QUESTION '+(me.idx+1)+' OF 3</small><h2>'+question.q+'</h2><div class=grid>'+question.a.map((a,i)=>'<button data-answer='+i+'><b>'+'ABCD'[i]+'</b>　'+a+'</button>').join('')+'</div>':'<h2>'+score+'/3 correct</h2>Waiting for your opponent…')+'<p>Opponent progress · '+other.idx+'/3</p>';
+ }else{
+ body=phase==='ready'?'<h2>'+m.title+'</h2><p>'+me.lives+' lives each · 60 seconds for 3 questions · 45 seconds to fight</p>'+perks(0)+'<p>Earn one perk per correct answer. Each round starts fresh.</p><p>A / D move · W jump · Q dash · F punch · G kick</p><small>Most HP wins. Draws cost no lives. Three wins in a row restore one missing life.</small>':
+ '<h2>'+(m.winner?(m.winner===id?'You win':'You lost')+(phase==='final'?' the duel':' this round'):'Draw · Both keep a life')+'</h2><div class=row>'+players.map(p=>'<div><b>'+names[p.id]+'</b> · '+p.hp+' HP<p>'+p.lives+' ♥ · '+(p.redeemed?'Redemption':p.streak+' win streak')+'</p></div>').join('')+'</div>';
+ body+='<p>'+(other.ready?'Opponent ready':'')+'</p><button class=go id=ready '+(me.ready?'disabled':'')+'>'+(me.ready?'Waiting…':phase==='final'?'Rematch':phase==='ready'?'Ready to play':'Next round')+'</button>　<a href="/">Leave</a>'
+ }
+ panel.innerHTML='<section>'+body+'</section>';
+ if($('copy'))$('copy').onclick=async()=>{await navigator.clipboard.writeText(location.href);$('copy').textContent='Copied!'};
+ if($('ready'))$('ready').onclick=()=>send({ready:true});
+ panel.querySelectorAll('[data-answer]').forEach(b=>b.onclick=()=>{panel.querySelectorAll('button').forEach(x=>x.disabled=true);send({answer:+b.dataset.answer,idx:me.idx})})
+}
+function input(k,down){
+ if(current.phase!=='fight'||keys.has(k)===down)return;
+ if(down)keys.add(k);else keys.delete(k);send({keys:[...keys].join('')})
+}
+function clearKeys(){keys.clear();send({keys:''})}
+onblur=clearKeys;
+onkeydown=onkeyup=e=>{if(!e.repeat&&!e.ctrlKey&&!e.metaKey&&/^[adwqfg]$/i.test(e.key))input(e.key.toLowerCase(),e.type==='keydown')};
+for(const [k,s] of Object.entries({a:'←',d:'→',w:'Jump',q:'Dash',f:'Punch',g:'Kick'})){
+ const b=document.createElement('button');b.textContent=s;$('pad').append(b);
+ b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);input(k,true)};
+ b.onlostpointercapture=()=>input(k,false)
+}
+DRAW
+function frame(){
+ if(!$('stage').hidden){
+ draw();
+ for(const p of fighters.slice(1)){
+ if(p.shield){ctx.strokeStyle=p.color;ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(p.x+29,p.y+54,57,72,0,0,7);ctx.stroke()}
+ if(p.id===current.id){ctx.fillStyle='#ffdb67';ctx.font='bold 16px system-ui';ctx.textAlign='center';ctx.fillText('YOU ▼',p.x+29,p.y-24)}
+ }}
+ requestAnimationFrame(frame)
+}
+frame();connect()
+</script></html>
