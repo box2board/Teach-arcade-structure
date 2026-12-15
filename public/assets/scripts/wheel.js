@@ -656,3 +656,4 @@
   setStatus(hadLegacyEntries ? 'Older link opened without its list.' : 'Ready');
   requestAnimationFrame(resizeCanvas);
 })();
+// Native HQ deployment filtering test; no behavior change.
