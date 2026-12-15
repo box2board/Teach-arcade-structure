@@ -1,0 +1,4929 @@
+{
+ "defaults": {
+  "Public domain": {
+   "accessed": "2026-12-15",
+   "attribution": "None required",
+   "changes": "16:9 detail, resampled and WebP compressed, metadata removed",
+   "source": "Wikimedia Commons"
+  },
+  "CC0": {
+   "accessed": "2026-12-15",
+   "attribution": "None required",
+   "changes": "16:9 detail, resampled and WebP compressed, metadata removed",
+   "source": "The Metropolitan Museum of Art",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "Diagram": {
+   "creator": "Teach Arcade",
+   "source": "Teach Arcade mathematical and scientific diagrams",
+   "accessed": "2026-12-15",
+   "attribution": "None required",
+   "changes": "Plot rendered at 16:9 and encoded as WebP",
+   "licenseUrl": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-question-diagrams.py"
+  },
+  "Example": {
+   "creator": "Teach Arcade",
+   "source": "Teach Arcade worked examples and charts",
+   "accessed": "2026-12-15",
+   "attribution": "None required",
+   "changes": "Typeset or plotted from original examples and encoded as WebP",
+   "licenseUrl": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  }
+ },
+ "images": [
+  {
+   "sets": [
+    "world-history--world-war-ii",
+    "us-history--world-war-ii"
+   ],
+   "subjects": [],
+   "topics": [
+    "World War II"
+   ],
+   "id": "commons-normandy",
+   "title": "Into the Jaws of Death 23-0455M edit.jpg",
+   "creator": "Robert F. Sargent, U.S. Coast Guard",
+   "url": "https://commons.wikimedia.org/wiki/File:Into_the_Jaws_of_Death_23-0455M_edit.jpg",
+   "license": "Public domain",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/File:Into_the_Jaws_of_Death_23-0455M_edit.jpg#Licensing",
+   "path": "/multiplayer/covers/commons-normandy.webp"
+  },
+  {
+   "sets": [
+    "elementary--social-studies--5--american-revolution",
+    "us-history--articles-of-confederation",
+    "us-history--early-republic"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "commons-declaration",
+   "title": "Declaration of Independence (1819), by John Trumbull.jpg",
+   "creator": "John Trumbull",
+   "url": "https://commons.wikimedia.org/wiki/File:Declaration_of_Independence_(1819),_by_John_Trumbull.jpg",
+   "license": "Public domain",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/File:Declaration_of_Independence_(1819),_by_John_Trumbull.jpg#Licensing",
+   "path": "/multiplayer/covers/commons-declaration.webp"
+  },
+  {
+   "sets": [
+    "government--u-s-constitution",
+    "constitution-basics",
+    "government--constitutional-amendments"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "commons-constitution",
+   "title": "Constitution of the United States - DPLA - 9ca804144bd5965e992ae3528bc3c6a3 (page 1).jpg",
+   "creator": "United States Constitutional Convention",
+   "url": "https://commons.wikimedia.org/wiki/File:Constitution_of_the_United_States_-_DPLA_-_9ca804144bd5965e992ae3528bc3c6a3_(page_1).jpg",
+   "license": "Public domain",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/File:Constitution_of_the_United_States_-_DPLA_-_9ca804144bd5965e992ae3528bc3c6a3_(page_1).jpg#Licensing",
+   "path": "/multiplayer/covers/commons-constitution.webp"
+  },
+  {
+   "sets": [
+    "elementary--science--5--earths-systems"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "commons-blue-marble",
+   "title": "The Earth seen from Apollo 17.jpg",
+   "creator": "NASA / Apollo 17 crew",
+   "url": "https://commons.wikimedia.org/wiki/File:The_Earth_seen_from_Apollo_17.jpg",
+   "license": "Public domain",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/File:The_Earth_seen_from_Apollo_17.jpg#Licensing",
+   "path": "/multiplayer/covers/commons-blue-marble.webp"
+  },
+  {
+   "sets": [
+    "science--earth-space-science--earth-moon-and-sun",
+    "elementary--science--1--seasons"
+   ],
+   "subjects": [],
+   "topics": [
+    "Earth & Space Science"
+   ],
+   "id": "commons-earthrise",
+   "title": "Earth-moon.jpg",
+   "creator": "William Anders, NASA",
+   "url": "https://commons.wikimedia.org/wiki/File:Earth-moon.jpg",
+   "license": "Public domain",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/File:Earth-moon.jpg#Licensing",
+   "path": "/multiplayer/covers/commons-earthrise.webp"
+  },
+  {
+   "sets": [
+    "science--earth-space-science--solar-system"
+   ],
+   "subjects": [],
+   "topics": [
+    "Solar System"
+   ],
+   "id": "commons-solar-system",
+   "title": "Solar sys8.jpg",
+   "creator": "Harman Smith and Laura Generosa, NASA/JPL",
+   "url": "https://commons.wikimedia.org/wiki/File:Solar_sys8.jpg",
+   "license": "Public domain",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/File:Solar_sys8.jpg#Licensing",
+   "path": "/multiplayer/covers/commons-solar-system.webp"
+  },
+  {
+   "sets": [
+    "us-history--westward-expansion",
+    "elementary--social-studies--5--westward-expansion"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "commons-american-progress",
+   "title": "American Progress (John Gast painting).jpg",
+   "creator": "John Gast",
+   "url": "https://commons.wikimedia.org/wiki/File:American_Progress_(John_Gast_painting).jpg",
+   "license": "Public domain",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/File:American_Progress_(John_Gast_painting).jpg#Licensing",
+   "path": "/multiplayer/covers/commons-american-progress.webp"
+  },
+  {
+   "sets": [
+    "us-history--war-of-1812"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "commons-constitution-frigate",
+   "title": "USS Constitution vs Guerriere.jpg",
+   "creator": "Michel Felice Corne",
+   "url": "https://commons.wikimedia.org/wiki/File:USS_Constitution_vs_Guerriere.jpg",
+   "license": "Public domain",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/File:USS_Constitution_vs_Guerriere.jpg#Licensing",
+   "path": "/multiplayer/covers/commons-constitution-frigate.webp"
+  },
+  {
+   "sets": [
+    "world-history--russian-revolution"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "commons-bolshevik",
+   "title": "Kustodiev The Bolshevik.jpg",
+   "creator": "Boris Kustodiev",
+   "url": "https://commons.wikimedia.org/wiki/File:Kustodiev_The_Bolshevik.jpg",
+   "license": "Public domain",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/File:Kustodiev_The_Bolshevik.jpg#Licensing",
+   "path": "/multiplayer/covers/commons-bolshevik.webp"
+  },
+  {
+   "sets": [
+    "government--legislative-branch",
+    "elementary--social-studies--k--rules-and-responsibilities",
+    "elementary--social-studies--5--u-s-government-foundations"
+   ],
+   "subjects": [],
+   "topics": [
+    "Government & Civics"
+   ],
+   "id": "commons-capitol",
+   "title": "Capitol Building Full View.jpg",
+   "creator": "Noclip",
+   "url": "https://commons.wikimedia.org/wiki/File:Capitol_Building_Full_View.jpg",
+   "license": "Public domain",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/File:Capitol_Building_Full_View.jpg#Licensing",
+   "path": "/multiplayer/covers/commons-capitol.webp"
+  },
+  {
+   "sets": [
+    "geography--physical-geography"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "met-10497",
+   "title": "View from Mount Holyoke, Northampton, Massachusetts, after a Thunderstorm—The Oxbow",
+   "creator": "Thomas Cole",
+   "url": "https://www.metmuseum.org/art/collection/search/10497",
+   "license": "CC0",
+   "evidence": "https://collectionapi.metmuseum.org/public/collection/v1/objects/10497",
+   "path": "/multiplayer/covers/met-10497.webp"
+  },
+  {
+   "sets": [
+    "us-history--american-revolution"
+   ],
+   "subjects": [],
+   "topics": [
+    "American Revolution"
+   ],
+   "id": "met-11417",
+   "title": "Washington Crossing the Delaware",
+   "creator": "Emanuel Leutze",
+   "url": "https://www.metmuseum.org/art/collection/search/11417",
+   "license": "CC0",
+   "evidence": "https://collectionapi.metmuseum.org/public/collection/v1/objects/11417",
+   "path": "/multiplayer/covers/met-11417.webp"
+  },
+  {
+   "sets": [
+    "fine-arts--visual-arts--art-critique-creative-process"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "met-435882",
+   "title": "Still Life with Apples and a Pot of Primroses",
+   "creator": "Paul Cézanne",
+   "url": "https://www.metmuseum.org/art/collection/search/435882",
+   "license": "CC0",
+   "evidence": "https://collectionapi.metmuseum.org/public/collection/v1/objects/435882",
+   "path": "/multiplayer/covers/met-435882.webp"
+  },
+  {
+   "sets": [
+    "fine-arts--visual-arts--painting-techniques"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "met-436528",
+   "title": "Irises",
+   "creator": "Vincent van Gogh",
+   "url": "https://www.metmuseum.org/art/collection/search/436528",
+   "license": "CC0",
+   "evidence": "https://collectionapi.metmuseum.org/public/collection/v1/objects/436528",
+   "path": "/multiplayer/covers/met-436528.webp"
+  },
+  {
+   "sets": [
+    "fine-arts--art-history--impressionism-post-impressionism"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "met-436535",
+   "title": "Wheat Field with Cypresses",
+   "creator": "Vincent van Gogh",
+   "url": "https://www.metmuseum.org/art/collection/search/436535",
+   "license": "CC0",
+   "evidence": "https://collectionapi.metmuseum.org/public/collection/v1/objects/436535",
+   "path": "/multiplayer/covers/met-436535.webp"
+  },
+  {
+   "sets": [
+    "world-history--ancient-egypt"
+   ],
+   "subjects": [],
+   "topics": [
+    "Ancient Egypt"
+   ],
+   "id": "met-544442",
+   "title": "Sphinx of Hatshepsut",
+   "creator": "Unknown",
+   "url": "https://www.metmuseum.org/art/collection/search/544442",
+   "license": "CC0",
+   "evidence": "https://collectionapi.metmuseum.org/public/collection/v1/objects/544442",
+   "path": "/multiplayer/covers/met-544442.webp"
+  },
+  {
+   "sets": [
+    "us-history--colonial-america",
+    "elementary--social-studies--4--early-american-history",
+    "elementary--social-studies--5--colonial-america"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Map of North America (Handkerchief)",
+   "creator": "Engraved by R. Gray (Scottish, 1811) after Robert Wilkinson (1804), Scotland, Glasgow",
+   "source": "Art Institute of Chicago",
+   "url": "https://www.artic.edu/artworks/77855",
+   "license": "CC0",
+   "evidence": "https://api.artic.edu/api/v1/artworks/77855",
+   "id": "aic-77855",
+   "path": "/multiplayer/covers/aic-77855.webp"
+  },
+  {
+   "sets": [
+    "us-history--civil-war",
+    "us-history--reconstruction"
+   ],
+   "topics": [
+    "Civil War"
+   ],
+   "subjects": [],
+   "title": "Photographic Sketch Book of the Civil War, Volume I",
+   "creator": "Alexander Gardner, American, born Scotland, 1821–1882",
+   "source": "Art Institute of Chicago",
+   "url": "https://www.artic.edu/artworks/27501",
+   "license": "CC0",
+   "evidence": "https://api.artic.edu/api/v1/artworks/27501",
+   "id": "aic-27501",
+   "path": "/multiplayer/covers/aic-27501.webp"
+  },
+  {
+   "sets": [
+    "us-history--progressive-era",
+    "economics--unemployment",
+    "social-studies--economics--labor-markets-and-income"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Factory Workers",
+   "creator": "Lewis Wickes Hine, American, 1874–1940",
+   "source": "Art Institute of Chicago",
+   "url": "https://www.artic.edu/artworks/59168",
+   "license": "CC0",
+   "evidence": "https://api.artic.edu/api/v1/artworks/59168",
+   "id": "aic-59168",
+   "path": "/multiplayer/covers/aic-59168.webp"
+  },
+  {
+   "sets": [
+    "us-history--world-war-i"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "World War I Trench Warfare (10469863166).jpg",
+   "creator": "Gary Todd from Xinzheng, China",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:World_War_I_Trench_Warfare_(10469863166).jpg",
+   "license": "CC0",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/File:World_War_I_Trench_Warfare_(10469863166).jpg#Licensing",
+   "id": "commons-8744937500",
+   "path": "/multiplayer/covers/commons-8744937500.webp"
+  },
+  {
+   "sets": [
+    "us-history--great-depression",
+    "us-history--new-deal"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "New York Street",
+   "creator": "Childe Hassam (American, 1859–1935)",
+   "source": "Art Institute of Chicago",
+   "url": "https://www.artic.edu/artworks/60294",
+   "license": "CC0",
+   "evidence": "https://api.artic.edu/api/v1/artworks/60294",
+   "id": "aic-60294",
+   "path": "/multiplayer/covers/aic-60294.webp"
+  },
+  {
+   "sets": [
+    "government--citizenship"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "15th Amendment Pen.png",
+   "creator": "Smithsonian Institution",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:15th_Amendment_Pen.png",
+   "license": "CC0",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/File:15th_Amendment_Pen.png#Licensing",
+   "id": "commons-767e46ea5f",
+   "path": "/multiplayer/covers/commons-767e46ea5f.webp"
+  },
+  {
+   "sets": [
+    "social-studies--us-history--contemporary-america-1970s-present",
+    "elementary--social-studies--k--american-symbols",
+    "elementary--social-studies--1--national-holidays"
+   ],
+   "topics": [
+    "U.S. History"
+   ],
+   "subjects": [],
+   "title": "American Flag Whirligig-saam-1986.65.371 1.jpg",
+   "creator": "AnonymousUnknown author",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:American_Flag_Whirligig-saam-1986.65.371_1.jpg",
+   "license": "CC0",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/File:American_Flag_Whirligig-saam-1986.65.371_1.jpg#Licensing",
+   "id": "commons-9b70b288d1",
+   "path": "/multiplayer/covers/commons-9b70b288d1.webp"
+  },
+  {
+   "sets": [
+    "elementary--english-language-arts--2--parts-of-speech",
+    "ela--language-grammar-vocabulary--roots-prefixes-and-suffixes"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Printing Type, Joseon Dynasty (17885007352).jpg",
+   "creator": "Gary Todd from Xinzheng, China",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Printing_Type,_Joseon_Dynasty_(17885007352).jpg",
+   "license": "CC0",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/File:Printing_Type,_Joseon_Dynasty_(17885007352).jpg#Licensing",
+   "id": "commons-3067cf4085",
+   "path": "/multiplayer/covers/commons-3067cf4085.webp"
+  },
+  {
+   "sets": [
+    "elementary--english-language-arts--1--sentence-structure",
+    "fine-arts--theatre--scriptwriting-dialogue"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Woodstock typewriter, 1940s, daylight - keyboard.jpg",
+   "creator": "Cbaile19",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Woodstock_typewriter,_1940s,_daylight_-_keyboard.jpg",
+   "license": "CC0",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/File:Woodstock_typewriter,_1940s,_daylight_-_keyboard.jpg#Licensing",
+   "id": "commons-40ab234468",
+   "path": "/multiplayer/covers/commons-40ab234468.webp"
+  },
+  {
+   "sets": [
+    "ela--writing-composition--introductions-conclusions",
+    "ela--writing-composition--writing-process-and-revision"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Fountain pen ink Feathering example with Levenger Cobalt Blue Ink.jpg",
+   "creator": "Northwalker",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Fountain_pen_ink_Feathering_example_with_Levenger_Cobalt_Blue_Ink.jpg",
+   "license": "CC0",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/File:Fountain_pen_ink_Feathering_example_with_Levenger_Cobalt_Blue_Ink.jpg#Licensing",
+   "id": "commons-80bf8d1c57",
+   "path": "/multiplayer/covers/commons-80bf8d1c57.webp"
+  },
+  {
+   "sets": [
+    "ela--language-grammar-vocabulary--grammar-and-usage",
+    "elementary--english-language-arts--5--advanced-grammar"
+   ],
+   "topics": [
+    "Language, Grammar & Vocabulary"
+   ],
+   "subjects": [],
+   "title": "Wikipedia notebook pencil puzzles.jpg",
+   "creator": "Anntinomy",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Wikipedia_notebook_pencil_puzzles.jpg",
+   "license": "CC0",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/File:Wikipedia_notebook_pencil_puzzles.jpg#Licensing",
+   "id": "commons-756c407a88",
+   "path": "/multiplayer/covers/commons-756c407a88.webp"
+  },
+  {
+   "sets": [
+    "ela--literature-literary-analysis--rhyme-rhythm-meter",
+    "elementary--english-language-arts--k--rhyming-words",
+    "ela--literature-literary-analysis--poetry-analysis"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Autumn Maples with Poem Slips",
+   "creator": "Tosa Mitsuoki, Japanese, 1617-1691",
+   "source": "Art Institute of Chicago",
+   "url": "https://www.artic.edu/artworks/127644",
+   "license": "CC0",
+   "evidence": "https://api.artic.edu/api/v1/artworks/127644",
+   "id": "aic-127644",
+   "path": "/multiplayer/covers/aic-127644.webp"
+  },
+  {
+   "sets": [
+    "elementary--english-language-arts--4--figurative-language"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "By the Seashore",
+   "creator": "Auguste Renoir",
+   "url": "https://www.metmuseum.org/art/collection/search/437430",
+   "license": "CC0",
+   "evidence": "https://collectionapi.metmuseum.org/public/collection/v1/objects/437430",
+   "id": "met-437430",
+   "path": "/multiplayer/covers/met-437430.webp"
+  },
+  {
+   "sets": [
+    "ela--writing-composition--writing-original-poems"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Writing Desk",
+   "creator": "Jacques Dubois (born France, 1694–1763), Paris",
+   "source": "Art Institute of Chicago",
+   "url": "https://www.artic.edu/artworks/105676",
+   "license": "CC0",
+   "evidence": "https://api.artic.edu/api/v1/artworks/105676",
+   "id": "aic-105676",
+   "path": "/multiplayer/covers/aic-105676.webp"
+  },
+  {
+   "sets": [
+    "ela--reading-informational-text--main-idea-and-supporting-details",
+    "elementary--english-language-arts--3--main-idea"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "The Artist's Father Reading",
+   "creator": "Mary Cassatt, American, 1844-1926",
+   "source": "Art Institute of Chicago",
+   "url": "https://www.artic.edu/artworks/22584",
+   "license": "CC0",
+   "evidence": "https://api.artic.edu/api/v1/artworks/22584",
+   "id": "aic-22584",
+   "path": "/multiplayer/covers/aic-22584.webp"
+  },
+  {
+   "sets": [
+    "ela--reading-informational-text--informational-text-structures",
+    "elementary--english-language-arts--4--text-structure",
+    "ela--writing-composition--organization-paragraph-structure"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Book Binding",
+   "creator": "Iran",
+   "source": "Art Institute of Chicago",
+   "url": "https://www.artic.edu/artworks/88258",
+   "license": "CC0",
+   "evidence": "https://api.artic.edu/api/v1/artworks/88258",
+   "id": "aic-88258",
+   "path": "/multiplayer/covers/aic-88258.webp"
+  },
+  {
+   "sets": [
+    "ela--reading-informational-text--text-features",
+    "ela--writing-composition--informational-explanatory-writing"
+   ],
+   "topics": [
+    "Writing & Composition"
+   ],
+   "subjects": [],
+   "title": "Reading the Newspaper, No.2",
+   "creator": "Mary Cassatt, American, 1844-1926",
+   "source": "Art Institute of Chicago",
+   "url": "https://www.artic.edu/artworks/24387",
+   "license": "CC0",
+   "evidence": "https://api.artic.edu/api/v1/artworks/24387",
+   "id": "aic-24387",
+   "path": "/multiplayer/covers/aic-24387.webp"
+  },
+  {
+   "sets": [
+    "ela--reading-informational-text--author-s-purpose-tone",
+    "elementary--english-language-arts--5--authors-purpose"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Woman Reading",
+   "creator": "Édouard Manet (French, 1832–1883)",
+   "source": "Art Institute of Chicago",
+   "url": "https://www.artic.edu/artworks/14591",
+   "license": "CC0",
+   "evidence": "https://api.artic.edu/api/v1/artworks/14591",
+   "id": "aic-14591",
+   "path": "/multiplayer/covers/aic-14591.webp"
+  },
+  {
+   "sets": [
+    "ela--research-argument-media-literacy--analyzing-arguments-and-evidence",
+    "ela--research-argument-media-literacy--debates-structured-argument"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "The Spafields Orator Hunt-ing for Popularity to Do-good!!!",
+   "creator": "George Cruikshank (English, 1792-1878), published by J. Sidebotham (English, active 1802-1820)",
+   "source": "Art Institute of Chicago",
+   "url": "https://www.artic.edu/artworks/90057",
+   "license": "CC0",
+   "evidence": "https://api.artic.edu/api/v1/artworks/90057",
+   "id": "aic-90057",
+   "path": "/multiplayer/covers/aic-90057.webp"
+  },
+  {
+   "sets": [
+    "ela--reading-informational-text--fact-opinion-bias",
+    "social-studies--economics--entrepreneurship-and-small-business"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Newspaper-Stall, Rue de Seine",
+   "creator": "James McNeill Whistler, American, 1834-1903",
+   "source": "Art Institute of Chicago",
+   "url": "https://www.artic.edu/artworks/50991",
+   "license": "CC0",
+   "evidence": "https://api.artic.edu/api/v1/artworks/50991",
+   "id": "aic-50991",
+   "path": "/multiplayer/covers/aic-50991.webp"
+  },
+  {
+   "sets": [
+    "ela--literature-literary-analysis--theme-and-central-meaning",
+    "ela--literature-literary-analysis--symbolism-and-motifs",
+    "elementary--english-language-arts--5--theme"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "A Sunday on La Grande Jatte — 1884",
+   "creator": "Georges Seurat (French, 1859–1891)",
+   "source": "Art Institute of Chicago",
+   "url": "https://www.artic.edu/artworks/27992",
+   "license": "CC0",
+   "evidence": "https://api.artic.edu/api/v1/artworks/27992",
+   "id": "aic-27992",
+   "path": "/multiplayer/covers/aic-27992.webp"
+  },
+  {
+   "sets": [
+    "ela--literature-literary-analysis--plot-and-narrative-structure",
+    "elementary--english-language-arts--5--literary-elements"
+   ],
+   "topics": [
+    "Literature & Literary Analysis"
+   ],
+   "subjects": [],
+   "title": "Reading",
+   "creator": "Pierre-Paul Prud'hon, French, 1758-1823",
+   "source": "Art Institute of Chicago",
+   "url": "https://www.artic.edu/artworks/103890",
+   "license": "CC0",
+   "evidence": "https://api.artic.edu/api/v1/artworks/103890",
+   "id": "aic-103890",
+   "path": "/multiplayer/covers/aic-103890.webp"
+  },
+  {
+   "sets": [
+    "ela--literature-literary-analysis--characterization-and-character-development"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Self-Portrait with a Straw Hat (obverse: The Potato Peeler)",
+   "creator": "Vincent van Gogh",
+   "url": "https://www.metmuseum.org/art/collection/search/436532",
+   "license": "CC0",
+   "evidence": "https://collectionapi.metmuseum.org/public/collection/v1/objects/436532",
+   "id": "met-436532",
+   "path": "/multiplayer/covers/met-436532.webp"
+  },
+  {
+   "sets": [
+    "ela--literature-literary-analysis--literary-conflict",
+    "fine-arts--art-history--baroque-rococo"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "The Fortune-Teller",
+   "creator": "Georges de La Tour",
+   "url": "https://www.metmuseum.org/art/collection/search/436838",
+   "license": "CC0",
+   "evidence": "https://collectionapi.metmuseum.org/public/collection/v1/objects/436838",
+   "id": "met-436838",
+   "path": "/multiplayer/covers/met-436838.webp"
+  },
+  {
+   "sets": [
+    "ela--literature-literary-analysis--point-of-view-and-narration"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Venice, from the Porch of Madonna della Salute",
+   "creator": "Joseph Mallord William Turner",
+   "url": "https://www.metmuseum.org/art/collection/search/437853",
+   "license": "CC0",
+   "evidence": "https://collectionapi.metmuseum.org/public/collection/v1/objects/437853",
+   "id": "met-437853",
+   "path": "/multiplayer/covers/met-437853.webp"
+  },
+  {
+   "sets": [
+    "ela--literature-literary-analysis--setting-tone-and-mood"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Wheat Fields",
+   "creator": "Jacob van Ruisdael",
+   "url": "https://www.metmuseum.org/art/collection/search/437549",
+   "license": "CC0",
+   "evidence": "https://collectionapi.metmuseum.org/public/collection/v1/objects/437549",
+   "id": "met-437549",
+   "path": "/multiplayer/covers/met-437549.webp"
+  },
+  {
+   "sets": [
+    "ela--literature-literary-analysis--figurative-language"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Under the Wave off Kanagawa (Kanagawa oki nami ura), also known as The Great Wave, from the series Thirty-six Views of Mount Fuji (Fugaku sanjūrokkei)",
+   "creator": "Katsushika Hokusai",
+   "url": "https://www.metmuseum.org/art/collection/search/45434",
+   "license": "CC0",
+   "evidence": "https://collectionapi.metmuseum.org/public/collection/v1/objects/45434",
+   "id": "met-45434",
+   "path": "/multiplayer/covers/met-45434.webp"
+  },
+  {
+   "sets": [
+    "ela--reading-informational-text--inferences-and-textual-evidence",
+    "elementary--english-language-arts--4--inference"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Interrupted Reading",
+   "creator": "Jean-Baptiste-Camille Corot (French, 1796–1875)",
+   "source": "Art Institute of Chicago",
+   "url": "https://www.artic.edu/artworks/81512",
+   "license": "CC0",
+   "evidence": "https://api.artic.edu/api/v1/artworks/81512",
+   "id": "aic-81512",
+   "path": "/multiplayer/covers/aic-81512.webp"
+  },
+  {
+   "sets": [
+    "ela--research-argument-media-literacy--research-and-source-evaluation"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "E20: French Library of the Louis XV Period, c. 1720",
+   "creator": "Designed by Narcissa Niblack Thorne, American, 1882–1966",
+   "source": "Art Institute of Chicago",
+   "url": "https://www.artic.edu/artworks/117618",
+   "license": "CC0",
+   "evidence": "https://api.artic.edu/api/v1/artworks/117618",
+   "id": "aic-117618",
+   "path": "/multiplayer/covers/aic-117618.webp"
+  },
+  {
+   "sets": [
+    "ela--research-argument-media-literacy--note-taking-organizers",
+    "ela--writing-composition--test-style-writing-prompts",
+    "fine-arts--visual-arts--drawing-basics"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Sketchbook",
+   "creator": "Gustave Caillebotte , French, 1848–1894",
+   "source": "Art Institute of Chicago",
+   "url": "https://www.artic.edu/artworks/208200",
+   "license": "CC0",
+   "evidence": "https://api.artic.edu/api/v1/artworks/208200",
+   "id": "aic-208200",
+   "path": "/multiplayer/covers/aic-208200.webp"
+  },
+  {
+   "sets": [
+    "ela--research-argument-media-literacy--quoting-paraphrasing-and-attribution",
+    "ela--writing-composition--test-taking-strategies",
+    "math--pre-algebra--escape-room-adventure-review-games"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "E6: English Library of the Queen Anne/George I Periods, 1702–50",
+   "creator": "Designed by Narcissa Niblack Thorne, American, 1882–1966",
+   "source": "Art Institute of Chicago",
+   "url": "https://www.artic.edu/artworks/43700",
+   "license": "CC0",
+   "evidence": "https://api.artic.edu/api/v1/artworks/43700",
+   "id": "aic-43700",
+   "path": "/multiplayer/covers/aic-43700.webp"
+  },
+  {
+   "sets": [
+    "science--physics--simple-machines"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Old Threshers Miehle Press Side.jpg",
+   "creator": "Douglas W. Jones",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Old_Threshers_Miehle_Press_Side.jpg",
+   "license": "CC0",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/File:Old_Threshers_Miehle_Press_Side.jpg#Licensing",
+   "id": "commons-ed26b06b80",
+   "path": "/multiplayer/covers/commons-ed26b06b80.webp"
+  },
+  {
+   "sets": [
+    "ela--speaking-listening--class-discussions-socratic-seminars",
+    "fine-arts--music--rhythm-beat"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Rehearsal of the Pasdeloup Orchestra at the Cirque d'Hiver",
+   "creator": "John Singer Sargent (American, 1856–1925)",
+   "source": "Art Institute of Chicago",
+   "url": "https://www.artic.edu/artworks/121628",
+   "license": "CC0",
+   "evidence": "https://api.artic.edu/api/v1/artworks/121628",
+   "id": "aic-121628",
+   "path": "/multiplayer/covers/aic-121628.webp"
+  },
+  {
+   "sets": [
+    "ela--research-argument-media-literacy--rhetorical-appeals-and-persuasive-techniques",
+    "ela--speaking-listening--presentations-speeches",
+    "ela--speaking-listening--listening-comprehension-tasks"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Music-technology-guitar-microphone-studio-amplifier-846852-pxhere.jpg",
+   "creator": "rafabendo",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Music-technology-guitar-microphone-studio-amplifier-846852-pxhere.jpg",
+   "license": "CC0",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/File:Music-technology-guitar-microphone-studio-amplifier-846852-pxhere.jpg#Licensing",
+   "id": "commons-cfbe39decf",
+   "path": "/multiplayer/covers/commons-cfbe39decf.webp"
+  },
+  {
+   "sets": [
+    "ela--speaking-listening--collaborative-conversations",
+    "fine-arts--theatre--improvisation-games"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "An Alcove in the Art Students' League",
+   "creator": "Charles Courtney Curran (American, 1861–1942)",
+   "source": "Art Institute of Chicago",
+   "url": "https://www.artic.edu/artworks/90333",
+   "license": "CC0",
+   "evidence": "https://api.artic.edu/api/v1/artworks/90333",
+   "id": "aic-90333",
+   "path": "/multiplayer/covers/aic-90333.webp"
+  },
+  {
+   "sets": [
+    "elementary--english-language-arts--1--basic-reading-comprehension",
+    "elementary--english-language-arts--2--reading-comprehension",
+    "elementary--english-language-arts--5--reading-comprehension"
+   ],
+   "topics": [
+    "Reading & Informational Text"
+   ],
+   "subjects": [
+    "English Language Arts"
+   ],
+   "title": "Open book (Unsplash).jpg",
+   "creator": "Ben White benwhitephotography",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Open_book_(Unsplash).jpg",
+   "license": "CC0",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/File:Open_book_(Unsplash).jpg#Licensing",
+   "id": "commons-2bc11af5e2",
+   "path": "/multiplayer/covers/commons-2bc11af5e2.webp"
+  },
+  {
+   "sets": [
+    "elementary--english-language-arts--2--vocabulary",
+    "elementary--english-language-arts--4--vocabulary"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Dictionary eng-tam India 1909 Tamilnadu 1.1-2.jpg",
+   "creator": "த*உழவன்",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Dictionary_eng-tam_India_1909_Tamilnadu_1.1-2.jpg",
+   "license": "CC0",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/File:Dictionary_eng-tam_India_1909_Tamilnadu_1.1-2.jpg#Licensing",
+   "id": "commons-7cc7d3da18",
+   "path": "/multiplayer/covers/commons-7cc7d3da18.webp"
+  },
+  {
+   "sets": [
+    "ela--literature-literary-analysis--irony"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Reading",
+   "creator": "James McNeill Whistler, American, 1834-1903",
+   "source": "Art Institute of Chicago",
+   "url": "https://www.artic.edu/artworks/73683",
+   "license": "CC0",
+   "evidence": "https://api.artic.edu/api/v1/artworks/73683",
+   "id": "aic-73683",
+   "path": "/multiplayer/covers/aic-73683.webp"
+  },
+  {
+   "sets": [
+    "ela--writing-composition--narrative-writing"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "The Letter",
+   "creator": "Mary Cassatt (American, 1844-1926), printed with Leroy (French, active 1876-1900)",
+   "source": "Art Institute of Chicago",
+   "url": "https://www.artic.edu/artworks/13508",
+   "license": "CC0",
+   "evidence": "https://api.artic.edu/api/v1/artworks/13508",
+   "id": "aic-13508",
+   "path": "/multiplayer/covers/aic-13508.webp"
+  },
+  {
+   "sets": [
+    "fine-arts--art-history--prehistoric-ancient-art"
+   ],
+   "topics": [
+    "Art History"
+   ],
+   "subjects": [],
+   "title": "Pelike (Storage Jar)",
+   "creator": "Greek; Athens",
+   "source": "Art Institute of Chicago",
+   "url": "https://www.artic.edu/artworks/158",
+   "license": "CC0",
+   "evidence": "https://api.artic.edu/api/v1/artworks/158",
+   "id": "aic-158",
+   "path": "/multiplayer/covers/aic-158.webp"
+  },
+  {
+   "sets": [
+    "fine-arts--art-history--medieval-byzantine-art"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Saint Benedict Presenting his Rule to Benedictine and Cistercian Monks in a Historiated Initial \"O\" from a Choirbook",
+   "creator": "Italian (Siena), Martino di Bartolomeo (Italian, 1389-1434/5), 1394/95",
+   "source": "Art Institute of Chicago",
+   "url": "https://www.artic.edu/artworks/10927",
+   "license": "CC0",
+   "evidence": "https://api.artic.edu/api/v1/artworks/10927",
+   "id": "aic-10927",
+   "path": "/multiplayer/covers/aic-10927.webp"
+  },
+  {
+   "sets": [
+    "fine-arts--art-history--renaissance-art"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Portrait of a Woman with a Man at a Casement",
+   "creator": "Fra Filippo Lippi",
+   "url": "https://www.metmuseum.org/art/collection/search/436896",
+   "license": "CC0",
+   "evidence": "https://collectionapi.metmuseum.org/public/collection/v1/objects/436896",
+   "id": "met-436896",
+   "path": "/multiplayer/covers/met-436896.webp"
+  },
+  {
+   "sets": [
+    "fine-arts--art-history--19th-century-art-movements"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Paris Street; Rainy Day",
+   "creator": "Gustave Caillebotte (French, 1848–1894)",
+   "source": "Art Institute of Chicago",
+   "url": "https://www.artic.edu/artworks/20684",
+   "license": "CC0",
+   "evidence": "https://api.artic.edu/api/v1/artworks/20684",
+   "id": "aic-20684",
+   "path": "/multiplayer/covers/aic-20684.webp"
+  },
+  {
+   "sets": [
+    "fine-arts--art-history--modern-art-movements"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Landscape with Two Poplars",
+   "creator": "Vasily Kandinsky, Born Moscow (formerly Russian Empire, now Russia), 1866; died Neuilly-sur-Seine, France, 1944",
+   "source": "Art Institute of Chicago",
+   "url": "https://www.artic.edu/artworks/8980",
+   "license": "CC0",
+   "evidence": "https://api.artic.edu/api/v1/artworks/8980",
+   "id": "aic-8980",
+   "path": "/multiplayer/covers/aic-8980.webp"
+  },
+  {
+   "sets": [
+    "fine-arts--art-history--contemporary-art-artists"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "The Bewitched Mill",
+   "creator": "Franz Marc, German, 1880–1916",
+   "source": "Art Institute of Chicago",
+   "url": "https://www.artic.edu/artworks/9021",
+   "license": "CC0",
+   "evidence": "https://api.artic.edu/api/v1/artworks/9021",
+   "id": "aic-9021",
+   "path": "/multiplayer/covers/aic-9021.webp"
+  },
+  {
+   "sets": [
+    "fine-arts--art-history--how-to-analyze-discuss-art"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "The Artist in His Studio",
+   "creator": "James McNeill Whistler (American, 1834–1903)",
+   "source": "Art Institute of Chicago",
+   "url": "https://www.artic.edu/artworks/65709",
+   "license": "CC0",
+   "evidence": "https://api.artic.edu/api/v1/artworks/65709",
+   "id": "aic-65709",
+   "path": "/multiplayer/covers/aic-65709.webp"
+  },
+  {
+   "sets": [
+    "fine-arts--dance--elements-of-dance",
+    "fine-arts--dance--dance-technique-safety"
+   ],
+   "topics": [
+    "Dance"
+   ],
+   "subjects": [],
+   "title": "Ballet Dancers",
+   "creator": "Henri de Toulouse-Lautrec (French, 1864–1901)",
+   "source": "Art Institute of Chicago",
+   "url": "https://www.artic.edu/artworks/9148",
+   "license": "CC0",
+   "evidence": "https://api.artic.edu/api/v1/artworks/9148",
+   "id": "aic-9148",
+   "path": "/multiplayer/covers/aic-9148.webp"
+  },
+  {
+   "sets": [
+    "fine-arts--dance--movement-basics",
+    "fine-arts--theatre--set-costume-design"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "On the Stage",
+   "creator": "Edgar Degas, French, 1834-1917",
+   "source": "Art Institute of Chicago",
+   "url": "https://www.artic.edu/artworks/81531",
+   "license": "CC0",
+   "evidence": "https://api.artic.edu/api/v1/artworks/81531",
+   "id": "aic-81531",
+   "path": "/multiplayer/covers/aic-81531.webp"
+  },
+  {
+   "sets": [
+    "fine-arts--dance--dance-styles-overview"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "The Dance Class",
+   "creator": "Edgar Degas",
+   "url": "https://www.metmuseum.org/art/collection/search/438817",
+   "license": "CC0",
+   "evidence": "https://collectionapi.metmuseum.org/public/collection/v1/objects/438817",
+   "id": "met-438817",
+   "path": "/multiplayer/covers/met-438817.webp"
+  },
+  {
+   "sets": [
+    "fine-arts--dance--cultural-dances",
+    "fine-arts--music--world-instruments"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Drums and Shamisen",
+   "creator": "Kitagawa Utamaro 喜多川 歌麿, Japanese, c.1753-1806",
+   "source": "Art Institute of Chicago",
+   "url": "https://www.artic.edu/artworks/55595",
+   "license": "CC0",
+   "evidence": "https://api.artic.edu/api/v1/artworks/55595",
+   "id": "aic-55595",
+   "path": "/multiplayer/covers/aic-55595.webp"
+  },
+  {
+   "sets": [
+    "fine-arts--dance--choreography-basics",
+    "fine-arts--dance--expression-performance"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Ballet at the Paris Opéra",
+   "creator": "Edgar Degas, French, 1834-1917",
+   "source": "Art Institute of Chicago",
+   "url": "https://www.artic.edu/artworks/61603",
+   "license": "CC0",
+   "evidence": "https://api.artic.edu/api/v1/artworks/61603",
+   "id": "aic-61603",
+   "path": "/multiplayer/covers/aic-61603.webp"
+  },
+  {
+   "sets": [
+    "fine-arts--theatre--stage-directions-blocking"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Alisher Navoi Opera and Ballet Theatre, Tashkent.jpg",
+   "creator": "Bgag",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Alisher_Navoi_Opera_and_Ballet_Theatre,_Tashkent.jpg",
+   "license": "CC0",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/File:Alisher_Navoi_Opera_and_Ballet_Theatre,_Tashkent.jpg#Licensing",
+   "id": "commons-cc63014627",
+   "path": "/multiplayer/covers/commons-cc63014627.webp"
+  },
+  {
+   "sets": [
+    "fine-arts--theatre--acting-basics"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "The Captive Slave (Ira Aldridge)",
+   "creator": "John Philip Simpson (English, 1782–1847)",
+   "source": "Art Institute of Chicago",
+   "url": "https://www.artic.edu/artworks/193664",
+   "license": "CC0",
+   "evidence": "https://api.artic.edu/api/v1/artworks/193664",
+   "id": "aic-193664",
+   "path": "/multiplayer/covers/aic-193664.webp"
+  },
+  {
+   "sets": [
+    "ela--literature-literary-analysis--drama-and-dramatic-structure",
+    "fine-arts--theatre--dramatic-structure"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Victor Hugo (French novelist, playwright, and poet, 1802-1885)",
+   "creator": "Bertall et Cie, probably French, 19th century",
+   "source": "Art Institute of Chicago",
+   "url": "https://www.artic.edu/artworks/144530",
+   "license": "CC0",
+   "evidence": "https://api.artic.edu/api/v1/artworks/144530",
+   "id": "aic-144530",
+   "path": "/multiplayer/covers/aic-144530.webp"
+  },
+  {
+   "sets": [
+    "fine-arts--theatre--character-development"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Alexandre Dumas (French novelist and playwright, 1802-1870)",
+   "creator": "Étienne Carjat, French, 1828–1906",
+   "source": "Art Institute of Chicago",
+   "url": "https://www.artic.edu/artworks/144656",
+   "license": "CC0",
+   "evidence": "https://api.artic.edu/api/v1/artworks/144656",
+   "id": "aic-144656",
+   "path": "/multiplayer/covers/aic-144656.webp"
+  },
+  {
+   "sets": [
+    "fine-arts--theatre--theatre-history-traditions"
+   ],
+   "topics": [
+    "Theatre"
+   ],
+   "subjects": [],
+   "title": "Interior of St. Mark's, Venice",
+   "creator": "David Dalhoff Neal (American, 1838–1915)",
+   "source": "Art Institute of Chicago",
+   "url": "https://www.artic.edu/artworks/9",
+   "license": "CC0",
+   "evidence": "https://api.artic.edu/api/v1/artworks/9",
+   "id": "aic-9",
+   "path": "/multiplayer/covers/aic-9.webp"
+  },
+  {
+   "sets": [
+    "fine-arts--media-arts--introduction-to-media-arts"
+   ],
+   "topics": [
+    "Media Arts"
+   ],
+   "subjects": [],
+   "title": "The Photographer Sescau",
+   "creator": "Henri de Toulouse-Lautrec, French, 1864-1901",
+   "source": "Art Institute of Chicago",
+   "url": "https://www.artic.edu/artworks/11136",
+   "license": "CC0",
+   "evidence": "https://api.artic.edu/api/v1/artworks/11136",
+   "id": "aic-11136",
+   "path": "/multiplayer/covers/aic-11136.webp"
+  },
+  {
+   "sets": [
+    "fine-arts--media-arts--graphic-design-basics",
+    "fine-arts--visual-arts--digital-illustration"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Zodiaque (\"La Plume\")",
+   "creator": "Alphonse Marie Mucha, Czech, 1860-1939",
+   "source": "Art Institute of Chicago",
+   "url": "https://www.artic.edu/artworks/111986",
+   "license": "CC0",
+   "evidence": "https://api.artic.edu/api/v1/artworks/111986",
+   "id": "aic-111986",
+   "path": "/multiplayer/covers/aic-111986.webp"
+  },
+  {
+   "sets": [
+    "fine-arts--media-arts--photo-editing"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Design: Camera Obscura, from Encyclopédie",
+   "creator": "A. J. Defehrt (French, active 18th century), after Louis-Jaques Goussier (French, 1722-1799), published by André le Breton (French, 1708-1779), Michel-Antoine David (French, c. 1707-1769), Laurent Durand (French, 1712-1763), and Antoine-Claude Briasson (French, 1700-1775)",
+   "source": "Art Institute of Chicago",
+   "url": "https://www.artic.edu/artworks/148234",
+   "license": "CC0",
+   "evidence": "https://api.artic.edu/api/v1/artworks/148234",
+   "id": "aic-148234",
+   "path": "/multiplayer/covers/aic-148234.webp"
+  },
+  {
+   "sets": [
+    "fine-arts--media-arts--animation-basics",
+    "fine-arts--media-arts--video-editing-projects"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Animal Locomotion, Plate 758",
+   "creator": "Eadweard Muybridge, English, active United States, 1830–1904",
+   "source": "Art Institute of Chicago",
+   "url": "https://www.artic.edu/artworks/195560",
+   "license": "CC0",
+   "evidence": "https://api.artic.edu/api/v1/artworks/195560",
+   "id": "aic-195560",
+   "path": "/multiplayer/covers/aic-195560.webp"
+  },
+  {
+   "sets": [
+    "fine-arts--media-arts--storyboarding-visual-storytelling"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "The School Teacher",
+   "creator": "Albrecht Dürer, German, 1471-1528",
+   "source": "Art Institute of Chicago",
+   "url": "https://www.artic.edu/artworks/12690",
+   "license": "CC0",
+   "evidence": "https://api.artic.edu/api/v1/artworks/12690",
+   "id": "aic-12690",
+   "path": "/multiplayer/covers/aic-12690.webp"
+  },
+  {
+   "sets": [
+    "fine-arts--media-arts--digital-illustration",
+    "fine-arts--visual-arts--color-theory",
+    "fine-arts--visual-arts--elements-of-art"
+   ],
+   "topics": [
+    "Visual Arts"
+   ],
+   "subjects": [
+    "Fine Arts"
+   ],
+   "title": "Colored pencils lined up on pink surface.jpg",
+   "creator": "Artsy Crafty",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Colored_pencils_lined_up_on_pink_surface.jpg",
+   "license": "CC0",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/File:Colored_pencils_lined_up_on_pink_surface.jpg#Licensing",
+   "id": "commons-c211b9e190",
+   "path": "/multiplayer/covers/commons-c211b9e190.webp"
+  },
+  {
+   "sets": [
+    "fine-arts--music--melody-pitch"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "At the Piano",
+   "creator": "Anders Zorn, Swedish, 1860-1920",
+   "source": "Art Institute of Chicago",
+   "url": "https://www.artic.edu/artworks/41908",
+   "license": "CC0",
+   "evidence": "https://api.artic.edu/api/v1/artworks/41908",
+   "id": "aic-41908",
+   "path": "/multiplayer/covers/aic-41908.webp"
+  },
+  {
+   "sets": [
+    "fine-arts--music--music-notation"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Paul et Virginie Valse",
+   "creator": "George Baxter (English, 1804-1867), music by Louis-Antoine Jullien (French, 1812-1860), published by Jullien & Co., London",
+   "source": "Art Institute of Chicago",
+   "url": "https://www.artic.edu/artworks/59543",
+   "license": "CC0",
+   "evidence": "https://api.artic.edu/api/v1/artworks/59543",
+   "id": "aic-59543",
+   "path": "/multiplayer/covers/aic-59543.webp"
+  },
+  {
+   "sets": [
+    "fine-arts--music--scales-keys"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Woman at the Piano",
+   "creator": "Pierre-Auguste Renoir (French, 1841–1919)",
+   "source": "Art Institute of Chicago",
+   "url": "https://www.artic.edu/artworks/25825",
+   "license": "CC0",
+   "evidence": "https://api.artic.edu/api/v1/artworks/25825",
+   "id": "aic-25825",
+   "path": "/multiplayer/covers/aic-25825.webp"
+  },
+  {
+   "sets": [
+    "fine-arts--music--dynamics-tempo"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "The Orchestra",
+   "creator": "Jean Louis Forain, French, 1852-1931",
+   "source": "Art Institute of Chicago",
+   "url": "https://www.artic.edu/artworks/133504",
+   "license": "CC0",
+   "evidence": "https://api.artic.edu/api/v1/artworks/133504",
+   "id": "aic-133504",
+   "path": "/multiplayer/covers/aic-133504.webp"
+  },
+  {
+   "sets": [
+    "fine-arts--music--instrument-families"
+   ],
+   "topics": [
+    "Music"
+   ],
+   "subjects": [],
+   "title": "The Old Violin",
+   "creator": "Unknown artist, after William M. Harnett (American, 1848-1892)",
+   "source": "Art Institute of Chicago",
+   "url": "https://www.artic.edu/artworks/135454",
+   "license": "CC0",
+   "evidence": "https://api.artic.edu/api/v1/artworks/135454",
+   "id": "aic-135454",
+   "path": "/multiplayer/covers/aic-135454.webp"
+  },
+  {
+   "sets": [
+    "fine-arts--music--genres-styles-of-music"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "The Hurdy-Gurdy Player",
+   "creator": "Cornelis Visscher (Dutch, c. 1629-1658), after Adriaen van Ostade (Dutch, 1610-1685)",
+   "source": "Art Institute of Chicago",
+   "url": "https://www.artic.edu/artworks/9387",
+   "license": "CC0",
+   "evidence": "https://api.artic.edu/api/v1/artworks/9387",
+   "id": "aic-9387",
+   "path": "/multiplayer/covers/aic-9387.webp"
+  },
+  {
+   "sets": [
+    "fine-arts--music--composer-studies"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Bach, Mozart, and Beethoven.png",
+   "creator": "Various artists",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Bach,_Mozart,_and_Beethoven.png",
+   "license": "CC0",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/File:Bach,_Mozart,_and_Beethoven.png#Licensing",
+   "id": "commons-687775f99f",
+   "path": "/multiplayer/covers/commons-687775f99f.webp"
+  },
+  {
+   "sets": [
+    "fine-arts--music--composition-music-creation"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "I'll Think of Thee Love!",
+   "creator": "John Henry Bufford (American, 1810–1870), printed by Benjamin W. Thayer & Company (American, 1841–1853), published by Henry Prentiss (American, 1801–1859)",
+   "source": "Art Institute of Chicago",
+   "url": "https://www.artic.edu/artworks/153576",
+   "license": "CC0",
+   "evidence": "https://api.artic.edu/api/v1/artworks/153576",
+   "id": "aic-153576",
+   "path": "/multiplayer/covers/aic-153576.webp"
+  },
+  {
+   "sets": [
+    "fine-arts--visual-arts--mixed-media"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "The Elephant, from The Berain Grotesques Series",
+   "creator": "After a design by Jean Baptiste Monnoyer (1636–1699) in the style of Jean I Berain (1640–1711); border design by Jean I Berain, Woven at the Manufacture Royale de Beauvais under the direction of the Behagle family (directors, 1684–1711), the Filleul brothers (codirectors, 1711–22), or Noël-Antoine Mérou (director, 1722–33), France, Beauvais",
+   "source": "Art Institute of Chicago",
+   "url": "https://www.artic.edu/artworks/2102",
+   "license": "CC0",
+   "evidence": "https://api.artic.edu/api/v1/artworks/2102",
+   "id": "aic-2102",
+   "path": "/multiplayer/covers/aic-2102.webp"
+  },
+  {
+   "sets": [
+    "fine-arts--visual-arts--sculpture-3d-art"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Hippopotamus (\"William\")",
+   "creator": "Unknown",
+   "url": "https://www.metmuseum.org/art/collection/search/544227",
+   "license": "CC0",
+   "evidence": "https://collectionapi.metmuseum.org/public/collection/v1/objects/544227",
+   "id": "met-544227",
+   "path": "/multiplayer/covers/met-544227.webp"
+  },
+  {
+   "sets": [
+    "math--algebra-2-functions--factoring-polynomials",
+    "math--algebra-1--algebra-1"
+   ],
+   "topics": [
+    "Algebra I"
+   ],
+   "subjects": [],
+   "title": "Algebra 1 • diagram",
+   "license": "Diagram",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-question-diagrams.py",
+   "id": "math-104",
+   "path": "/multiplayer/covers/math-104.webp"
+  },
+  {
+   "sets": [
+    "math--geometry--angles-and-parallel-lines",
+    "math--pre-algebra--scale-drawings",
+    "math--geometry--geometric-proof-and-reasoning"
+   ],
+   "topics": [
+    "Geometry"
+   ],
+   "subjects": [
+    "Math"
+   ],
+   "title": "Geometry • diagram",
+   "license": "Diagram",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-question-diagrams.py",
+   "id": "math-105",
+   "path": "/multiplayer/covers/math-105.webp"
+  },
+  {
+   "sets": [
+    "math--algebra-2-functions--algebra-2"
+   ],
+   "topics": [
+    "Algebra II & Functions"
+   ],
+   "subjects": [],
+   "title": "Algebra 2 • diagram",
+   "license": "Diagram",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-question-diagrams.py",
+   "id": "math-106",
+   "path": "/multiplayer/covers/math-106.webp"
+  },
+  {
+   "sets": [
+    "math--geometry--right-triangle-trigonometry",
+    "math--geometry--circles-and-their-properties",
+    "math--geometry--inscribed-angles-and-arcs"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Trigonometry • diagram",
+   "license": "Diagram",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-question-diagrams.py",
+   "id": "math-107",
+   "path": "/multiplayer/covers/math-107.webp"
+  },
+  {
+   "sets": [],
+   "topics": [
+    "Quadratic functions"
+   ],
+   "subjects": [],
+   "title": "Precalculus • diagram",
+   "license": "Diagram",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-question-diagrams.py",
+   "id": "math-108",
+   "path": "/multiplayer/covers/math-108.webp"
+  },
+  {
+   "sets": [
+    "math--calculus--calculus"
+   ],
+   "topics": [
+    "Calculus"
+   ],
+   "subjects": [],
+   "title": "Calculus • diagram",
+   "license": "Diagram",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-question-diagrams.py",
+   "id": "math-109",
+   "path": "/multiplayer/covers/math-109.webp"
+  },
+  {
+   "sets": [
+    "math--statistics-probability--normal-distributions"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Statistics & Data Analysis • diagram",
+   "license": "Diagram",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-question-diagrams.py",
+   "id": "math-110",
+   "path": "/multiplayer/covers/math-110.webp"
+  },
+  {
+   "sets": [
+    "math--pre-algebra--addition-subtraction",
+    "elementary--math--k--basic-addition-and-subtraction"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Addition & Subtraction • diagram",
+   "license": "Diagram",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-question-diagrams.py",
+   "id": "math-111",
+   "path": "/multiplayer/covers/math-111.webp"
+  },
+  {
+   "sets": [
+    "math--pre-algebra--multiplication-division",
+    "elementary--math--4--division"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Multiplication & Division • diagram",
+   "license": "Diagram",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-question-diagrams.py",
+   "id": "math-112",
+   "path": "/multiplayer/covers/math-112.webp"
+  },
+  {
+   "sets": [
+    "math--pre-algebra--place-value-rounding",
+    "elementary--math--1--place-value"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Place Value & Rounding • diagram",
+   "license": "Diagram",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-question-diagrams.py",
+   "id": "math-113",
+   "path": "/multiplayer/covers/math-113.webp"
+  },
+  {
+   "sets": [
+    "math--pre-algebra--fractions-basics",
+    "elementary--math--3--fractions"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Fractions (Basics) • diagram",
+   "license": "Diagram",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-question-diagrams.py",
+   "id": "math-114",
+   "path": "/multiplayer/covers/math-114.webp"
+  },
+  {
+   "sets": [
+    "math--pre-algebra--decimals-intro",
+    "elementary--math--4--decimals",
+    "elementary--math--5--decimal-operations"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Decimals (Intro) • diagram",
+   "license": "Diagram",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-question-diagrams.py",
+   "id": "math-115",
+   "path": "/multiplayer/covers/math-115.webp"
+  },
+  {
+   "sets": [
+    "math--pre-algebra--measurement-data",
+    "elementary--math--2--measurement"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Measurement & Data • diagram",
+   "license": "Diagram",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-question-diagrams.py",
+   "id": "math-116",
+   "path": "/multiplayer/covers/math-116.webp"
+  },
+  {
+   "sets": [
+    "math--pre-algebra--time",
+    "elementary--math--1--time-and-money",
+    "elementary--general-knowledge-and-life-skills--1--calendar-and-everyday-routines"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Clock",
+   "creator": "Meissen Porcelain Manufactory , German, founded 1710, Modeled by George Fritzsche (German, 1681-1709), Painted in the manner of Johann Gregor Höroldt (German, active 1720-56; 1763-65)",
+   "source": "Art Institute of Chicago",
+   "url": "https://www.artic.edu/artworks/90996",
+   "license": "CC0",
+   "evidence": "https://api.artic.edu/api/v1/artworks/90996",
+   "id": "aic-90996",
+   "path": "/multiplayer/covers/aic-90996.webp"
+  },
+  {
+   "sets": [
+    "math--pre-algebra--money",
+    "elementary--math--2--money-and-time"
+   ],
+   "topics": [
+    "Personal Finance"
+   ],
+   "subjects": [],
+   "title": "Aureus (Coin) Portraying Emperor Otho",
+   "creator": "Roman; minted in Rome",
+   "source": "Art Institute of Chicago",
+   "url": "https://www.artic.edu/artworks/5616",
+   "license": "CC0",
+   "evidence": "https://api.artic.edu/api/v1/artworks/5616",
+   "id": "aic-5616",
+   "path": "/multiplayer/covers/aic-5616.webp"
+  },
+  {
+   "sets": [
+    "math--geometry--quadrilaterals-and-polygons",
+    "math--geometry--geometry-shapes",
+    "elementary--math--4--geometry"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Geometry & Shapes • diagram",
+   "license": "Diagram",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-question-diagrams.py",
+   "id": "math-119",
+   "path": "/multiplayer/covers/math-119.webp"
+  },
+  {
+   "sets": [
+    "math--pre-algebra--word-problems-problem-solving",
+    "elementary--math--1--word-problems",
+    "elementary--math--3--mixed-word-problems"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Word Problems & Problem Solving • diagram",
+   "license": "Diagram",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-question-diagrams.py",
+   "id": "math-120",
+   "path": "/multiplayer/covers/math-120.webp"
+  },
+  {
+   "sets": [
+    "math--pre-algebra--fact-fluency-games",
+    "elementary--math--k--counting-and-number-recognition",
+    "elementary--math--1--addition-facts"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Fact Fluency • diagram",
+   "license": "Diagram",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-question-diagrams.py",
+   "id": "math-121",
+   "path": "/multiplayer/covers/math-121.webp"
+  },
+  {
+   "sets": [
+    "math--pre-algebra--fraction-integer-games",
+    "elementary--math--4--equivalent-fractions",
+    "elementary--math--5--fraction-operations"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Fraction & Integer • diagram",
+   "license": "Diagram",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-question-diagrams.py",
+   "id": "math-122",
+   "path": "/multiplayer/covers/math-122.webp"
+  },
+  {
+   "sets": [
+    "math--algebra-1--linear-equations",
+    "math--algebra-i--algebra-equation-games"
+   ],
+   "topics": [
+    "Linear Equations"
+   ],
+   "subjects": [],
+   "title": "Algebra & Equation • diagram",
+   "license": "Diagram",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-question-diagrams.py",
+   "id": "math-123",
+   "path": "/multiplayer/covers/math-123.webp"
+  },
+  {
+   "sets": [
+    "math--geometry--pythagorean-theorem",
+    "math--geometry--coordinate-geometry"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Geometry & Coordinate Plane • diagram",
+   "license": "Diagram",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-question-diagrams.py",
+   "id": "math-124",
+   "path": "/multiplayer/covers/math-124.webp"
+  },
+  {
+   "sets": [
+    "math--pre-algebra--logic-puzzles-brain-teasers",
+    "elementary--general-knowledge-and-life-skills--5--problem-solving-and-everyday-decision-making"
+   ],
+   "topics": [],
+   "subjects": [
+    "General Knowledge and Life Skills",
+    "Other"
+   ],
+   "title": "Logic Puzzles & Brain Teasers • diagram",
+   "license": "Diagram",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-question-diagrams.py",
+   "id": "math-125",
+   "path": "/multiplayer/covers/math-125.webp"
+  },
+  {
+   "sets": [
+    "math--pre-algebra--integers-and-rational-numbers",
+    "math--pre-algebra--absolute-value-and-number-lines",
+    "math--pre-algebra--integer-operations"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Integer Operations • diagram",
+   "license": "Diagram",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-question-diagrams.py",
+   "id": "math-127",
+   "path": "/multiplayer/covers/math-127.webp"
+  },
+  {
+   "sets": [
+    "math--pre-algebra--ratios-and-proportions",
+    "math--pre-algebra--proportional-relationships"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Ratios, Proportions & Unit Rates • diagram",
+   "license": "Diagram",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-question-diagrams.py",
+   "id": "math-128",
+   "path": "/multiplayer/covers/math-128.webp"
+  },
+  {
+   "sets": [
+    "math--pre-algebra--percent-applications",
+    "math--pre-algebra--percent-change-and-simple-interest",
+    "math--pre-algebra--percents"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Percents • diagram",
+   "license": "Diagram",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-question-diagrams.py",
+   "id": "math-129",
+   "path": "/multiplayer/covers/math-129.webp"
+  },
+  {
+   "sets": [
+    "linear-equations"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Expressions & Equations • diagram",
+   "license": "Diagram",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-question-diagrams.py",
+   "id": "math-130",
+   "path": "/multiplayer/covers/math-130.webp"
+  },
+  {
+   "sets": [
+    "math--algebra-1--linear-inequalities",
+    "math--algebra-1--systems-of-linear-inequalities",
+    "math--algebra-1--inequalities"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Inequalities • diagram",
+   "license": "Diagram",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-question-diagrams.py",
+   "id": "math-131",
+   "path": "/multiplayer/covers/math-131.webp"
+  },
+  {
+   "sets": [
+    "math--algebra-1--slope-and-linear-relationships",
+    "math--algebra-1--linear-function-graphs",
+    "math--algebra-1--writing-linear-models"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Slope & Linear Relationships • diagram",
+   "license": "Diagram",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-question-diagrams.py",
+   "id": "math-132",
+   "path": "/multiplayer/covers/math-132.webp"
+  },
+  {
+   "sets": [
+    "math--algebra-2-functions--functions-graphs"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Functions & Graphs • diagram",
+   "license": "Diagram",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-question-diagrams.py",
+   "id": "math-133",
+   "path": "/multiplayer/covers/math-133.webp"
+  },
+  {
+   "sets": [
+    "math--geometry--area-and-perimeter",
+    "elementary--math--3--area-and-perimeter"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Geometry: Area & Volume • diagram",
+   "license": "Diagram",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-question-diagrams.py",
+   "id": "math-134",
+   "path": "/multiplayer/covers/math-134.webp"
+  },
+  {
+   "sets": [
+    "math--geometry--congruence-and-rigid-motions",
+    "math--geometry--transformations-congruence"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Transformations & Congruence • diagram",
+   "license": "Diagram",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-question-diagrams.py",
+   "id": "math-135",
+   "path": "/multiplayer/covers/math-135.webp"
+  },
+  {
+   "sets": [
+    "math--statistics-probability--statistics-probability"
+   ],
+   "topics": [
+    "Statistics & Probability"
+   ],
+   "subjects": [],
+   "title": "Statistics & Probability • diagram",
+   "license": "Diagram",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-question-diagrams.py",
+   "id": "math-136",
+   "path": "/multiplayer/covers/math-136.webp"
+  },
+  {
+   "sets": [
+    "science--physics--gravity-and-circular-motion",
+    "science--physics--rotational-motion",
+    "elementary--science--5--solar-system"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "History of Hubble Space Telescope (HST)",
+   "creator": "NASA / Hubble Space Telescope",
+   "source": "NASA Image and Video Library",
+   "url": "https://images.nasa.gov/details/9019795",
+   "license": "Public domain",
+   "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+   "attribution": "NASA / Hubble Space Telescope",
+   "id": "nasa-9019795",
+   "path": "/multiplayer/covers/nasa-9019795.webp"
+  },
+  {
+   "sets": [
+    "science--earth-space-science--stars-and-stellar-life-cycles",
+    "science--earth-space-science--galaxies-and-the-universe"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Whirlpool Galaxy (M51) in LRGB - Flickr - astrophotography andy.png",
+   "creator": "Astrophoto Andy",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Whirlpool_Galaxy_(M51)_in_LRGB_-_Flickr_-_astrophotography_andy.png",
+   "license": "CC0",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/File:Whirlpool_Galaxy_(M51)_in_LRGB_-_Flickr_-_astrophotography_andy.png#Licensing",
+   "id": "commons-7cd7c0024a",
+   "path": "/multiplayer/covers/commons-7cd7c0024a.webp"
+  },
+  {
+   "sets": [
+    "science--earth-space-science--space-observation-and-exploration"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Hubble telescope Melaka Planetarium.jpg",
+   "creator": "Stress 043",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Hubble_telescope_Melaka_Planetarium.jpg",
+   "license": "CC0",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/File:Hubble_telescope_Melaka_Planetarium.jpg#Licensing",
+   "id": "commons-9c5760593e",
+   "path": "/multiplayer/covers/commons-9c5760593e.webp"
+  },
+  {
+   "sets": [
+    "scientific-method",
+    "science--inquiry-environment--sampling-and-field-research",
+    "science--life-science-biology--cell-division-mitosis-and-meiosis"
+   ],
+   "topics": [],
+   "subjects": [
+    "Science"
+   ],
+   "title": "Leuchtfeldblende 071213.jpg",
+   "creator": "QuodScripsiScripsi",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Leuchtfeldblende_071213.jpg",
+   "license": "CC0",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/File:Leuchtfeldblende_071213.jpg#Licensing",
+   "id": "commons-830252f6ff",
+   "path": "/multiplayer/covers/commons-830252f6ff.webp"
+  },
+  {
+   "sets": [
+    "science--life-science-biology--cell-structure-and-function"
+   ],
+   "topics": [
+    "Life Science & Biology",
+    "Cell Structure and Function"
+   ],
+   "subjects": [],
+   "title": "Gymnosperm Leaves Casparian Strip in Two Needle Pinus (36501132825).jpg",
+   "creator": "Berkshire Community College Bioscience Image Library",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Gymnosperm_Leaves_Casparian_Strip_in_Two_Needle_Pinus_(36501132825).jpg",
+   "license": "CC0",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/File:Gymnosperm_Leaves_Casparian_Strip_in_Two_Needle_Pinus_(36501132825).jpg#Licensing",
+   "id": "commons-b471e176b9",
+   "path": "/multiplayer/covers/commons-b471e176b9.webp"
+  },
+  {
+   "sets": [
+    "science--life-science-biology--cell-transport-and-homeostasis",
+    "science--life-science-biology--digestion-and-nutrition"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Gastric Cells.png",
+   "creator": "Dr. Gangarosa",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Gastric_Cells.png",
+   "license": "CC0",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/File:Gastric_Cells.png#Licensing",
+   "id": "commons-9528462f08",
+   "path": "/multiplayer/covers/commons-9528462f08.webp"
+  },
+  {
+   "sets": [
+    "science--life-science-biology--photosynthesis-and-cellular-respiration",
+    "science--life-science-biology--biotechnology"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Biotechnology",
+   "creator": "NASA / MSFC",
+   "source": "NASA Image and Video Library",
+   "url": "https://images.nasa.gov/details/0300227",
+   "license": "Public domain",
+   "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+   "attribution": "NASA / MSFC",
+   "id": "nasa-0300227",
+   "path": "/multiplayer/covers/nasa-0300227.webp"
+  },
+  {
+   "sets": [
+    "science--life-science-biology--dna-rna-and-protein-synthesis"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "DNA, RNA & Protein Synthesis • diagram",
+   "license": "Diagram",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-question-diagrams.py",
+   "id": "science-147",
+   "path": "/multiplayer/covers/science-147.webp"
+  },
+  {
+   "sets": [
+    "science--life-science-biology--genetics-and-inheritance"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Genetics & Heredity • diagram",
+   "license": "Diagram",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-question-diagrams.py",
+   "id": "science-148",
+   "path": "/multiplayer/covers/science-148.webp"
+  },
+  {
+   "sets": [
+    "science--life-science-biology--classification-and-taxonomy"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Sparrows and Camellia in Snow",
+   "creator": "Utagawa Hiroshige 歌川 広重, Japanese, 1797–1858",
+   "source": "Art Institute of Chicago",
+   "url": "https://www.artic.edu/artworks/11039",
+   "license": "CC0",
+   "evidence": "https://api.artic.edu/api/v1/artworks/11039",
+   "id": "aic-11039",
+   "path": "/multiplayer/covers/aic-11039.webp"
+  },
+  {
+   "sets": [
+    "science--life-science-biology--evolution-and-natural-selection"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "A Monumental Portrait of a Monkey",
+   "creator": "India, Rajasthan, Mewar, Udaipur, attributed to the “Stipple Master” (active c. 1692-c. 1715)",
+   "source": "Art Institute of Chicago",
+   "url": "https://www.artic.edu/artworks/210511",
+   "license": "CC0",
+   "evidence": "https://api.artic.edu/api/v1/artworks/210511",
+   "id": "aic-210511",
+   "path": "/multiplayer/covers/aic-210511.webp"
+  },
+  {
+   "sets": [
+    "elementary--science--3--ecosystems"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Water Lily Pond",
+   "creator": "Claude Monet (French, 1840–1926)",
+   "source": "Art Institute of Chicago",
+   "url": "https://www.artic.edu/artworks/87088",
+   "license": "CC0",
+   "evidence": "https://api.artic.edu/api/v1/artworks/87088",
+   "id": "aic-87088",
+   "path": "/multiplayer/covers/aic-87088.webp"
+  },
+  {
+   "sets": [
+    "science--life-science-biology--biodiversity-and-conservation",
+    "science--inquiry-environment--habitat-change-and-restoration"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Cervus Virginianus",
+   "creator": "John Woodhouse Audubon, American, 1812-1862",
+   "source": "Art Institute of Chicago",
+   "url": "https://www.artic.edu/artworks/104328",
+   "license": "CC0",
+   "evidence": "https://api.artic.edu/api/v1/artworks/104328",
+   "id": "aic-104328",
+   "path": "/multiplayer/covers/aic-104328.webp"
+  },
+  {
+   "sets": [
+    "science--inquiry-environment--experimental-design",
+    "science--inquiry-environment--laboratory-safety"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "A Philosopher Shewing an Experiment on the Air Pump",
+   "creator": "Valentine Green (English, 1739-1813), after Joseph Wright of Derby (English, 1734-1797), printed by John Boydell (English, 1719-1804)",
+   "source": "Art Institute of Chicago",
+   "url": "https://www.artic.edu/artworks/220487",
+   "license": "CC0",
+   "evidence": "https://api.artic.edu/api/v1/artworks/220487",
+   "id": "aic-220487",
+   "path": "/multiplayer/covers/aic-220487.webp"
+  },
+  {
+   "sets": [
+    "science--physical-science-chemistry--states-of-matter",
+    "science--physics--heat-and-thermal-energy",
+    "elementary--science--2--states-of-matter"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Melting ice thermometer.jpg",
+   "creator": "Ulflund",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Melting_ice_thermometer.jpg",
+   "license": "CC0",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/File:Melting_ice_thermometer.jpg#Licensing",
+   "id": "commons-7ceabead0b",
+   "path": "/multiplayer/covers/commons-7ceabead0b.webp"
+  },
+  {
+   "sets": [
+    "science--physical-science-chemistry--atomic-structure"
+   ],
+   "topics": [
+    "Physical Science & Chemistry"
+   ],
+   "subjects": [],
+   "title": "Atomic Structure • diagram",
+   "license": "Diagram",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-question-diagrams.py",
+   "id": "science-158",
+   "path": "/multiplayer/covers/science-158.webp"
+  },
+  {
+   "sets": [
+    "science--physical-science-chemistry--periodic-table-and-trends"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Periodic Table & Trends • diagram",
+   "license": "Diagram",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-question-diagrams.py",
+   "id": "science-159",
+   "path": "/multiplayer/covers/science-159.webp"
+  },
+  {
+   "sets": [
+    "science--physical-science-chemistry--chemical-bonding",
+    "science--physical-science-chemistry--matter-properties-and-changes",
+    "science--physical-science-chemistry--separation-techniques"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "L-Lactic acid molecule ball.png",
+   "creator": "Jynto (talk)",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:L-Lactic_acid_molecule_ball.png",
+   "license": "CC0",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/File:L-Lactic_acid_molecule_ball.png#Licensing",
+   "id": "commons-7511d86af7",
+   "path": "/multiplayer/covers/commons-7511d86af7.webp"
+  },
+  {
+   "sets": [
+    "science--physical-science-chemistry--chemical-reactions",
+    "science--physical-science-chemistry--oxidation-and-reduction"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Chemical Reactions • diagram",
+   "license": "Diagram",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-question-diagrams.py",
+   "id": "science-161",
+   "path": "/multiplayer/covers/science-161.webp"
+  },
+  {
+   "sets": [
+    "science--physical-science-chemistry--balancing-equations",
+    "science--physical-science-chemistry--moles-and-stoichiometry"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Stoichiometry • diagram",
+   "license": "Diagram",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-question-diagrams.py",
+   "id": "science-162",
+   "path": "/multiplayer/covers/science-162.webp"
+  },
+  {
+   "sets": [
+    "science--physical-science-chemistry--solutions-and-solubility",
+    "science--physical-science-chemistry--acids-bases-and-ph"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Solutions, Acids & Bases • diagram",
+   "license": "Diagram",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-question-diagrams.py",
+   "id": "science-164",
+   "path": "/multiplayer/covers/science-164.webp"
+  },
+  {
+   "sets": [
+    "science--physical-science-chemistry--reaction-rates",
+    "science--physical-science-chemistry--chemical-equilibrium"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Reaction Rates & Equilibrium • diagram",
+   "license": "Diagram",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-question-diagrams.py",
+   "id": "science-166",
+   "path": "/multiplayer/covers/science-166.webp"
+  },
+  {
+   "sets": [
+    "science--physical-science-chemistry--nuclear-chemistry"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Nuclear Chemistry • diagram",
+   "license": "Diagram",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-question-diagrams.py",
+   "id": "science-167",
+   "path": "/multiplayer/covers/science-167.webp"
+  },
+  {
+   "sets": [
+    "science--life-science-biology--biological-molecules-and-enzymes",
+    "science--physical-science-chemistry--organic-chemistry-fundamentals"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "(S)-Linalool molecule ball.png",
+   "creator": "Jynto (talk)",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:(S)-Linalool_molecule_ball.png",
+   "license": "CC0",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/File:(S)-Linalool_molecule_ball.png#Licensing",
+   "id": "commons-fc522c8c6e",
+   "path": "/multiplayer/covers/commons-fc522c8c6e.webp"
+  },
+  {
+   "sets": [
+    "science--earth-space-science--plate-tectonics",
+    "science--earth-space-science--volcanoes",
+    "elementary--science--4--earths-processes"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Eruption of Eyjafjallajökull Volcano, Iceland",
+   "creator": "NASA Earth Observatory / Robert Simmon",
+   "source": "NASA Image and Video Library",
+   "url": "https://images.nasa.gov/details/GSFC_20171208_Archive_e002097",
+   "license": "Public domain",
+   "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+   "attribution": "NASA Earth Observatory / Robert Simmon",
+   "id": "nasa-gsfc-20171208-archive-e002097",
+   "path": "/multiplayer/covers/nasa-gsfc-20171208-archive-e002097.webp"
+  },
+  {
+   "sets": [
+    "science--earth-space-science--rocks-and-the-rock-cycle",
+    "science--earth-space-science--earths-history"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Iceberg Cañon, Colorado River, Looking Above",
+   "creator": "Timothy O'Sullivan, American, born Ireland, 1840–1882",
+   "source": "Art Institute of Chicago",
+   "url": "https://www.artic.edu/artworks/181345",
+   "license": "CC0",
+   "evidence": "https://api.artic.edu/api/v1/artworks/181345",
+   "id": "aic-181345",
+   "path": "/multiplayer/covers/aic-181345.webp"
+  },
+  {
+   "sets": [
+    "science--earth-space-science--weathering-erosion-and-deposition",
+    "science--earth-space-science--groundwater-and-watersheds",
+    "elementary--science--2--earths-surface"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Skylab 3,Earth view,Grand Canyon",
+   "creator": "NASA / JSC",
+   "source": "NASA Image and Video Library",
+   "url": "https://images.nasa.gov/details/sl3-122-2581",
+   "license": "Public domain",
+   "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+   "attribution": "NASA / JSC",
+   "id": "nasa-sl3-122-2581",
+   "path": "/multiplayer/covers/nasa-sl3-122-2581.webp"
+  },
+  {
+   "sets": [
+    "science--earth-space-science--weather-and-the-water-cycle",
+    "science--earth-space-science--atmosphere-and-air-pressure",
+    "elementary--science--k--weather"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Tropical Storm Lowell Becomes 7th Eastern Pacific Hurricane",
+   "creator": "NOAA GOES-West / NASA Goddard",
+   "source": "NASA Image and Video Library",
+   "url": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001015",
+   "license": "Public domain",
+   "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+   "attribution": "NOAA GOES-West / NASA Goddard",
+   "id": "nasa-gsfc-20171208-archive-e001015",
+   "path": "/multiplayer/covers/nasa-gsfc-20171208-archive-e001015.webp"
+  },
+  {
+   "sets": [
+    "science--earth-space-science--climate-and-climate-change",
+    "geography--climate",
+    "elementary--science--3--weather-and-climate"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Hubbard Glacier Alaska.jpg",
+   "creator": "Bernard Spragg. NZ",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Hubbard_Glacier_Alaska.jpg",
+   "license": "CC0",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/File:Hubbard_Glacier_Alaska.jpg#Licensing",
+   "id": "commons-5199facc84",
+   "path": "/multiplayer/covers/commons-5199facc84.webp"
+  },
+  {
+   "sets": [
+    "science--earth-space-science--ocean-currents-and-tides"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Northeast Coast, Hokkaido, Japan",
+   "creator": "NASA / JSC",
+   "source": "NASA Image and Video Library",
+   "url": "https://images.nasa.gov/details/s45-152-011",
+   "license": "Public domain",
+   "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+   "attribution": "NASA / JSC",
+   "id": "nasa-s45-152-011",
+   "path": "/multiplayer/covers/nasa-s45-152-011.webp"
+  },
+  {
+   "sets": [
+    "science--inquiry-environment--environmental-resources-and-sustainability",
+    "science--inquiry-environment--air-quality"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "A wildfire in Canada and its smoke spreading in the atmosphere",
+   "creator": "NASA / JSC",
+   "source": "NASA Image and Video Library",
+   "url": "https://images.nasa.gov/details/iss071e439719",
+   "license": "Public domain",
+   "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+   "attribution": "NASA / JSC",
+   "id": "nasa-iss071e439719",
+   "path": "/multiplayer/covers/nasa-iss071e439719.webp"
+  },
+  {
+   "sets": [
+    "geography--biomes",
+    "science--inquiry-environment--environmental-systems-and-feedbacks"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "The Poet's Garden",
+   "creator": "Vincent van Gogh (Dutch, 1853–1890)",
+   "source": "Art Institute of Chicago",
+   "url": "https://www.artic.edu/artworks/14586",
+   "license": "CC0",
+   "evidence": "https://api.artic.edu/api/v1/artworks/14586",
+   "id": "aic-14586",
+   "path": "/multiplayer/covers/aic-14586.webp"
+  },
+  {
+   "sets": [
+    "science--physics--energy-resources-and-conversion",
+    "science--inquiry-environment--renewable-and-nonrenewable-energy",
+    "elementary--science--4--energy"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Fixed Tilt Solar panel at Canterbury Municipal Building Canterbury New Hampshire.jpg",
+   "creator": "SayCheeeeeese",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Fixed_Tilt_Solar_panel_at_Canterbury_Municipal_Building_Canterbury_New_Hampshire.jpg",
+   "license": "CC0",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/File:Fixed_Tilt_Solar_panel_at_Canterbury_Municipal_Building_Canterbury_New_Hampshire.jpg#Licensing",
+   "id": "commons-b8c102b8a2",
+   "path": "/multiplayer/covers/commons-b8c102b8a2.webp"
+  },
+  {
+   "sets": [
+    "science--inquiry-environment--waste-and-recycling"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "The 5 KW, state-of-the-art solar demonstration site at NASA Dryden is validating earthly use of solar cells developed for NASA's Helios solar-electric aircraft.",
+   "creator": "NASA / Tom Tschida",
+   "source": "NASA Image and Video Library",
+   "url": "https://images.nasa.gov/details/EC03-0283-20",
+   "license": "Public domain",
+   "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+   "attribution": "NASA / Tom Tschida",
+   "id": "nasa-ec03-0283-20",
+   "path": "/multiplayer/covers/nasa-ec03-0283-20.webp"
+  },
+  {
+   "sets": [
+    "social-studies--world-history--globalization-and-contemporary-world"
+   ],
+   "topics": [
+    "World History"
+   ],
+   "subjects": [],
+   "title": "Earth at Night.jpg",
+   "creator": "NASA",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Earth_at_Night.jpg",
+   "license": "Public domain",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/File:Earth_at_Night.jpg#Licensing",
+   "id": "commons-f9654d48bb",
+   "path": "/multiplayer/covers/commons-f9654d48bb.webp"
+  },
+  {
+   "sets": [
+    "elementary--science--k--living-and-nonliving-things"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Germinating kubili nut.jpg",
+   "creator": "Pomophagist44",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Germinating_kubili_nut.jpg",
+   "license": "CC0",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/File:Germinating_kubili_nut.jpg#Licensing",
+   "id": "commons-48f02d4863",
+   "path": "/multiplayer/covers/commons-48f02d4863.webp"
+  },
+  {
+   "sets": [
+    "elementary--science--4--plant-and-animal-adaptations"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "A Hawk Capturing a Crane in Flight",
+   "creator": "Attributed to Torii Kiyomasu I, Japanese, active c. 1704–18 (?)",
+   "source": "Art Institute of Chicago",
+   "url": "https://www.artic.edu/artworks/19165",
+   "license": "CC0",
+   "evidence": "https://api.artic.edu/api/v1/artworks/19165",
+   "id": "aic-19165",
+   "path": "/multiplayer/covers/aic-19165.webp"
+  },
+  {
+   "sets": [
+    "science--life-science-biology--plant-structure-and-reproduction",
+    "elementary--science--1--plants",
+    "elementary--science--2--life-cycles"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Coffee germination.jpg",
+   "creator": "Roger Burger",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Coffee_germination.jpg",
+   "license": "CC0",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/File:Coffee_germination.jpg#Licensing",
+   "id": "commons-8e2361d54b",
+   "path": "/multiplayer/covers/commons-8e2361d54b.webp"
+  },
+  {
+   "sets": [
+    "elementary--science--3--forces-and-motion"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Forces & Newton’s Laws (Intro) • diagram",
+   "license": "Diagram",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-question-diagrams.py",
+   "id": "science-192",
+   "path": "/multiplayer/covers/science-192.webp"
+  },
+  {
+   "sets": [
+    "science--physics--static-electricity",
+    "elementary--science--4--electricity-and-magnetism"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Time-lapse Thunderstorm",
+   "creator": "NASA / Matthew Dominick",
+   "source": "NASA Image and Video Library",
+   "url": "https://images.nasa.gov/details/iss071e170351",
+   "license": "Public domain",
+   "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+   "attribution": "NASA / Matthew Dominick",
+   "id": "nasa-iss071e170351",
+   "path": "/multiplayer/covers/nasa-iss071e170351.webp"
+  },
+  {
+   "sets": [
+    "science--physics--projectile-motion"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Motion & Kinematics • diagram",
+   "license": "Diagram",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-question-diagrams.py",
+   "id": "science-196",
+   "path": "/multiplayer/covers/science-196.webp"
+  },
+  {
+   "sets": [
+    "science--physics--forces-and-newtons-laws",
+    "science--inquiry-environment--engineering-design"
+   ],
+   "topics": [
+    "Physics"
+   ],
+   "subjects": [],
+   "title": "Wind Tunnel Test of Stoppable Rotors in Ames 40x80ft Wind Tunnel.",
+   "creator": "NASA / NASA",
+   "source": "NASA Image and Video Library",
+   "url": "https://images.nasa.gov/details/AC-39666",
+   "license": "Public domain",
+   "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+   "attribution": "NASA / NASA",
+   "id": "nasa-ac-39666",
+   "path": "/multiplayer/covers/nasa-ac-39666.webp"
+  },
+  {
+   "sets": [
+    "science--physics--energy-work-and-power"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Work, Energy & Power • diagram",
+   "license": "Diagram",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-question-diagrams.py",
+   "id": "science-198",
+   "path": "/multiplayer/covers/science-198.webp"
+  },
+  {
+   "sets": [
+    "science--physics--momentum-and-collisions"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Momentum & Collisions • diagram",
+   "license": "Diagram",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-question-diagrams.py",
+   "id": "science-199",
+   "path": "/multiplayer/covers/science-199.webp"
+  },
+  {
+   "sets": [
+    "science--physics--waves-and-sound",
+    "science--physics--wave-interference-and-resonance"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Waves & Sound • diagram",
+   "license": "Diagram",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-question-diagrams.py",
+   "id": "science-201",
+   "path": "/multiplayer/covers/science-201.webp"
+  },
+  {
+   "sets": [
+    "science--physics--light-and-optics"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Partial Solar Eclipse in New Orleans",
+   "creator": "NASA / Michael DeMocker",
+   "source": "NASA Image and Video Library",
+   "url": "https://images.nasa.gov/details/MAF_20240408_NOLAeclipse02",
+   "license": "Public domain",
+   "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+   "attribution": "NASA / Michael DeMocker",
+   "id": "nasa-maf-20240408-nolaeclipse02",
+   "path": "/multiplayer/covers/nasa-maf-20240408-nolaeclipse02.webp"
+  },
+  {
+   "sets": [
+    "science--physics--electric-circuits",
+    "science--physics--electric-power-and-safety"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Electricity & Circuits • diagram",
+   "license": "Diagram",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-question-diagrams.py",
+   "id": "science-203",
+   "path": "/multiplayer/covers/science-203.webp"
+  },
+  {
+   "sets": [
+    "science--physics--magnetism-and-electromagnetism"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Solar Wind and Earth's magnetic field.png",
+   "creator": "Alec Baravik",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Solar_Wind_and_Earth%27s_magnetic_field.png",
+   "license": "CC0",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/File:Solar_Wind_and_Earth%27s_magnetic_field.png#Licensing",
+   "id": "commons-c882a58bda",
+   "path": "/multiplayer/covers/commons-c882a58bda.webp"
+  },
+  {
+   "sets": [
+    "science--physics--fluids-and-pressure",
+    "social-studies--world-history--age-of-exploration-and-colonialism"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Sailboats on Sea",
+   "creator": "Unknown artist , Dutch, 16th century",
+   "source": "Art Institute of Chicago",
+   "url": "https://www.artic.edu/artworks/3015",
+   "license": "CC0",
+   "evidence": "https://api.artic.edu/api/v1/artworks/3015",
+   "id": "aic-3015",
+   "path": "/multiplayer/covers/aic-3015.webp"
+  },
+  {
+   "sets": [
+    "science--physics--modern-physics-fundamentals"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Modern Physics • diagram",
+   "license": "Diagram",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-question-diagrams.py",
+   "id": "science-206",
+   "path": "/multiplayer/covers/science-206.webp"
+  },
+  {
+   "sets": [
+    "science--engineering-stem--stem-challenges-and-projects"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Lift engine VSTOL fighter model, with jet engines.",
+   "creator": "NASA / Melliar",
+   "source": "NASA Image and Video Library",
+   "url": "https://images.nasa.gov/details/A-38524",
+   "license": "Public domain",
+   "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+   "attribution": "NASA / Melliar",
+   "id": "nasa-a-38524",
+   "path": "/multiplayer/covers/nasa-a-38524.webp"
+  },
+  {
+   "sets": [
+    "ela--research-argument-media-literacy--digital-citizenship",
+    "elementary--general-knowledge-and-life-skills--2--digital-citizenship",
+    "fine-arts--media-arts--digital-citizenship"
+   ],
+   "topics": [
+    "Digital Citizenship"
+   ],
+   "subjects": [],
+   "title": "Deployment of the RCA Satcom K-2 communications satellite",
+   "creator": "NASA / JSC",
+   "source": "NASA Image and Video Library",
+   "url": "https://images.nasa.gov/details/61b-38-036w",
+   "license": "Public domain",
+   "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+   "attribution": "NASA / JSC",
+   "id": "nasa-61b-38-036w",
+   "path": "/multiplayer/covers/nasa-61b-38-036w.webp"
+  },
+  {
+   "sets": [
+    "science--inquiry-environment--scientific-communication-and-peer-review",
+    "science--engineering-stem--stem-careers-and-real-world-connections"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "NASA Langley Research Center Measurement Systems Laboratory",
+   "creator": "NASA / Gary Banziger",
+   "source": "NASA Image and Video Library",
+   "url": "https://images.nasa.gov/details/LRC-2021-H1_P_MSL-0002",
+   "license": "Public domain",
+   "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+   "attribution": "NASA / Gary Banziger",
+   "id": "nasa-lrc-2021-h1-p-msl-0002",
+   "path": "/multiplayer/covers/nasa-lrc-2021-h1-p-msl-0002.webp"
+  },
+  {
+   "sets": [
+    "economics--basic-economic-concepts",
+    "economics--opportunity-cost",
+    "elementary--social-studies--3--economics-basics"
+   ],
+   "topics": [
+    "Economics"
+   ],
+   "subjects": [],
+   "title": "Tetradrachm (Coin) Portraying Queen Cleopatra VII",
+   "creator": "Roman; minted in Eastern Mediterranean (possibly Antioch, Syria)",
+   "source": "Art Institute of Chicago",
+   "url": "https://www.artic.edu/artworks/194522",
+   "license": "CC0",
+   "evidence": "https://api.artic.edu/api/v1/artworks/194522",
+   "id": "aic-194522",
+   "path": "/multiplayer/covers/aic-194522.webp"
+  },
+  {
+   "sets": [
+    "economics--economic-systems",
+    "economics--gdp",
+    "economics--investing"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Chicago Stock Exchange Trading Room: Reconstruction at the Art Institute of Chicago",
+   "creator": "Adler & Sullivan, original architects; American, 1883-1896, Vinci & Kenny, reconstruction architects; American, 1970-1977",
+   "source": "Art Institute of Chicago",
+   "url": "https://www.artic.edu/artworks/156538",
+   "license": "CC0",
+   "evidence": "https://api.artic.edu/api/v1/artworks/156538",
+   "id": "aic-156538",
+   "path": "/multiplayer/covers/aic-156538.webp"
+  },
+  {
+   "sets": [
+    "economics--supply-and-demand"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "The Road to Market",
+   "creator": "Constant Troyon (French, 1810–1865)",
+   "source": "Art Institute of Chicago",
+   "url": "https://www.artic.edu/artworks/896",
+   "license": "CC0",
+   "evidence": "https://api.artic.edu/api/v1/artworks/896",
+   "id": "aic-896",
+   "path": "/multiplayer/covers/aic-896.webp"
+  },
+  {
+   "sets": [
+    "social-studies--economics--business-and-market-structures",
+    "economics--banking",
+    "economics--credit"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "National Park Bank, New York City, New York, Competition Design Drawing",
+   "creator": "Peter Bonnett Wight, American, 1838–1925",
+   "source": "Art Institute of Chicago",
+   "url": "https://www.artic.edu/artworks/154881",
+   "license": "CC0",
+   "evidence": "https://api.artic.edu/api/v1/artworks/154881",
+   "id": "aic-154881",
+   "path": "/multiplayer/covers/aic-154881.webp"
+  },
+  {
+   "sets": [
+    "elementary--social-studies--2--goods-and-services"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Venetian Glass Workers",
+   "creator": "John Singer Sargent (American, 1856–1925)",
+   "source": "Art Institute of Chicago",
+   "url": "https://www.artic.edu/artworks/110761",
+   "license": "CC0",
+   "evidence": "https://api.artic.edu/api/v1/artworks/110761",
+   "id": "aic-110761",
+   "path": "/multiplayer/covers/aic-110761.webp"
+  },
+  {
+   "sets": [
+    "economics--inflation"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Tetradrachm (Coin) Depicting the Goddess Athena",
+   "creator": "Greek",
+   "source": "Art Institute of Chicago",
+   "url": "https://www.artic.edu/artworks/9655",
+   "license": "CC0",
+   "evidence": "https://api.artic.edu/api/v1/artworks/9655",
+   "id": "aic-9655",
+   "path": "/multiplayer/covers/aic-9655.webp"
+  },
+  {
+   "sets": [
+    "economics--comparative-advantage"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "York Harbor, Coast of Maine",
+   "creator": "Martin Johnson Heade (American, 1819–1904)",
+   "source": "Art Institute of Chicago",
+   "url": "https://www.artic.edu/artworks/152747",
+   "license": "CC0",
+   "evidence": "https://api.artic.edu/api/v1/artworks/152747",
+   "id": "aic-152747",
+   "path": "/multiplayer/covers/aic-152747.webp"
+  },
+  {
+   "sets": [
+    "geography--five-themes-of-geography",
+    "elementary--social-studies--3--regions-and-landforms"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Himalayas • physical geography",
+   "creator": "Natural Earth",
+   "source": "Natural Earth II shaded relief with water",
+   "url": "https://naturalearth.s3.amazonaws.com/50m_raster/NE2_50M_SR_W.zip",
+   "license": "Public domain",
+   "licenseUrl": "https://www.naturalearthdata.com/about/terms-of-use/",
+   "changes": "Region centered at 85° longitude, 31° latitude, 35° wide, 16:9 WebP",
+   "id": "relief-225",
+   "path": "/multiplayer/covers/relief-225.webp"
+  },
+  {
+   "sets": [
+    "geography--map-skills",
+    "elementary--social-studies--1--maps-and-directions",
+    "elementary--social-studies--2--geography-skills"
+   ],
+   "topics": [
+    "Geography"
+   ],
+   "subjects": [
+    "Social Studies"
+   ],
+   "title": "Atlantic • physical geography",
+   "creator": "Natural Earth",
+   "source": "Natural Earth II shaded relief with water",
+   "url": "https://naturalearth.s3.amazonaws.com/50m_raster/NE2_50M_SR_W.zip",
+   "license": "Public domain",
+   "licenseUrl": "https://www.naturalearthdata.com/about/terms-of-use/",
+   "changes": "Region centered at -26° longitude, 10° latitude, 152° wide, 16:9 WebP",
+   "id": "relief-226",
+   "path": "/multiplayer/covers/relief-226.webp"
+  },
+  {
+   "sets": [
+    "geography--migration"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "North Atlantic • physical geography",
+   "creator": "Natural Earth",
+   "source": "Natural Earth II shaded relief with water",
+   "url": "https://naturalearth.s3.amazonaws.com/50m_raster/NE2_50M_SR_W.zip",
+   "license": "Public domain",
+   "licenseUrl": "https://www.naturalearthdata.com/about/terms-of-use/",
+   "changes": "Region centered at -38° longitude, 37° latitude, 132° wide, 16:9 WebP",
+   "id": "relief-227",
+   "path": "/multiplayer/covers/relief-227.webp"
+  },
+  {
+   "sets": [
+    "elementary--social-studies--4--native-american-cultures"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Bowl with Large Diamond-Shaped Area Interior with Dotted Lines and Diamonds, and Interlocking Stepped Motifs",
+   "creator": "Ceramist unknown (Ancestral Puebloan), possibly St. John's Black-on-white, West-central New Mexico",
+   "source": "Art Institute of Chicago",
+   "url": "https://www.artic.edu/artworks/205",
+   "license": "CC0",
+   "evidence": "https://api.artic.edu/api/v1/artworks/205",
+   "id": "aic-205",
+   "path": "/multiplayer/covers/aic-205.webp"
+  },
+  {
+   "sets": [
+    "elementary--social-studies--2--communities"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Plan of Chicago, Chicago, Illinois, Diagram Showing City Growth",
+   "creator": "Daniel Hudson Burnham (American, 1846-1912), Edward Herbert Bennett (American, born England, 1874-1954)",
+   "source": "Art Institute of Chicago",
+   "url": "https://www.artic.edu/artworks/196347",
+   "license": "CC0",
+   "evidence": "https://api.artic.edu/api/v1/artworks/196347",
+   "id": "aic-196347",
+   "path": "/multiplayer/covers/aic-196347.webp"
+  },
+  {
+   "sets": [
+    "social-studies--geography--economic-geography"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Indian Ocean • physical geography",
+   "creator": "Natural Earth",
+   "source": "Natural Earth II shaded relief with water",
+   "url": "https://naturalearth.s3.amazonaws.com/50m_raster/NE2_50M_SR_W.zip",
+   "license": "Public domain",
+   "licenseUrl": "https://www.naturalearthdata.com/about/terms-of-use/",
+   "changes": "Region centered at 79° longitude, -6° latitude, 126° wide, 16:9 WebP",
+   "id": "relief-230",
+   "path": "/multiplayer/covers/relief-230.webp"
+  },
+  {
+   "sets": [
+    "geography--north-america",
+    "elementary--social-studies--4--united-states-geography"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "North America • physical geography",
+   "creator": "Natural Earth",
+   "source": "Natural Earth II shaded relief with water",
+   "url": "https://naturalearth.s3.amazonaws.com/50m_raster/NE2_50M_SR_W.zip",
+   "license": "Public domain",
+   "licenseUrl": "https://www.naturalearthdata.com/about/terms-of-use/",
+   "changes": "Region centered at -102° longitude, 41° latitude, 128° wide, 16:9 WebP",
+   "id": "relief-231",
+   "path": "/multiplayer/covers/relief-231.webp"
+  },
+  {
+   "sets": [
+    "geography--latin-america"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "South America • physical geography",
+   "creator": "Natural Earth",
+   "source": "Natural Earth II shaded relief with water",
+   "url": "https://naturalearth.s3.amazonaws.com/50m_raster/NE2_50M_SR_W.zip",
+   "license": "Public domain",
+   "licenseUrl": "https://www.naturalearthdata.com/about/terms-of-use/",
+   "changes": "Region centered at -61° longitude, -15° latitude, 154° wide, 16:9 WebP",
+   "id": "relief-232",
+   "path": "/multiplayer/covers/relief-232.webp"
+  },
+  {
+   "sets": [
+    "geography--europe"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Europe • physical geography",
+   "creator": "Natural Earth",
+   "source": "Natural Earth II shaded relief with water",
+   "url": "https://naturalearth.s3.amazonaws.com/50m_raster/NE2_50M_SR_W.zip",
+   "license": "Public domain",
+   "licenseUrl": "https://www.naturalearthdata.com/about/terms-of-use/",
+   "changes": "Region centered at 14° longitude, 51° latitude, 74° wide, 16:9 WebP",
+   "id": "relief-233",
+   "path": "/multiplayer/covers/relief-233.webp"
+  },
+  {
+   "sets": [
+    "geography--sub-saharan-africa"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Africa • physical geography",
+   "creator": "Natural Earth",
+   "source": "Natural Earth II shaded relief with water",
+   "url": "https://naturalearth.s3.amazonaws.com/50m_raster/NE2_50M_SR_W.zip",
+   "license": "Public domain",
+   "licenseUrl": "https://www.naturalearthdata.com/about/terms-of-use/",
+   "changes": "Region centered at 20° longitude, 0° latitude, 140° wide, 16:9 WebP",
+   "id": "relief-234",
+   "path": "/multiplayer/covers/relief-234.webp"
+  },
+  {
+   "sets": [
+    "social-studies--geography--middle-east-and-north-africa"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Middle East and North Africa • physical geography",
+   "creator": "Natural Earth",
+   "source": "Natural Earth II shaded relief with water",
+   "url": "https://naturalearth.s3.amazonaws.com/50m_raster/NE2_50M_SR_W.zip",
+   "license": "Public domain",
+   "licenseUrl": "https://www.naturalearthdata.com/about/terms-of-use/",
+   "changes": "Region centered at 29° longitude, 26° latitude, 90° wide, 16:9 WebP",
+   "id": "relief-235",
+   "path": "/multiplayer/covers/relief-235.webp"
+  },
+  {
+   "sets": [
+    "geography--south-asia"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "South Asia • physical geography",
+   "creator": "Natural Earth",
+   "source": "Natural Earth II shaded relief with water",
+   "url": "https://naturalearth.s3.amazonaws.com/50m_raster/NE2_50M_SR_W.zip",
+   "license": "Public domain",
+   "licenseUrl": "https://www.naturalearthdata.com/about/terms-of-use/",
+   "changes": "Region centered at 80° longitude, 22° latitude, 65° wide, 16:9 WebP",
+   "id": "relief-236",
+   "path": "/multiplayer/covers/relief-236.webp"
+  },
+  {
+   "sets": [
+    "geography--east-asia"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "East Asia • physical geography",
+   "creator": "Natural Earth",
+   "source": "Natural Earth II shaded relief with water",
+   "url": "https://naturalearth.s3.amazonaws.com/50m_raster/NE2_50M_SR_W.zip",
+   "license": "Public domain",
+   "licenseUrl": "https://www.naturalearthdata.com/about/terms-of-use/",
+   "changes": "Region centered at 118° longitude, 34° latitude, 80° wide, 16:9 WebP",
+   "id": "relief-237",
+   "path": "/multiplayer/covers/relief-237.webp"
+  },
+  {
+   "sets": [
+    "geography--australia-and-oceania"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Australia and Oceania • physical geography",
+   "creator": "Natural Earth",
+   "source": "Natural Earth II shaded relief with water",
+   "url": "https://naturalearth.s3.amazonaws.com/50m_raster/NE2_50M_SR_W.zip",
+   "license": "Public domain",
+   "licenseUrl": "https://www.naturalearthdata.com/about/terms-of-use/",
+   "changes": "Region centered at 144° longitude, -25° latitude, 88° wide, 16:9 WebP",
+   "id": "relief-238",
+   "path": "/multiplayer/covers/relief-238.webp"
+  },
+  {
+   "sets": [
+    "government--executive-branch"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Abraham Lincoln",
+   "creator": "Daniel Chester French (American, 1850–1931)",
+   "source": "Art Institute of Chicago",
+   "url": "https://www.artic.edu/artworks/111659",
+   "license": "CC0",
+   "evidence": "https://api.artic.edu/api/v1/artworks/111659",
+   "id": "aic-111659",
+   "path": "/multiplayer/covers/aic-111659.webp"
+  },
+  {
+   "sets": [
+    "government--judicial-branch"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Two Lawyers",
+   "creator": "Honoré Victorin Daumier (French, 1808–1879)",
+   "source": "Art Institute of Chicago",
+   "url": "https://www.artic.edu/artworks/14569",
+   "license": "CC0",
+   "evidence": "https://api.artic.edu/api/v1/artworks/14569",
+   "id": "aic-14569",
+   "path": "/multiplayer/covers/aic-14569.webp"
+  },
+  {
+   "sets": [
+    "government--political-parties"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "The Election Hoax. “My dear friend... do not think that I have come to ask you for your vote. I respect the independence of opinion too much for that. It is the Baroness who said to me: \" Go see that poor Galouzet, tell his little wife that she is neglecting me and that I am angry with her for that. Ask about their lovely children, and say that I absolutely insist on having them over for dinner,” plate 1 from Les Carottes",
+   "creator": "Honoré Victorin Daumier, French, 1808-1879",
+   "source": "Art Institute of Chicago",
+   "url": "https://www.artic.edu/artworks/45427",
+   "license": "CC0",
+   "evidence": "https://api.artic.edu/api/v1/artworks/45427",
+   "id": "aic-45427",
+   "path": "/multiplayer/covers/aic-45427.webp"
+  },
+  {
+   "sets": [
+    "government--types-of-government"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Houses of Parliament, London",
+   "creator": "Claude Monet (French, 1840–1926)",
+   "source": "Art Institute of Chicago",
+   "url": "https://www.artic.edu/artworks/16584",
+   "license": "CC0",
+   "evidence": "https://api.artic.edu/api/v1/artworks/16584",
+   "id": "aic-16584",
+   "path": "/multiplayer/covers/aic-16584.webp"
+  },
+  {
+   "sets": [
+    "world-history--mesopotamia",
+    "social-studies--world-history--early-humans-and-river-valley-civilizations"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Mesopotamia • physical geography",
+   "creator": "Natural Earth",
+   "source": "Natural Earth II shaded relief with water",
+   "url": "https://naturalearth.s3.amazonaws.com/50m_raster/NE2_50M_SR_W.zip",
+   "license": "Public domain",
+   "licenseUrl": "https://www.naturalearthdata.com/about/terms-of-use/",
+   "changes": "Region centered at 45° longitude, 33° latitude, 18° wide, 16:9 WebP",
+   "id": "relief-250",
+   "path": "/multiplayer/covers/relief-250.webp"
+  },
+  {
+   "sets": [
+    "world-history--ancient-greece"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Stamnos (Mixing Jar)",
+   "creator": "Attributed to the Chicago Painter, Greek; Athens",
+   "source": "Art Institute of Chicago",
+   "url": "https://www.artic.edu/artworks/177",
+   "license": "CC0",
+   "evidence": "https://api.artic.edu/api/v1/artworks/177",
+   "id": "aic-177",
+   "path": "/multiplayer/covers/aic-177.webp"
+  },
+  {
+   "sets": [
+    "world-history--ancient-rome"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "The Roman Forum",
+   "creator": "Claude Lorrain, French, 1600-1682",
+   "source": "Art Institute of Chicago",
+   "url": "https://www.artic.edu/artworks/43079",
+   "license": "CC0",
+   "evidence": "https://api.artic.edu/api/v1/artworks/43079",
+   "id": "aic-43079",
+   "path": "/multiplayer/covers/aic-43079.webp"
+  },
+  {
+   "sets": [
+    "world-history--ancient-india"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Indus Valley • physical geography",
+   "creator": "Natural Earth",
+   "source": "Natural Earth II shaded relief with water",
+   "url": "https://naturalearth.s3.amazonaws.com/50m_raster/NE2_50M_SR_W.zip",
+   "license": "Public domain",
+   "licenseUrl": "https://www.naturalearthdata.com/about/terms-of-use/",
+   "changes": "Region centered at 70° longitude, 28° latitude, 25° wide, 16:9 WebP",
+   "id": "relief-253",
+   "path": "/multiplayer/covers/relief-253.webp"
+  },
+  {
+   "sets": [
+    "social-studies--world-history--mesoamerican-and-andean-civilizations"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Mesoamerica • physical geography",
+   "creator": "Natural Earth",
+   "source": "Natural Earth II shaded relief with water",
+   "url": "https://naturalearth.s3.amazonaws.com/50m_raster/NE2_50M_SR_W.zip",
+   "license": "Public domain",
+   "licenseUrl": "https://www.naturalearthdata.com/about/terms-of-use/",
+   "changes": "Region centered at -94° longitude, 17° latitude, 36° wide, 16:9 WebP",
+   "id": "relief-254",
+   "path": "/multiplayer/covers/relief-254.webp"
+  },
+  {
+   "sets": [
+    "social-studies--world-history--byzantine-empire-and-islamic-world"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Mosaic Fragment with a Man Leading a Giraffe",
+   "creator": "Byzantine, Eastern Mediterranean, probably Syria",
+   "source": "Art Institute of Chicago",
+   "url": "https://www.artic.edu/artworks/126436",
+   "license": "CC0",
+   "evidence": "https://api.artic.edu/api/v1/artworks/126436",
+   "id": "aic-126436",
+   "path": "/multiplayer/covers/aic-126436.webp"
+  },
+  {
+   "sets": [
+    "social-studies--world-history--african-civilizations"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Veranda Post (Òpó Ògògá)",
+   "creator": "Made by Olówè of Ìsè (Yoruba, born 1873–77; died 1938), Nigeria",
+   "source": "Art Institute of Chicago",
+   "url": "https://www.artic.edu/artworks/102611",
+   "license": "CC0",
+   "evidence": "https://api.artic.edu/api/v1/artworks/102611",
+   "id": "aic-102611",
+   "path": "/multiplayer/covers/aic-102611.webp"
+  },
+  {
+   "sets": [
+    "world-history--ancient-china"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "China • physical geography",
+   "creator": "Natural Earth",
+   "source": "Natural Earth II shaded relief with water",
+   "url": "https://naturalearth.s3.amazonaws.com/50m_raster/NE2_50M_SR_W.zip",
+   "license": "Public domain",
+   "licenseUrl": "https://www.naturalearthdata.com/about/terms-of-use/",
+   "changes": "Region centered at 106° longitude, 35° latitude, 58° wide, 16:9 WebP",
+   "id": "relief-257",
+   "path": "/multiplayer/covers/relief-257.webp"
+  },
+  {
+   "sets": [
+    "world-history--renaissance",
+    "world-history--protestant-reformation"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Martin Luther by Cranach-restoration.jpg",
+   "creator": "Lucas Cranach the Elder",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Martin_Luther_by_Cranach-restoration.jpg",
+   "license": "Public domain",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/File:Martin_Luther_by_Cranach-restoration.jpg#Licensing",
+   "id": "commons-82a3c22233",
+   "path": "/multiplayer/covers/commons-82a3c22233.webp"
+  },
+  {
+   "sets": [
+    "world-history--enlightenment"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "The Death of Socrates",
+   "creator": "Jacques Louis David",
+   "url": "https://www.metmuseum.org/art/collection/search/436105",
+   "license": "CC0",
+   "evidence": "https://collectionapi.metmuseum.org/public/collection/v1/objects/436105",
+   "id": "met-436105",
+   "path": "/multiplayer/covers/met-436105.webp"
+  },
+  {
+   "sets": [
+    "world-history--french-revolution"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Study for The Oath of the Tennis Court: Bailly Standing on the Desk, Asking for a Vote",
+   "creator": "Jean Pierre Norblin De La Gourdaine (French, 1745-1830), after Jacques-Louis David (French, 1748-1825)",
+   "source": "Art Institute of Chicago",
+   "url": "https://www.artic.edu/artworks/113531",
+   "license": "CC0",
+   "evidence": "https://api.artic.edu/api/v1/artworks/113531",
+   "id": "aic-113531",
+   "path": "/multiplayer/covers/aic-113531.webp"
+  },
+  {
+   "sets": [
+    "world-history--industrial-revolution"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Locomotive Engine on Yacka Railway Bridge(GN06760).jpg",
+   "creator": "State Government Photographer",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Locomotive_Engine_on_Yacka_Railway_Bridge(GN06760).jpg",
+   "license": "CC0",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/File:Locomotive_Engine_on_Yacka_Railway_Bridge(GN06760).jpg#Licensing",
+   "id": "commons-69faa73410",
+   "path": "/multiplayer/covers/commons-69faa73410.webp"
+  },
+  {
+   "sets": [
+    "social-studies--world-history--imperialism-and-global-change"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Africa and Europe • physical geography",
+   "creator": "Natural Earth",
+   "source": "Natural Earth II shaded relief with water",
+   "url": "https://naturalearth.s3.amazonaws.com/50m_raster/NE2_50M_SR_W.zip",
+   "license": "Public domain",
+   "licenseUrl": "https://www.naturalearthdata.com/about/terms-of-use/",
+   "changes": "Region centered at 15° longitude, 14° latitude, 175° wide, 16:9 WebP",
+   "id": "relief-263",
+   "path": "/multiplayer/covers/relief-263.webp"
+  },
+  {
+   "sets": [
+    "world-history--world-war-i"
+   ],
+   "topics": [
+    "World War I"
+   ],
+   "subjects": [],
+   "title": "The Battle of the Somme, July-november 1916 Q3990.jpg",
+   "creator": "John Warwick Brooke",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:The_Battle_of_the_Somme,_July-november_1916_Q3990.jpg",
+   "license": "Public domain",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/File:The_Battle_of_the_Somme,_July-november_1916_Q3990.jpg#Licensing",
+   "id": "commons-736c36b8f0",
+   "path": "/multiplayer/covers/commons-736c36b8f0.webp"
+  },
+  {
+   "sets": [
+    "world-history--cold-war"
+   ],
+   "topics": [
+    "Cold War"
+   ],
+   "subjects": [],
+   "title": "Berlin Wall section April 2024 (wikivoyage crop).jpg",
+   "creator": "BindiS",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Berlin_Wall_section_April_2024_(wikivoyage_crop).jpg",
+   "license": "CC0",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/File:Berlin_Wall_section_April_2024_(wikivoyage_crop).jpg#Licensing",
+   "id": "commons-b1e2bea241",
+   "path": "/multiplayer/covers/commons-b1e2bea241.webp"
+  },
+  {
+   "id": "nasa-sts064-09-026",
+   "path": "/multiplayer/covers/nasa-sts064-09-026.webp",
+   "sets": [
+    "science--life-science-biology--human-body-systems",
+    "science--life-science-biology--circulation-and-respiration"
+   ],
+   "subjects": [],
+   "topics": [],
+   "title": "Astronaut Hammond gets microgravity exercise on rowing machine",
+   "creator": "NASA / JSC",
+   "source": "NASA Image and Video Library",
+   "url": "https://images.nasa.gov/details/sts064-09-026",
+   "license": "Public domain",
+   "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+   "attribution": "NASA / JSC"
+  },
+  {
+   "id": "nasa-s84-43683",
+   "path": "/multiplayer/covers/nasa-s84-43683.webp",
+   "sets": [
+    "science--life-science-biology--immunity-and-disease",
+    "elementary--general-knowledge-and-life-skills--k--safety-and-healthy-habits"
+   ],
+   "subjects": [],
+   "topics": [],
+   "title": "View of the Life Sciences Laboratory Equipment (LSLE) Incubator - Lymphocite Proliferation",
+   "creator": "NASA / JSC",
+   "source": "NASA Image and Video Library",
+   "url": "https://images.nasa.gov/details/s84-43683",
+   "license": "Public domain",
+   "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+   "attribution": "NASA / JSC"
+  },
+  {
+   "id": "nasa-ksc-20170504-ph-sww01-0057",
+   "path": "/multiplayer/covers/nasa-ksc-20170504-ph-sww01-0057.webp",
+   "sets": [
+    "science--life-science-biology--population-ecology",
+    "science--inquiry-environment--environmental-pollution",
+    "elementary--science--1--animals-and-habitats"
+   ],
+   "subjects": [],
+   "topics": [],
+   "title": "Wildlife Photography - Turtles",
+   "creator": "NASA/Bill White",
+   "source": "NASA Image and Video Library",
+   "url": "https://images.nasa.gov/details/KSC-20170504-PH_SWW01_0057",
+   "license": "Public domain",
+   "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+   "attribution": "NASA/Bill White"
+  },
+  {
+   "id": "nasa-s35-81-0040",
+   "path": "/multiplayer/covers/nasa-s35-81-0040.webp",
+   "sets": [
+    "science--life-science-biology--ecology-and-food-webs",
+    "elementary--science--5--food-webs"
+   ],
+   "subjects": [],
+   "topics": [],
+   "title": "Algae Reefs in Shark Bay, Western Australia, Australia",
+   "creator": "NASA / JSC",
+   "source": "NASA Image and Video Library",
+   "url": "https://images.nasa.gov/details/s35-81-0040",
+   "license": "Public domain",
+   "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+   "attribution": "NASA / JSC"
+  },
+  {
+   "id": "nasa-ec76-6048",
+   "path": "/multiplayer/covers/nasa-ec76-6048.webp",
+   "sets": [
+    "science--physics--motion-speed-and-acceleration"
+   ],
+   "subjects": [],
+   "topics": [],
+   "title": "Oblique Wing Research Aircraft in flight",
+   "creator": "NASA",
+   "source": "NASA Image and Video Library",
+   "url": "https://images.nasa.gov/details/EC76-6048",
+   "license": "Public domain",
+   "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+   "attribution": "NASA"
+  },
+  {
+   "id": "nasa-gsfc-20171208-archive-e001586",
+   "path": "/multiplayer/covers/nasa-gsfc-20171208-archive-e001586.webp",
+   "sets": [
+    "science--inquiry-environment--human-population-and-resource-use",
+    "geography--population"
+   ],
+   "subjects": [],
+   "topics": [],
+   "title": "City Lights Illuminate the Nile",
+   "creator": "NASA Earth Observatory / Jesse Allen and Robert Simmon",
+   "source": "NASA Image and Video Library",
+   "url": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001586",
+   "license": "Public domain",
+   "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+   "attribution": "NASA Earth Observatory / Jesse Allen and Robert Simmon"
+  },
+  {
+   "id": "nasa-s71-02250",
+   "path": "/multiplayer/covers/nasa-s71-02250.webp",
+   "sets": [
+    "science--inquiry-environment--scientific-models",
+    "science--physics--measurement-in-physics"
+   ],
+   "subjects": [],
+   "topics": [],
+   "title": "View of Scientific Instrument Module to be flown on Apollo 15",
+   "creator": "NASA / JSC",
+   "source": "NASA Image and Video Library",
+   "url": "https://images.nasa.gov/details/S71-02250",
+   "license": "Public domain",
+   "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+   "attribution": "NASA / JSC"
+  },
+  {
+   "id": "nasa-e-24741",
+   "path": "/multiplayer/covers/nasa-e-24741.webp",
+   "sets": [
+    "science--engineering-stem--coding-and-robotics-basics"
+   ],
+   "subjects": [],
+   "topics": [],
+   "title": "F-8 DFBW on-board electronics",
+   "creator": "NASA",
+   "source": "NASA Image and Video Library",
+   "url": "https://images.nasa.gov/details/E-24741",
+   "license": "Public domain",
+   "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+   "attribution": "NASA"
+  },
+  {
+   "id": "example-powers",
+   "path": "/multiplayer/covers/example-powers.webp",
+   "sets": [
+    "math--pre-algebra--exponents-and-order-of-operations"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Exponents And Order Of Operations • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-polynomials",
+   "path": "/multiplayer/covers/example-polynomials.webp",
+   "sets": [
+    "math--algebra-2-functions--polynomials-and-operations"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Polynomials And Operations • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-notation",
+   "path": "/multiplayer/covers/example-notation.webp",
+   "sets": [
+    "math--pre-algebra--scientific-notation"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Scientific Notation • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-roots",
+   "path": "/multiplayer/covers/example-roots.webp",
+   "sets": [
+    "math--pre-algebra--square-roots-and-irrational-numbers"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Square Roots And Irrational Numbers • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-exponents",
+   "path": "/multiplayer/covers/example-exponents.webp",
+   "sets": [
+    "math--algebra-1--algebraic-exponent-rules"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Algebraic Exponent Rules • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-complex",
+   "path": "/multiplayer/covers/example-complex.webp",
+   "sets": [
+    "math--algebra-2-functions--complex-numbers"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Complex Numbers • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-radicals",
+   "path": "/multiplayer/covers/example-radicals.webp",
+   "sets": [
+    "math--algebra-1--radical-expressions"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Radical Expressions • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-quadratic",
+   "path": "/multiplayer/covers/example-quadratic.webp",
+   "sets": [
+    "math--algebra-2-functions--quadratic-equations"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Quadratic Equations • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-growth",
+   "path": "/multiplayer/covers/example-growth.webp",
+   "sets": [
+    "math--algebra-2-functions--exponential-functions"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Exponential Functions • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-translation",
+   "path": "/multiplayer/covers/example-translation.webp",
+   "sets": [
+    "math--algebra-2-functions--quadratic-graphs-and-transformations"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Quadratic Graphs And Transformations • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-logs",
+   "path": "/multiplayer/covers/example-logs.webp",
+   "sets": [
+    "math--algebra-2-functions--logarithmic-functions"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Logarithmic Functions • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-logrule",
+   "path": "/multiplayer/covers/example-logrule.webp",
+   "sets": [
+    "math--algebra-2-functions--exponential-and-logarithmic-equations"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Exponential And Logarithmic Equations • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-zeros",
+   "path": "/multiplayer/covers/example-zeros.webp",
+   "sets": [
+    "math--algebra-2-functions--polynomial-zeros-and-graphs"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Polynomial Zeros And Graphs • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-median",
+   "path": "/multiplayer/covers/example-median.webp",
+   "sets": [
+    "math--statistics-probability--measures-of-center-and-spread"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Measures Of Center And Spread • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-sample",
+   "path": "/multiplayer/covers/example-sample.webp",
+   "sets": [
+    "math--statistics-probability--sampling-and-statistical-inference"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Sampling And Statistical Inference • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-twoway",
+   "path": "/multiplayer/covers/example-twoway.webp",
+   "sets": [
+    "math--statistics-probability--two-way-tables-and-conditional-probability"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Two Way Tables And Conditional Probability • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-expectation",
+   "path": "/multiplayer/covers/example-expectation.webp",
+   "sets": [
+    "math--statistics-probability--random-variables-and-expected-value"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Random Variables And Expected Value • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-zscore",
+   "path": "/multiplayer/covers/example-zscore.webp",
+   "sets": [
+    "math--statistics-probability--standard-deviation-and-z-scores"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Standard Deviation And Z Scores • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-subtraction",
+   "path": "/multiplayer/covers/example-subtraction.webp",
+   "sets": [
+    "elementary--math--1--subtraction-facts"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Subtraction Facts • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-addition",
+   "path": "/multiplayer/covers/example-addition.webp",
+   "sets": [
+    "elementary--math--2--two-digit-addition"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Two Digit Addition • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-difference",
+   "path": "/multiplayer/covers/example-difference.webp",
+   "sets": [
+    "elementary--math--2--two-digit-subtraction"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Two Digit Subtraction • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-factors",
+   "path": "/multiplayer/covers/example-factors.webp",
+   "sets": [
+    "math--pre-algebra--factors-multiples-and-divisibility"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Factors Multiples And Divisibility • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-times",
+   "path": "/multiplayer/covers/example-times.webp",
+   "sets": [
+    "elementary--math--3--multiplication-facts"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Multiplication Facts • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-division",
+   "path": "/multiplayer/covers/example-division.webp",
+   "sets": [
+    "elementary--math--3--division-facts"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Division Facts • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-product",
+   "path": "/multiplayer/covers/example-product.webp",
+   "sets": [
+    "elementary--math--4--multi-digit-multiplication"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Multi Digit Multiplication • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-sequence",
+   "path": "/multiplayer/covers/example-sequence.webp",
+   "sets": [
+    "math--algebra-1--arithmetic-sequences"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Arithmetic Sequences • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-series",
+   "path": "/multiplayer/covers/example-series.webp",
+   "sets": [
+    "math--algebra-2-functions--sequences-and-series"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Sequences And Series • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-hundreds",
+   "path": "/multiplayer/covers/example-hundreds.webp",
+   "sets": [
+    "elementary--math--2--place-value-to-1000"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Place Value To 1000 • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-rational",
+   "path": "/multiplayer/covers/example-rational.webp",
+   "sets": [
+    "math--algebra-2-functions--rational-expressions-and-equations"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Rational Expressions And Equations • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-decimal",
+   "path": "/multiplayer/covers/example-decimal.webp",
+   "sets": [
+    "math--pre-algebra--fractions-and-decimals"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Fractions And Decimals • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-displays",
+   "path": "/multiplayer/covers/example-displays.webp",
+   "sets": [
+    "math--statistics-probability--data-displays-and-interpretation"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Data Displays And Interpretation • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-units",
+   "path": "/multiplayer/covers/example-units.webp",
+   "sets": [
+    "math--pre-algebra--measurement-and-unit-conversions"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Measurement And Unit Conversions • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-graphs",
+   "path": "/multiplayer/covers/example-graphs.webp",
+   "sets": [
+    "science--inquiry-environment--data-and-graphs"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Data And Graphs • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-conversion",
+   "path": "/multiplayer/covers/example-conversion.webp",
+   "sets": [
+    "elementary--math--4--measurement-conversions"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Measurement Conversions • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-triangle",
+   "path": "/multiplayer/covers/example-triangle.webp",
+   "sets": [
+    "math--geometry--triangles-and-angle-relationships"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Triangles And Angle Relationships • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-patterns",
+   "path": "/multiplayer/covers/example-patterns.webp",
+   "sets": [
+    "elementary--math--k--shapes-and-patterns"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Shapes And Patterns • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-steps",
+   "path": "/multiplayer/covers/example-steps.webp",
+   "sets": [
+    "elementary--math--5--multi-step-word-problems"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Multi Step Word Problems • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-real",
+   "path": "/multiplayer/covers/example-real.webp",
+   "sets": [
+    "math--pre-algebra--real-number-system"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Real Number System • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-compare",
+   "path": "/multiplayer/covers/example-compare.webp",
+   "sets": [
+    "elementary--math--k--comparing-numbers"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Comparing Numbers • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-rates",
+   "path": "/multiplayer/covers/example-rates.webp",
+   "sets": [
+    "math--pre-algebra--unit-rates-and-dimensional-analysis"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Unit Rates And Dimensional Analysis • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-variation",
+   "path": "/multiplayer/covers/example-variation.webp",
+   "sets": [
+    "math--algebra-1--direct-and-inverse-variation"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Direct And Inverse Variation • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-distribute",
+   "path": "/multiplayer/covers/example-distribute.webp",
+   "sets": [
+    "math--algebra-1--expressions-and-distributive-property"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Expressions And Distributive Property • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-rootrule",
+   "path": "/multiplayer/covers/example-rootrule.webp",
+   "sets": [
+    "math--algebra-2-functions--radical-equations-and-rational-exponents"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Radical Equations And Rational Exponents • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-formulas",
+   "path": "/multiplayer/covers/example-formulas.webp",
+   "sets": [
+    "math--algebra-1--literal-equations-and-formulas"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Literal Equations And Formulas • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-order",
+   "path": "/multiplayer/covers/example-order.webp",
+   "sets": [
+    "elementary--math--5--order-of-operations"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Order Of Operations • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-systems",
+   "path": "/multiplayer/covers/example-systems.webp",
+   "sets": [
+    "math--algebra-1--systems-of-linear-equations"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Systems Of Linear Equations • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-domain",
+   "path": "/multiplayer/covers/example-domain.webp",
+   "sets": [
+    "math--algebra-2-functions--functions-domain-and-range"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Functions Domain And Range • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-absolute",
+   "path": "/multiplayer/covers/example-absolute.webp",
+   "sets": [
+    "math--algebra-1--absolute-value-equations-and-inequalities"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Absolute Value Equations And Inequalities • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-parabola",
+   "path": "/multiplayer/covers/example-parabola.webp",
+   "sets": [
+    "math--algebra-1--introduction-to-quadratic-functions"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Introduction To Quadratic Functions • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-inverse",
+   "path": "/multiplayer/covers/example-inverse.webp",
+   "sets": [
+    "math--algebra-2-functions--function-composition-and-inverses"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Function Composition And Inverses • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-reciprocal",
+   "path": "/multiplayer/covers/example-reciprocal.webp",
+   "sets": [
+    "math--algebra-2-functions--rational-function-graphs"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Rational Function Graphs • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-regression",
+   "path": "/multiplayer/covers/example-regression.webp",
+   "sets": [
+    "math--statistics-probability--correlation-and-regression"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Correlation And Regression • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-residuals",
+   "path": "/multiplayer/covers/example-residuals.webp",
+   "sets": [
+    "math--statistics-probability--residuals-and-model-fit"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Residuals And Model Fit • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-surface",
+   "path": "/multiplayer/covers/example-surface.webp",
+   "sets": [
+    "math--geometry--volume-and-surface-area"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Volume And Surface Area • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-volume",
+   "path": "/multiplayer/covers/example-volume.webp",
+   "sets": [
+    "elementary--math--5--volume"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Volume • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-congruent",
+   "path": "/multiplayer/covers/example-congruent.webp",
+   "sets": [
+    "math--geometry--triangle-congruence"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Triangle Congruence • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-scale",
+   "path": "/multiplayer/covers/example-scale.webp",
+   "sets": [
+    "math--geometry--similarity-and-scale-factors"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Similarity And Scale Factors • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-reflection",
+   "path": "/multiplayer/covers/example-reflection.webp",
+   "sets": [
+    "math--geometry--transformations-and-symmetry"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Transformations And Symmetry • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-chance",
+   "path": "/multiplayer/covers/example-chance.webp",
+   "sets": [
+    "math--statistics-probability--basic-probability"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Basic Probability • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-coin-pairs",
+   "path": "/multiplayer/covers/example-coin-pairs.webp",
+   "sets": [
+    "math--statistics-probability--compound-probability"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Compound Probability • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-independent",
+   "path": "/multiplayer/covers/example-independent.webp",
+   "sets": [
+    "math--statistics-probability--independent-and-dependent-events"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Independent And Dependent Events • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-permutation",
+   "path": "/multiplayer/covers/example-permutation.webp",
+   "sets": [
+    "math--statistics-probability--permutations-and-combinations"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Permutations And Combinations • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-trials",
+   "path": "/multiplayer/covers/example-trials.webp",
+   "sets": [
+    "math--statistics-probability--experimental-and-theoretical-probability"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Experimental And Theoretical Probability • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-experiment",
+   "path": "/multiplayer/covers/example-experiment.webp",
+   "sets": [
+    "math--statistics-probability--experimental-design-and-causation"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Experimental Design And Causation • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-grammar",
+   "path": "/multiplayer/covers/example-grammar.webp",
+   "sets": [
+    "elementary--english-language-arts--3--grammar"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Grammar • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-structure",
+   "path": "/multiplayer/covers/example-structure.webp",
+   "sets": [
+    "ela--language-grammar-vocabulary--sentence-structure"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Sentence Structure • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-capitals",
+   "path": "/multiplayer/covers/example-capitals.webp",
+   "sets": [
+    "ela--language-grammar-vocabulary--punctuation-and-capitalization"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Punctuation And Capitalization • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-marks",
+   "path": "/multiplayer/covers/example-marks.webp",
+   "sets": [
+    "elementary--english-language-arts--2--punctuation"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Punctuation • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-design",
+   "path": "/multiplayer/covers/example-design.webp",
+   "sets": [
+    "fine-arts--visual-arts--principles-of-design"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Principles Of Design • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-sounds",
+   "path": "/multiplayer/covers/example-sounds.webp",
+   "sets": [
+    "elementary--english-language-arts--k--beginning-sounds"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Beginning Sounds • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-vowels",
+   "path": "/multiplayer/covers/example-vowels.webp",
+   "sets": [
+    "elementary--english-language-arts--1--short-and-long-vowels"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Short And Long Vowels • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-letters",
+   "path": "/multiplayer/covers/example-letters.webp",
+   "sets": [
+    "elementary--english-language-arts--k--letter-recognition"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Letter Recognition • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-sight",
+   "path": "/multiplayer/covers/example-sight.webp",
+   "sets": [
+    "elementary--english-language-arts--k--sight-words"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Sight Words • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-sight-two",
+   "path": "/multiplayer/covers/example-sight-two.webp",
+   "sets": [
+    "elementary--english-language-arts--1--sight-words"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Sight Words • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-genres",
+   "path": "/multiplayer/covers/example-genres.webp",
+   "sets": [
+    "ela--literature-literary-analysis--literary-genres"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Literary Genres • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-meaning",
+   "path": "/multiplayer/covers/example-meaning.webp",
+   "sets": [
+    "ela--language-grammar-vocabulary--multiple-meaning-words"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Multiple Meaning Words • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-context",
+   "path": "/multiplayer/covers/example-context.webp",
+   "sets": [
+    "ela--language-grammar-vocabulary--vocabulary-in-context"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Vocabulary In Context • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-synonyms",
+   "path": "/multiplayer/covers/example-synonyms.webp",
+   "sets": [
+    "ela--language-grammar-vocabulary--synonyms-antonyms"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Synonyms Antonyms • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-antonyms",
+   "path": "/multiplayer/covers/example-antonyms.webp",
+   "sets": [
+    "elementary--english-language-arts--3--synonyms-and-antonyms"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Synonyms And Antonyms • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-clues",
+   "path": "/multiplayer/covers/example-clues.webp",
+   "sets": [
+    "elementary--english-language-arts--3--context-clues"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Context Clues • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-budget",
+   "path": "/multiplayer/covers/example-budget.webp",
+   "sets": [
+    "economics--budgeting"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Budgeting • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-insurance",
+   "path": "/multiplayer/covers/example-insurance.webp",
+   "sets": [
+    "economics--insurance"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Insurance • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-finance",
+   "path": "/multiplayer/covers/example-finance.webp",
+   "sets": [
+    "elementary--general-knowledge-and-life-skills--3--financial-literacy-basics"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Financial Literacy Basics • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-gas",
+   "path": "/multiplayer/covers/example-gas.webp",
+   "sets": [
+    "science--physical-science-chemistry--gas-laws"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Gas Laws • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-heat",
+   "path": "/multiplayer/covers/example-heat.webp",
+   "sets": [
+    "science--physical-science-chemistry--thermochemistry"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Thermochemistry • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-phases",
+   "path": "/multiplayer/covers/example-phases.webp",
+   "sets": [
+    "elementary--science--5--matter-and-its-properties"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Matter And Its Properties • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-naming",
+   "path": "/multiplayer/covers/example-naming.webp",
+   "sets": [
+    "science--physical-science-chemistry--chemical-formulas-and-naming"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Chemical Formulas And Naming • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-compound",
+   "path": "/multiplayer/covers/example-compound.webp",
+   "sets": [
+    "science--physical-science-chemistry--elements-compounds-and-mixtures"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Elements Compounds And Mixtures • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-uncertainty",
+   "path": "/multiplayer/covers/example-uncertainty.webp",
+   "sets": [
+    "science--inquiry-environment--uncertainty-and-measurement-error"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Uncertainty And Measurement Error • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-si",
+   "path": "/multiplayer/covers/example-si.webp",
+   "sets": [
+    "science--inquiry-environment--measurement-and-si-units"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Measurement And Si Units • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-seismic",
+   "path": "/multiplayer/covers/example-seismic.webp",
+   "sets": [
+    "science--earth-space-science--earthquakes-and-seismic-waves"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Earthquakes And Seismic Waves • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-interior",
+   "path": "/multiplayer/covers/example-interior.webp",
+   "sets": [
+    "science--earth-space-science--earths-interior"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Earths Interior • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-coordinates",
+   "path": "/multiplayer/covers/example-coordinates.webp",
+   "sets": [
+    "geography--latitude-and-longitude"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Latitude And Longitude • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-federalism",
+   "path": "/multiplayer/covers/example-federalism.webp",
+   "sets": [
+    "government--federalism"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Federalism • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-branches",
+   "path": "/multiplayer/covers/example-branches.webp",
+   "sets": [
+    "government--checks-and-balances"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Checks And Balances • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-electoral",
+   "path": "/multiplayer/covers/example-electoral.webp",
+   "sets": [
+    "government--electoral-college"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Electoral College • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-taxes",
+   "path": "/multiplayer/covers/example-taxes.webp",
+   "sets": [
+    "economics--taxes"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Taxes • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-impulse",
+   "path": "/multiplayer/covers/example-impulse.webp",
+   "sets": [
+    "science--life-science-biology--nervous-and-endocrine-systems"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Nervous And Endocrine Systems • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-senses",
+   "path": "/multiplayer/covers/example-senses.webp",
+   "sets": [
+    "elementary--science--k--five-senses"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Five Senses • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "example-evidence",
+   "path": "/multiplayer/covers/example-evidence.webp",
+   "sets": [
+    "science--inquiry-environment--evidence-and-scientific-argument"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Evidence And Scientific Argument • example",
+   "license": "Example",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
+  },
+  {
+   "id": "archive-march",
+   "path": "/multiplayer/covers/archive-march.webp",
+   "sets": [
+    "us-history--civil-rights-movement"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "March on Washington, 1963",
+   "license": "Public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:View_of_Crowd_at_1963_March_on_Washington.jpg",
+   "creator": "U.S. Information Agency, Press and Publications Service.",
+   "source": "Wikimedia Commons",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/File:View_of_Crowd_at_1963_March_on_Washington.jpg#Licensing"
+  },
+  {
+   "id": "archive-amendments",
+   "path": "/multiplayer/covers/archive-amendments.webp",
+   "sets": [
+    "government--bill-of-rights"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Bill of Rights, 1789",
+   "license": "Public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Bill_of_Rights.jpg",
+   "creator": "First Congress of the United States, National Archives",
+   "source": "Wikimedia Commons",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/File:Bill_of_Rights.jpg#Licensing"
+  },
+  {
+   "id": "archive-supreme-court",
+   "path": "/multiplayer/covers/archive-supreme-court.webp",
+   "sets": [
+    "government--civil-liberties"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "United States Supreme Court",
+   "license": "Public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:U.S._Supreme_Court_building-m.jpg",
+   "creator": "Carol M. Highsmith",
+   "source": "Wikimedia Commons",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/File:U.S._Supreme_Court_building-m.jpg#Licensing"
+  },
+  {
+   "id": "archive-flag",
+   "path": "/multiplayer/covers/archive-flag.webp",
+   "sets": [
+    "elementary--social-studies--1--citizenship"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "American flag above the Capitol",
+   "license": "Public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Waving_Flag_American.jpg",
+   "creator": "Scrumshus",
+   "source": "Wikimedia Commons",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/File:Waving_Flag_American.jpg#Licensing"
+  },
+  {
+   "id": "archive-chicago",
+   "path": "/multiplayer/covers/archive-chicago.webp",
+   "sets": [
+    "social-studies--geography--urban-geography-and-development"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Chicago skyline",
+   "license": "Public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Chicago_Skyline_Illinois.jpg",
+   "creator": "Gian Marco Leonardi",
+   "source": "Wikimedia Commons",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/File:Chicago_Skyline_Illinois.jpg#Licensing"
+  },
+  {
+   "id": "archive-fire-engine",
+   "path": "/multiplayer/covers/archive-fire-engine.webp",
+   "sets": [
+    "elementary--social-studies--k--community-helpers"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Community fire engine",
+   "license": "CC0",
+   "url": "https://commons.wikimedia.org/wiki/File:Volvo_FL614_fire_truck.JPG",
+   "creator": "Alf van Beem",
+   "source": "Wikimedia Commons",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+   "id": "archive-city-hall",
+   "path": "/multiplayer/covers/archive-city-hall.webp",
+   "sets": [
+    "government--local-government"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Columbus City Hall, Ohio",
+   "license": "Public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Columbus-ohio-city-hall.jpg",
+   "creator": "Derek Jensen",
+   "source": "Wikimedia Commons",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/File:Columbus-ohio-city-hall.jpg#Licensing"
+  },
+  {
+   "id": "archive-historic-hall",
+   "path": "/multiplayer/covers/archive-historic-hall.webp",
+   "sets": [
+    "elementary--social-studies--3--local-government"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Old Columbus City Hall, 1873 engraving",
+   "license": "Public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Old_Columbus_City_Hall.jpg",
+   "creator": "Unknown, reproduced in Jacob Henry Studer, Columbus, Ohio (1873)",
+   "source": "Wikimedia Commons",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/File:Old_Columbus_City_Hall.jpg#Licensing"
+  },
+  {
+   "id": "archive-columbus",
+   "path": "/multiplayer/covers/archive-columbus.webp",
+   "sets": [
+    "government--state-government"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Columbus, Ohio’s state capital",
+   "license": "Public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Columbus_Skyline_from_OSU.JPG",
+   "creator": "Ibagli",
+   "source": "Wikimedia Commons",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/File:Columbus_Skyline_from_OSU.JPG#Licensing"
+  },
+  {
+   "id": "archive-fort-duquesne",
+   "path": "/multiplayer/covers/archive-fort-duquesne.webp",
+   "sets": [
+    "us-history--french-and-indian-war"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Site of Fort Duquesne, Pittsburgh",
+   "license": "CC0",
+   "url": "https://commons.wikimedia.org/wiki/File:Fort-Duquesne.jpg",
+   "creator": "MartinThoma",
+   "source": "Wikimedia Commons",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+   "id": "archive-piggy-bank",
+   "path": "/multiplayer/covers/archive-piggy-bank.webp",
+   "sets": [
+    "economics--saving"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Ceramic savings bank",
+   "license": "Public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Sparschwein_Haspa03.jpg",
+   "creator": "GeorgHH",
+   "source": "Wikimedia Commons",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/File:Sparschwein_Haspa03.jpg#Licensing"
+  },
+  {
+   "id": "archive-quartz",
+   "path": "/multiplayer/covers/archive-quartz.webp",
+   "sets": [
+    "science--earth-space-science--minerals-and-their-properties"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Quartz crystals",
+   "license": "Public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Quartz_3354.jpg",
+   "creator": "Dave Dyet",
+   "source": "Wikimedia Commons",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/File:Quartz_3354.jpg#Licensing"
+  },
+  {
+   "id": "archive-fossil",
+   "path": "/multiplayer/covers/archive-fossil.webp",
+   "sets": [
+    "science--earth-space-science--geologic-time-and-fossils"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Trilobite fossil",
+   "license": "CC0",
+   "url": "https://commons.wikimedia.org/wiki/File:Trilobite_Fossil_(20416871346).jpg",
+   "creator": "Joe deSousa",
+   "source": "Wikimedia Commons",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+   "id": "archive-laboratory",
+   "path": "/multiplayer/covers/archive-laboratory.webp",
+   "sets": [
+    "science--inquiry-environment--scientific-investigations"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "USGS water analysis laboratory, Washington, DC",
+   "license": "Public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:USGS_laboratory_in_Washington_DC_where_water_samples_1883-87_from_Yellowstone_National_Park_were_analyzed.jpg",
+   "creator": "U.S. Geological Survey",
+   "source": "Wikimedia Commons",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/File:USGS_laboratory_in_Washington_DC_where_water_samples_1883-87_from_Yellowstone_National_Park_were_analyzed.jpg#Licensing"
+  },
+  {
+   "id": "archive-virus",
+   "path": "/multiplayer/covers/archive-virus.webp",
+   "sets": [
+    "science--life-science-biology--microorganisms-and-viruses"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Colorized SARS-CoV-2 scanning electron micrograph",
+   "license": "Public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Coronavirus_disease.jpg",
+   "creator": "NIAID",
+   "source": "Wikimedia Commons",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/File:Coronavirus_disease.jpg#Licensing"
+  },
+  {
+   "id": "archive-sampling",
+   "path": "/multiplayer/covers/archive-sampling.webp",
+   "sets": [
+    "science--inquiry-environment--water-quality"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Mississippi River water sampling",
+   "license": "Public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:USGS_Mississippi_River_water_sample_Baton_Rouge.png",
+   "creator": "Scott Dennis/USGS",
+   "source": "Wikimedia Commons",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/File:USGS_Mississippi_River_water_sample_Baton_Rouge.png#Licensing"
+  },
+  {
+   "id": "archive-storm",
+   "path": "/multiplayer/covers/archive-storm.webp",
+   "sets": [
+    "science--earth-space-science--natural-hazards"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Storm in Louisville, Kentucky",
+   "license": "Public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Tornadic_gustnado.jpg",
+   "creator": "NWS",
+   "source": "Wikimedia Commons",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/File:Tornadic_gustnado.jpg#Licensing"
+  },
+  {
+   "id": "archive-town-hall",
+   "path": "/multiplayer/covers/archive-town-hall.webp",
+   "sets": [
+    "elementary--social-studies--4--state-and-local-government"
+   ],
+   "topics": [],
+   "subjects": [],
+   "title": "Charlestown City Hall, Massachusetts, circa 1870",
+   "license": "Public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:City_square_1870.jpg",
+   "creator": "Daderot",
+   "source": "Wikimedia Commons",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/File:City_square_1870.jpg#Licensing"
+  }
+ ]
+}
