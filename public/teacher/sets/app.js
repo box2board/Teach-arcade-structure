@@ -9,7 +9,8 @@ let user=null,view='browse',offset=0,communityOffset=0,communityDone=false,versi
 const originals=QUESTION_SETS.filter(s=>!s.id.startsWith('teacher:'));
 const query=new URLSearchParams(location.search);
 // Keep the handoff in this Cabinet tab across its normal sign-in redirect.
-const playOrigin='https://play.teacharcade.com';
+const slimePreview=location.origin==='https://sets-preview.teacharcade.com';
+const playOrigin=slimePreview?'https://slime.teacharcade.com':'https://play.teacharcade.com';
 if(query.get('classroom')==='1' && window.opener)sessionStorage.setItem('cabinet-classroom','1');
 const classroomPicker=window.opener && sessionStorage.getItem('cabinet-classroom')==='1';
 function useInClass(set){
@@ -297,11 +298,33 @@ $('reload-set').onclick=()=>editSet(editing.id).catch(e=>status(e.message));
 window.addEventListener('beforeunload',event=>{if(dirty){event.preventDefault();event.returnValue='';}});
 for(const subject of SET_SUBJECTS){const option=el('option',subject);option.value=subject;$('set-subject').append(option);}
 try{const response=await fetch('/api/teacher?action=session',{credentials:'same-origin',cache:'no-store'});const data=await response.json();user=data.user||null;if(user){$('sign-in').textContent='My account';$('sign-in').href='/teacher/#account';}}catch{status('Account connection unavailable. You can still try the Community library.');}
-$('new-set').disabled=false;
-if(['browse','originals','public','mine','saved'].includes(query.get('view')))view=query.get('view');
-const requestedOriginal=new URLSearchParams(location.search).get('original');
-const initial=query.get('id');
-const edit=query.get('edit');
-if(teacherSetId(edit)){
- try{await editSet(edit);}catch(error){await list();status(error.message);}
-}else if(requestedOriginal)await openOriginal(requestedOriginal);else if(initial)await openSet(initial);else if(query.get('create')==='1')await editSet();else await list();
+async function openLibrary(){
+  // Check the account service before sending a classroom host through email sign-in.
+ if(classroomPicker && !user){
+  try{
+   await api('public');
+  }catch{
+   show(null);
+   $('sign-in').hidden=true;
+   status('Cabinet is temporarily unavailable. You can still host a game with a ready-made set.');
+   $('set-status').after(
+    action('Return to Host a Game',()=>window.close()),
+    action('Try Cabinet again',()=>location.reload())
+   );
+   return;
+  }
+ }
+ if(classroomPicker && !user && query.get('view')==='mine'){
+   location.replace('/teacher/?return=teacher-sets&view=mine#account');
+   return;
+ }
+ $('new-set').disabled=false;
+ if(['browse','originals','public','mine','saved'].includes(query.get('view')))view=query.get('view');
+ const requestedOriginal=new URLSearchParams(location.search).get('original');
+ const initial=query.get('id');
+ const edit=query.get('edit');
+ if(teacherSetId(edit)){
+  try{await editSet(edit);}catch(error){await list();status(error.message);}
+ }else if(requestedOriginal)await openOriginal(requestedOriginal);else if(initial)await openSet(initial);else if(query.get('create')==='1')await editSet();else await list();
+}
+await openLibrary();

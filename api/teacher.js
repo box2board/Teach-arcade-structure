@@ -5,7 +5,7 @@ const setIds=new Set(QUESTION_SETS.map(s=>s.id));
 export default async function handler(req,res){
  res.setHeader('Cache-Control','private, no-store');res.setHeader('Vary','Cookie, Origin');
  const action=req.query?.action||'session';
- const config=settings();
+ const config=settings(req);
  const send=(status,data)=>res.status(status).json(data);
  if(!['GET','POST'].includes(req.method)){res.setHeader('Allow','GET, POST');return send(405,{error:'Method not allowed.'});}
  if(req.method==='POST'&&(!config||req.headers.origin!==config.origin))return send(config?403:503,{error:config?'Request origin rejected.':'Teacher sign-in is not configured in this preview.'});

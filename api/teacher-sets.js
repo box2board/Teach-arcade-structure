@@ -3,7 +3,7 @@ import {SET_SUBJECTS,setInput,teacherSetId} from '../public/teacher/set-contract
 import {setMetadata as metadata,readSetQuestions} from '../lib/teacher/set-reader.js';
 export default async function handler(req,res){
  res.setHeader('Cache-Control','private, no-store');res.setHeader('Vary','Cookie, Origin');
- const send=(status,data)=>res.status(status).json(data),config=settings(),action=req.query?.action||'public';
+ const send=(status,data)=>res.status(status).json(data),config=settings(req),action=req.query?.action||'public';
  const reads=['public','mine','saved','detail'],writes=['create','update','copy','save','unsave','report'];
  if(!reads.includes(action)&&!writes.includes(action))return send(404,{error:'Unknown question-set action.'});
  if(req.method!==(reads.includes(action)?'GET':'POST'))return send(405,{error:'Method not allowed.'});
