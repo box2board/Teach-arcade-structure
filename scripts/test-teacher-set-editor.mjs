@@ -11,7 +11,7 @@ import {matchesSetSearch,matchesSetFields,originalSetLine} from '../public/revie
 const html=await readFile(new URL('../public/teacher/sets/index.html',import.meta.url),'utf8');
 const source=(await readFile(new URL('../public/teacher/sets/app.js',import.meta.url),'utf8')).replace(/^import .*;\n/gm,'');
 class Element{
- insertAdjacentHTML(position,markup){assert.equal(position,'afterbegin');assert.match(markup,/class="set-cover /);this.cover=markup;}
+ insertAdjacentHTML(position,markup){assert.equal(position,'afterbegin');assert.match(markup,/class="set-cover"/);this.cover=markup;}
  constructor(tag='div'){this.tagName=tag;this.children=[];this.value='';this.hidden=false;this.dataset={};this.attributes={};this.style={setProperty(){}};this.classList={toggle(){}};}
  append(...children){this.children.push(...children);}
  replaceChildren(...children){this.children=[...children];}

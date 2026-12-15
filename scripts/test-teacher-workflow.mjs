@@ -11,7 +11,7 @@ import {TOOLS,CABINET_GAMES} from '../public/teacher/cabinet-catalog.js';
 const html=await readFile(new URL('../public/teacher/index.html',import.meta.url),'utf8');
 const source=(await readFile(new URL('../public/teacher/workspace.js',import.meta.url),'utf8')).replace(/^import .*;\n/gm,'');
 class Element{
- insertAdjacentHTML(position,markup){assert.equal(position,'afterbegin');assert.match(markup,/class="set-cover /);this.cover=markup;}
+ insertAdjacentHTML(position,markup){assert.equal(position,'afterbegin');assert.match(markup,/class="set-cover"/);this.cover=markup;}
  constructor(tag='div',text=''){this.tagName=tag;this.textContent=text;this.children=[];this.value='';this.hidden=false;this.dataset={};this.attributes={};this.open=false;}
  append(...nodes){this.children.push(...nodes);}
  replaceChildren(...nodes){this.children=[...nodes];}
