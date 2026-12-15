@@ -16,6 +16,9 @@
     { "source": "/arcade-review-games/category-clash/:path*", "destination": "/review-lab/category-clash/:path*", "permanent": true }
   ],
   "rewrites": [
+    { "source": "/host", "destination": "/multiplayer/individual/studio.html?classroom=1" },
+    { "source": "/dev/snow-day-visuals/classroom-game.js", "destination": "/dev/snow-day-visuals/game.js" },
+    { "source": "/multiplayer/individual/content/:path*", "destination": "/:path*" },
     { "source": "/join", "destination": "/multiplayer/join/index.html" },
     { "source": "/join/", "destination": "/multiplayer/join/index.html" },
     { "source": "/mini-games/games/red-light-green-light/service-health", "destination": "https://red-light-green-light-preview-review.up.railway.app/health" },
@@ -24,6 +27,7 @@
   ],
   "outputDirectory": "public",
   "functions": {
+    "api/multiplayer.js": { "includeFiles": "lib/multiplayer/database/*.sql" },
     "api/resources.js": { "maxDuration": 10 }
   }
 }
