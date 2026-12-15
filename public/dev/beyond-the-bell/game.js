@@ -1,5 +1,5 @@
-import {DISCOVERY_SPOTS,spotById,visitSpot,chooseAtSpot,currentSpotChoice,renderSpot} from './discovery-spots.js';
-import {displayItem,placeOnShelf,renderLockerDisplay,takeClipping} from './locker-display.js';
+import {DISCOVERY_SPOTS,spotById,keepsakeForSpot,availableKeepsake,visitSpot,chooseAtSpot,currentSpotChoice,renderSpot} from './discovery-spots.js';
+import {displayItem,placeOnShelf,renderLockerDisplay,takeClipping,collectKeepsake} from './locker-display.js';
 import {GYM_YARD_DOOR} from './campus-links.js';
 import {CROPS, GREENHOUSE, PLANTING_BENCH, cropFor, plant, water, paintPlanter} from './greenhouse.js';
 import {actorDirection,loadStudents} from './student-art.js';
@@ -103,9 +103,9 @@ function hud(){guideAt=-Infinity;$('quick-xp').textContent=state.xp+' XP';$('qui
   const crop=cropFor(state.planter);
   $('greenhouse-record').hidden=!crop;
   if(crop)$('greenhouse-record').textContent='Greenhouse planter · '+crop.name+' ('+(state.planter.grown?'grown':'seedlings')+')';
-  const clippings=state.lockerDisplay.owned.filter(id=>id!=='westwood-pennant').map(id=>displayItem(id).name);
-  $('locker-collection').hidden=clippings.length===0;
-  $('locker-collection').textContent=clippings.length?'Locker 108 decorations · '+clippings.join(', '):'';
+  const decorations=state.lockerDisplay.owned.filter(id=>id!=='westwood-pennant').map(id=>displayItem(id).name);
+  $('locker-collection').hidden=decorations.length===0;
+  $('locker-collection').textContent=decorations.length?'Locker 108 decorations · '+decorations.join(', '):'';
 }
 function renderEvidence(list, clues){
   list.replaceChildren(...clues.map(clue=>{
@@ -236,7 +236,7 @@ function renderGreenhouse(message=''){
     body.append(row);
   }
 }
-function renderDiscoverySpot(focusChoice){
+function renderDiscoverySpot(focusChoice,message=''){
   const spot=spotById(panelMode.slice(5));
   const spotRecords=visitSpot(state.spotRecords,spot.id);
   if(spotRecords!==state.spotRecords){
@@ -244,14 +244,35 @@ function renderDiscoverySpot(focusChoice){
     hud();
     save();
   }
+  const body=$('panel-body');
   $('panel-title').textContent=spot.name;
-  $('panel-message').textContent=currentSpotChoice(spotRecords,spot)?.detail??'';
-  renderSpot($('panel-body'),spot,spotRecords,choice=>{
+  $('panel-message').textContent=message||currentSpotChoice(spotRecords,spot)?.detail||'';
+  renderSpot(body,spot,spotRecords,choice=>{
     state={...state,spotRecords:chooseAtSpot(state.spotRecords,spot.id,choice)};
     save();
     audio.effect('interact');
     renderDiscoverySpot(choice);
   },focusChoice);
+
+  const item=keepsakeForSpot(spot.id);
+  if(!item)return;
+  if(state.lockerDisplay.owned.includes(item.id)){
+    const note=document.createElement('p');
+    note.className='keepsake-note';
+    note.textContent=item.name+' is in your Locker 108 collection.';
+    body.append(note);
+  }else if(availableKeepsake(spotRecords,spot.id)){
+    body.append(makeButton('Collect '+item.name,()=>{
+      const next=collectKeepsake(state,spot.id);
+      if(next===state)return;
+      state=next;
+      hud();
+      save();
+      audio.effect('quest');
+      renderDiscoverySpot(null,'Collected '+item.name+'. Display it at Locker 108 in the main hall.');
+      $('panel-close').focus();
+    }));
+  }
 }
 function renderPanel(message=''){if(panelMode.startsWith('spot:')){renderDiscoverySpot();return;}if(panelMode==='greenhouse'){renderGreenhouse(message);return;}if(panelMode.startsWith('mascot-')){renderMascotPanel();return;}if(panelMode==='event'){const e=todayEvent(state.day),body=$('panel-body');body.replaceChildren();$('panel-title').textContent=e.name;$('panel-message').textContent=message;const info=document.createElement('p');info.textContent=e.description;body.append(info);if(state.events[e.id].lastDay===state.day){const done=document.createElement('p');done.textContent='You already entered today. This event returns next school week.';body.append(done);return;}if(!e.activity){body.append(makeButton('Check in',()=>{const r=finishEvent(state,e.id,1);state=r.state;hud();save();renderPanel(r.message);}));return;}const rivals=document.createElement('p');rivals.textContent='Simulated opponents: '+e.rivals.map(r=>r.name+' '+r.score).join(' · ');body.append(rivals,makeButton('Enter competition',()=>{eventRun=e;panelMode='activity:'+e.activity;activityUI.open(e.activity,state.activities[e.activity],{event:true,questions:e.id==='science-fair'?SCIENCE_QUESTIONS:undefined});}));return;}if(panelMode==='clubs'){const body=$('panel-body');body.replaceChildren();$('panel-title').textContent='Westwood clubs';$('panel-message').textContent=message;for(const c of CLUBS){const r=state.clubs[c.id],card=document.createElement('div');card.className='club-card';const heading=document.createElement('h3');heading.textContent=c.name;const desc=document.createElement('p');desc.textContent=c.description;const details=document.createElement('p');details.textContent=r?RANKS[clubRank(r.points)]+' · '+r.points+'/'+nextClubGoal(r.points)+' club points':'Not a member';card.append(heading,desc,details);if(!r)card.append(makeButton('Join club',()=>{state=joinClub(state,c.id);hud();save();renderPanel('Welcome to '+c.name+'!');}));else{const instruction=document.createElement('small');instruction.textContent=c.activity?'Qualifying rounds earn club points (up to three daily).':'Complete the marked club project once daily.';card.append(instruction);}body.append(card);}return;}if(panelMode.startsWith('activity:')){const id=panelMode.split(':')[1],a=ACTIVITIES.find(a=>a.id===id);$('panel-title').textContent=a.name;activityUI.open(id,state.activities[id]);return;}const p=state.profile,body=$('panel-body');body.replaceChildren();$('panel-title').textContent=panelMode==='shop'?'Westwood school store':panelMode==='locker'?'Personal locker 108':'Create your student';$('panel-message').textContent=message;const addText=t=>{const el=document.createElement('p');el.textContent=t;body.append(el);};if(panelMode==='shop'){addText('Available credits: '+state.credits+' • Level '+levelFor(state.xp));for(const i of CATALOG.filter(i=>i.price>0)){const owned=p.owned.includes(i.id),locked=levelFor(state.xp)<i.level;const row=document.createElement('div');row.className='shop-row';const label=document.createElement('span');label.textContent=i.name+' · '+i.price+' credits'+(locked?' · Level '+i.level:'');row.append(label,makeButton(owned?'Owned':'Buy',()=>{const result=buy(state,i.id);state=result.state;hud();save();renderPanel(result.message);},owned||locked||state.credits<i.price));body.append(row);}return;}if(panelMode==='locker'){
   renderLockerDisplay(body,state,(index,id)=>{

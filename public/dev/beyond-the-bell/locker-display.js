@@ -1,9 +1,11 @@
 import {CROPS, cropFor} from './greenhouse.js';
+import {SPOT_KEEPSAKES,availableKeepsake} from './discovery-spots.js';
 
 const STARTER = 'westwood-pennant';
 const ITEMS = [
   {id:STARTER,name:'Westwood pennant',color:'#eebe55'},
-  ...CROPS.map(crop=>({id:crop.id,name:crop.name+' clipping',color:crop.color}))
+  ...CROPS.map(crop=>({id:crop.id,name:crop.name+' clipping',color:crop.color})),
+  ...SPOT_KEEPSAKES
 ];
 
 export const SHELVES = ['Top shelf','Bottom shelf'];
@@ -23,9 +25,19 @@ export function initLockerDisplay(saved) {
 
 export function takeClipping(state) {
   const crop=cropFor(state.planter);
-  if(!crop||!state.planter.grown||state.lockerDisplay.owned.includes(crop.id))return state;
-  const lockerDisplay={...state.lockerDisplay,owned:[...state.lockerDisplay.owned,crop.id]};
-  return {...state,lockerDisplay};
+  if(!crop||!state.planter.grown)return state;
+  return collectDisplayItem(state,crop.id);
+}
+
+export function collectKeepsake(state,spotId) {
+  const item=availableKeepsake(state.spotRecords,spotId);
+  return item?collectDisplayItem(state,item.id):state;
+}
+
+function collectDisplayItem(state,id) {
+  const {lockerDisplay}=state;
+  if(lockerDisplay.owned.includes(id))return state;
+  return {...state,lockerDisplay:{...lockerDisplay,owned:[...lockerDisplay.owned,id]}};
 }
 
 export function placeOnShelf(state,index,id) {
@@ -55,6 +67,10 @@ export function renderLockerDisplay(body,state,place) {
       const decoration=document.createElement('span');
       decoration.className='locker-decoration';
       decoration.dataset.item=item.id;
+      if(item.mark){
+        decoration.classList.add('locker-keepsake');
+        decoration.textContent=item.mark;
+      }
       decoration.style.setProperty('--decoration-color',item.color);
       decoration.setAttribute('aria-hidden','true');
       display.append(decoration);

@@ -100,3 +100,7 @@ After watering a greenhouse crop, take one clipping of that variety to decorate 
 ## 0.21.0 • Five close-up discoveries
 
 Look for the small interaction marker in Room 101, the library, science lab, art studio, and auditorium. The puzzle desk, bookshelf, lens workbench, print table, and stage light board use the same close-up panel. Choices and discoveries save locally. Auditorium lighting also changes the stage in the walkable world. The Campus tab shows discovered names and keeps unvisited spots unnamed. These are optional and leave XP and story progress alone.
+
+## 0.22.0 • Keepsakes
+
+Each close-up offers one optional keepsake. Solve the desk riddle or read the telescope engraving to unlock those two keepsakes. At the bookshelf, printmaking table, and light board, any selection reveals the collect button. Previous close-up choices still count when players revisit. Collecting adds the item once to Locker 108 without moving existing decorations or changing XP, credits, or quest progress.

@@ -36,6 +36,25 @@ export const DISCOVERY_SPOTS=[
     ])
 ];
 
+export const SPOT_KEEPSAKES=[
+  {id:'detective-card',spot:'class-desk',choice:'clock',name:'Room 101 detective card',color:'#ebcb87',mark:'101'},
+  {id:'yearbook-bookmark',spot:'library-bookshelf',name:'Westwood bookmark',color:'#a9cbb1',mark:'W'},
+  {id:'astronomy-pin',spot:'lens-bench',choice:'convex',name:'Astronomy club pin',color:'#e7c776',mark:'✦'},
+  {id:'wildcat-print',spot:'print-table',name:'Wildcat print',color:'#ed99b1',mark:'W'},
+  {id:'theater-ticket',spot:'light-board',name:'Westwood theater ticket',color:'#9bb4ec',mark:'★'}
+];
+
+export function keepsakeForSpot(id){
+  return SPOT_KEEPSAKES.find(item=>item.spot===id);
+}
+
+export function availableKeepsake(records,id){
+  const item=keepsakeForSpot(id);
+  const choice=records[id]?.choice;
+  if(!item||!choice||!spotById(id)?.options.some(option=>option.id===choice))return null;
+  return !item.choice||item.choice===choice ? item : null;
+}
+
 export function spotById(id){
   return DISCOVERY_SPOTS.find(spot=>spot.id===id);
 }
