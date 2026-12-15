@@ -1,5 +1,5 @@
 import {actorDirection,loadStudents} from './student-art.js';
-import {loadHall,showHall,showsIllustratedHall,hallObjectAt} from './hallway.js';
+import {loadHall,showHall,showsIllustratedHall,illustratedFloorY,hallObjectAt} from './hallway.js';
 import {createRoomView,doorwayFor,drawPlanDoor,drawRoomSurroundings,DOOR_HALF_WIDTH,WALL_DEPTH} from './room-view.js';
 import {createWalker,mapPoint} from './motion.js';
 import {styles} from './character.js';
@@ -239,7 +239,10 @@ canvas.addEventListener('pointerdown',e=>{
     if(target)interactWith(target);
     return;
   }
-    const target=selectTarget(state,candidates().filter(o=>dist(o,p)<55),isQuestTarget,
+  const target=selectTarget(state,candidates().filter(o=>{
+    if(!illustratedHall||!o.skin)return dist(o,p)<55;
+    return Math.hypot(o.x-p.x,illustratedFloorY(o.y)-p.y)<55;
+  }),isQuestTarget,
     state.zone==='ground'?walls:geo[state.zone].walls);
   if(target)interactWith(target);
 });
@@ -275,23 +278,25 @@ for(const clue of mascotObjects(state,state.zone)){
   line(clue.x-6,clue.y-5,clue.x+6,clue.y-5,'#77654d',2);
   text('!',clue.x,clue.y-16,16,'#ffe19a','center');
 }
-const playerActor={...appearance(state),id:'player',x:state.x,y:state.y};
+const playerActor={...appearance(state),id:'player',x:state.x,y:illustratedHall?illustratedFloorY(state.y):state.y};
 for(const p of [...currentActors()].sort((a,b)=>a.y-b.y)){
 if(illustratedHall&&(p.y<407||p.y>612))continue;
 const player=false;if(p.x<cam.x-80||p.x>cam.x+viewW+80||p.y<cam.y-80||p.y>cam.y+viewH+80)continue;
 const quest=isQuestTarget(p);
-drawAvatar(c,p,{player,dir:actorDirection(p,state),walk:p.walk,quest});
-if(!player&&!quest&&dist(state,p)<125&&dist(state,p)>40){c.font='bold 12px system-ui';const width=c.measureText(p.name).width+12;rect(p.x-width/2,p.y-89,width,16,'#243a40dd');text(p.name,p.x,p.y-77,12,'#fff4d8','center');}}
+const actor=illustratedHall?{...p,y:illustratedFloorY(p.y)}:p;
+drawAvatar(c,actor,{player,dir:actorDirection(p,state),walk:p.walk,quest});
+if(!player&&!quest&&dist(state,p)<125&&dist(state,p)>40){c.font='bold 12px system-ui';const width=c.measureText(p.name).width+12;rect(p.x-width/2,actor.y-89,width,16,'#243a40dd');text(p.name,p.x,actor.y-77,12,'#fff4d8','center');}}
 drawRoomSurroundings(c,roomView.focus,roomView.focusAmount,{x:cx,y:cy,w:viewW,h:viewH});
-if(frameTime-guideAt>250||guideZone!==state.zone){guide=state.mascot.guide?routeGuide(state,currentActors(),currentRooms(),portals):null;guideAt=frameTime;guideZone=state.zone;}if(guide){const p=guide.marker;
+const o=nearby();
+if(frameTime-guideAt>250||guideZone!==state.zone){guide=state.mascot.guide?routeGuide(state,currentActors(),currentRooms(),portals):null;guideAt=frameTime;guideZone=state.zone;}if(guide&&(!o||guide.target.id!==o.id)){const p=guide.marker;
 if(p.x<cx+22||p.x>cx+viewW-22||p.y<cy+23||p.y>cy+viewH-18){
   const x=clamp(p.x,cx+16,cx+viewW-16),y=clamp(p.y,cy+28,cy+viewH-23);
   c.save();c.translate(x,y);c.rotate(Math.atan2(p.y-y,p.x-x));
   c.fillStyle='#152c39';c.beginPath();c.arc(0,0,8,0,Math.PI*2);c.fill();
   c.fillStyle='#ffd37a';c.beginPath();c.moveTo(5,0);c.lineTo(-3,-4);c.lineTo(-3,4);c.closePath();c.fill();c.restore();
 }else{c.fillStyle='#eac477';c.beginPath();c.moveTo(p.x,p.y-31);c.lineTo(p.x+8,p.y-42);c.lineTo(p.x,p.y-53);c.lineTo(p.x-8,p.y-42);c.closePath();c.fill();}}
-const o=nearby();if(o&&(!o.skin||dist(o,state)>70))highlightTarget(c,o);
-c.setTransform(scale,0,0,scale,0,0);if(scale===1)drawAtmosphere(c,W,H,state.zone,state.minute);c.save();try{c.scale(z,z);c.translate(-cx,-cy);drawAvatar(c,playerActor,{player:true,dir:facing,walk});if(!(illustratedHall&&state.y<488)&&!currentActors().some(a=>Math.abs(a.x-state.x)<42&&a.y<state.y&&a.y>state.y-94))drawPlayerLabel(c,playerActor);}finally{c.restore();}
+if(o&&!o.skin)highlightTarget(c,o);
+c.setTransform(scale,0,0,scale,0,0);if(scale===1)drawAtmosphere(c,W,H,state.zone,state.minute);c.save();try{c.scale(z,z);c.translate(-cx,-cy);drawAvatar(c,playerActor,{player:true,dir:facing,walk});if(!currentActors().some(a=>Math.abs(a.x-state.x)<42&&a.y<state.y&&a.y>state.y-94))drawPlayerLabel(c,playerActor);}finally{c.restore();}
 const room=roomView.room, name=(state.zone==='ground'?'First floor':ZONES[state.zone].name)+(room?' · '+room.name:state.zone==='ground'?' · Main Hall':''), hint=o?'E · '+o.name:guide?'◆ '+guide.label:'Explore Westwood High';if(name!==lastRoom){
   $('location').textContent=name;lastRoom=name;
   $('room-exit').hidden=!room;

@@ -120,6 +120,11 @@ export function showsIllustratedHall(state){
   return state.zone==='ground'&&state.y>=410&&state.y<=610;
 }
 
+// Keep feet on the illustrated floor without changing collision coordinates.
+export function illustratedFloorY(y){
+  return 458+(y-410)*.76;
+}
+
 // Art is higher than the interaction anchor on the floor. Only use this
 // hit area after checking that the player can reach the target normally.
 const hitAreas=[

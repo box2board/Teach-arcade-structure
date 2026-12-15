@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {showsIllustratedHall,hallObjectAt} from '../public/dev/beyond-the-bell/hallway.js';
+import {showsIllustratedHall,illustratedFloorY,hallObjectAt} from '../public/dev/beyond-the-bell/hallway.js';
 import {createRoomView,doorwayFor} from '../public/dev/beyond-the-bell/room-view.js';
 import {WORLD,rooms} from '../public/dev/beyond-the-bell/campus.js';
 import {ZONES,GROUND_EXIT,zoneGeometry,transit} from '../public/dev/beyond-the-bell/world.js';
@@ -81,6 +81,9 @@ assert.equal(showsIllustratedHall({zone:'upper',y:530}),false);
 assert.equal(showsIllustratedHall({zone:'ground',y:410}),true);
 assert.equal(showsIllustratedHall({zone:'ground',y:409}),false);
 assert.equal(showsIllustratedHall({zone:'ground',y:615}),false);
+assert.equal(illustratedFloorY(410),458);
+assert.equal(illustratedFloorY(610),610);
+assert.ok(illustratedFloorY(430)<illustratedFloorY(540));
 assert.equal(hallObjectAt({x:694,y:391}),'personal-locker');
 assert.equal(hallObjectAt({x:790,y:390}),undefined);
 assert.equal(hallObjectAt({x:570,y:390}),'trophies');
