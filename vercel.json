@@ -3,27 +3,83 @@
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "Strict-Transport-Security", "value": "max-age=31536000; includeSubDomains; preload" },
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=31536000; includeSubDomains; preload"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
       ]
     }
   ],
   "redirects": [
-    { "source": "/mini-games/games/skeeball/:path*", "destination": "/mini-games/games/magnet-mayhem/", "permanent": true },
-    { "source": "/arcade-review-games/category-clash/", "destination": "/review-lab/category-clash/", "permanent": true },
-    { "source": "/arcade-review-games/category-clash/french-revolution/", "destination": "/review-lab/category-clash/french-revolution/", "permanent": true },
-    { "source": "/arcade-review-games/category-clash/:path*", "destination": "/review-lab/category-clash/:path*", "permanent": true }
+    {
+      "source": "/host",
+      "destination": "/multiplayer/individual/studio.html?classroom=1",
+      "permanent": false
+    },
+    {
+      "source": "/mini-games/games/skeeball/:path*",
+      "destination": "/mini-games/games/magnet-mayhem/",
+      "permanent": true
+    },
+    {
+      "source": "/arcade-review-games/category-clash/",
+      "destination": "/review-lab/category-clash/",
+      "permanent": true
+    },
+    {
+      "source": "/arcade-review-games/category-clash/french-revolution/",
+      "destination": "/review-lab/category-clash/french-revolution/",
+      "permanent": true
+    },
+    {
+      "source": "/arcade-review-games/category-clash/:path*",
+      "destination": "/review-lab/category-clash/:path*",
+      "permanent": true
+    }
   ],
   "rewrites": [
-    { "source": "/join", "destination": "/multiplayer/join/index.html" },
-    { "source": "/join/", "destination": "/multiplayer/join/index.html" },
-    { "source": "/mini-games/games/red-light-green-light/service-health", "destination": "https://red-light-green-light-preview-review.up.railway.app/health" },
-    { "source": "/assets/styles.css", "destination": "/assets/styles-visibility-pass.css" },
-    { "source": "/escape/css/hub.css", "destination": "/escape/css/hub-visibility-pass.css" }
+    {
+      "source": "/dev/snow-day-visuals/classroom-game.js",
+      "destination": "/dev/snow-day-visuals/game.js"
+    },
+    {
+      "source": "/multiplayer/individual/content/:path*",
+      "destination": "/:path*"
+    },
+    {
+      "source": "/join",
+      "destination": "/multiplayer/join/index.html"
+    },
+    {
+      "source": "/join/",
+      "destination": "/multiplayer/join/index.html"
+    },
+    {
+      "source": "/mini-games/games/red-light-green-light/service-health",
+      "destination": "https://red-light-green-light-preview-review.up.railway.app/health"
+    },
+    {
+      "source": "/assets/styles.css",
+      "destination": "/assets/styles-visibility-pass.css"
+    },
+    {
+      "source": "/escape/css/hub.css",
+      "destination": "/escape/css/hub-visibility-pass.css"
+    }
   ],
   "outputDirectory": "public",
   "functions": {
-    "api/resources.js": { "maxDuration": 10 }
-  }
+    "api/resources.js": {
+      "maxDuration": 10
+    }
+  },
+  "installCommand": "npm ci && npm install --no-save --package-lock=false pg@8.16.3"
 }
