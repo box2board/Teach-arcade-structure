@@ -90,3 +90,9 @@ Choose sunflower, purple coneflower, or basil. Planting places visible seedlings
 ## 0.19.0 • Gym passage
 
 The gym has a marked door to the athletic grounds. Use Interact at either side to cross, then follow the outdoor path east to the greenhouse or take the main-hall entrance back inside. The passage uses the existing zone transition and doorway rules. The original east entrance remains the main story's default route.
+
+## 0.20.0 • Locker 108
+
+Locker 108 has two display shelves and a free Westwood pennant. Use the labeled controls to place decorations, swap shelves, or put an item back in the collection. The existing outfit and locker style controls remain in the same panel.
+
+After watering a greenhouse crop, take one clipping of that variety to decorate your locker. Collecting leaves the greenhouse plant intact. Older saves receive the starter pennant and empty shelves. The collection and placement save locally with the student.
