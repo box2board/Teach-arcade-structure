@@ -1,7 +1,9 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Question set artwork | Teach Arcade</title>
 <style>body{margin:3rem auto;max-width:65rem;padding:0 5%;color:#222337;font:1rem/1.55 system-ui;background:#f6f5f1}article{border-top:1px solid #ccc;padding:1em 0}h2{font-size:1.15rem;margin:0}a{color:#4338a7}</style>
 <h1>Question set artwork</h1><p>Open collection photographs, historical works, relief maps and educational diagrams. Historical artworks reflect their creators’ perspectives. Scientific illustrations are schematic.</p>
-<a href="registry.json">Download the full image registry</a>
+<p><a href="https://www.teacharcade.com/multiplayer/covers/credits.html">Current Teach Arcade image credits and registry</a></p>
+<h2>Classroom backup collection</h2>
+<a href="registry.json">Download the backup registry</a>
 <main></main><script type="module">
 const {images,defaults}=await (await fetch('./registry.json')).json();
 for(const image of images.sort((a,b)=>a.title.localeCompare(b.title))){

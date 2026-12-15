@@ -1,38 +1,16 @@
-# Question set covers
+# Classroom cover releases
 
-## Inventory and release boundary
+The website owns all image selection, licensing, generation and assignments. See [website maintenance](https://github.com/box2board/Teach-arcade-structure/blob/main/docs/question-covers.md). Do not author covers on the classroom branch.
 
-The website branch serves the Cabinet and Midway Mayhem. The host redirect points to a separate Classroom Studio service running the release/classroom-snow-day code. Its picker launches Snow Day Defenders. Review both changes together. Keep the identical covers directory and scripts in sync when promoting the two releases. Both services serve only the new local WebPs for set covers, independently of the subject page illustrations. No changes to game rules, room APIs, database or uploads.
+The picker starts with a local snapshot. On play.teacharcade.com it also checks the public v1 manifest from www.teacharcade.com once per page. Unchanged files stay local. New or changed files load from the website. No private set data is sent. Filtering, focus, and game launch do not wait on this check. The browser can cache the manifest for five minutes. Reload after expiry to pick up changes. Isolated previews intentionally use the snapshot.
 
-The shared inventory is public/review-lab/catalog.js. The six source manifests under question-bank generate 487 bank entries and portable JSON copies. Three older JS packs add Scientific Method, U.S. Constitution Basics and One-Variable Linear Equations. All 490 question lists were distinct when compared by sorted prompts. Studio's four featured file IDs are aliases retained for bookmarks. The sample, teacher sets, independent game packs outside the selectable catalog and SQL question versions do not add Originals. World War I, World War II, Digital Citizenship and Digital Illustration each occur twice. Use category and ID to disambiguate.
+## Backup maintenance
 
-| Subject | Sets |
-|---|---:|
-| Math |130|
-| Science |124|
-| Social Studies |110|
-| English Language Arts |70|
-| Fine Arts |51|
-| General Knowledge and Life Skills |5|
+Normal image releases need only the website. Refresh the fallback when releasing new classroom question banks, before retiring old IDs, and when pulling withdrawn artwork. For a rights withdrawal also remove retired copies and invalidate caches. The release build validates the local backup without internet access. Unsupported schema versions, missing backup set or subject keys, and network failures leave local mappings in place. No classroom service credentials are needed for image updates.
 
-All 490 IDs have explicit assignments. 228 use an exclusive image and 262 share related artwork. Across 338 assigned images, 68 serve two sets and 42 serve three. A further parabola plot is reserved for the Quadratic Functions topic. The checker warns when an image appears on more than three sets. Review repeated art within subjects before adding another use. No official ID depends on runtime fallback. Some shared covers are conceptual cues, especially for abstract topics. The generated subject-page artwork is excluded from all picker paths including error recovery.
+1. Start with clean Studio files and a separate trusted checkout of the reviewed website revision.
+2. From the Studio root run `node scripts/question-covers.mjs --from ../website` with that checkout path. This runs the website validator, copies the registry, index and approved assets, and updates scripts/classroom-covers.sha256. It leaves unrelated files alone. Review warnings and remove retired WebPs after confirming they are unused.
+3. Run `node scripts/question-covers.mjs` and `node --test scripts/test-cover-release.mjs`. Review the diff and commit the snapshot and checksum together on a classroom feature branch. To roll back, restore both from the same revision.
+4. For a resolver contract change, test both versions before rollout. Publish compatible website data before promoting the classroom change. Verify classroom selection, the link to current and backup credits, and the blocked-network case.
 
-339 local 640×360 WebPs total 5,939,746 bytes, averaging 17,521 bytes. The collections include 78 Art Institute of Chicago works, 16 Met works, 60 Commons files, 22 NASA images and 17 Natural Earth map crops. The registry classifies 126 as CC0 and 67 as public domain. The other 146 are original diagrams and worked examples. The March on Washington archive image was resampled from 588 pixels wide. Regenerate diagrams and examples from the repository root with `python scripts/render-question-diagrams.py` and `python scripts/render-cover-examples.py` using NumPy, Matplotlib and Pillow. Inspect exports before committing them. See public/multiplayer/covers/registry.json for item URLs, attribution, changes and associations. Per-image fields override defaults by license. The credits page loads this file on demand.
-
-## Maintenance
-
-1. Read the questions and choose an existing suitable ID or verify the original item page, creator, reuse and modification rights, credits, sensitive content and any other restrictions. Never treat search results as licenses. Record the review date separately on new entries. Prefer first-party, CC0 or verified public domain. Keep uncertain material out.
-2. For a new photograph run `python scripts/optimize-question-cover.py source.jpg museum-slug --focus 0.5 0.35` with Pillow installed locally. Inspect the result at card size. Focus values choose how to distribute the crop along each axis. Use a new slug when replacing an asset. Target below 80 KB.
-3. Edit the registry only. Follow a neighboring record including id, path, sets, subjects, topics, title, creator, source, url, license, licenseUrl, attribution, accessed and changes. Match official IDs exactly. Explicitly override inherited fields if they differ. New license types require review and a defaults entry. Confirm required credit is visible at /multiplayer/covers/credits.html.
-4. Run `node scripts/question-covers.mjs --write` then `node scripts/question-covers.mjs` from the root. Commit the generated index, registry and asset together. The checker rejects unknown and missing IDs, duplicate bytes and keys, stale indexes, orphan exports and incomplete records. It cannot certify licenses or editorial accuracy.
-5. Import coverHTML from /multiplayer/covers/cover.js and include cover.css. Only registered keys are accepted. Selection uses coverId, official ID or sourceSetId, title or topic/category, subject, then universal puzzle art. A failed image retries the fallback once. The current Cabinet can pass its resolved ID to Studio. Named copies can inherit art by title. Renaming or copying ambiguous titles can lose that match. Future durable custom choices should persist a reviewed coverId on copy and share. No teacher image URLs or uploads are accepted.
-
-## QA and performance
-
-Baseline and first open-collection release (221 images), local Chromium at 768 pixels tall. On initial load Studio requested 8 covers at 1366 pixels wide and 2 at 390 pixels, with total response bodies of 580 KB and 404 KB respectively. Midway requested 8 and 2, totaling 400 KB and 192 KB. Before adding covers, Studio had 374 KB including four embedded images and Midway had 119 KB. Layout shift was zero on all four new loads. The observer defers covers beyond 220 pixels from the viewport.
-
-Under simulated 5 Mbps down, 1 Mbps up and 100 ms latency, three fresh browser contexts per configuration gave these median milliseconds from navigation to the first 16 Studio results or Midway search field. Studio before → after was 1284 → 1212 at 1366 and 1208 → 1180 at 390. Midway was 1424 → 1443 and 1425 → 1422 respectively. These measure UI availability, not completion of all downloads. Small differences are within run variability.
-
-The initial release passed local decoding of all 221 images. Browser checks covered keyword and subject filtering, keyboard selection, show more, no results, bookmarks, failed image replacement, room creation and the Midway select. The 30-student Midway simulation, bank validation, 15 teacher-set tests, eight editor tests and 19 Cabinet workflow tests passed. Account tests use fixtures. Real school devices, signed-in cross-origin Cabinet handoff and a live classroom remain owner acceptance checks.
-
-After expanding to 339 covers, both local pickers decoded every image at 640×360 and resolved all 490 assignments. Initial requests stayed at eight images on desktop and two on mobile with zero measured layout shift. Selection and search passed at both widths. The throttled timings above predate this expansion.
+The snapshot covers 490 official sets using 338 assigned images plus one topic default. The verifier checks every image fingerprint and the registry and index against the approved snapshot.

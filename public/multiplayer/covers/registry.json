@@ -19,7 +19,7 @@
    "accessed": "2026-12-15",
    "attribution": "None required",
    "changes": "Plot rendered at 16:9 and encoded as WebP",
-   "licenseUrl": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-question-diagrams.py"
+   "licenseUrl": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-question-diagrams.py"
   },
   "Example": {
    "creator": "Teach Arcade",
@@ -27,7 +27,7 @@
    "accessed": "2026-12-15",
    "attribution": "None required",
    "changes": "Typeset or plotted from original examples and encoded as WebP",
-   "licenseUrl": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "licenseUrl": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   }
  },
  "images": [
@@ -1432,7 +1432,7 @@
    "subjects": [],
    "title": "Algebra 1 • diagram",
    "license": "Diagram",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-question-diagrams.py",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-question-diagrams.py",
    "id": "math-104",
    "path": "/multiplayer/covers/math-104.webp"
   },
@@ -1450,7 +1450,7 @@
    ],
    "title": "Geometry • diagram",
    "license": "Diagram",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-question-diagrams.py",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-question-diagrams.py",
    "id": "math-105",
    "path": "/multiplayer/covers/math-105.webp"
   },
@@ -1464,7 +1464,7 @@
    "subjects": [],
    "title": "Algebra 2 • diagram",
    "license": "Diagram",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-question-diagrams.py",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-question-diagrams.py",
    "id": "math-106",
    "path": "/multiplayer/covers/math-106.webp"
   },
@@ -1478,7 +1478,7 @@
    "subjects": [],
    "title": "Trigonometry • diagram",
    "license": "Diagram",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-question-diagrams.py",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-question-diagrams.py",
    "id": "math-107",
    "path": "/multiplayer/covers/math-107.webp"
   },
@@ -1490,7 +1490,7 @@
    "subjects": [],
    "title": "Precalculus • diagram",
    "license": "Diagram",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-question-diagrams.py",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-question-diagrams.py",
    "id": "math-108",
    "path": "/multiplayer/covers/math-108.webp"
   },
@@ -1504,7 +1504,7 @@
    "subjects": [],
    "title": "Calculus • diagram",
    "license": "Diagram",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-question-diagrams.py",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-question-diagrams.py",
    "id": "math-109",
    "path": "/multiplayer/covers/math-109.webp"
   },
@@ -1516,7 +1516,7 @@
    "subjects": [],
    "title": "Statistics & Data Analysis • diagram",
    "license": "Diagram",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-question-diagrams.py",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-question-diagrams.py",
    "id": "math-110",
    "path": "/multiplayer/covers/math-110.webp"
   },
@@ -1529,7 +1529,7 @@
    "subjects": [],
    "title": "Addition & Subtraction • diagram",
    "license": "Diagram",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-question-diagrams.py",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-question-diagrams.py",
    "id": "math-111",
    "path": "/multiplayer/covers/math-111.webp"
   },
@@ -1542,7 +1542,7 @@
    "subjects": [],
    "title": "Multiplication & Division • diagram",
    "license": "Diagram",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-question-diagrams.py",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-question-diagrams.py",
    "id": "math-112",
    "path": "/multiplayer/covers/math-112.webp"
   },
@@ -1555,7 +1555,7 @@
    "subjects": [],
    "title": "Place Value & Rounding • diagram",
    "license": "Diagram",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-question-diagrams.py",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-question-diagrams.py",
    "id": "math-113",
    "path": "/multiplayer/covers/math-113.webp"
   },
@@ -1568,7 +1568,7 @@
    "subjects": [],
    "title": "Fractions (Basics) • diagram",
    "license": "Diagram",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-question-diagrams.py",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-question-diagrams.py",
    "id": "math-114",
    "path": "/multiplayer/covers/math-114.webp"
   },
@@ -1582,7 +1582,7 @@
    "subjects": [],
    "title": "Decimals (Intro) • diagram",
    "license": "Diagram",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-question-diagrams.py",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-question-diagrams.py",
    "id": "math-115",
    "path": "/multiplayer/covers/math-115.webp"
   },
@@ -1595,7 +1595,7 @@
    "subjects": [],
    "title": "Measurement & Data • diagram",
    "license": "Diagram",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-question-diagrams.py",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-question-diagrams.py",
    "id": "math-116",
    "path": "/multiplayer/covers/math-116.webp"
   },
@@ -1644,7 +1644,7 @@
    "subjects": [],
    "title": "Geometry & Shapes • diagram",
    "license": "Diagram",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-question-diagrams.py",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-question-diagrams.py",
    "id": "math-119",
    "path": "/multiplayer/covers/math-119.webp"
   },
@@ -1658,7 +1658,7 @@
    "subjects": [],
    "title": "Word Problems & Problem Solving • diagram",
    "license": "Diagram",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-question-diagrams.py",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-question-diagrams.py",
    "id": "math-120",
    "path": "/multiplayer/covers/math-120.webp"
   },
@@ -1672,7 +1672,7 @@
    "subjects": [],
    "title": "Fact Fluency • diagram",
    "license": "Diagram",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-question-diagrams.py",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-question-diagrams.py",
    "id": "math-121",
    "path": "/multiplayer/covers/math-121.webp"
   },
@@ -1686,7 +1686,7 @@
    "subjects": [],
    "title": "Fraction & Integer • diagram",
    "license": "Diagram",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-question-diagrams.py",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-question-diagrams.py",
    "id": "math-122",
    "path": "/multiplayer/covers/math-122.webp"
   },
@@ -1701,7 +1701,7 @@
    "subjects": [],
    "title": "Algebra & Equation • diagram",
    "license": "Diagram",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-question-diagrams.py",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-question-diagrams.py",
    "id": "math-123",
    "path": "/multiplayer/covers/math-123.webp"
   },
@@ -1714,7 +1714,7 @@
    "subjects": [],
    "title": "Geometry & Coordinate Plane • diagram",
    "license": "Diagram",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-question-diagrams.py",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-question-diagrams.py",
    "id": "math-124",
    "path": "/multiplayer/covers/math-124.webp"
   },
@@ -1730,7 +1730,7 @@
    ],
    "title": "Logic Puzzles & Brain Teasers • diagram",
    "license": "Diagram",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-question-diagrams.py",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-question-diagrams.py",
    "id": "math-125",
    "path": "/multiplayer/covers/math-125.webp"
   },
@@ -1744,7 +1744,7 @@
    "subjects": [],
    "title": "Integer Operations • diagram",
    "license": "Diagram",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-question-diagrams.py",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-question-diagrams.py",
    "id": "math-127",
    "path": "/multiplayer/covers/math-127.webp"
   },
@@ -1757,7 +1757,7 @@
    "subjects": [],
    "title": "Ratios, Proportions & Unit Rates • diagram",
    "license": "Diagram",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-question-diagrams.py",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-question-diagrams.py",
    "id": "math-128",
    "path": "/multiplayer/covers/math-128.webp"
   },
@@ -1771,7 +1771,7 @@
    "subjects": [],
    "title": "Percents • diagram",
    "license": "Diagram",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-question-diagrams.py",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-question-diagrams.py",
    "id": "math-129",
    "path": "/multiplayer/covers/math-129.webp"
   },
@@ -1783,7 +1783,7 @@
    "subjects": [],
    "title": "Expressions & Equations • diagram",
    "license": "Diagram",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-question-diagrams.py",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-question-diagrams.py",
    "id": "math-130",
    "path": "/multiplayer/covers/math-130.webp"
   },
@@ -1797,7 +1797,7 @@
    "subjects": [],
    "title": "Inequalities • diagram",
    "license": "Diagram",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-question-diagrams.py",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-question-diagrams.py",
    "id": "math-131",
    "path": "/multiplayer/covers/math-131.webp"
   },
@@ -1811,7 +1811,7 @@
    "subjects": [],
    "title": "Slope & Linear Relationships • diagram",
    "license": "Diagram",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-question-diagrams.py",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-question-diagrams.py",
    "id": "math-132",
    "path": "/multiplayer/covers/math-132.webp"
   },
@@ -1823,7 +1823,7 @@
    "subjects": [],
    "title": "Functions & Graphs • diagram",
    "license": "Diagram",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-question-diagrams.py",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-question-diagrams.py",
    "id": "math-133",
    "path": "/multiplayer/covers/math-133.webp"
   },
@@ -1836,7 +1836,7 @@
    "subjects": [],
    "title": "Geometry: Area & Volume • diagram",
    "license": "Diagram",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-question-diagrams.py",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-question-diagrams.py",
    "id": "math-134",
    "path": "/multiplayer/covers/math-134.webp"
   },
@@ -1849,7 +1849,7 @@
    "subjects": [],
    "title": "Transformations & Congruence • diagram",
    "license": "Diagram",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-question-diagrams.py",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-question-diagrams.py",
    "id": "math-135",
    "path": "/multiplayer/covers/math-135.webp"
   },
@@ -1863,7 +1863,7 @@
    "subjects": [],
    "title": "Statistics & Probability • diagram",
    "license": "Diagram",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-question-diagrams.py",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-question-diagrams.py",
    "id": "math-136",
    "path": "/multiplayer/covers/math-136.webp"
   },
@@ -1994,7 +1994,7 @@
    "subjects": [],
    "title": "DNA, RNA & Protein Synthesis • diagram",
    "license": "Diagram",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-question-diagrams.py",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-question-diagrams.py",
    "id": "science-147",
    "path": "/multiplayer/covers/science-147.webp"
   },
@@ -2006,7 +2006,7 @@
    "subjects": [],
    "title": "Genetics & Heredity • diagram",
    "license": "Diagram",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-question-diagrams.py",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-question-diagrams.py",
    "id": "science-148",
    "path": "/multiplayer/covers/science-148.webp"
   },
@@ -2114,7 +2114,7 @@
    "subjects": [],
    "title": "Atomic Structure • diagram",
    "license": "Diagram",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-question-diagrams.py",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-question-diagrams.py",
    "id": "science-158",
    "path": "/multiplayer/covers/science-158.webp"
   },
@@ -2126,7 +2126,7 @@
    "subjects": [],
    "title": "Periodic Table & Trends • diagram",
    "license": "Diagram",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-question-diagrams.py",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-question-diagrams.py",
    "id": "science-159",
    "path": "/multiplayer/covers/science-159.webp"
   },
@@ -2156,7 +2156,7 @@
    "subjects": [],
    "title": "Chemical Reactions • diagram",
    "license": "Diagram",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-question-diagrams.py",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-question-diagrams.py",
    "id": "science-161",
    "path": "/multiplayer/covers/science-161.webp"
   },
@@ -2169,7 +2169,7 @@
    "subjects": [],
    "title": "Stoichiometry • diagram",
    "license": "Diagram",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-question-diagrams.py",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-question-diagrams.py",
    "id": "science-162",
    "path": "/multiplayer/covers/science-162.webp"
   },
@@ -2182,7 +2182,7 @@
    "subjects": [],
    "title": "Solutions, Acids & Bases • diagram",
    "license": "Diagram",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-question-diagrams.py",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-question-diagrams.py",
    "id": "science-164",
    "path": "/multiplayer/covers/science-164.webp"
   },
@@ -2195,7 +2195,7 @@
    "subjects": [],
    "title": "Reaction Rates & Equilibrium • diagram",
    "license": "Diagram",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-question-diagrams.py",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-question-diagrams.py",
    "id": "science-166",
    "path": "/multiplayer/covers/science-166.webp"
   },
@@ -2207,7 +2207,7 @@
    "subjects": [],
    "title": "Nuclear Chemistry • diagram",
    "license": "Diagram",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-question-diagrams.py",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-question-diagrams.py",
    "id": "science-167",
    "path": "/multiplayer/covers/science-167.webp"
   },
@@ -2468,7 +2468,7 @@
    "subjects": [],
    "title": "Forces & Newton’s Laws (Intro) • diagram",
    "license": "Diagram",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-question-diagrams.py",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-question-diagrams.py",
    "id": "science-192",
    "path": "/multiplayer/covers/science-192.webp"
   },
@@ -2497,7 +2497,7 @@
    "subjects": [],
    "title": "Motion & Kinematics • diagram",
    "license": "Diagram",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-question-diagrams.py",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-question-diagrams.py",
    "id": "science-196",
    "path": "/multiplayer/covers/science-196.webp"
   },
@@ -2528,7 +2528,7 @@
    "subjects": [],
    "title": "Work, Energy & Power • diagram",
    "license": "Diagram",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-question-diagrams.py",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-question-diagrams.py",
    "id": "science-198",
    "path": "/multiplayer/covers/science-198.webp"
   },
@@ -2540,7 +2540,7 @@
    "subjects": [],
    "title": "Momentum & Collisions • diagram",
    "license": "Diagram",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-question-diagrams.py",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-question-diagrams.py",
    "id": "science-199",
    "path": "/multiplayer/covers/science-199.webp"
   },
@@ -2553,7 +2553,7 @@
    "subjects": [],
    "title": "Waves & Sound • diagram",
    "license": "Diagram",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-question-diagrams.py",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-question-diagrams.py",
    "id": "science-201",
    "path": "/multiplayer/covers/science-201.webp"
   },
@@ -2582,7 +2582,7 @@
    "subjects": [],
    "title": "Electricity & Circuits • diagram",
    "license": "Diagram",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-question-diagrams.py",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-question-diagrams.py",
    "id": "science-203",
    "path": "/multiplayer/covers/science-203.webp"
   },
@@ -2625,7 +2625,7 @@
    "subjects": [],
    "title": "Modern Physics • diagram",
    "license": "Diagram",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-question-diagrams.py",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-question-diagrams.py",
    "id": "science-206",
    "path": "/multiplayer/covers/science-206.webp"
   },
@@ -3465,7 +3465,7 @@
    "subjects": [],
    "title": "Exponents And Order Of Operations • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-polynomials",
@@ -3477,7 +3477,7 @@
    "subjects": [],
    "title": "Polynomials And Operations • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-notation",
@@ -3489,7 +3489,7 @@
    "subjects": [],
    "title": "Scientific Notation • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-roots",
@@ -3501,7 +3501,7 @@
    "subjects": [],
    "title": "Square Roots And Irrational Numbers • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-exponents",
@@ -3513,7 +3513,7 @@
    "subjects": [],
    "title": "Algebraic Exponent Rules • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-complex",
@@ -3525,7 +3525,7 @@
    "subjects": [],
    "title": "Complex Numbers • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-radicals",
@@ -3537,7 +3537,7 @@
    "subjects": [],
    "title": "Radical Expressions • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-quadratic",
@@ -3549,7 +3549,7 @@
    "subjects": [],
    "title": "Quadratic Equations • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-growth",
@@ -3561,7 +3561,7 @@
    "subjects": [],
    "title": "Exponential Functions • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-translation",
@@ -3573,7 +3573,7 @@
    "subjects": [],
    "title": "Quadratic Graphs And Transformations • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-logs",
@@ -3585,7 +3585,7 @@
    "subjects": [],
    "title": "Logarithmic Functions • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-logrule",
@@ -3597,7 +3597,7 @@
    "subjects": [],
    "title": "Exponential And Logarithmic Equations • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-zeros",
@@ -3609,7 +3609,7 @@
    "subjects": [],
    "title": "Polynomial Zeros And Graphs • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-median",
@@ -3621,7 +3621,7 @@
    "subjects": [],
    "title": "Measures Of Center And Spread • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-sample",
@@ -3633,7 +3633,7 @@
    "subjects": [],
    "title": "Sampling And Statistical Inference • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-twoway",
@@ -3645,7 +3645,7 @@
    "subjects": [],
    "title": "Two Way Tables And Conditional Probability • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-expectation",
@@ -3657,7 +3657,7 @@
    "subjects": [],
    "title": "Random Variables And Expected Value • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-zscore",
@@ -3669,7 +3669,7 @@
    "subjects": [],
    "title": "Standard Deviation And Z Scores • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-subtraction",
@@ -3681,7 +3681,7 @@
    "subjects": [],
    "title": "Subtraction Facts • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-addition",
@@ -3693,7 +3693,7 @@
    "subjects": [],
    "title": "Two Digit Addition • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-difference",
@@ -3705,7 +3705,7 @@
    "subjects": [],
    "title": "Two Digit Subtraction • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-factors",
@@ -3717,7 +3717,7 @@
    "subjects": [],
    "title": "Factors Multiples And Divisibility • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-times",
@@ -3729,7 +3729,7 @@
    "subjects": [],
    "title": "Multiplication Facts • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-division",
@@ -3741,7 +3741,7 @@
    "subjects": [],
    "title": "Division Facts • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-product",
@@ -3753,7 +3753,7 @@
    "subjects": [],
    "title": "Multi Digit Multiplication • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-sequence",
@@ -3765,7 +3765,7 @@
    "subjects": [],
    "title": "Arithmetic Sequences • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-series",
@@ -3777,7 +3777,7 @@
    "subjects": [],
    "title": "Sequences And Series • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-hundreds",
@@ -3789,7 +3789,7 @@
    "subjects": [],
    "title": "Place Value To 1000 • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-rational",
@@ -3801,7 +3801,7 @@
    "subjects": [],
    "title": "Rational Expressions And Equations • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-decimal",
@@ -3813,7 +3813,7 @@
    "subjects": [],
    "title": "Fractions And Decimals • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-displays",
@@ -3825,7 +3825,7 @@
    "subjects": [],
    "title": "Data Displays And Interpretation • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-units",
@@ -3837,7 +3837,7 @@
    "subjects": [],
    "title": "Measurement And Unit Conversions • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-graphs",
@@ -3849,7 +3849,7 @@
    "subjects": [],
    "title": "Data And Graphs • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-conversion",
@@ -3861,7 +3861,7 @@
    "subjects": [],
    "title": "Measurement Conversions • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-triangle",
@@ -3873,7 +3873,7 @@
    "subjects": [],
    "title": "Triangles And Angle Relationships • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-patterns",
@@ -3885,7 +3885,7 @@
    "subjects": [],
    "title": "Shapes And Patterns • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-steps",
@@ -3897,7 +3897,7 @@
    "subjects": [],
    "title": "Multi Step Word Problems • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-real",
@@ -3909,7 +3909,7 @@
    "subjects": [],
    "title": "Real Number System • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-compare",
@@ -3921,7 +3921,7 @@
    "subjects": [],
    "title": "Comparing Numbers • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-rates",
@@ -3933,7 +3933,7 @@
    "subjects": [],
    "title": "Unit Rates And Dimensional Analysis • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-variation",
@@ -3945,7 +3945,7 @@
    "subjects": [],
    "title": "Direct And Inverse Variation • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-distribute",
@@ -3957,7 +3957,7 @@
    "subjects": [],
    "title": "Expressions And Distributive Property • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-rootrule",
@@ -3969,7 +3969,7 @@
    "subjects": [],
    "title": "Radical Equations And Rational Exponents • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-formulas",
@@ -3981,7 +3981,7 @@
    "subjects": [],
    "title": "Literal Equations And Formulas • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-order",
@@ -3993,7 +3993,7 @@
    "subjects": [],
    "title": "Order Of Operations • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-systems",
@@ -4005,7 +4005,7 @@
    "subjects": [],
    "title": "Systems Of Linear Equations • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-domain",
@@ -4017,7 +4017,7 @@
    "subjects": [],
    "title": "Functions Domain And Range • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-absolute",
@@ -4029,7 +4029,7 @@
    "subjects": [],
    "title": "Absolute Value Equations And Inequalities • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-parabola",
@@ -4041,7 +4041,7 @@
    "subjects": [],
    "title": "Introduction To Quadratic Functions • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-inverse",
@@ -4053,7 +4053,7 @@
    "subjects": [],
    "title": "Function Composition And Inverses • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-reciprocal",
@@ -4065,7 +4065,7 @@
    "subjects": [],
    "title": "Rational Function Graphs • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-regression",
@@ -4077,7 +4077,7 @@
    "subjects": [],
    "title": "Correlation And Regression • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-residuals",
@@ -4089,7 +4089,7 @@
    "subjects": [],
    "title": "Residuals And Model Fit • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-surface",
@@ -4101,7 +4101,7 @@
    "subjects": [],
    "title": "Volume And Surface Area • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-volume",
@@ -4113,7 +4113,7 @@
    "subjects": [],
    "title": "Volume • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-congruent",
@@ -4125,7 +4125,7 @@
    "subjects": [],
    "title": "Triangle Congruence • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-scale",
@@ -4137,7 +4137,7 @@
    "subjects": [],
    "title": "Similarity And Scale Factors • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-reflection",
@@ -4149,7 +4149,7 @@
    "subjects": [],
    "title": "Transformations And Symmetry • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-chance",
@@ -4161,7 +4161,7 @@
    "subjects": [],
    "title": "Basic Probability • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-coin-pairs",
@@ -4173,7 +4173,7 @@
    "subjects": [],
    "title": "Compound Probability • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-independent",
@@ -4185,7 +4185,7 @@
    "subjects": [],
    "title": "Independent And Dependent Events • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-permutation",
@@ -4197,7 +4197,7 @@
    "subjects": [],
    "title": "Permutations And Combinations • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-trials",
@@ -4209,7 +4209,7 @@
    "subjects": [],
    "title": "Experimental And Theoretical Probability • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-experiment",
@@ -4221,7 +4221,7 @@
    "subjects": [],
    "title": "Experimental Design And Causation • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-grammar",
@@ -4233,7 +4233,7 @@
    "subjects": [],
    "title": "Grammar • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-structure",
@@ -4245,7 +4245,7 @@
    "subjects": [],
    "title": "Sentence Structure • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-capitals",
@@ -4257,7 +4257,7 @@
    "subjects": [],
    "title": "Punctuation And Capitalization • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-marks",
@@ -4269,7 +4269,7 @@
    "subjects": [],
    "title": "Punctuation • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-design",
@@ -4281,7 +4281,7 @@
    "subjects": [],
    "title": "Principles Of Design • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-sounds",
@@ -4293,7 +4293,7 @@
    "subjects": [],
    "title": "Beginning Sounds • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-vowels",
@@ -4305,7 +4305,7 @@
    "subjects": [],
    "title": "Short And Long Vowels • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-letters",
@@ -4317,7 +4317,7 @@
    "subjects": [],
    "title": "Letter Recognition • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-sight",
@@ -4329,7 +4329,7 @@
    "subjects": [],
    "title": "Sight Words • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-sight-two",
@@ -4341,7 +4341,7 @@
    "subjects": [],
    "title": "Sight Words • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-genres",
@@ -4353,7 +4353,7 @@
    "subjects": [],
    "title": "Literary Genres • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-meaning",
@@ -4365,7 +4365,7 @@
    "subjects": [],
    "title": "Multiple Meaning Words • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-context",
@@ -4377,7 +4377,7 @@
    "subjects": [],
    "title": "Vocabulary In Context • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-synonyms",
@@ -4389,7 +4389,7 @@
    "subjects": [],
    "title": "Synonyms Antonyms • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-antonyms",
@@ -4401,7 +4401,7 @@
    "subjects": [],
    "title": "Synonyms And Antonyms • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-clues",
@@ -4413,7 +4413,7 @@
    "subjects": [],
    "title": "Context Clues • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-budget",
@@ -4425,7 +4425,7 @@
    "subjects": [],
    "title": "Budgeting • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-insurance",
@@ -4437,7 +4437,7 @@
    "subjects": [],
    "title": "Insurance • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-finance",
@@ -4449,7 +4449,7 @@
    "subjects": [],
    "title": "Financial Literacy Basics • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-gas",
@@ -4461,7 +4461,7 @@
    "subjects": [],
    "title": "Gas Laws • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-heat",
@@ -4473,7 +4473,7 @@
    "subjects": [],
    "title": "Thermochemistry • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-phases",
@@ -4485,7 +4485,7 @@
    "subjects": [],
    "title": "Matter And Its Properties • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-naming",
@@ -4497,7 +4497,7 @@
    "subjects": [],
    "title": "Chemical Formulas And Naming • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-compound",
@@ -4509,7 +4509,7 @@
    "subjects": [],
    "title": "Elements Compounds And Mixtures • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-uncertainty",
@@ -4521,7 +4521,7 @@
    "subjects": [],
    "title": "Uncertainty And Measurement Error • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-si",
@@ -4533,7 +4533,7 @@
    "subjects": [],
    "title": "Measurement And Si Units • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-seismic",
@@ -4545,7 +4545,7 @@
    "subjects": [],
    "title": "Earthquakes And Seismic Waves • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-interior",
@@ -4557,7 +4557,7 @@
    "subjects": [],
    "title": "Earths Interior • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-coordinates",
@@ -4569,7 +4569,7 @@
    "subjects": [],
    "title": "Latitude And Longitude • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-federalism",
@@ -4581,7 +4581,7 @@
    "subjects": [],
    "title": "Federalism • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-branches",
@@ -4593,7 +4593,7 @@
    "subjects": [],
    "title": "Checks And Balances • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-electoral",
@@ -4605,7 +4605,7 @@
    "subjects": [],
    "title": "Electoral College • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-taxes",
@@ -4617,7 +4617,7 @@
    "subjects": [],
    "title": "Taxes • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-impulse",
@@ -4629,7 +4629,7 @@
    "subjects": [],
    "title": "Nervous And Endocrine Systems • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-senses",
@@ -4641,7 +4641,7 @@
    "subjects": [],
    "title": "Five Senses • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "example-evidence",
@@ -4653,7 +4653,7 @@
    "subjects": [],
    "title": "Evidence And Scientific Argument • example",
    "license": "Example",
-   "url": "https://github.com/box2board/Teach-arcade-structure/blob/feature/question-set-covers/scripts/render-cover-examples.py"
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/971d9e93413b80455643bfa09679e09fd831702c/scripts/render-cover-examples.py"
   },
   {
    "id": "archive-march",
