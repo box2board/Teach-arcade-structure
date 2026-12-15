@@ -26,6 +26,7 @@
           <div class="meter health-meter"><span id="p1-health"></span></div>
           <div class="hud-title energy-title"><span>JUICE</span><b id="p1-energy-label">0 / 100</b></div>
           <div class="meter energy-meter"><span id="p1-energy"></span></div>
+          <div class="powers" id="powers-1" aria-label="Player 1 powers"></div>
         </div>
         <div class="round-badge"><span>TOPIC</span><b id="topic-label">WWI</b><small id="round-state">GET READY</small></div>
         <div class="fighter-hud fighter-hud--two">
@@ -33,6 +34,7 @@
           <div class="meter health-meter"><span id="p2-health"></span></div>
           <div class="hud-title energy-title"><b id="p2-energy-label">0 / 100</b><span>JUICE</span></div>
           <div class="meter energy-meter"><span id="p2-energy"></span></div>
+          <div class="powers" id="powers-2" aria-label="Player 2 powers"></div>
         </div>
       </div>
 
@@ -42,24 +44,24 @@
         <section class="screen screen--welcome" id="welcome-screen">
           <div class="welcome-card">
             <div class="game-mark">⚡</div>
-            <p class="eyebrow">TEACH ARCADE · FIGHTER ENGINE PROTOTYPE</p>
+            <p class="eyebrow">TEACH ARCADE · POWER ROUND</p>
             <h1>POWER <span>CLASH</span></h1>
-            <p class="lead">Answer questions. Build your juice. Enter the arena.</p>
+            <p class="lead">Five questions. One uninterrupted battle.</p>
             <label class="topic-label" for="topic-select">Choose a topic</label>
             <select id="topic-select" aria-label="Choose a topic"></select>
             <label class="topic-label" for="game-mode-select">Choose a mode</label>
             <select id="game-mode-select" aria-label="Choose a game mode">
-              <option value="cpu">One Player vs. CPU</option>
+              <option value="cpu">One Player vs. Easy CPU</option>
               <option value="local">Two Players · Same Keyboard</option>
             </select>
             <button class="primary-button" id="start-button" type="button">START THE CHALLENGE <span>→</span></button>
-            <p class="fine-print">Earn juice with topic questions, then use it in the arena.</p>
+            <p class="fine-print">Start with 25 juice. Each correct answer adds 15.<br>3 correct unlocks Pulse · 4 Shield · 5 Nova</p>
           </div>
         </section>
 
         <section class="screen screen--question" id="question-screen" hidden aria-live="polite">
           <div class="question-card">
-            <div class="question-kicker"><span class="question-chip" id="question-phase">POWER ROUND</span><span id="question-count">QUESTION 1 OF 10</span></div>
+            <div class="question-kicker"><span class="question-chip" id="question-phase">POWER ROUND</span><span id="question-count">QUESTION 1 OF 5</span></div>
             <h2 id="question-player">PLAYER 1, ANSWER TO EARN JUICE</h2>
             <p class="question-prompt" id="question-prompt"></p>
             <div class="answer-grid" id="answer-grid"></div>
@@ -83,7 +85,7 @@
 
       <footer class="controls-bar" id="controls-bar" hidden>
         <div class="control-set keyboard-controls"><strong>PLAYER 1</strong><span><kbd>A</kbd><kbd>D</kbd> move <kbd>W</kbd> jump</span><span><kbd>F</kbd> punch <kbd>G</kbd> kick <kbd>Q</kbd> dash</span></div>
-        <div class="control-center"><span class="control-note" id="mode-note">Move, jump, and dash freely. Punches and kicks use juice.</span></div>
+        <div class="control-center"><span class="control-note" id="mode-note">Juice regenerates during combat.</span></div>
         <div class="control-set control-set--right keyboard-controls" id="p2-controls"><strong>PLAYER 2</strong><span><kbd>←</kbd><kbd>→</kbd> move <kbd>↑</kbd> jump</span><span><kbd>/</kbd> punch <kbd>.</kbd> kick <kbd>Shift</kbd> dash</span></div>
         <div class="touch-controls" id="touch-controls" aria-label="Touch controls for Player 1">
           <div class="touch-group touch-movement" aria-label="Movement">
