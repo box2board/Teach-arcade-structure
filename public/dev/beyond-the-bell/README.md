@@ -80,3 +80,9 @@ The ground and second floors share the same doorway animation and room camera. T
 `room-view.js` derives doorway anchors from each room's existing geometry. To add a room, supply its usual `id`, bounds, `door` center, and doorway `side`. A room can specify `viewWidth` in world units or `openAir` for a gate. A zone can specify its corridor or open-area view and any separate portal doors. Visual leaves never block movement or grant access. Existing portal rules still apply, including the archive lock. Reduced motion uses immediate door and camera states.
 
 Run `node tests/beyond-bell-hall.mjs` to exercise approach, entry, room scrolling, exit, reduced motion, key-gated doors, and pointer projection.
+
+## 0.18.0 • Westwood greenhouse
+
+Take the east exit to the outdoor campus and follow the cross-campus path to the greenhouse. The glass room sits on the existing campus map and inherits the shared doorway, camera, and exit behavior. The planting bench is available without a quest or club membership.
+
+Choose sunflower, purple coneflower, or basil. Planting places visible seedlings and watering changes the bed to the grown appearance immediately so it fits a short session. Players can replace a crop for free. The current crop and stage save with the local student, with an empty planter for older saves. This activity gives no account rewards or classroom credit. Run `node tests/beyond-bell-greenhouse.mjs` to check the walking route, camera, reachable bench, and persisted growth.

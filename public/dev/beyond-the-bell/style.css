@@ -111,3 +111,6 @@ footer{font-size:11px}
   #room-exit { font-size: 10px; bottom: 7px; left: 6px; }
   .viewport:has(#room-exit:not([hidden])) .hint { bottom: 31px; }
 }
+
+.seed-row small { display: block; margin-top: 3px; }
+.seed-row button { min-height: 44px; }
