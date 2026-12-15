@@ -54,5 +54,10 @@ export default async function handler(req,res){
   if(!Number.isInteger(body.revision)||body.revision!==current.revision)return send(409,{error:'This set changed in another tab. Your edits are still here. Reload the saved version before replacing it.'});
   const input=setInput({...current,...body}),r=await rpc('update_teacher_question_set_v2',{p_id:id,p_revision:body.revision,p_metadata:input,p_questions:input.questions,p_versions:input.question_version_ids,p_sources:input.question_source_keys,p_attrs:input.attributions});
   if(r.conflict)return send(409,{error:'This set changed in another tab. Your edits are still here. Reload the saved version before replacing it.'});return send(200,{set:await withQuestions(await getById(id))});
- }catch(error){return send(error.status===400?400:error.status===429?429:502,{error:error.status===400?error.message:error.status===429?'Please wait before trying again.':'Question sets could not load or save. Your edits are still on this page; please try again.'});}
+ }catch(error){
+  if(error.status!==400 && error.status!==429){
+    const cause=error.cause?.code||error.name;
+    console.warn('Cabinet set request failed',action,error.status||0,cause);
+  }
+  return send(error.status===400?400:error.status===429?429:502,{error:error.status===400?error.message:error.status===429?'Please wait before trying again.':'Question sets could not load or save. Your edits are still on this page; please try again.'});}
 }
