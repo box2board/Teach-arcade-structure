@@ -1,6 +1,7 @@
+import {playtest} from './playtest.js';
 // Shared same-origin transport. Mutations are never automatically retried:
 // a lost response does not imply that the server rejected the action.
-export async function postSession(path, payload, {headers={}, timeout=10000, signal, fetchImpl=globalThis.fetch}={}) {
+export async function postSession(path, payload, {headers={}, timeout=10000, signal, fetchImpl=playtest}={}) {
   const base=globalThis.location?.origin ?? 'https://local.invalid';
   const url=new URL(path,base);
   if(url.origin!==base)throw new Error('Session requests must use the same origin.');
