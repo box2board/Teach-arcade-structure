@@ -4,6 +4,8 @@ COPY package.json package-lock.json ./
 RUN npm ci --omit=dev
 COPY lib/multiplayer ./lib/multiplayer
 COPY public/multiplayer ./public/multiplayer
+COPY scripts/question-covers.mjs scripts/classroom-covers.sha256 ./scripts/
+RUN node scripts/question-covers.mjs
 COPY public/mini-games ./public/mini-games
 COPY public/review-lab ./public/review-lab
 COPY public/teacher/set-contract.js ./public/teacher/set-contract.js
