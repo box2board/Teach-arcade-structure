@@ -86,3 +86,7 @@ Run `node tests/beyond-bell-hall.mjs` to exercise approach, entry, room scrollin
 Take the east exit to the outdoor campus and follow the cross-campus path to the greenhouse. The glass room sits on the existing campus map and inherits the shared doorway, camera, and exit behavior. The planting bench is available without a quest or club membership.
 
 Choose sunflower, purple coneflower, or basil. Planting places visible seedlings and watering changes the bed to the grown appearance immediately so it fits a short session. Players can replace a crop for free. The current crop and stage save with the local student, with an empty planter for older saves. This activity gives no account rewards or classroom credit. Run `node tests/beyond-bell-greenhouse.mjs` to check the walking route, camera, reachable bench, and persisted growth.
+
+## 0.19.0 • Gym passage
+
+The gym has a marked door to the athletic grounds. Use Interact at either side to cross, then follow the outdoor path east to the greenhouse or take the main-hall entrance back inside. The passage uses the existing zone transition and doorway rules. The original east entrance remains the main story's default route.

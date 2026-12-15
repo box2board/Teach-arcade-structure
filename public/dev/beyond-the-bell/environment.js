@@ -1,3 +1,4 @@
+import {GYM_YARD_DOOR,YARD_GYM_DOOR,paintGymPassage} from './campus-links.js';
 import {doorwayFor,DOOR_HALF_WIDTH} from './room-view.js';
 import {dressCampus,finishRooms} from './westwood.js';
 // Westwood environment art kit. Deterministic, original pixel assets, rendered into static zone canvases.
@@ -92,7 +93,18 @@ if(zone==='ground'||zone==='upper'){for(const room of rooms){const {x,y,w,h,id}=
 for(const wall of walls){r(wall.x,wall.y,wall.w,wall.h,'#232d45');r(wall.x,wall.y,wall.w,Math.min(4,wall.h),'#bb8355');if(wall.w===14)r(wall.x+10,wall.y+4,3,wall.h-4,'#263c42');}
 for(const room of rooms){const y=room.side==='top'?room.y:room.y+room.h-14;r(room.door-48,y,96,14,'#d5b37b');r(room.door-48,y+5,96,3,'#aa895e');r(room.door-48,y-2,5,18,'#526b6c');r(room.door+43,y-2,5,18,'#526b6c');t(room.name.toUpperCase(),room.door,room.side==='top'?y-9:y+24,11,'#2e494b');}
 }
-else if(zone==='outside'){grounds(c);for(const room of rooms){if(room.id==='greenhouse')greenhouseShell(c,room);}}else{r(395,195,810,490,'#6d5d4e');floor(c,'archive',410,210,780,460);r(620,240,360,310,'#8b6d60');r(632,252,336,286,'#a7866c');t('WESTWOOD ARCHIVE',800,230,19);}
+else if(zone==='outside'){
+  grounds(c);
+  // A short walk from the athletic grounds to the existing east-west path.
+  floor(c,'stone',YARD_GYM_DOOR.x-31,588,62,120);
+  r(YARD_GYM_DOOR.x-35,595,4,112,'#4f795b');
+  r(YARD_GYM_DOOR.x+31,595,4,112,'#4f795b');
+  r(YARD_GYM_DOOR.x-50,681,100,18,'#294c46');
+  t('WESTWOOD GYM',YARD_GYM_DOOR.x,694,11,'#fff0c9');
+for(const room of rooms){if(room.id==='greenhouse')greenhouseShell(c,room);}}else{r(395,195,810,490,'#6d5d4e');floor(c,'archive',410,210,780,460);r(620,240,360,310,'#8b6d60');r(632,252,336,286,'#a7866c');t('WESTWOOD ARCHIVE',800,230,19);}
 const schoolRooms=rooms.filter(room=>room.id!=='greenhouse');
-dressCampus(c,zone,schoolRooms,props);for(const prop of props){const v=seed(prop.x,prop.y)%4;c.drawImage(furnitureAsset(prop.type,prop.w,prop.h,v),prop.x-2,prop.y-2);}finishRooms(c,zone,schoolRooms,props);return a;}
+dressCampus(c,zone,schoolRooms,props);for(const prop of props){const v=seed(prop.x,prop.y)%4;c.drawImage(furnitureAsset(prop.type,prop.w,prop.h,v),prop.x-2,prop.y-2);}finishRooms(c,zone,schoolRooms,props);
+if(zone==='ground')paintGymPassage(c,GYM_YARD_DOOR,false);
+if(zone==='outside')paintGymPassage(c,YARD_GYM_DOOR,true);
+return a;}
 export function environmentStats(){return {tiles:tileCache.size,props:propCache.size};}

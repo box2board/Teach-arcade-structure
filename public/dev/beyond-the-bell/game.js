@@ -1,3 +1,4 @@
+import {GYM_YARD_DOOR} from './campus-links.js';
 import {CROPS, GREENHOUSE, PLANTING_BENCH, cropFor, plant, water, paintPlanter} from './greenhouse.js';
 import {actorDirection,loadStudents} from './student-art.js';
 import {loadHall,showHall,showsIllustratedHall,illustratedFloorY,hallObjectAt} from './hallway.js';
@@ -38,7 +39,7 @@ function load(){if(benchmark)return initialState();try{const s=JSON.parse(localS
 let state=initEvents(initClubs(initWorld(initMascot(initActivities(initProfile(initialDay(load()))))))),dialog=false,last=null,saveAt=0,facing='down',walk=0,firstFrame=true,lastRoom='',lastHint='';
 state.discovered=Array.isArray(state.discovered)?state.discovered.filter(id=>discoveries.some(d=>d.id===id)):[];
 const roomZones={
-  ground:{rooms,view:{width:600,fixedY:495},doors:[GROUND_EXIT]},
+  ground:{rooms,view:{width:600,fixedY:495},doors:[GROUND_EXIT,GYM_YARD_DOOR]},
   ...ZONES
 };
 const roomView=createRoomView(WORLD,{w:W,h:H},roomZones),cam=roomView.camera;
@@ -298,10 +299,11 @@ const scene=currentArt();
 c.drawImage(scene,cx,cy,viewW,viewH,cx,cy,viewW,viewH);
 if(scale===1&&!lowMotion.matches)drawWorldMotion(c,state.zone,frameTime);if(state.zone==='ground'){const lk=itemById(state.profile.locker);rect(674,423,27,33,'#344e56');rect(677,426,21,27,lk.color);rect(692,438,3,6,'#e9d5a6');if(lk.id==='stars')text('★',687,438,12,'#fff2b3','center');text('108',687,421,11,'#e8d9b5','center');rect(1005,824,66,22,'#315f63');text('STORE',1038,839,12,'#f3dba4','center');for(const a of ACTIVITIES){rect(a.x-32,a.y-18,64,20,'#315f63');text(a.label,a.x,a.y-4,11,'#f3dba4','center');}
 if(state.side===1){rect(notebook.x-10,notebook.y-8,20,15,'#875a76');rect(notebook.x-7,notebook.y-6,15,11,'#bd8da8');text('!',notebook.x,notebook.y-15,16,'#805c29','center');}
-}for(const a of [...(state.zone==='upper'?[CLUB_STATION]:[]),...CLUB_POSTS.filter(p=>p.zone===state.zone)]){rect(a.x-36,a.y-18,72,22,'#735e88');text(a.id==='club-desk'?'JOIN CLUBS':'CLUB TASK',a.x,a.y-3,11,'#f4e2c6','center');}const e=todayEvent(state.day);if(e.zone===state.zone){rect(e.x-44,e.y-20,88,24,'#b98542');text('TODAY’S EVENT',e.x,e.y-4,10,'#fff2d5','center');}const portals=state.zone==='ground'?GROUND_PORTALS:ZONES[state.zone].portals;for(const p of portals){const locked=p.requires&&state.chapter<p.requires;rect(p.x-36,p.y-18,72,25,locked?'#685b57':'#365e67');text(locked?'LOCKED':p.to==='ground'?'RETURN':p.to==='upper'?'STAIRS ↑':p.to==='outside'?'OUTSIDE':'ARCHIVE',p.x,p.y-2,11,'#f2dfad','center');}if(state.zone!=='ground')for(const o of ZONES[state.zone].objects){if(o.station)continue;rect(o.x-10,o.y-10,20,15,o.chapter?'#b98a4f':'#88a89f');text(o.chapter?'!':'?',o.x,o.y-13,15,'#f3d99b','center');}
+}for(const a of [...(state.zone==='upper'?[CLUB_STATION]:[]),...CLUB_POSTS.filter(p=>p.zone===state.zone)]){rect(a.x-36,a.y-18,72,22,'#735e88');text(a.id==='club-desk'?'JOIN CLUBS':'CLUB TASK',a.x,a.y-3,11,'#f4e2c6','center');}const e=todayEvent(state.day);if(e.zone===state.zone){rect(e.x-44,e.y-20,88,24,'#b98542');text('TODAY’S EVENT',e.x,e.y-4,10,'#fff2d5','center');}const portals=state.zone==='ground'?GROUND_PORTALS:ZONES[state.zone].portals;for(const p of portals){const locked=p.requires&&state.chapter<p.requires;const half=p.marker?58:36;rect(p.x-half,p.y-18,half*2,25,locked?'#685b57':'#365e67');text(locked?'LOCKED':p.marker??(p.to==='ground'?'RETURN':p.to==='upper'?'STAIRS ↑':p.to==='outside'?'OUTSIDE':'ARCHIVE'),p.x,p.y-2,11,'#f2dfad','center');}if(state.zone!=='ground')for(const o of ZONES[state.zone].objects){if(o.station)continue;rect(o.x-10,o.y-10,20,15,o.chapter?'#b98a4f':'#88a89f');text(o.chapter?'!':'?',o.x,o.y-13,15,'#f3d99b','center');}
 if(illustratedHall){
   showHall(c,hallArt,itemById(state.profile.locker),roomView.openness);
   for(const p of GROUND_PORTALS){
+    if(p.y<410||p.y>610)continue;
     rect(p.x-34,p.y-17,68,19,'#162c36');text(p.to==='upper'?'STAIRS ↑':'OUTSIDE',p.x,p.y-4,10,'#ffebad','center');
   }
 }
