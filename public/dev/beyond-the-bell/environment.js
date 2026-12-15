@@ -68,6 +68,18 @@ function greenhouseShell(c,room){
   frame(x,y,14,h);frame(x+w-14,y,14,h);
   frame(x,y+h-14,door.x-DOOR_HALF_WIDTH-x,14);
   frame(door.x+DOOR_HALF_WIDTH,y+h-14,x+w-door.x-DOOR_HALF_WIDTH,14);
+  for (const dx of [-124,124]) {
+    const xx=door.x+dx, yy=y+67;
+    r(xx-23,yy+8,46,3,'#496c56');
+    for (const i of [-1,0,1]) {
+      const plantX=xx+i*14;
+      r(plantX-4,yy-1,8,9,'#ac6c51');
+      r(plantX-5,yy-2,10,3,'#dc9972');
+      r(plantX-1,yy-10,2,10,'#6a9a62');
+      r(plantX-6,yy-10,6,4,'#497d56');
+      r(plantX,yy-13,6,4,'#a6c782');
+    }
+  }
   r(door.x-70,y+20,140,26,'#30584f');
   t('WESTWOOD GREENHOUSE',door.x,y+37,11,'#f1edcd');
   r(door.x-54,y+h+16,108,21,'#315d4e');
@@ -81,5 +93,6 @@ for(const wall of walls){r(wall.x,wall.y,wall.w,wall.h,'#232d45');r(wall.x,wall.
 for(const room of rooms){const y=room.side==='top'?room.y:room.y+room.h-14;r(room.door-48,y,96,14,'#d5b37b');r(room.door-48,y+5,96,3,'#aa895e');r(room.door-48,y-2,5,18,'#526b6c');r(room.door+43,y-2,5,18,'#526b6c');t(room.name.toUpperCase(),room.door,room.side==='top'?y-9:y+24,11,'#2e494b');}
 }
 else if(zone==='outside'){grounds(c);for(const room of rooms){if(room.id==='greenhouse')greenhouseShell(c,room);}}else{r(395,195,810,490,'#6d5d4e');floor(c,'archive',410,210,780,460);r(620,240,360,310,'#8b6d60');r(632,252,336,286,'#a7866c');t('WESTWOOD ARCHIVE',800,230,19);}
-dressCampus(c,zone,rooms,props);for(const prop of props){const v=seed(prop.x,prop.y)%4;c.drawImage(furnitureAsset(prop.type,prop.w,prop.h,v),prop.x-2,prop.y-2);}finishRooms(c,zone,rooms,props);return a;}
+const schoolRooms=rooms.filter(room=>room.id!=='greenhouse');
+dressCampus(c,zone,schoolRooms,props);for(const prop of props){const v=seed(prop.x,prop.y)%4;c.drawImage(furnitureAsset(prop.type,prop.w,prop.h,v),prop.x-2,prop.y-2);}finishRooms(c,zone,schoolRooms,props);return a;}
 export function environmentStats(){return {tiles:tileCache.size,props:propCache.size};}
