@@ -16,3 +16,16 @@ main{padding-bottom:16px}h1,h2{line-height:1.13;margin:0 0 .5em}h1{font-size:cla
 .roster li{background:linear-gradient(90deg,#22375688,transparent);border-radius:9px;padding-inline:10px}
 .slot{display:inline-block;padding:4px 18px;border:2px dashed #ffe07c;border-radius:14px;background:#0b1729;box-shadow:0 0 24px #ffd17222}
 .setup-step{max-width:690px}.step-kicker{margin:0 0 8px;color:var(--mint);font-size:12px;font-weight:900;letter-spacing:.14em}.setup-step h1{color:#ffe07c;text-shadow:0 3px #493076}.setup-step form{margin-top:20px}.setup-step form>label{margin:14px 0 18px}.setup-step form button.primary{min-height:50px;padding-inline:20px;border:2px solid #fff1a0;background:linear-gradient(180deg,#ffe48b,#f7ae38);box-shadow:0 5px 0 #a85d2c;color:#24172d;font-weight:950}.chosen-set{display:grid;gap:3px;margin:16px 0;padding:12px 15px;border-left:5px solid var(--mint);border-radius:8px;background:#0b1729}.chosen-set small{color:var(--mint);font-weight:850;letter-spacing:.1em}.chosen-set strong{font-size:18px}.chosen-set span{color:#bdcbe3;font-size:14px}.mode-list{display:grid;gap:10px;margin:18px 0}.mode-card{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:13px;align-items:center;width:100%;padding:14px;text-align:left;border:2px solid #51698f;border-radius:14px;background:linear-gradient(120deg,#243b60,#17253e);box-shadow:0 4px 0 #091324}.mode-card.selected{border-color:#ffe07c;background:linear-gradient(120deg,#493b77,#213b62);box-shadow:0 4px 0 #191947,0 0 18px #ffe07c22}.mode-icon{display:grid;place-items:center;width:50px;height:50px;border-radius:13px;background:#f08070;font-size:28px}.mode-card>span:nth-child(2){display:grid;gap:3px}.mode-card small{color:var(--mint);font-size:10px;font-weight:900;letter-spacing:.12em}.mode-card strong{color:white;font-size:19px}.mode-card em{color:#c1d0e9;font-size:13px;font-style:normal}.mode-check{color:#ffe07c;font-size:11px;letter-spacing:.08em}.mode-card:hover{filter:brightness(1.13);transform:translateY(-1px)}
+
+.panel.bank-panel{max-width:100%}
+.bank-panel form label{min-width:0}
+.bank-panel select{width:100%}
+#bank-results{margin:22px 0 12px}
+.bank-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(205px,100%),1fr));gap:14px;margin:10px 0 18px}
+.bank-card{display:flex;flex-direction:column;gap:6px;text-align:left;padding:10px;overflow-wrap:anywhere;background:#101b30}
+.bank-card img{border-radius:5px}
+.bank-card small{font-weight:500;font-size:.83rem}
+.bank-card small:last-child{margin-top:auto}
+.bank-card[aria-pressed=true]{box-shadow:0 0 0 2px var(--mint)}
+.bank-card:hover{border-color:var(--gold)}
+@media(min-width:740px){#choose-set{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:end}#choose-set button{grid-column:1/-1}}

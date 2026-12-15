@@ -1,0 +1,3744 @@
+{
+ "defaults": {
+  "First-party": {
+   "accessed": "2026-12-15",
+   "attribution": "None required",
+   "changes": "Unmodified, contained on matching background",
+   "source": "Teach Arcade Flat Arcade topic illustrations",
+   "licenseUrl": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/docs/design/topic-tile-art.md",
+   "creator": "Teach Arcade"
+  },
+  "Public domain": {
+   "accessed": "2026-12-15",
+   "attribution": "None required",
+   "changes": "16:9 detail, resampled and WebP compressed, metadata removed",
+   "source": "Wikimedia Commons"
+  },
+  "CC0": {
+   "accessed": "2026-12-15",
+   "attribution": "None required",
+   "changes": "16:9 detail, resampled and WebP compressed, metadata removed",
+   "source": "The Metropolitan Museum of Art",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  }
+ },
+ "images": [
+  {
+   "sets": [
+    "us-history--colonial-america",
+    "us-history--french-and-indian-war",
+    "elementary--social-studies--4--early-american-history",
+    "elementary--social-studies--5--colonial-america"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "social-studies-us-history--colonial-america",
+   "path": "/assets/images/topics/social-studies-us-history--colonial-america-flat-384.webp",
+   "title": "Colonial America",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/social-studies-us-history--colonial-america-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "us-history--articles-of-confederation",
+    "us-history--early-republic"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "social-studies-us-history--constitution-early-republic",
+   "path": "/assets/images/topics/social-studies-us-history--constitution-early-republic-flat-384.webp",
+   "title": "Constitution & Early Republic",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/social-studies-us-history--constitution-early-republic-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "elementary--social-studies--5--westward-expansion"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "social-studies-us-history--expansion-reform-jacksonian-era",
+   "path": "/assets/images/topics/social-studies-us-history--expansion-reform-jacksonian-era-flat-384.webp",
+   "title": "Expansion & Reform (Jacksonian Era)",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/social-studies-us-history--expansion-reform-jacksonian-era-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "us-history--civil-war",
+    "us-history--reconstruction"
+   ],
+   "subjects": [],
+   "topics": [
+    "Civil War"
+   ],
+   "id": "social-studies-us-history--civil-war-reconstruction",
+   "path": "/assets/images/topics/social-studies-us-history--civil-war-reconstruction-flat-384.webp",
+   "title": "Civil War & Reconstruction",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/social-studies-us-history--civil-war-reconstruction-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "us-history--progressive-era"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "social-studies-us-history--progressive-era-imperialism",
+   "path": "/assets/images/topics/social-studies-us-history--progressive-era-imperialism-flat-384.webp",
+   "title": "Progressive Era & Imperialism",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/social-studies-us-history--progressive-era-imperialism-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "us-history--world-war-i"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "social-studies-us-history--world-war-i",
+   "path": "/assets/images/topics/social-studies-us-history--world-war-i-flat-384.webp",
+   "title": "World War I",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/social-studies-us-history--world-war-i-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "us-history--great-depression",
+    "us-history--new-deal"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "social-studies-us-history--great-depression-new-deal",
+   "path": "/assets/images/topics/social-studies-us-history--great-depression-new-deal-flat-384.webp",
+   "title": "Great Depression & New Deal",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/social-studies-us-history--great-depression-new-deal-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "us-history--world-war-ii"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "social-studies-us-history--world-war-ii",
+   "path": "/assets/images/topics/social-studies-us-history--world-war-ii-flat-384.webp",
+   "title": "World War II",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/social-studies-us-history--world-war-ii-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "us-history--civil-rights-movement"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "social-studies-us-history--civil-rights",
+   "path": "/assets/images/topics/social-studies-us-history--civil-rights-flat-384.webp",
+   "title": "Civil Rights",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/social-studies-us-history--civil-rights-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "social-studies--us-history--contemporary-america-1970s-present",
+    "elementary--social-studies--k--american-symbols",
+    "elementary--social-studies--1--national-holidays"
+   ],
+   "subjects": [],
+   "topics": [
+    "U.S. History"
+   ],
+   "id": "social-studies-us-history--contemporary-america-1970s-present",
+   "path": "/assets/images/topics/social-studies-us-history--contemporary-america-1970s-present-flat-384.webp",
+   "title": "Contemporary America (1970s–Present)",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/social-studies-us-history--contemporary-america-1970s-present-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "elementary--english-language-arts--2--parts-of-speech"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "ela-grammar-language--parts-of-speech",
+   "path": "/assets/images/topics/ela-grammar-language--parts-of-speech-flat-384.webp",
+   "title": "Parts of Speech",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/ela-grammar-language--parts-of-speech-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "ela--language-grammar-vocabulary--sentence-structure",
+    "elementary--english-language-arts--1--sentence-structure"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "ela-grammar-language--sentence-types-structure",
+   "path": "/assets/images/topics/ela-grammar-language--sentence-types-structure-flat-384.webp",
+   "title": "Sentence Types & Structure",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/ela-grammar-language--sentence-types-structure-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "ela--language-grammar-vocabulary--punctuation-and-capitalization",
+    "elementary--english-language-arts--2--punctuation"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "ela-grammar-language--editing-revision-practice",
+   "path": "/assets/images/topics/ela-grammar-language--editing-revision-practice-flat-384.webp",
+   "title": "Editing & Revision Practice",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/ela-grammar-language--editing-revision-practice-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "ela--language-grammar-vocabulary--grammar-and-usage",
+    "elementary--english-language-arts--5--advanced-grammar"
+   ],
+   "subjects": [],
+   "topics": [
+    "Language, Grammar & Vocabulary"
+   ],
+   "id": "ela-grammar-language--grammar-review-sets",
+   "path": "/assets/images/topics/ela-grammar-language--grammar-review-sets-flat-384.webp",
+   "title": "Grammar Review Sets",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/ela-grammar-language--grammar-review-sets-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "ela--literature-literary-analysis--rhyme-rhythm-meter",
+    "elementary--english-language-arts--k--rhyming-words"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "ela-poetry--rhyme-rhythm-meter",
+   "path": "/assets/images/topics/ela-poetry--rhyme-rhythm-meter-flat-384.webp",
+   "title": "Rhyme, Rhythm & Meter",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/ela-poetry--rhyme-rhythm-meter-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "elementary--english-language-arts--4--figurative-language"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "ela-poetry--figurative-language-in-poetry",
+   "path": "/assets/images/topics/ela-poetry--figurative-language-in-poetry-flat-384.webp",
+   "title": "Figurative Language in Poetry",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/ela-poetry--figurative-language-in-poetry-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "ela--literature-literary-analysis--poetry-analysis"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "ela-poetry--poetry-analysis",
+   "path": "/assets/images/topics/ela-poetry--poetry-analysis-flat-384.webp",
+   "title": "Poetry Analysis",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/ela-poetry--poetry-analysis-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "ela--writing-composition--writing-original-poems"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "ela-poetry--writing-original-poems",
+   "path": "/assets/images/topics/ela-poetry--writing-original-poems-flat-384.webp",
+   "title": "Writing Original Poems",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/ela-poetry--writing-original-poems-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "ela--reading-informational-text--main-idea-and-supporting-details",
+    "elementary--english-language-arts--3--main-idea"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "ela-reading-informational-text--main-idea-supporting-details",
+   "path": "/assets/images/topics/ela-reading-informational-text--main-idea-supporting-details-flat-384.webp",
+   "title": "Main Idea & Supporting Details",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/ela-reading-informational-text--main-idea-supporting-details-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "ela--reading-informational-text--informational-text-structures",
+    "elementary--english-language-arts--4--text-structure"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "ela-reading-informational-text--text-structure",
+   "path": "/assets/images/topics/ela-reading-informational-text--text-structure-flat-384.webp",
+   "title": "Text Structure",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/ela-reading-informational-text--text-structure-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "ela--reading-informational-text--text-features"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "ela-reading-informational-text--text-features",
+   "path": "/assets/images/topics/ela-reading-informational-text--text-features-flat-384.webp",
+   "title": "Text Features",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/ela-reading-informational-text--text-features-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "ela--reading-informational-text--author-s-purpose-tone",
+    "elementary--english-language-arts--5--authors-purpose"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "ela-reading-informational-text--author-s-purpose-tone",
+   "path": "/assets/images/topics/ela-reading-informational-text--author-s-purpose-tone-flat-384.webp",
+   "title": "Author’s Purpose & Tone",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/ela-reading-informational-text--author-s-purpose-tone-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "ela--research-argument-media-literacy--analyzing-arguments-and-evidence"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "ela-reading-informational-text--arguments-evidence",
+   "path": "/assets/images/topics/ela-reading-informational-text--arguments-evidence-flat-384.webp",
+   "title": "Arguments & Evidence",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/ela-reading-informational-text--arguments-evidence-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "ela--reading-informational-text--fact-opinion-bias"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "ela-reading-informational-text--fact-opinion-bias",
+   "path": "/assets/images/topics/ela-reading-informational-text--fact-opinion-bias-flat-384.webp",
+   "title": "Fact, Opinion & Bias",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/ela-reading-informational-text--fact-opinion-bias-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "ela--literature-literary-analysis--theme-and-central-meaning",
+    "ela--literature-literary-analysis--symbolism-and-motifs",
+    "elementary--english-language-arts--5--theme"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "ela-reading-literature--theme-central-message",
+   "path": "/assets/images/topics/ela-reading-literature--theme-central-message-flat-384.webp",
+   "title": "Theme & Central Message",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/ela-reading-literature--theme-central-message-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "ela--literature-literary-analysis--plot-and-narrative-structure",
+    "elementary--english-language-arts--5--literary-elements"
+   ],
+   "subjects": [],
+   "topics": [
+    "Literature & Literary Analysis"
+   ],
+   "id": "ela-reading-literature--plot-structure-story-elements",
+   "path": "/assets/images/topics/ela-reading-literature--plot-structure-story-elements-flat-384.webp",
+   "title": "Plot Structure & Story Elements",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/ela-reading-literature--plot-structure-story-elements-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "ela--literature-literary-analysis--characterization-and-character-development"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "ela-reading-literature--character-traits-analysis",
+   "path": "/assets/images/topics/ela-reading-literature--character-traits-analysis-flat-384.webp",
+   "title": "Character Traits & Analysis",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/ela-reading-literature--character-traits-analysis-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "ela--literature-literary-analysis--literary-conflict"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "ela-reading-literature--conflict-resolution",
+   "path": "/assets/images/topics/ela-reading-literature--conflict-resolution-flat-384.webp",
+   "title": "Conflict & Resolution",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/ela-reading-literature--conflict-resolution-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "ela--literature-literary-analysis--point-of-view-and-narration"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "ela-reading-literature--point-of-view-perspective",
+   "path": "/assets/images/topics/ela-reading-literature--point-of-view-perspective-flat-384.webp",
+   "title": "Point of View & Perspective",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/ela-reading-literature--point-of-view-perspective-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "ela--literature-literary-analysis--setting-tone-and-mood"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "ela-reading-literature--mood-tone",
+   "path": "/assets/images/topics/ela-reading-literature--mood-tone-flat-384.webp",
+   "title": "Mood & Tone",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/ela-reading-literature--mood-tone-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "ela--literature-literary-analysis--figurative-language"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "ela-reading-literature--figurative-language-in-literature",
+   "path": "/assets/images/topics/ela-reading-literature--figurative-language-in-literature-flat-384.webp",
+   "title": "Figurative Language in Literature",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/ela-reading-literature--figurative-language-in-literature-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "ela--reading-informational-text--inferences-and-textual-evidence",
+    "elementary--english-language-arts--4--inference"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "ela-reading-literature--inferences-text-evidence",
+   "path": "/assets/images/topics/ela-reading-literature--inferences-text-evidence-flat-384.webp",
+   "title": "Inferences & Text Evidence",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/ela-reading-literature--inferences-text-evidence-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "ela--research-argument-media-literacy--research-and-source-evaluation"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "ela-research-media-literacy--finding-credible-sources",
+   "path": "/assets/images/topics/ela-research-media-literacy--finding-credible-sources-flat-384.webp",
+   "title": "Finding Credible Sources",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/ela-research-media-literacy--finding-credible-sources-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "ela--research-argument-media-literacy--note-taking-organizers"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "ela-research-media-literacy--note-taking-organizers",
+   "path": "/assets/images/topics/ela-research-media-literacy--note-taking-organizers-flat-384.webp",
+   "title": "Note-Taking & Organizers",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/ela-research-media-literacy--note-taking-organizers-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "ela--research-argument-media-literacy--quoting-paraphrasing-and-attribution"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "ela-research-media-literacy--citing-sources-avoiding-plagiarism",
+   "path": "/assets/images/topics/ela-research-media-literacy--citing-sources-avoiding-plagiarism-flat-384.webp",
+   "title": "Citing Sources & Avoiding Plagiarism",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/ela-research-media-literacy--citing-sources-avoiding-plagiarism-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "ela--research-argument-media-literacy--digital-citizenship",
+    "elementary--general-knowledge-and-life-skills--2--digital-citizenship"
+   ],
+   "subjects": [],
+   "topics": [
+    "Digital Citizenship"
+   ],
+   "id": "ela-research-media-literacy--digital-citizenship",
+   "path": "/assets/images/topics/ela-research-media-literacy--digital-citizenship-flat-384.webp",
+   "title": "Digital Citizenship",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/ela-research-media-literacy--digital-citizenship-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "ela--speaking-listening--class-discussions-socratic-seminars"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "ela-speaking-listening--class-discussions-socratic-seminars",
+   "path": "/assets/images/topics/ela-speaking-listening--class-discussions-socratic-seminars-flat-384.webp",
+   "title": "Class Discussions & Socratic Seminars",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/ela-speaking-listening--class-discussions-socratic-seminars-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "ela--research-argument-media-literacy--rhetorical-appeals-and-persuasive-techniques",
+    "ela--speaking-listening--presentations-speeches"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "ela-speaking-listening--presentations-speeches",
+   "path": "/assets/images/topics/ela-speaking-listening--presentations-speeches-flat-384.webp",
+   "title": "Presentations & Speeches",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/ela-speaking-listening--presentations-speeches-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "ela--speaking-listening--listening-comprehension-tasks",
+    "elementary--english-language-arts--k--beginning-sounds",
+    "elementary--english-language-arts--1--short-and-long-vowels"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "ela-speaking-listening--listening-comprehension-tasks",
+   "path": "/assets/images/topics/ela-speaking-listening--listening-comprehension-tasks-flat-384.webp",
+   "title": "Listening Comprehension Tasks",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/ela-speaking-listening--listening-comprehension-tasks-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "ela--research-argument-media-literacy--debates-structured-argument"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "ela-speaking-listening--debates-structured-argument",
+   "path": "/assets/images/topics/ela-speaking-listening--debates-structured-argument-flat-384.webp",
+   "title": "Debates & Structured Argument",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/ela-speaking-listening--debates-structured-argument-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "ela--speaking-listening--collaborative-conversations"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "ela-speaking-listening--collaborative-conversations",
+   "path": "/assets/images/topics/ela-speaking-listening--collaborative-conversations-flat-384.webp",
+   "title": "Collaborative Conversations",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/ela-speaking-listening--collaborative-conversations-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "ela--literature-literary-analysis--literary-genres",
+    "elementary--english-language-arts--k--letter-recognition",
+    "elementary--english-language-arts--k--sight-words",
+    "elementary--english-language-arts--1--sight-words",
+    "elementary--english-language-arts--1--basic-reading-comprehension",
+    "elementary--english-language-arts--2--reading-comprehension",
+    "elementary--english-language-arts--5--reading-comprehension"
+   ],
+   "subjects": [
+    "English Language Arts"
+   ],
+   "topics": [
+    "Reading & Informational Text"
+   ],
+   "id": "ela-test-prep--reading-comprehension-practice",
+   "path": "/assets/images/topics/ela-test-prep--reading-comprehension-practice-flat-384.webp",
+   "title": "Reading Comprehension Practice",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/ela-test-prep--reading-comprehension-practice-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "elementary--english-language-arts--3--grammar"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "ela-test-prep--grammar-review-sets",
+   "path": "/assets/images/topics/ela-test-prep--grammar-review-sets-flat-384.webp",
+   "title": "Grammar Review Sets",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/ela-test-prep--grammar-review-sets-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "ela--writing-composition--test-style-writing-prompts"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "ela-test-prep--test-style-writing-prompts",
+   "path": "/assets/images/topics/ela-test-prep--test-style-writing-prompts-flat-384.webp",
+   "title": "Test-Style Writing Prompts",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/ela-test-prep--test-style-writing-prompts-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "ela--writing-composition--test-taking-strategies"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "ela-test-prep--test-taking-strategies",
+   "path": "/assets/images/topics/ela-test-prep--test-taking-strategies-flat-384.webp",
+   "title": "Test-Taking Strategies",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/ela-test-prep--test-taking-strategies-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "ela--language-grammar-vocabulary--vocabulary-in-context",
+    "elementary--english-language-arts--3--context-clues"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "ela-vocabulary-word-study--context-clues",
+   "path": "/assets/images/topics/ela-vocabulary-word-study--context-clues-flat-384.webp",
+   "title": "Context Clues",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/ela-vocabulary-word-study--context-clues-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "ela--language-grammar-vocabulary--roots-prefixes-and-suffixes"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "ela-vocabulary-word-study--prefixes-suffixes",
+   "path": "/assets/images/topics/ela-vocabulary-word-study--prefixes-suffixes-flat-384.webp",
+   "title": "Prefixes & Suffixes",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/ela-vocabulary-word-study--prefixes-suffixes-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "ela--language-grammar-vocabulary--synonyms-antonyms",
+    "elementary--english-language-arts--3--synonyms-and-antonyms"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "ela-vocabulary-word-study--synonyms-antonyms",
+   "path": "/assets/images/topics/ela-vocabulary-word-study--synonyms-antonyms-flat-384.webp",
+   "title": "Synonyms & Antonyms",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/ela-vocabulary-word-study--synonyms-antonyms-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "ela--language-grammar-vocabulary--multiple-meaning-words"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "ela-vocabulary-word-study--multiple-meaning-words",
+   "path": "/assets/images/topics/ela-vocabulary-word-study--multiple-meaning-words-flat-384.webp",
+   "title": "Multiple-Meaning Words",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/ela-vocabulary-word-study--multiple-meaning-words-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "ela--literature-literary-analysis--irony"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "ela-vocabulary-word-study--figurative-language-connotation",
+   "path": "/assets/images/topics/ela-vocabulary-word-study--figurative-language-connotation-flat-384.webp",
+   "title": "Figurative Language & Connotation",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/ela-vocabulary-word-study--figurative-language-connotation-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "elementary--english-language-arts--2--vocabulary",
+    "elementary--english-language-arts--4--vocabulary"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "ela-vocabulary-word-study--academic-vocabulary",
+   "path": "/assets/images/topics/ela-vocabulary-word-study--academic-vocabulary-flat-384.webp",
+   "title": "Academic Vocabulary",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/ela-vocabulary-word-study--academic-vocabulary-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "ela--writing-composition--narrative-writing"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "ela-writing--narrative-writing",
+   "path": "/assets/images/topics/ela-writing--narrative-writing-flat-384.webp",
+   "title": "Narrative Writing",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/ela-writing--narrative-writing-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "ela--writing-composition--informational-explanatory-writing"
+   ],
+   "subjects": [],
+   "topics": [
+    "Writing & Composition"
+   ],
+   "id": "ela-writing--informational-explanatory-writing",
+   "path": "/assets/images/topics/ela-writing--informational-explanatory-writing-flat-384.webp",
+   "title": "Informational & Explanatory Writing",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/ela-writing--informational-explanatory-writing-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "ela--writing-composition--introductions-conclusions"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "ela-writing--introductions-conclusions",
+   "path": "/assets/images/topics/ela-writing--introductions-conclusions-flat-384.webp",
+   "title": "Introductions & Conclusions",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/ela-writing--introductions-conclusions-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "ela--writing-composition--organization-paragraph-structure"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "ela-writing--organization-paragraph-structure",
+   "path": "/assets/images/topics/ela-writing--organization-paragraph-structure-flat-384.webp",
+   "title": "Organization & Paragraph Structure",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/ela-writing--organization-paragraph-structure-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "ela--writing-composition--writing-process-and-revision"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "ela-writing--revising-editing",
+   "path": "/assets/images/topics/ela-writing--revising-editing-flat-384.webp",
+   "title": "Revising & Editing",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/ela-writing--revising-editing-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "fine-arts--art-history--prehistoric-ancient-art"
+   ],
+   "subjects": [],
+   "topics": [
+    "Art History"
+   ],
+   "id": "fine-arts-art-history--prehistoric-ancient-art",
+   "path": "/assets/images/topics/fine-arts-art-history--prehistoric-ancient-art-flat-384.webp",
+   "title": "Prehistoric & Ancient Art",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/fine-arts-art-history--prehistoric-ancient-art-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "fine-arts--art-history--medieval-byzantine-art"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "fine-arts-art-history--medieval-byzantine-art",
+   "path": "/assets/images/topics/fine-arts-art-history--medieval-byzantine-art-flat-384.webp",
+   "title": "Medieval & Byzantine Art",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/fine-arts-art-history--medieval-byzantine-art-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "fine-arts--art-history--renaissance-art"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "fine-arts-art-history--renaissance-art",
+   "path": "/assets/images/topics/fine-arts-art-history--renaissance-art-flat-384.webp",
+   "title": "Renaissance Art",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/fine-arts-art-history--renaissance-art-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "fine-arts--art-history--baroque-rococo"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "fine-arts-art-history--baroque-rococo",
+   "path": "/assets/images/topics/fine-arts-art-history--baroque-rococo-flat-384.webp",
+   "title": "Baroque & Rococo",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/fine-arts-art-history--baroque-rococo-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "fine-arts--art-history--19th-century-art-movements"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "fine-arts-art-history--19th-century-art-movements",
+   "path": "/assets/images/topics/fine-arts-art-history--19th-century-art-movements-flat-384.webp",
+   "title": "19th-Century Art Movements",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/fine-arts-art-history--19th-century-art-movements-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "fine-arts--art-history--modern-art-movements"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "fine-arts-art-history--modern-art-movements",
+   "path": "/assets/images/topics/fine-arts-art-history--modern-art-movements-flat-384.webp",
+   "title": "Modern Art Movements",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/fine-arts-art-history--modern-art-movements-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "fine-arts--art-history--contemporary-art-artists"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "fine-arts-art-history--contemporary-art-artists",
+   "path": "/assets/images/topics/fine-arts-art-history--contemporary-art-artists-flat-384.webp",
+   "title": "Contemporary Art & Artists",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/fine-arts-art-history--contemporary-art-artists-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "fine-arts--art-history--how-to-analyze-discuss-art"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "fine-arts-art-history--how-to-analyze-discuss-art",
+   "path": "/assets/images/topics/fine-arts-art-history--how-to-analyze-discuss-art-flat-384.webp",
+   "title": "How to Analyze & Discuss Art",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/fine-arts-art-history--how-to-analyze-discuss-art-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "fine-arts--dance--elements-of-dance"
+   ],
+   "subjects": [],
+   "topics": [
+    "Dance"
+   ],
+   "id": "fine-arts-dance--elements-of-dance",
+   "path": "/assets/images/topics/fine-arts-dance--elements-of-dance-flat-384.webp",
+   "title": "Elements of Dance",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/fine-arts-dance--elements-of-dance-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "fine-arts--dance--movement-basics"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "fine-arts-dance--movement-basics",
+   "path": "/assets/images/topics/fine-arts-dance--movement-basics-flat-384.webp",
+   "title": "Movement Basics",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/fine-arts-dance--movement-basics-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "fine-arts--dance--dance-styles-overview"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "fine-arts-dance--dance-styles-overview",
+   "path": "/assets/images/topics/fine-arts-dance--dance-styles-overview-flat-384.webp",
+   "title": "Dance Styles Overview",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/fine-arts-dance--dance-styles-overview-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "fine-arts--dance--cultural-dances"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "fine-arts-dance--cultural-dances",
+   "path": "/assets/images/topics/fine-arts-dance--cultural-dances-flat-384.webp",
+   "title": "Cultural Dances",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/fine-arts-dance--cultural-dances-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "fine-arts--dance--choreography-basics"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "fine-arts-dance--choreography-basics",
+   "path": "/assets/images/topics/fine-arts-dance--choreography-basics-flat-384.webp",
+   "title": "Choreography Basics",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/fine-arts-dance--choreography-basics-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "fine-arts--dance--expression-performance"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "fine-arts-dance--expression-performance",
+   "path": "/assets/images/topics/fine-arts-dance--expression-performance-flat-384.webp",
+   "title": "Expression & Performance",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/fine-arts-dance--expression-performance-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "fine-arts--dance--dance-technique-safety"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "fine-arts-dance--dance-technique-safety",
+   "path": "/assets/images/topics/fine-arts-dance--dance-technique-safety-flat-384.webp",
+   "title": "Dance Technique & Safety",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/fine-arts-dance--dance-technique-safety-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "fine-arts--theatre--stage-directions-blocking"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "fine-arts-drama-theatre--stage-directions-blocking",
+   "path": "/assets/images/topics/fine-arts-drama-theatre--stage-directions-blocking-flat-384.webp",
+   "title": "Stage Directions & Blocking",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/fine-arts-drama-theatre--stage-directions-blocking-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "fine-arts--theatre--acting-basics"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "fine-arts-drama-theatre--acting-basics",
+   "path": "/assets/images/topics/fine-arts-drama-theatre--acting-basics-flat-384.webp",
+   "title": "Acting Basics",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/fine-arts-drama-theatre--acting-basics-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "fine-arts--theatre--improvisation-games"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "fine-arts-drama-theatre--improvisation-games",
+   "path": "/assets/images/topics/fine-arts-drama-theatre--improvisation-games-flat-384.webp",
+   "title": "Improvisation Games",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/fine-arts-drama-theatre--improvisation-games-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "ela--literature-literary-analysis--drama-and-dramatic-structure",
+    "fine-arts--theatre--dramatic-structure"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "fine-arts-drama-theatre--dramatic-structure",
+   "path": "/assets/images/topics/fine-arts-drama-theatre--dramatic-structure-flat-384.webp",
+   "title": "Dramatic Structure",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/fine-arts-drama-theatre--dramatic-structure-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "fine-arts--theatre--scriptwriting-dialogue"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "fine-arts-drama-theatre--scriptwriting-dialogue",
+   "path": "/assets/images/topics/fine-arts-drama-theatre--scriptwriting-dialogue-flat-384.webp",
+   "title": "Scriptwriting & Dialogue",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/fine-arts-drama-theatre--scriptwriting-dialogue-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "fine-arts--theatre--character-development"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "fine-arts-drama-theatre--character-development",
+   "path": "/assets/images/topics/fine-arts-drama-theatre--character-development-flat-384.webp",
+   "title": "Character Development",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/fine-arts-drama-theatre--character-development-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "fine-arts--theatre--set-costume-design"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "fine-arts-drama-theatre--set-costume-design",
+   "path": "/assets/images/topics/fine-arts-drama-theatre--set-costume-design-flat-384.webp",
+   "title": "Set & Costume Design",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/fine-arts-drama-theatre--set-costume-design-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "fine-arts--theatre--theatre-history-traditions"
+   ],
+   "subjects": [],
+   "topics": [
+    "Theatre"
+   ],
+   "id": "fine-arts-drama-theatre--theatre-history-traditions",
+   "path": "/assets/images/topics/fine-arts-drama-theatre--theatre-history-traditions-flat-384.webp",
+   "title": "Theatre History & Traditions",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/fine-arts-drama-theatre--theatre-history-traditions-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "fine-arts--media-arts--introduction-to-media-arts"
+   ],
+   "subjects": [],
+   "topics": [
+    "Media Arts"
+   ],
+   "id": "fine-arts-media-arts--introduction-to-media-arts",
+   "path": "/assets/images/topics/fine-arts-media-arts--introduction-to-media-arts-flat-384.webp",
+   "title": "Introduction to Media Arts",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/fine-arts-media-arts--introduction-to-media-arts-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "fine-arts--media-arts--digital-citizenship"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "fine-arts-media-arts--digital-citizenship",
+   "path": "/assets/images/topics/fine-arts-media-arts--digital-citizenship-flat-384.webp",
+   "title": "Digital Citizenship",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/fine-arts-media-arts--digital-citizenship-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "fine-arts--media-arts--graphic-design-basics"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "fine-arts-media-arts--graphic-design-basics",
+   "path": "/assets/images/topics/fine-arts-media-arts--graphic-design-basics-flat-384.webp",
+   "title": "Graphic Design Basics",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/fine-arts-media-arts--graphic-design-basics-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "fine-arts--media-arts--photo-editing"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "fine-arts-media-arts--photo-editing",
+   "path": "/assets/images/topics/fine-arts-media-arts--photo-editing-flat-384.webp",
+   "title": "Photo Editing",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/fine-arts-media-arts--photo-editing-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "fine-arts--media-arts--animation-basics"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "fine-arts-media-arts--animation-basics",
+   "path": "/assets/images/topics/fine-arts-media-arts--animation-basics-flat-384.webp",
+   "title": "Animation Basics",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/fine-arts-media-arts--animation-basics-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "fine-arts--media-arts--video-editing-projects"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "fine-arts-media-arts--video-editing-projects",
+   "path": "/assets/images/topics/fine-arts-media-arts--video-editing-projects-flat-384.webp",
+   "title": "Video Editing Projects",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/fine-arts-media-arts--video-editing-projects-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "fine-arts--media-arts--storyboarding-visual-storytelling"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "fine-arts-media-arts--storyboarding-visual-storytelling",
+   "path": "/assets/images/topics/fine-arts-media-arts--storyboarding-visual-storytelling-flat-384.webp",
+   "title": "Storyboarding & Visual Storytelling",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/fine-arts-media-arts--storyboarding-visual-storytelling-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "fine-arts--media-arts--digital-illustration"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "fine-arts-media-arts--digital-illustration",
+   "path": "/assets/images/topics/fine-arts-media-arts--digital-illustration-flat-384.webp",
+   "title": "Digital Illustration",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/fine-arts-media-arts--digital-illustration-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "fine-arts--music--rhythm-beat"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "fine-arts-music--rhythm-beat",
+   "path": "/assets/images/topics/fine-arts-music--rhythm-beat-flat-384.webp",
+   "title": "Rhythm & Beat",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/fine-arts-music--rhythm-beat-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "fine-arts--music--melody-pitch"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "fine-arts-music--melody-pitch",
+   "path": "/assets/images/topics/fine-arts-music--melody-pitch-flat-384.webp",
+   "title": "Melody & Pitch",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/fine-arts-music--melody-pitch-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "fine-arts--music--music-notation"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "fine-arts-music--music-notation",
+   "path": "/assets/images/topics/fine-arts-music--music-notation-flat-384.webp",
+   "title": "Music Notation",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/fine-arts-music--music-notation-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "fine-arts--music--scales-keys"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "fine-arts-music--scales-keys",
+   "path": "/assets/images/topics/fine-arts-music--scales-keys-flat-384.webp",
+   "title": "Scales & Keys",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/fine-arts-music--scales-keys-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "fine-arts--music--dynamics-tempo"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "fine-arts-music--dynamics-tempo",
+   "path": "/assets/images/topics/fine-arts-music--dynamics-tempo-flat-384.webp",
+   "title": "Dynamics & Tempo",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/fine-arts-music--dynamics-tempo-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "fine-arts--music--instrument-families"
+   ],
+   "subjects": [],
+   "topics": [
+    "Music"
+   ],
+   "id": "fine-arts-music--instrument-families",
+   "path": "/assets/images/topics/fine-arts-music--instrument-families-flat-384.webp",
+   "title": "Instrument Families",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/fine-arts-music--instrument-families-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "fine-arts--music--world-instruments"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "fine-arts-music--world-instruments",
+   "path": "/assets/images/topics/fine-arts-music--world-instruments-flat-384.webp",
+   "title": "World Instruments",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/fine-arts-music--world-instruments-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "fine-arts--music--genres-styles-of-music"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "fine-arts-music--genres-styles-of-music",
+   "path": "/assets/images/topics/fine-arts-music--genres-styles-of-music-flat-384.webp",
+   "title": "Genres & Styles of Music",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/fine-arts-music--genres-styles-of-music-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "fine-arts--music--composer-studies"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "fine-arts-music--composer-studies",
+   "path": "/assets/images/topics/fine-arts-music--composer-studies-flat-384.webp",
+   "title": "Composer Studies",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/fine-arts-music--composer-studies-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "fine-arts--music--composition-music-creation"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "fine-arts-music--composition-music-creation",
+   "path": "/assets/images/topics/fine-arts-music--composition-music-creation-flat-384.webp",
+   "title": "Composition & Music Creation",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/fine-arts-music--composition-music-creation-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "fine-arts--visual-arts--elements-of-art"
+   ],
+   "subjects": [
+    "Fine Arts"
+   ],
+   "topics": [
+    "Visual Arts"
+   ],
+   "id": "fine-arts-visual-arts--elements-of-art",
+   "path": "/assets/images/topics/fine-arts-visual-arts--elements-of-art-flat-384.webp",
+   "title": "Elements of Art",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/fine-arts-visual-arts--elements-of-art-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "fine-arts--visual-arts--principles-of-design"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "fine-arts-visual-arts--principles-of-design",
+   "path": "/assets/images/topics/fine-arts-visual-arts--principles-of-design-flat-384.webp",
+   "title": "Principles of Design",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/fine-arts-visual-arts--principles-of-design-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "fine-arts--visual-arts--color-theory"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "fine-arts-visual-arts--color-theory",
+   "path": "/assets/images/topics/fine-arts-visual-arts--color-theory-flat-384.webp",
+   "title": "Color Theory",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/fine-arts-visual-arts--color-theory-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "fine-arts--visual-arts--drawing-basics"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "fine-arts-visual-arts--drawing-basics",
+   "path": "/assets/images/topics/fine-arts-visual-arts--drawing-basics-flat-384.webp",
+   "title": "Drawing Basics",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/fine-arts-visual-arts--drawing-basics-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "fine-arts--visual-arts--mixed-media"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "fine-arts-visual-arts--mixed-media",
+   "path": "/assets/images/topics/fine-arts-visual-arts--mixed-media-flat-384.webp",
+   "title": "Mixed Media",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/fine-arts-visual-arts--mixed-media-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "fine-arts--visual-arts--sculpture-3d-art"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "fine-arts-visual-arts--sculpture-3d-art",
+   "path": "/assets/images/topics/fine-arts-visual-arts--sculpture-3d-art-flat-384.webp",
+   "title": "Sculpture & 3D Art",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/fine-arts-visual-arts--sculpture-3d-art-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "fine-arts--visual-arts--digital-illustration"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "fine-arts-visual-arts--digital-illustration",
+   "path": "/assets/images/topics/fine-arts-visual-arts--digital-illustration-flat-384.webp",
+   "title": "Digital Illustration",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/fine-arts-visual-arts--digital-illustration-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "math--algebra-2-functions--factoring-polynomials",
+    "math--algebra-1--algebra-1"
+   ],
+   "subjects": [],
+   "topics": [
+    "Algebra I"
+   ],
+   "id": "math-high-school-math--algebra-1",
+   "path": "/assets/images/topics/math-high-school-math--algebra-1-flat-384.webp",
+   "title": "Algebra 1",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/math-high-school-math--algebra-1-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "math--geometry--angles-and-parallel-lines",
+    "math--pre-algebra--scale-drawings",
+    "math--geometry--geometric-proof-and-reasoning"
+   ],
+   "subjects": [
+    "Math"
+   ],
+   "topics": [
+    "Geometry"
+   ],
+   "id": "math-high-school-math--geometry",
+   "path": "/assets/images/topics/math-high-school-math--geometry-flat-384.webp",
+   "title": "Geometry",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/math-high-school-math--geometry-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "math--pre-algebra--exponents-and-order-of-operations",
+    "math--algebra-2-functions--polynomials-and-operations",
+    "math--pre-algebra--scientific-notation",
+    "math--pre-algebra--square-roots-and-irrational-numbers",
+    "math--algebra-1--algebraic-exponent-rules",
+    "math--algebra-2-functions--complex-numbers",
+    "math--algebra-1--radical-expressions",
+    "math--algebra-2-functions--algebra-2"
+   ],
+   "subjects": [],
+   "topics": [
+    "Algebra II & Functions"
+   ],
+   "id": "math-high-school-math--algebra-2",
+   "path": "/assets/images/topics/math-high-school-math--algebra-2-flat-384.webp",
+   "title": "Algebra 2",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/math-high-school-math--algebra-2-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "math--geometry--right-triangle-trigonometry",
+    "math--geometry--circles-and-their-properties",
+    "math--geometry--inscribed-angles-and-arcs"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "math-high-school-math--trigonometry",
+   "path": "/assets/images/topics/math-high-school-math--trigonometry-flat-384.webp",
+   "title": "Trigonometry",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/math-high-school-math--trigonometry-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "math--algebra-2-functions--quadratic-equations",
+    "math--algebra-2-functions--exponential-functions",
+    "math--algebra-2-functions--quadratic-graphs-and-transformations",
+    "math--algebra-2-functions--logarithmic-functions",
+    "math--algebra-2-functions--exponential-and-logarithmic-equations",
+    "math--algebra-2-functions--polynomial-zeros-and-graphs"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "math-high-school-math--precalculus",
+   "path": "/assets/images/topics/math-high-school-math--precalculus-flat-384.webp",
+   "title": "Precalculus",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/math-high-school-math--precalculus-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "math--calculus--calculus"
+   ],
+   "subjects": [],
+   "topics": [
+    "Calculus"
+   ],
+   "id": "math-high-school-math--calculus",
+   "path": "/assets/images/topics/math-high-school-math--calculus-flat-384.webp",
+   "title": "Calculus",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/math-high-school-math--calculus-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "math--statistics-probability--measures-of-center-and-spread",
+    "math--statistics-probability--sampling-and-statistical-inference",
+    "math--statistics-probability--two-way-tables-and-conditional-probability",
+    "math--statistics-probability--random-variables-and-expected-value",
+    "math--statistics-probability--normal-distributions",
+    "math--statistics-probability--standard-deviation-and-z-scores"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "math-high-school-math--statistics-data-analysis",
+   "path": "/assets/images/topics/math-high-school-math--statistics-data-analysis-flat-384.webp",
+   "title": "Statistics & Data Analysis",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/math-high-school-math--statistics-data-analysis-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "math--pre-algebra--addition-subtraction",
+    "elementary--math--k--basic-addition-and-subtraction",
+    "elementary--math--1--subtraction-facts",
+    "elementary--math--2--two-digit-addition",
+    "elementary--math--2--two-digit-subtraction"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "math-k-5-math--addition-subtraction",
+   "path": "/assets/images/topics/math-k-5-math--addition-subtraction-flat-384.webp",
+   "title": "Addition & Subtraction",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/math-k-5-math--addition-subtraction-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "math--pre-algebra--factors-multiples-and-divisibility",
+    "math--pre-algebra--multiplication-division",
+    "elementary--math--3--multiplication-facts",
+    "elementary--math--3--division-facts",
+    "elementary--math--4--multi-digit-multiplication",
+    "elementary--math--4--division"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "math-k-5-math--multiplication-division",
+   "path": "/assets/images/topics/math-k-5-math--multiplication-division-flat-384.webp",
+   "title": "Multiplication & Division",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/math-k-5-math--multiplication-division-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "math--algebra-1--arithmetic-sequences",
+    "math--algebra-2-functions--sequences-and-series",
+    "math--pre-algebra--place-value-rounding",
+    "elementary--math--1--place-value",
+    "elementary--math--2--place-value-to-1000"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "math-k-5-math--place-value-rounding",
+   "path": "/assets/images/topics/math-k-5-math--place-value-rounding-flat-384.webp",
+   "title": "Place Value & Rounding",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/math-k-5-math--place-value-rounding-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "math--pre-algebra--fractions-and-decimals",
+    "math--algebra-2-functions--rational-expressions-and-equations",
+    "math--pre-algebra--fractions-basics",
+    "elementary--math--3--fractions"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "math-k-5-math--fractions-basics",
+   "path": "/assets/images/topics/math-k-5-math--fractions-basics-flat-384.webp",
+   "title": "Fractions (Basics)",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/math-k-5-math--fractions-basics-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "math--pre-algebra--decimals-intro",
+    "elementary--math--4--decimals",
+    "elementary--math--5--decimal-operations"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "math-k-5-math--decimals-intro",
+   "path": "/assets/images/topics/math-k-5-math--decimals-intro-flat-384.webp",
+   "title": "Decimals (Intro)",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/math-k-5-math--decimals-intro-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "math--statistics-probability--data-displays-and-interpretation",
+    "math--pre-algebra--measurement-and-unit-conversions",
+    "math--pre-algebra--measurement-data",
+    "science--inquiry-environment--data-and-graphs",
+    "elementary--math--2--measurement",
+    "elementary--math--4--measurement-conversions"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "math-k-5-math--measurement-data",
+   "path": "/assets/images/topics/math-k-5-math--measurement-data-flat-384.webp",
+   "title": "Measurement & Data",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/math-k-5-math--measurement-data-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "math--pre-algebra--time",
+    "elementary--math--1--time-and-money",
+    "elementary--general-knowledge-and-life-skills--1--calendar-and-everyday-routines"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "math-k-5-math--time",
+   "path": "/assets/images/topics/math-k-5-math--time-flat-384.webp",
+   "title": "Time",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/math-k-5-math--time-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "math--pre-algebra--money",
+    "elementary--math--2--money-and-time"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "math-k-5-math--money",
+   "path": "/assets/images/topics/math-k-5-math--money-flat-384.webp",
+   "title": "Money",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/math-k-5-math--money-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "math--geometry--triangles-and-angle-relationships",
+    "math--geometry--quadrilaterals-and-polygons",
+    "math--geometry--geometry-shapes",
+    "elementary--math--k--shapes-and-patterns",
+    "elementary--math--4--geometry"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "math-k-5-math--geometry-shapes",
+   "path": "/assets/images/topics/math-k-5-math--geometry-shapes-flat-384.webp",
+   "title": "Geometry & Shapes",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/math-k-5-math--geometry-shapes-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "math--pre-algebra--word-problems-problem-solving",
+    "elementary--math--1--word-problems",
+    "elementary--math--3--mixed-word-problems",
+    "elementary--math--5--multi-step-word-problems"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "math-k-5-math--word-problems-problem-solving",
+   "path": "/assets/images/topics/math-k-5-math--word-problems-problem-solving-flat-384.webp",
+   "title": "Word Problems & Problem Solving",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/math-k-5-math--word-problems-problem-solving-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "math--pre-algebra--fact-fluency-games",
+    "elementary--math--k--counting-and-number-recognition",
+    "elementary--math--1--addition-facts"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "math-math-games-puzzles--fact-fluency-games",
+   "path": "/assets/images/topics/math-math-games-puzzles--fact-fluency-games-flat-384.webp",
+   "title": "Fact Fluency Games",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/math-math-games-puzzles--fact-fluency-games-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "math--pre-algebra--fraction-integer-games",
+    "elementary--math--4--equivalent-fractions",
+    "elementary--math--5--fraction-operations"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "math-math-games-puzzles--fraction-integer-games",
+   "path": "/assets/images/topics/math-math-games-puzzles--fraction-integer-games-flat-384.webp",
+   "title": "Fraction & Integer Games",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/math-math-games-puzzles--fraction-integer-games-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "math--algebra-1--linear-equations",
+    "math--algebra-i--algebra-equation-games"
+   ],
+   "subjects": [],
+   "topics": [
+    "Linear Equations"
+   ],
+   "id": "math-math-games-puzzles--algebra-equation-games",
+   "path": "/assets/images/topics/math-math-games-puzzles--algebra-equation-games-flat-384.webp",
+   "title": "Algebra & Equation Games",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/math-math-games-puzzles--algebra-equation-games-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "math--geometry--pythagorean-theorem",
+    "math--geometry--coordinate-geometry"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "math-math-games-puzzles--geometry-coordinate-plane-games",
+   "path": "/assets/images/topics/math-math-games-puzzles--geometry-coordinate-plane-games-flat-384.webp",
+   "title": "Geometry & Coordinate Plane Games",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/math-math-games-puzzles--geometry-coordinate-plane-games-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "math--pre-algebra--logic-puzzles-brain-teasers",
+    "elementary--general-knowledge-and-life-skills--5--problem-solving-and-everyday-decision-making"
+   ],
+   "subjects": [
+    "General Knowledge and Life Skills",
+    "Other"
+   ],
+   "topics": [],
+   "id": "math-math-games-puzzles--logic-puzzles-brain-teasers",
+   "path": "/assets/images/topics/math-math-games-puzzles--logic-puzzles-brain-teasers-flat-384.webp",
+   "title": "Logic Puzzles & Brain Teasers",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/math-math-games-puzzles--logic-puzzles-brain-teasers-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "math--pre-algebra--escape-room-adventure-review-games"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "math-math-games-puzzles--escape-room-adventure-review-games",
+   "path": "/assets/images/topics/math-math-games-puzzles--escape-room-adventure-review-games-flat-384.webp",
+   "title": "Escape Room & Adventure Review Games",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/math-math-games-puzzles--escape-room-adventure-review-games-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "math--pre-algebra--integers-and-rational-numbers",
+    "math--pre-algebra--real-number-system",
+    "math--pre-algebra--absolute-value-and-number-lines",
+    "math--pre-algebra--integer-operations",
+    "elementary--math--k--comparing-numbers"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "math-middle-school-math--integer-operations",
+   "path": "/assets/images/topics/math-middle-school-math--integer-operations-flat-384.webp",
+   "title": "Integer Operations",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/math-middle-school-math--integer-operations-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "math--pre-algebra--ratios-and-proportions",
+    "math--pre-algebra--unit-rates-and-dimensional-analysis",
+    "math--pre-algebra--proportional-relationships",
+    "math--algebra-1--direct-and-inverse-variation"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "math-middle-school-math--ratios-proportions-unit-rates",
+   "path": "/assets/images/topics/math-middle-school-math--ratios-proportions-unit-rates-flat-384.webp",
+   "title": "Ratios, Proportions & Unit Rates",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/math-middle-school-math--ratios-proportions-unit-rates-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "math--pre-algebra--percent-applications",
+    "math--pre-algebra--percent-change-and-simple-interest",
+    "math--pre-algebra--percents"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "math-middle-school-math--percents",
+   "path": "/assets/images/topics/math-middle-school-math--percents-flat-384.webp",
+   "title": "Percents",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/math-middle-school-math--percents-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "linear-equations",
+    "math--algebra-1--expressions-and-distributive-property",
+    "math--algebra-2-functions--radical-equations-and-rational-exponents",
+    "math--algebra-1--literal-equations-and-formulas",
+    "elementary--math--5--order-of-operations"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "math-middle-school-math--expressions-equations",
+   "path": "/assets/images/topics/math-middle-school-math--expressions-equations-flat-384.webp",
+   "title": "Expressions & Equations",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/math-middle-school-math--expressions-equations-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "math--algebra-1--linear-inequalities",
+    "math--algebra-1--systems-of-linear-inequalities",
+    "math--algebra-1--inequalities"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "math-middle-school-math--inequalities",
+   "path": "/assets/images/topics/math-middle-school-math--inequalities-flat-384.webp",
+   "title": "Inequalities",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/math-middle-school-math--inequalities-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "math--algebra-1--slope-and-linear-relationships",
+    "math--algebra-1--linear-function-graphs",
+    "math--algebra-1--writing-linear-models"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "math-middle-school-math--slope-linear-relationships",
+   "path": "/assets/images/topics/math-middle-school-math--slope-linear-relationships-flat-384.webp",
+   "title": "Slope & Linear Relationships",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/math-middle-school-math--slope-linear-relationships-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "math--algebra-1--systems-of-linear-equations",
+    "math--algebra-2-functions--functions-domain-and-range",
+    "math--algebra-1--absolute-value-equations-and-inequalities",
+    "math--algebra-1--introduction-to-quadratic-functions",
+    "math--algebra-2-functions--function-composition-and-inverses",
+    "math--algebra-2-functions--rational-function-graphs",
+    "math--statistics-probability--correlation-and-regression",
+    "math--statistics-probability--residuals-and-model-fit",
+    "math--algebra-2-functions--functions-graphs"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "math-middle-school-math--functions-graphs",
+   "path": "/assets/images/topics/math-middle-school-math--functions-graphs-flat-384.webp",
+   "title": "Functions & Graphs",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/math-middle-school-math--functions-graphs-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "math--geometry--area-and-perimeter",
+    "math--geometry--volume-and-surface-area",
+    "elementary--math--3--area-and-perimeter",
+    "elementary--math--5--volume"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "math-middle-school-math--geometry-area-volume",
+   "path": "/assets/images/topics/math-middle-school-math--geometry-area-volume-flat-384.webp",
+   "title": "Geometry: Area & Volume",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/math-middle-school-math--geometry-area-volume-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "math--geometry--triangle-congruence",
+    "math--geometry--similarity-and-scale-factors",
+    "math--geometry--transformations-and-symmetry",
+    "math--geometry--congruence-and-rigid-motions",
+    "math--geometry--transformations-congruence"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "math-middle-school-math--transformations-congruence",
+   "path": "/assets/images/topics/math-middle-school-math--transformations-congruence-flat-384.webp",
+   "title": "Transformations & Congruence",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/math-middle-school-math--transformations-congruence-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "math--statistics-probability--basic-probability",
+    "math--statistics-probability--compound-probability",
+    "math--statistics-probability--independent-and-dependent-events",
+    "math--statistics-probability--permutations-and-combinations",
+    "math--statistics-probability--experimental-and-theoretical-probability",
+    "math--statistics-probability--experimental-design-and-causation",
+    "math--statistics-probability--statistics-probability"
+   ],
+   "subjects": [],
+   "topics": [
+    "Statistics & Probability"
+   ],
+   "id": "math-middle-school-math--statistics-probability",
+   "path": "/assets/images/topics/math-middle-school-math--statistics-probability-flat-384.webp",
+   "title": "Statistics & Probability",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/math-middle-school-math--statistics-probability-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "elementary--science--1--seasons"
+   ],
+   "subjects": [],
+   "topics": [
+    "Earth & Space Science"
+   ],
+   "id": "science-astronomy--earth-sun-moon-system",
+   "path": "/assets/images/topics/science-astronomy--earth-sun-moon-system-flat-384.webp",
+   "title": "Earth–Sun–Moon System",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/science-astronomy--earth-sun-moon-system-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "elementary--science--5--solar-system"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "science-astronomy--solar-system-planets",
+   "path": "/assets/images/topics/science-astronomy--solar-system-planets-flat-384.webp",
+   "title": "Solar System & Planets",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/science-astronomy--solar-system-planets-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "science--earth-space-science--stars-and-stellar-life-cycles"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "science-astronomy--stars-constellations",
+   "path": "/assets/images/topics/science-astronomy--stars-constellations-flat-384.webp",
+   "title": "Stars & Constellations",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/science-astronomy--stars-constellations-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "science--earth-space-science--galaxies-and-the-universe"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "science-astronomy--galaxies-the-universe",
+   "path": "/assets/images/topics/science-astronomy--galaxies-the-universe-flat-384.webp",
+   "title": "Galaxies & The Universe",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/science-astronomy--galaxies-the-universe-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "science--earth-space-science--space-observation-and-exploration"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "science-astronomy--telescopes-space-observation",
+   "path": "/assets/images/topics/science-astronomy--telescopes-space-observation-flat-384.webp",
+   "title": "Telescopes & Space Observation",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/science-astronomy--telescopes-space-observation-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "scientific-method",
+    "science--inquiry-environment--scientific-investigations",
+    "science--inquiry-environment--evidence-and-scientific-argument",
+    "science--inquiry-environment--sampling-and-field-research"
+   ],
+   "subjects": [
+    "Science"
+   ],
+   "topics": [],
+   "id": "science-biology--scientific-method-introduction-to-biology",
+   "path": "/assets/images/topics/science-biology--scientific-method-introduction-to-biology-flat-384.webp",
+   "title": "Scientific Method & Introduction to Biology",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/science-biology--scientific-method-introduction-to-biology-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "science--life-science-biology--cell-structure-and-function"
+   ],
+   "subjects": [],
+   "topics": [
+    "Life Science & Biology",
+    "Cell Structure and Function"
+   ],
+   "id": "science-biology--cell-structure-function",
+   "path": "/assets/images/topics/science-biology--cell-structure-function-flat-384.webp",
+   "title": "Cell Structure & Function",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/science-biology--cell-structure-function-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "science--life-science-biology--cell-transport-and-homeostasis"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "science-biology--cell-transport-homeostasis",
+   "path": "/assets/images/topics/science-biology--cell-transport-homeostasis-flat-384.webp",
+   "title": "Cell Transport & Homeostasis",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/science-biology--cell-transport-homeostasis-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "science--life-science-biology--photosynthesis-and-cellular-respiration"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "science-biology--cell-energy-photosynthesis-respiration",
+   "path": "/assets/images/topics/science-biology--cell-energy-photosynthesis-respiration-flat-384.webp",
+   "title": "Cell Energy: Photosynthesis & Respiration",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/science-biology--cell-energy-photosynthesis-respiration-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "science--life-science-biology--cell-division-mitosis-and-meiosis"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "science-biology--cell-division-mitosis-meiosis",
+   "path": "/assets/images/topics/science-biology--cell-division-mitosis-meiosis-flat-384.webp",
+   "title": "Cell Division: Mitosis & Meiosis",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/science-biology--cell-division-mitosis-meiosis-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "science--life-science-biology--dna-rna-and-protein-synthesis"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "science-biology--dna-rna-protein-synthesis",
+   "path": "/assets/images/topics/science-biology--dna-rna-protein-synthesis-flat-384.webp",
+   "title": "DNA, RNA & Protein Synthesis",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/science-biology--dna-rna-protein-synthesis-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "science--life-science-biology--genetics-and-inheritance"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "science-biology--genetics-heredity",
+   "path": "/assets/images/topics/science-biology--genetics-heredity-flat-384.webp",
+   "title": "Genetics & Heredity",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/science-biology--genetics-heredity-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "science--life-science-biology--classification-and-taxonomy"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "science-biology--classification-taxonomy",
+   "path": "/assets/images/topics/science-biology--classification-taxonomy-flat-384.webp",
+   "title": "Classification & Taxonomy",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/science-biology--classification-taxonomy-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "science--life-science-biology--evolution-and-natural-selection"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "science-biology--evolution-natural-selection",
+   "path": "/assets/images/topics/science-biology--evolution-natural-selection-flat-384.webp",
+   "title": "Evolution & Natural Selection",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/science-biology--evolution-natural-selection-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "science--life-science-biology--human-body-systems",
+    "science--life-science-biology--circulation-and-respiration"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "science-biology--human-body-systems",
+   "path": "/assets/images/topics/science-biology--human-body-systems-flat-384.webp",
+   "title": "Human Body Systems",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/science-biology--human-body-systems-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "elementary--science--3--ecosystems"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "science-biology--ecology-ecosystems",
+   "path": "/assets/images/topics/science-biology--ecology-ecosystems-flat-384.webp",
+   "title": "Ecology & Ecosystems",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/science-biology--ecology-ecosystems-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "science--life-science-biology--biodiversity-and-conservation",
+    "science--inquiry-environment--habitat-change-and-restoration"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "science-biology--biodiversity-conservation",
+   "path": "/assets/images/topics/science-biology--biodiversity-conservation-flat-384.webp",
+   "title": "Biodiversity & Conservation",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/science-biology--biodiversity-conservation-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "science--life-science-biology--biotechnology"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "science-biology--biotechnology-genetic-engineering",
+   "path": "/assets/images/topics/science-biology--biotechnology-genetic-engineering-flat-384.webp",
+   "title": "Biotechnology & Genetic Engineering",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/science-biology--biotechnology-genetic-engineering-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "science--life-science-biology--microorganisms-and-viruses"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "science-biology--microorganisms-viruses",
+   "path": "/assets/images/topics/science-biology--microorganisms-viruses-flat-384.webp",
+   "title": "Microorganisms & Viruses",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/science-biology--microorganisms-viruses-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "science--inquiry-environment--experimental-design",
+    "science--inquiry-environment--laboratory-safety"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "science-biology--scientific-skills-lab-safety",
+   "path": "/assets/images/topics/science-biology--scientific-skills-lab-safety-flat-384.webp",
+   "title": "Scientific Skills & Lab Safety",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/science-biology--scientific-skills-lab-safety-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "science--physical-science-chemistry--matter-properties-and-changes",
+    "science--physical-science-chemistry--separation-techniques"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "science-chemistry--matter-properties",
+   "path": "/assets/images/topics/science-chemistry--matter-properties-flat-384.webp",
+   "title": "Matter & Properties",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/science-chemistry--matter-properties-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "science--physical-science-chemistry--atomic-structure"
+   ],
+   "subjects": [],
+   "topics": [
+    "Physical Science & Chemistry"
+   ],
+   "id": "science-chemistry--atomic-structure",
+   "path": "/assets/images/topics/science-chemistry--atomic-structure-flat-384.webp",
+   "title": "Atomic Structure",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/science-chemistry--atomic-structure-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "science--physical-science-chemistry--periodic-table-and-trends"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "science-chemistry--periodic-table-trends",
+   "path": "/assets/images/topics/science-chemistry--periodic-table-trends-flat-384.webp",
+   "title": "Periodic Table & Trends",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/science-chemistry--periodic-table-trends-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "science--physical-science-chemistry--chemical-bonding"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "science-chemistry--chemical-bonding",
+   "path": "/assets/images/topics/science-chemistry--chemical-bonding-flat-384.webp",
+   "title": "Chemical Bonding",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/science-chemistry--chemical-bonding-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "science--physical-science-chemistry--chemical-reactions",
+    "science--physical-science-chemistry--oxidation-and-reduction"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "science-chemistry--chemical-reactions",
+   "path": "/assets/images/topics/science-chemistry--chemical-reactions-flat-384.webp",
+   "title": "Chemical Reactions",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/science-chemistry--chemical-reactions-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "science--physical-science-chemistry--balancing-equations",
+    "science--physical-science-chemistry--moles-and-stoichiometry"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "science-chemistry--stoichiometry",
+   "path": "/assets/images/topics/science-chemistry--stoichiometry-flat-384.webp",
+   "title": "Stoichiometry",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/science-chemistry--stoichiometry-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "science--physical-science-chemistry--states-of-matter",
+    "science--physical-science-chemistry--gas-laws"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "science-chemistry--states-of-matter-gases",
+   "path": "/assets/images/topics/science-chemistry--states-of-matter-gases-flat-384.webp",
+   "title": "States of Matter & Gases",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/science-chemistry--states-of-matter-gases-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "science--physical-science-chemistry--solutions-and-solubility",
+    "science--physical-science-chemistry--acids-bases-and-ph"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "science-chemistry--solutions-acids-bases",
+   "path": "/assets/images/topics/science-chemistry--solutions-acids-bases-flat-384.webp",
+   "title": "Solutions, Acids & Bases",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/science-chemistry--solutions-acids-bases-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "science--physical-science-chemistry--thermochemistry",
+    "science--physics--heat-and-thermal-energy"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "science-chemistry--thermochemistry-energy",
+   "path": "/assets/images/topics/science-chemistry--thermochemistry-energy-flat-384.webp",
+   "title": "Thermochemistry & Energy",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/science-chemistry--thermochemistry-energy-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "science--physical-science-chemistry--reaction-rates",
+    "science--physical-science-chemistry--chemical-equilibrium"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "science-chemistry--reaction-rates-equilibrium",
+   "path": "/assets/images/topics/science-chemistry--reaction-rates-equilibrium-flat-384.webp",
+   "title": "Reaction Rates & Equilibrium",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/science-chemistry--reaction-rates-equilibrium-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "science--physical-science-chemistry--nuclear-chemistry"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "science-chemistry--nuclear-chemistry",
+   "path": "/assets/images/topics/science-chemistry--nuclear-chemistry-flat-384.webp",
+   "title": "Nuclear Chemistry",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/science-chemistry--nuclear-chemistry-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "science--life-science-biology--biological-molecules-and-enzymes",
+    "science--physical-science-chemistry--organic-chemistry-fundamentals"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "science-chemistry--intro-to-organic-biochemistry",
+   "path": "/assets/images/topics/science-chemistry--intro-to-organic-biochemistry-flat-384.webp",
+   "title": "Intro to Organic & Biochemistry",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/science-chemistry--intro-to-organic-biochemistry-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "science--earth-space-science--plate-tectonics",
+    "science--earth-space-science--earths-interior",
+    "science--earth-space-science--earthquakes-and-seismic-waves",
+    "science--earth-space-science--volcanoes",
+    "elementary--science--4--earths-processes"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "science-earth-space-science--earth-s-structure-plate-tectonics",
+   "path": "/assets/images/topics/science-earth-space-science--earth-s-structure-plate-tectonics-flat-384.webp",
+   "title": "Earth's Structure & Plate Tectonics",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/science-earth-space-science--earth-s-structure-plate-tectonics-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "science--earth-space-science--rocks-and-the-rock-cycle",
+    "science--earth-space-science--minerals-and-their-properties",
+    "science--earth-space-science--geologic-time-and-fossils",
+    "science--earth-space-science--earths-history"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "science-earth-space-science--rocks-minerals-geologic-time",
+   "path": "/assets/images/topics/science-earth-space-science--rocks-minerals-geologic-time-flat-384.webp",
+   "title": "Rocks, Minerals & Geologic Time",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/science-earth-space-science--rocks-minerals-geologic-time-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "science--earth-space-science--weathering-erosion-and-deposition",
+    "science--earth-space-science--groundwater-and-watersheds",
+    "science--inquiry-environment--water-quality",
+    "elementary--science--2--earths-surface"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "science-earth-space-science--weathering-erosion-surface-processes",
+   "path": "/assets/images/topics/science-earth-space-science--weathering-erosion-surface-processes-flat-384.webp",
+   "title": "Weathering, Erosion & Surface Processes",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/science-earth-space-science--weathering-erosion-surface-processes-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "science--earth-space-science--weather-and-the-water-cycle",
+    "science--earth-space-science--atmosphere-and-air-pressure",
+    "science--earth-space-science--natural-hazards",
+    "elementary--science--k--weather"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "science-earth-space-science--atmosphere-weather",
+   "path": "/assets/images/topics/science-earth-space-science--atmosphere-weather-flat-384.webp",
+   "title": "Atmosphere & Weather",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/science-earth-space-science--atmosphere-weather-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "science--earth-space-science--climate-and-climate-change",
+    "geography--climate",
+    "elementary--science--3--weather-and-climate"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "science-earth-space-science--climate-climate-change",
+   "path": "/assets/images/topics/science-earth-space-science--climate-climate-change-flat-384.webp",
+   "title": "Climate & Climate Change",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/science-earth-space-science--climate-climate-change-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "science--earth-space-science--ocean-currents-and-tides"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "science-earth-space-science--oceans-oceanography",
+   "path": "/assets/images/topics/science-earth-space-science--oceans-oceanography-flat-384.webp",
+   "title": "Oceans & Oceanography",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/science-earth-space-science--oceans-oceanography-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "science--inquiry-environment--environmental-resources-and-sustainability"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "science-earth-space-science--human-impact-on-earth-systems",
+   "path": "/assets/images/topics/science-earth-space-science--human-impact-on-earth-systems-flat-384.webp",
+   "title": "Human Impact on Earth Systems",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/science-earth-space-science--human-impact-on-earth-systems-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "geography--biomes"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "science-environmental-science--ecosystems-biomes",
+   "path": "/assets/images/topics/science-environmental-science--ecosystems-biomes-flat-384.webp",
+   "title": "Ecosystems & Biomes",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/science-environmental-science--ecosystems-biomes-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "science--inquiry-environment--air-quality"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "science-environmental-science--pollution-human-impact",
+   "path": "/assets/images/topics/science-environmental-science--pollution-human-impact-flat-384.webp",
+   "title": "Pollution & Human Impact",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/science-environmental-science--pollution-human-impact-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "science--physics--energy-resources-and-conversion",
+    "science--inquiry-environment--renewable-and-nonrenewable-energy"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "science-environmental-science--energy-resources-renewables",
+   "path": "/assets/images/topics/science-environmental-science--energy-resources-renewables-flat-384.webp",
+   "title": "Energy Resources & Renewables",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/science-environmental-science--energy-resources-renewables-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "science--inquiry-environment--waste-and-recycling"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "science-environmental-science--sustainability-conservation",
+   "path": "/assets/images/topics/science-environmental-science--sustainability-conservation-flat-384.webp",
+   "title": "Sustainability & Conservation",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/science-environmental-science--sustainability-conservation-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "science--inquiry-environment--environmental-systems-and-feedbacks"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "science-environmental-science--environmental-policy-ethics",
+   "path": "/assets/images/topics/science-environmental-science--environmental-policy-ethics-flat-384.webp",
+   "title": "Environmental Policy & Ethics",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/science-environmental-science--environmental-policy-ethics-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "science--inquiry-environment--human-population-and-resource-use",
+    "geography--population"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "science-environmental-science--human-population-growth",
+   "path": "/assets/images/topics/science-environmental-science--human-population-growth-flat-384.webp",
+   "title": "Human Population & Growth",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/science-environmental-science--human-population-growth-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "elementary--science--k--living-and-nonliving-things"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "science-life-science--classification-of-living-things",
+   "path": "/assets/images/topics/science-life-science--classification-of-living-things-flat-384.webp",
+   "title": "Classification of Living Things",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/science-life-science--classification-of-living-things-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "science--life-science-biology--ecology-and-food-webs",
+    "elementary--science--5--food-webs"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "science-life-science--ecosystems-food-webs",
+   "path": "/assets/images/topics/science-life-science--ecosystems-food-webs-flat-384.webp",
+   "title": "Ecosystems & Food Webs",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/science-life-science--ecosystems-food-webs-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "elementary--science--4--plant-and-animal-adaptations"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "science-life-science--adaptations-natural-selection",
+   "path": "/assets/images/topics/science-life-science--adaptations-natural-selection-flat-384.webp",
+   "title": "Adaptations & Natural Selection",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/science-life-science--adaptations-natural-selection-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "science--life-science-biology--nervous-and-endocrine-systems",
+    "science--life-science-biology--digestion-and-nutrition",
+    "elementary--science--k--five-senses"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "science-life-science--human-body-systems",
+   "path": "/assets/images/topics/science-life-science--human-body-systems-flat-384.webp",
+   "title": "Human Body Systems",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/science-life-science--human-body-systems-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "science--life-science-biology--population-ecology",
+    "science--inquiry-environment--environmental-pollution",
+    "elementary--science--1--animals-and-habitats"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "science-life-science--populations-communities-ecosystems",
+   "path": "/assets/images/topics/science-life-science--populations-communities-ecosystems-flat-384.webp",
+   "title": "Populations, Communities & Ecosystems",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/science-life-science--populations-communities-ecosystems-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "science--life-science-biology--plant-structure-and-reproduction",
+    "elementary--science--1--plants",
+    "elementary--science--2--life-cycles"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "science-life-science--life-cycles-reproduction",
+   "path": "/assets/images/topics/science-life-science--life-cycles-reproduction-flat-384.webp",
+   "title": "Life Cycles & Reproduction",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/science-life-science--life-cycles-reproduction-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "science--life-science-biology--immunity-and-disease",
+    "elementary--general-knowledge-and-life-skills--k--safety-and-healthy-habits"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "science-life-science--microorganisms-health",
+   "path": "/assets/images/topics/science-life-science--microorganisms-health-flat-384.webp",
+   "title": "Microorganisms & Health",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/science-life-science--microorganisms-health-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "elementary--science--2--states-of-matter",
+    "elementary--science--5--matter-and-its-properties"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "science-physical-science--matter-properties-changes",
+   "path": "/assets/images/topics/science-physical-science--matter-properties-changes-flat-384.webp",
+   "title": "Matter: Properties & Changes",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/science-physical-science--matter-properties-changes-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "science--physical-science-chemistry--elements-compounds-and-mixtures",
+    "science--physical-science-chemistry--chemical-formulas-and-naming"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "science-physical-science--atoms-molecules-basics",
+   "path": "/assets/images/topics/science-physical-science--atoms-molecules-basics-flat-384.webp",
+   "title": "Atoms & Molecules (Basics)",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/science-physical-science--atoms-molecules-basics-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "science--physics--motion-speed-and-acceleration"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "science-physical-science--motion-speed-acceleration",
+   "path": "/assets/images/topics/science-physical-science--motion-speed-acceleration-flat-384.webp",
+   "title": "Motion, Speed & Acceleration",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/science-physical-science--motion-speed-acceleration-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "elementary--science--3--forces-and-motion"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "science-physical-science--forces-newton-s-laws-intro",
+   "path": "/assets/images/topics/science-physical-science--forces-newton-s-laws-intro-flat-384.webp",
+   "title": "Forces & Newton’s Laws (Intro)",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/science-physical-science--forces-newton-s-laws-intro-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "elementary--science--4--energy"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "science-physical-science--energy-forms-transformations",
+   "path": "/assets/images/topics/science-physical-science--energy-forms-transformations-flat-384.webp",
+   "title": "Energy Forms & Transformations",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/science-physical-science--energy-forms-transformations-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "science--physics--static-electricity",
+    "elementary--science--4--electricity-and-magnetism"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "science-physical-science--electricity-magnetism-intro",
+   "path": "/assets/images/topics/science-physical-science--electricity-magnetism-intro-flat-384.webp",
+   "title": "Electricity & Magnetism (Intro)",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/science-physical-science--electricity-magnetism-intro-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "science--physics--simple-machines"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "science-physical-science--simple-machines-work-power",
+   "path": "/assets/images/topics/science-physical-science--simple-machines-work-power-flat-384.webp",
+   "title": "Simple Machines, Work & Power",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/science-physical-science--simple-machines-work-power-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "science--physics--projectile-motion"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "science-physics--motion-kinematics",
+   "path": "/assets/images/topics/science-physics--motion-kinematics-flat-384.webp",
+   "title": "Motion & Kinematics",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/science-physics--motion-kinematics-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "science--physics--forces-and-newtons-laws"
+   ],
+   "subjects": [],
+   "topics": [
+    "Physics"
+   ],
+   "id": "science-physics--forces-newton-s-laws",
+   "path": "/assets/images/topics/science-physics--forces-newton-s-laws-flat-384.webp",
+   "title": "Forces & Newton's Laws",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/science-physics--forces-newton-s-laws-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "science--physics--energy-work-and-power"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "science-physics--work-energy-power",
+   "path": "/assets/images/topics/science-physics--work-energy-power-flat-384.webp",
+   "title": "Work, Energy & Power",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/science-physics--work-energy-power-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "science--physics--momentum-and-collisions"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "science-physics--momentum-collisions",
+   "path": "/assets/images/topics/science-physics--momentum-collisions-flat-384.webp",
+   "title": "Momentum & Collisions",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/science-physics--momentum-collisions-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "science--physics--gravity-and-circular-motion",
+    "science--physics--rotational-motion"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "science-physics--circular-motion-gravitation",
+   "path": "/assets/images/topics/science-physics--circular-motion-gravitation-flat-384.webp",
+   "title": "Circular Motion & Gravitation",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/science-physics--circular-motion-gravitation-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "science--physics--waves-and-sound",
+    "science--physics--wave-interference-and-resonance"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "science-physics--waves-sound",
+   "path": "/assets/images/topics/science-physics--waves-sound-flat-384.webp",
+   "title": "Waves & Sound",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/science-physics--waves-sound-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "science--physics--light-and-optics"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "science-physics--light-optics",
+   "path": "/assets/images/topics/science-physics--light-optics-flat-384.webp",
+   "title": "Light & Optics",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/science-physics--light-optics-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "science--physics--electric-circuits",
+    "science--physics--electric-power-and-safety"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "science-physics--electricity-circuits",
+   "path": "/assets/images/topics/science-physics--electricity-circuits-flat-384.webp",
+   "title": "Electricity & Circuits",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/science-physics--electricity-circuits-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "science--physics--magnetism-and-electromagnetism"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "science-physics--magnetism-electromagnetism",
+   "path": "/assets/images/topics/science-physics--magnetism-electromagnetism-flat-384.webp",
+   "title": "Magnetism & Electromagnetism",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/science-physics--magnetism-electromagnetism-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "science--physics--fluids-and-pressure"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "science-physics--fluids-thermal-physics",
+   "path": "/assets/images/topics/science-physics--fluids-thermal-physics-flat-384.webp",
+   "title": "Fluids & Thermal Physics",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/science-physics--fluids-thermal-physics-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "science--physics--modern-physics-fundamentals"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "science-physics--modern-physics",
+   "path": "/assets/images/topics/science-physics--modern-physics-flat-384.webp",
+   "title": "Modern Physics",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/science-physics--modern-physics-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "science--inquiry-environment--engineering-design"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "science-stem-engineering--engineering-design-process",
+   "path": "/assets/images/topics/science-stem-engineering--engineering-design-process-flat-384.webp",
+   "title": "Engineering Design Process",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/science-stem-engineering--engineering-design-process-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "science--engineering-stem--stem-challenges-and-projects"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "science-stem-engineering--stem-challenges-projects",
+   "path": "/assets/images/topics/science-stem-engineering--stem-challenges-projects-flat-384.webp",
+   "title": "STEM Challenges & Projects",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/science-stem-engineering--stem-challenges-projects-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "science--engineering-stem--coding-and-robotics-basics"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "science-stem-engineering--coding-robotics-basics",
+   "path": "/assets/images/topics/science-stem-engineering--coding-robotics-basics-flat-384.webp",
+   "title": "Coding & Robotics Basics",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/science-stem-engineering--coding-robotics-basics-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "science--inquiry-environment--measurement-and-si-units",
+    "science--inquiry-environment--scientific-models",
+    "science--inquiry-environment--uncertainty-and-measurement-error",
+    "science--physics--measurement-in-physics"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "science-stem-engineering--data-measurement-models",
+   "path": "/assets/images/topics/science-stem-engineering--data-measurement-models-flat-384.webp",
+   "title": "Data, Measurement & Models",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/science-stem-engineering--data-measurement-models-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "science--inquiry-environment--scientific-communication-and-peer-review",
+    "science--engineering-stem--stem-careers-and-real-world-connections"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "science-stem-engineering--stem-careers-real-world-connections",
+   "path": "/assets/images/topics/science-stem-engineering--stem-careers-real-world-connections-flat-384.webp",
+   "title": "STEM Careers & Real-World Connections",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/science-stem-engineering--stem-careers-real-world-connections-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "economics--basic-economic-concepts",
+    "economics--opportunity-cost",
+    "elementary--social-studies--3--economics-basics"
+   ],
+   "subjects": [],
+   "topics": [
+    "Economics"
+   ],
+   "id": "social-studies-economics--basic-economic-concepts",
+   "path": "/assets/images/topics/social-studies-economics--basic-economic-concepts-flat-384.webp",
+   "title": "Basic Economic Concepts",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/social-studies-economics--basic-economic-concepts-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "economics--economic-systems"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "social-studies-economics--economic-systems",
+   "path": "/assets/images/topics/social-studies-economics--economic-systems-flat-384.webp",
+   "title": "Economic Systems",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/social-studies-economics--economic-systems-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "economics--supply-and-demand"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "social-studies-economics--supply-demand-market-equilibrium",
+   "path": "/assets/images/topics/social-studies-economics--supply-demand-market-equilibrium-flat-384.webp",
+   "title": "Supply, Demand & Market Equilibrium",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/social-studies-economics--supply-demand-market-equilibrium-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "social-studies--economics--business-and-market-structures"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "social-studies-economics--business-market-structures",
+   "path": "/assets/images/topics/social-studies-economics--business-market-structures-flat-384.webp",
+   "title": "Business & Market Structures",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/social-studies-economics--business-market-structures-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "economics--saving",
+    "economics--budgeting",
+    "economics--insurance",
+    "elementary--general-knowledge-and-life-skills--3--financial-literacy-basics"
+   ],
+   "subjects": [],
+   "topics": [
+    "Personal Finance"
+   ],
+   "id": "social-studies-economics--personal-finance-financial-literacy",
+   "path": "/assets/images/topics/social-studies-economics--personal-finance-financial-literacy-flat-384.webp",
+   "title": "Personal Finance & Financial Literacy",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/social-studies-economics--personal-finance-financial-literacy-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "economics--unemployment",
+    "social-studies--economics--labor-markets-and-income"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "social-studies-economics--labor-markets-income",
+   "path": "/assets/images/topics/social-studies-economics--labor-markets-income-flat-384.webp",
+   "title": "Labor Markets & Income",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/social-studies-economics--labor-markets-income-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "elementary--social-studies--2--goods-and-services"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "social-studies-economics--costs-production-profit",
+   "path": "/assets/images/topics/social-studies-economics--costs-production-profit-flat-384.webp",
+   "title": "Costs, Production & Profit",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/social-studies-economics--costs-production-profit-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "social-studies--economics--entrepreneurship-and-small-business"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "social-studies-economics--entrepreneurship-small-business",
+   "path": "/assets/images/topics/social-studies-economics--entrepreneurship-small-business-flat-384.webp",
+   "title": "Entrepreneurship & Small Business",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/social-studies-economics--entrepreneurship-small-business-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "economics--gdp",
+    "economics--investing"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "social-studies-economics--economic-indicators",
+   "path": "/assets/images/topics/social-studies-economics--economic-indicators-flat-384.webp",
+   "title": "Economic Indicators",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/social-studies-economics--economic-indicators-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "economics--banking",
+    "economics--credit"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "social-studies-economics--money-banking-financial-institutions",
+   "path": "/assets/images/topics/social-studies-economics--money-banking-financial-institutions-flat-384.webp",
+   "title": "Money, Banking & Financial Institutions",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/social-studies-economics--money-banking-financial-institutions-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "economics--taxes"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "social-studies-economics--fiscal-policy",
+   "path": "/assets/images/topics/social-studies-economics--fiscal-policy-flat-384.webp",
+   "title": "Fiscal Policy",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/social-studies-economics--fiscal-policy-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "economics--inflation"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "social-studies-economics--monetary-policy",
+   "path": "/assets/images/topics/social-studies-economics--monetary-policy-flat-384.webp",
+   "title": "Monetary Policy",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/social-studies-economics--monetary-policy-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "economics--comparative-advantage"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "social-studies-economics--international-trade-globalization",
+   "path": "/assets/images/topics/social-studies-economics--international-trade-globalization-flat-384.webp",
+   "title": "International Trade & Globalization",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/social-studies-economics--international-trade-globalization-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "geography--five-themes-of-geography",
+    "elementary--social-studies--3--regions-and-landforms"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "social-studies-geography--physical-geography-earth-systems",
+   "path": "/assets/images/topics/social-studies-geography--physical-geography-earth-systems-flat-384.webp",
+   "title": "Physical Geography & Earth Systems",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/social-studies-geography--physical-geography-earth-systems-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "geography--map-skills",
+    "geography--latitude-and-longitude",
+    "elementary--social-studies--1--maps-and-directions",
+    "elementary--social-studies--2--geography-skills"
+   ],
+   "subjects": [
+    "Social Studies"
+   ],
+   "topics": [
+    "Geography"
+   ],
+   "id": "social-studies-geography--maps-skills-geographic-tools",
+   "path": "/assets/images/topics/social-studies-geography--maps-skills-geographic-tools-flat-384.webp",
+   "title": "Maps, Skills & Geographic Tools",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/social-studies-geography--maps-skills-geographic-tools-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "geography--migration"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "social-studies-geography--human-geography-population-migration",
+   "path": "/assets/images/topics/social-studies-geography--human-geography-population-migration-flat-384.webp",
+   "title": "Human Geography: Population & Migration",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/social-studies-geography--human-geography-population-migration-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "elementary--social-studies--4--native-american-cultures"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "social-studies-geography--cultural-geography",
+   "path": "/assets/images/topics/social-studies-geography--cultural-geography-flat-384.webp",
+   "title": "Cultural Geography",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/social-studies-geography--cultural-geography-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "social-studies--geography--urban-geography-and-development",
+    "elementary--social-studies--k--community-helpers",
+    "elementary--social-studies--2--communities"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "social-studies-geography--urban-geography-development",
+   "path": "/assets/images/topics/social-studies-geography--urban-geography-development-flat-384.webp",
+   "title": "Urban Geography & Development",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/social-studies-geography--urban-geography-development-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "social-studies--geography--economic-geography"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "social-studies-geography--economic-geography",
+   "path": "/assets/images/topics/social-studies-geography--economic-geography-flat-384.webp",
+   "title": "Economic Geography",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/social-studies-geography--economic-geography-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "geography--north-america",
+    "elementary--social-studies--4--united-states-geography"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "social-studies-geography--north-america",
+   "path": "/assets/images/topics/social-studies-geography--north-america-flat-384.webp",
+   "title": "North America",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/social-studies-geography--north-america-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "geography--latin-america"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "social-studies-geography--latin-america",
+   "path": "/assets/images/topics/social-studies-geography--latin-america-flat-384.webp",
+   "title": "Latin America",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/social-studies-geography--latin-america-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "geography--europe"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "social-studies-geography--europe",
+   "path": "/assets/images/topics/social-studies-geography--europe-flat-384.webp",
+   "title": "Europe",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/social-studies-geography--europe-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "geography--sub-saharan-africa"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "social-studies-geography--africa",
+   "path": "/assets/images/topics/social-studies-geography--africa-flat-384.webp",
+   "title": "Africa",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/social-studies-geography--africa-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "social-studies--geography--middle-east-and-north-africa"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "social-studies-geography--middle-east-north-africa-mena",
+   "path": "/assets/images/topics/social-studies-geography--middle-east-north-africa-mena-flat-384.webp",
+   "title": "Middle East & North Africa (MENA)",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/social-studies-geography--middle-east-north-africa-mena-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "geography--south-asia"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "social-studies-geography--south-asia",
+   "path": "/assets/images/topics/social-studies-geography--south-asia-flat-384.webp",
+   "title": "South Asia",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/social-studies-geography--south-asia-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "geography--east-asia"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "social-studies-geography--east-asia",
+   "path": "/assets/images/topics/social-studies-geography--east-asia-flat-384.webp",
+   "title": "East Asia",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/social-studies-geography--east-asia-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "geography--australia-and-oceania"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "social-studies-geography--southeast-asia-oceania",
+   "path": "/assets/images/topics/social-studies-geography--southeast-asia-oceania-flat-384.webp",
+   "title": "Southeast Asia & Oceania",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/social-studies-geography--southeast-asia-oceania-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "government--checks-and-balances",
+    "elementary--social-studies--k--rules-and-responsibilities"
+   ],
+   "subjects": [],
+   "topics": [
+    "Government & Civics"
+   ],
+   "id": "social-studies-government-political-science--foundations-of-government-political-theory",
+   "path": "/assets/images/topics/social-studies-government-political-science--foundations-of-government-political-theory-flat-384.webp",
+   "title": "Foundations of Government & Political Theory",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/social-studies-government-political-science--foundations-of-government-political-theory-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "constitution-basics",
+    "government--constitutional-amendments"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "social-studies-government-political-science--the-u-s-constitution",
+   "path": "/assets/images/topics/social-studies-government-political-science--the-u-s-constitution-flat-384.webp",
+   "title": "The U.S. Constitution",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/social-studies-government-political-science--the-u-s-constitution-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "government--federalism",
+    "government--state-government",
+    "elementary--social-studies--4--state-and-local-government"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "social-studies-government-political-science--federalism-state-vs-national-power",
+   "path": "/assets/images/topics/social-studies-government-political-science--federalism-state-vs-national-power-flat-384.webp",
+   "title": "Federalism & State vs. National Power",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/social-studies-government-political-science--federalism-state-vs-national-power-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "elementary--social-studies--5--u-s-government-foundations"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "social-studies-government-political-science--legislative-branch-congress",
+   "path": "/assets/images/topics/social-studies-government-political-science--legislative-branch-congress-flat-384.webp",
+   "title": "Legislative Branch: Congress",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/social-studies-government-political-science--legislative-branch-congress-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "government--executive-branch"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "social-studies-government-political-science--executive-branch-president-bureaucracy",
+   "path": "/assets/images/topics/social-studies-government-political-science--executive-branch-president-bureaucracy-flat-384.webp",
+   "title": "Executive Branch: President & Bureaucracy",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/social-studies-government-political-science--executive-branch-president-bureaucracy-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "government--judicial-branch"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "social-studies-government-political-science--judicial-branch-supreme-court",
+   "path": "/assets/images/topics/social-studies-government-political-science--judicial-branch-supreme-court-flat-384.webp",
+   "title": "Judicial Branch & Supreme Court",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/social-studies-government-political-science--judicial-branch-supreme-court-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "government--bill-of-rights",
+    "government--civil-liberties"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "social-studies-government-political-science--civil-liberties-civil-rights",
+   "path": "/assets/images/topics/social-studies-government-political-science--civil-liberties-civil-rights-flat-384.webp",
+   "title": "Civil Liberties & Civil Rights",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/social-studies-government-political-science--civil-liberties-civil-rights-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "government--political-parties"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "social-studies-government-political-science--political-parties-elections",
+   "path": "/assets/images/topics/social-studies-government-political-science--political-parties-elections-flat-384.webp",
+   "title": "Political Parties & Elections",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/social-studies-government-political-science--political-parties-elections-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "government--electoral-college",
+    "government--citizenship",
+    "elementary--social-studies--1--citizenship"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "social-studies-government-political-science--voting-participation-civic-engagement",
+   "path": "/assets/images/topics/social-studies-government-political-science--voting-participation-civic-engagement-flat-384.webp",
+   "title": "Voting, Participation & Civic Engagement",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/social-studies-government-political-science--voting-participation-civic-engagement-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "government--local-government",
+    "elementary--social-studies--3--local-government"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "social-studies-government-political-science--public-policy-domestic-issues",
+   "path": "/assets/images/topics/social-studies-government-political-science--public-policy-domestic-issues-flat-384.webp",
+   "title": "Public Policy & Domestic Issues",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/social-studies-government-political-science--public-policy-domestic-issues-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "government--types-of-government"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "social-studies-government-political-science--comparative-government-systems",
+   "path": "/assets/images/topics/social-studies-government-political-science--comparative-government-systems-flat-384.webp",
+   "title": "Comparative Government Systems",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/social-studies-government-political-science--comparative-government-systems-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "world-history--mesopotamia",
+    "social-studies--world-history--early-humans-and-river-valley-civilizations"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "social-studies-world-history--early-humans-river-valley-civilizations",
+   "path": "/assets/images/topics/social-studies-world-history--early-humans-river-valley-civilizations-flat-384.webp",
+   "title": "Early Humans & River Valley Civilizations",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/social-studies-world-history--early-humans-river-valley-civilizations-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "world-history--ancient-greece"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "social-studies-world-history--ancient-greece",
+   "path": "/assets/images/topics/social-studies-world-history--ancient-greece-flat-384.webp",
+   "title": "Ancient Greece",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/social-studies-world-history--ancient-greece-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "world-history--ancient-rome"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "social-studies-world-history--ancient-rome",
+   "path": "/assets/images/topics/social-studies-world-history--ancient-rome-flat-384.webp",
+   "title": "Ancient Rome",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/social-studies-world-history--ancient-rome-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "world-history--ancient-india"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "social-studies-world-history--classical-india-early-east-asia",
+   "path": "/assets/images/topics/social-studies-world-history--classical-india-early-east-asia-flat-384.webp",
+   "title": "Classical India & Early East Asia",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/social-studies-world-history--classical-india-early-east-asia-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "social-studies--world-history--mesoamerican-and-andean-civilizations"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "social-studies-world-history--mesoamerican-andean-civilizations",
+   "path": "/assets/images/topics/social-studies-world-history--mesoamerican-andean-civilizations-flat-384.webp",
+   "title": "Mesoamerican & Andean Civilizations",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/social-studies-world-history--mesoamerican-andean-civilizations-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "social-studies--world-history--byzantine-empire-and-islamic-world"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "social-studies-world-history--byzantine-empire-islamic-world",
+   "path": "/assets/images/topics/social-studies-world-history--byzantine-empire-islamic-world-flat-384.webp",
+   "title": "Byzantine Empire & Islamic World",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/social-studies-world-history--byzantine-empire-islamic-world-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "social-studies--world-history--african-civilizations"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "social-studies-world-history--african-civilizations",
+   "path": "/assets/images/topics/social-studies-world-history--african-civilizations-flat-384.webp",
+   "title": "African Civilizations",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/social-studies-world-history--african-civilizations-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "world-history--ancient-china"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "social-studies-world-history--east-asia-china-japan",
+   "path": "/assets/images/topics/social-studies-world-history--east-asia-china-japan-flat-384.webp",
+   "title": "East Asia: China & Japan",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/social-studies-world-history--east-asia-china-japan-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "world-history--renaissance",
+    "world-history--protestant-reformation"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "social-studies-world-history--renaissance-reformation",
+   "path": "/assets/images/topics/social-studies-world-history--renaissance-reformation-flat-384.webp",
+   "title": "Renaissance & Reformation",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/social-studies-world-history--renaissance-reformation-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "social-studies--world-history--age-of-exploration-and-colonialism"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "social-studies-world-history--age-of-exploration-colonialism",
+   "path": "/assets/images/topics/social-studies-world-history--age-of-exploration-colonialism-flat-384.webp",
+   "title": "Age of Exploration & Colonialism",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/social-studies-world-history--age-of-exploration-colonialism-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "world-history--enlightenment"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "social-studies-world-history--enlightenment-scientific-revolution",
+   "path": "/assets/images/topics/social-studies-world-history--enlightenment-scientific-revolution-flat-384.webp",
+   "title": "Enlightenment & Scientific Revolution",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/social-studies-world-history--enlightenment-scientific-revolution-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "world-history--french-revolution"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "social-studies-world-history--revolutions-era-europe-latin-america",
+   "path": "/assets/images/topics/social-studies-world-history--revolutions-era-europe-latin-america-flat-384.webp",
+   "title": "Revolutions Era (Europe & Latin America)",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/social-studies-world-history--revolutions-era-europe-latin-america-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "world-history--industrial-revolution"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "social-studies-world-history--industrial-revolution",
+   "path": "/assets/images/topics/social-studies-world-history--industrial-revolution-flat-384.webp",
+   "title": "Industrial Revolution",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/social-studies-world-history--industrial-revolution-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "social-studies--world-history--imperialism-and-global-change"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "social-studies-world-history--imperialism-global-change",
+   "path": "/assets/images/topics/social-studies-world-history--imperialism-global-change-flat-384.webp",
+   "title": "Imperialism & Global Change",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/social-studies-world-history--imperialism-global-change-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "world-history--world-war-i"
+   ],
+   "subjects": [],
+   "topics": [
+    "World War I"
+   ],
+   "id": "social-studies-world-history--world-war-i",
+   "path": "/assets/images/topics/social-studies-world-history--world-war-i-flat-384.webp",
+   "title": "World War I",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/social-studies-world-history--world-war-i-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "world-history--cold-war"
+   ],
+   "subjects": [],
+   "topics": [
+    "Cold War"
+   ],
+   "id": "social-studies-world-history--cold-war-decolonization",
+   "path": "/assets/images/topics/social-studies-world-history--cold-war-decolonization-flat-384.webp",
+   "title": "Cold War & Decolonization",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/social-studies-world-history--cold-war-decolonization-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "social-studies--world-history--globalization-and-contemporary-world"
+   ],
+   "subjects": [],
+   "topics": [
+    "World History"
+   ],
+   "id": "social-studies-world-history--globalization-contemporary-world",
+   "path": "/assets/images/topics/social-studies-world-history--globalization-contemporary-world-flat-384.webp",
+   "title": "Globalization & Contemporary World",
+   "url": "https://github.com/box2board/Teach-arcade-structure/blob/ab19d3e5e12bf1175780be749d98a03001472880/public/assets/images/topics/social-studies-world-history--globalization-contemporary-world-flat-384.webp",
+   "license": "First-party"
+  },
+  {
+   "sets": [
+    "world-history--world-war-ii"
+   ],
+   "subjects": [],
+   "topics": [
+    "World War II"
+   ],
+   "id": "commons-normandy",
+   "title": "Into the Jaws of Death 23-0455M edit.jpg",
+   "creator": "Robert F. Sargent, U.S. Coast Guard",
+   "url": "https://commons.wikimedia.org/wiki/File:Into_the_Jaws_of_Death_23-0455M_edit.jpg",
+   "license": "Public domain",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/File:Into_the_Jaws_of_Death_23-0455M_edit.jpg#Licensing",
+   "path": "/multiplayer/covers/commons-normandy.webp"
+  },
+  {
+   "sets": [
+    "elementary--social-studies--5--american-revolution"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "commons-declaration",
+   "title": "Declaration of Independence (1819), by John Trumbull.jpg",
+   "creator": "John Trumbull",
+   "url": "https://commons.wikimedia.org/wiki/File:Declaration_of_Independence_(1819),_by_John_Trumbull.jpg",
+   "license": "Public domain",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/File:Declaration_of_Independence_(1819),_by_John_Trumbull.jpg#Licensing",
+   "path": "/multiplayer/covers/commons-declaration.webp"
+  },
+  {
+   "sets": [
+    "government--u-s-constitution"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "commons-constitution",
+   "title": "Constitution of the United States - DPLA - 9ca804144bd5965e992ae3528bc3c6a3 (page 1).jpg",
+   "creator": "United States Constitutional Convention",
+   "url": "https://commons.wikimedia.org/wiki/File:Constitution_of_the_United_States_-_DPLA_-_9ca804144bd5965e992ae3528bc3c6a3_(page_1).jpg",
+   "license": "Public domain",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/File:Constitution_of_the_United_States_-_DPLA_-_9ca804144bd5965e992ae3528bc3c6a3_(page_1).jpg#Licensing",
+   "path": "/multiplayer/covers/commons-constitution.webp"
+  },
+  {
+   "sets": [
+    "elementary--science--5--earths-systems"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "commons-blue-marble",
+   "title": "The Earth seen from Apollo 17.jpg",
+   "creator": "NASA / Apollo 17 crew",
+   "url": "https://commons.wikimedia.org/wiki/File:The_Earth_seen_from_Apollo_17.jpg",
+   "license": "Public domain",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/File:The_Earth_seen_from_Apollo_17.jpg#Licensing",
+   "path": "/multiplayer/covers/commons-blue-marble.webp"
+  },
+  {
+   "sets": [
+    "science--earth-space-science--earth-moon-and-sun"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "commons-earthrise",
+   "title": "Earth-moon.jpg",
+   "creator": "William Anders, NASA",
+   "url": "https://commons.wikimedia.org/wiki/File:Earth-moon.jpg",
+   "license": "Public domain",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/File:Earth-moon.jpg#Licensing",
+   "path": "/multiplayer/covers/commons-earthrise.webp"
+  },
+  {
+   "sets": [
+    "science--earth-space-science--solar-system"
+   ],
+   "subjects": [],
+   "topics": [
+    "Solar System"
+   ],
+   "id": "commons-solar-system",
+   "title": "Solar sys8.jpg",
+   "creator": "Harman Smith and Laura Generosa, NASA/JPL",
+   "url": "https://commons.wikimedia.org/wiki/File:Solar_sys8.jpg",
+   "license": "Public domain",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/File:Solar_sys8.jpg#Licensing",
+   "path": "/multiplayer/covers/commons-solar-system.webp"
+  },
+  {
+   "sets": [
+    "us-history--westward-expansion"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "commons-american-progress",
+   "title": "American Progress (John Gast painting).jpg",
+   "creator": "John Gast",
+   "url": "https://commons.wikimedia.org/wiki/File:American_Progress_(John_Gast_painting).jpg",
+   "license": "Public domain",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/File:American_Progress_(John_Gast_painting).jpg#Licensing",
+   "path": "/multiplayer/covers/commons-american-progress.webp"
+  },
+  {
+   "sets": [
+    "us-history--war-of-1812"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "commons-constitution-frigate",
+   "title": "USS Constitution vs Guerriere.jpg",
+   "creator": "Michel Felice Corne",
+   "url": "https://commons.wikimedia.org/wiki/File:USS_Constitution_vs_Guerriere.jpg",
+   "license": "Public domain",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/File:USS_Constitution_vs_Guerriere.jpg#Licensing",
+   "path": "/multiplayer/covers/commons-constitution-frigate.webp"
+  },
+  {
+   "sets": [
+    "world-history--russian-revolution"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "commons-bolshevik",
+   "title": "Kustodiev The Bolshevik.jpg",
+   "creator": "Boris Kustodiev",
+   "url": "https://commons.wikimedia.org/wiki/File:Kustodiev_The_Bolshevik.jpg",
+   "license": "Public domain",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/File:Kustodiev_The_Bolshevik.jpg#Licensing",
+   "path": "/multiplayer/covers/commons-bolshevik.webp"
+  },
+  {
+   "sets": [
+    "government--legislative-branch"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "commons-capitol",
+   "title": "Capitol Building Full View.jpg",
+   "creator": "Noclip",
+   "url": "https://commons.wikimedia.org/wiki/File:Capitol_Building_Full_View.jpg",
+   "license": "Public domain",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/File:Capitol_Building_Full_View.jpg#Licensing",
+   "path": "/multiplayer/covers/commons-capitol.webp"
+  },
+  {
+   "sets": [
+    "geography--physical-geography"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "met-10497",
+   "title": "View from Mount Holyoke, Northampton, Massachusetts, after a Thunderstorm—The Oxbow",
+   "creator": "Thomas Cole",
+   "url": "https://www.metmuseum.org/art/collection/search/10497",
+   "license": "CC0",
+   "evidence": "https://collectionapi.metmuseum.org/public/collection/v1/objects/10497",
+   "path": "/multiplayer/covers/met-10497.webp"
+  },
+  {
+   "sets": [
+    "us-history--american-revolution"
+   ],
+   "subjects": [],
+   "topics": [
+    "American Revolution"
+   ],
+   "id": "met-11417",
+   "title": "Washington Crossing the Delaware",
+   "creator": "Emanuel Leutze",
+   "url": "https://www.metmuseum.org/art/collection/search/11417",
+   "license": "CC0",
+   "evidence": "https://collectionapi.metmuseum.org/public/collection/v1/objects/11417",
+   "path": "/multiplayer/covers/met-11417.webp"
+  },
+  {
+   "sets": [
+    "fine-arts--visual-arts--art-critique-creative-process"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "met-435882",
+   "title": "Still Life with Apples and a Pot of Primroses",
+   "creator": "Paul Cézanne",
+   "url": "https://www.metmuseum.org/art/collection/search/435882",
+   "license": "CC0",
+   "evidence": "https://collectionapi.metmuseum.org/public/collection/v1/objects/435882",
+   "path": "/multiplayer/covers/met-435882.webp"
+  },
+  {
+   "sets": [
+    "fine-arts--visual-arts--painting-techniques"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "met-436528",
+   "title": "Irises",
+   "creator": "Vincent van Gogh",
+   "url": "https://www.metmuseum.org/art/collection/search/436528",
+   "license": "CC0",
+   "evidence": "https://collectionapi.metmuseum.org/public/collection/v1/objects/436528",
+   "path": "/multiplayer/covers/met-436528.webp"
+  },
+  {
+   "sets": [
+    "fine-arts--art-history--impressionism-post-impressionism"
+   ],
+   "subjects": [],
+   "topics": [],
+   "id": "met-436535",
+   "title": "Wheat Field with Cypresses",
+   "creator": "Vincent van Gogh",
+   "url": "https://www.metmuseum.org/art/collection/search/436535",
+   "license": "CC0",
+   "evidence": "https://collectionapi.metmuseum.org/public/collection/v1/objects/436535",
+   "path": "/multiplayer/covers/met-436535.webp"
+  },
+  {
+   "sets": [
+    "world-history--ancient-egypt"
+   ],
+   "subjects": [],
+   "topics": [
+    "Ancient Egypt"
+   ],
+   "id": "met-544442",
+   "title": "Sphinx of Hatshepsut",
+   "creator": "Unknown",
+   "url": "https://www.metmuseum.org/art/collection/search/544442",
+   "license": "CC0",
+   "evidence": "https://collectionapi.metmuseum.org/public/collection/v1/objects/544442",
+   "path": "/multiplayer/covers/met-544442.webp"
+  }
+ ]
+}

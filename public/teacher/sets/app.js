@@ -1,3 +1,4 @@
+import {coverHTML,resolveCover} from '../../multiplayer/covers/cover.js';
 import {teacherSetsRequest as api} from '../sets-client.js';
 import {matchesSetSearch,matchesSetFields,mountSetFilters,originalSetLine} from '../../review-lab/set-filters.js';
 import {GAMES,QUESTION_SETS,loadQuestionSet} from '../../review-lab/catalog.js';
@@ -16,7 +17,7 @@ function useInClass(set){
  if(!classroomPicker || window.opener.closed)throw Error('Reopen My Sets from the classroom setup.');
  teacherBank(set);
  const {id,title,subject,grade_band,questions}=set;
- window.opener.postMessage({type:'teach-arcade-classroom-set',set:{id,title,subject,grade_band,
+ window.opener.postMessage({type:'teach-arcade-classroom-set',set:{id,title,subject,grade_band,coverId:resolveCover(set),
    questions:questions.map(({question,choices,answer,explanation})=>({question,choices,answer,explanation}))}},playOrigin);
 }
 window.addEventListener('message',event=>{
@@ -114,7 +115,7 @@ async function list(reset=true){
  }catch(error){if(request!==version)return;status(error.message);$('teacher-sets').append(action('Retry loading',()=>list(reset)));}
 }
 function originalCard(set){
- const box=el('article');box.className='set original-set';colorCard(box,set.subject);
+ const box=el('article');box.className='set original-set';colorCard(box,set.subject);box.insertAdjacentHTML('afterbegin',coverHTML(set));
  const badge=el('p');sourceLabel(badge,true);
  box.append(badge,el('h2',set.title),el('p',originalSetLine(set)));
  if(set.primaryGrade)box.append(el('p',set.description));
@@ -155,7 +156,7 @@ async function customizeOriginal(id){
  try{copied=await api('create',originalCopy(await loadQuestionSet(id)));}finally{busy=false;}
  dirty=false;await editSet(copied.set.id);status('Private copy saved. Remove or edit questions to fit your lesson. The Teach Arcade Original stays unchanged.');
 }
-function card(set){const box=el('article');box.className='set';colorCard(box,set.subject);box.append(el('p',set.visibility==='public'?'Teacher-created · Public':'Private draft'),el('p',set.subject),el('h2',set.title),el('p',set.description),el('p',`${set.question_count} questions`));const buttons=el('div');buttons.className='set-actions';buttons.append(action('Preview & play',()=>openSet(set.id)));if(set.visibility==='public')buttons.append(action('Copy to My Sets',()=>copyTeacherSet(set.id)));if(set.owner_id===user?.id)buttons.append(action('Edit',()=>editSet(set.id)));box.append(buttons);return box;}
+function card(set){const box=el('article');box.className='set';colorCard(box,set.subject);box.insertAdjacentHTML('afterbegin',coverHTML(set));box.append(el('p',set.visibility==='public'?'Teacher-created · Public':'Private draft'),el('p',set.subject),el('h2',set.title),el('p',set.description),el('p',`${set.question_count} questions`));const buttons=el('div');buttons.className='set-actions';buttons.append(action('Preview & play',()=>openSet(set.id)));if(set.visibility==='public')buttons.append(action('Copy to My Sets',()=>copyTeacherSet(set.id)));if(set.owner_id===user?.id)buttons.append(action('Edit',()=>editSet(set.id)));box.append(buttons);return box;}
 async function copyTeacherSet(id){
  if(!canLeave())return;
  if(!user){location.assign('/teacher/?return=teacher-sets&id='+encodeURIComponent(id)+'#account');return;}

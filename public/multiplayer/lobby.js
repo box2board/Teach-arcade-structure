@@ -15,6 +15,8 @@ let current = mode==='host'&&(params.has('set')||params.has('review')) ? null : 
 if (mode==='student' && selectedCode && current?.code!==selectedCode) current=null;
 let setupChoices = {bank:params.get('set')??'demo'};
 let bankSearch='';
+let bankLimit=12;
+let coverHTML=()=>'';
 let games=[];
 let selectedGame=null;
 let setUnavailable=false;
@@ -65,6 +67,19 @@ const bankOptions=matching=>selectOptions(matching.map(bank=>({
   ...bank,title:bank.id.startsWith('teacher:')?'My Cabinet · '+bank.title:bank.title
 })),setupChoices.bank);
 
+function bankCards(matches){
+  const items=matches.slice(0,bankLimit).map((bank,i)=>{
+    const source=bank.id.startsWith('teacher:')?'My Cabinet':bank.subject||'Sample';
+    const meta=[bank.category,bank.questionCount&&bank.questionCount+' questions'].filter(Boolean).join(' · ');
+    return '<button type="button" class="bank-card" data-bank="'+text(bank.id)+'" '+
+      (bank.id===unavailableSet?'disabled':'')+' aria-pressed="'+(bank.id===setupChoices.bank)+'">'+
+      coverHTML(bank,i===0)+'<small>'+text(source)+'</small><strong>'+text(bank.title)+
+      '</strong><small>'+text(meta)+'</small></button>';
+  });
+  return '<small role="status">'+matches.length+' matching sets</small><div class="bank-grid">'+items.join('')+
+    '</div>'+(matches.length>bankLimit?'<button type="button" id="bank-more">Show more sets</button>':'');
+}
+
 async function useGame(game) {
   selectedGame=game;
   if(!game)return;
@@ -107,8 +122,8 @@ function setup() {
   if(!selectedGame)return '<section class="panel"><h1>Host a game</h1><p>Game catalog unavailable. Reload to try again.</p></section>';
   if(stage==='set'){
     const matching=findBanks();
-    return '<section class="panel narrow setup-step"><p class="step-kicker">STEP 1 OF 3 · QUESTIONS</p><h1>Start with your questions</h1><p class="muted">Choose the question set your class will use. Next, you’ll choose a game mode.</p>'+
-      '<form id="choose-set"><label>Find a question set<input type="search" name="bankSearch" value="'+text(bankSearch)+'" placeholder="Search titles, subjects, and topics" autocomplete="off"></label><label>Question set<select name="bank" required>'+bankOptions(matching)+'</select></label><button type="submit" class="primary" '+(setUnavailable||!matching.some(bank=>bank.id===setupChoices.bank)?'disabled':'')+'>Continue to game mode</button></form>'+
+    return '<section class="panel narrow setup-step bank-panel"><p class="step-kicker">STEP 1 OF 3 · QUESTIONS</p><h1>Start with your questions</h1><p class="muted">Choose the question set your class will use. Next, you’ll choose a game mode.</p>'+
+      '<form id="choose-set"><label>Find a question set<input type="search" name="bankSearch" value="'+text(bankSearch)+'" placeholder="Search titles, subjects, and topics" autocomplete="off"></label><label>Question set<select name="bank" required>'+bankOptions(matching)+'</select></label><button type="submit" class="primary" '+(setUnavailable||!matching.some(bank=>bank.id===setupChoices.bank)?'disabled':'')+'>Continue to game mode</button></form><div id="bank-results">'+bankCards(matching)+'</div><a class="cover-credit" target="_blank" rel="noopener" href="/multiplayer/covers/credits.html">Image credits</a>'+
       (cabinetNotice?'<p class="muted">'+text(cabinetNotice)+'</p>':'')+
       (teacherSetsConfigured?'<p><a href="/teacher/sets/?view=mine">Open My Question Sets</a></p>':'')+'</section>';
   }
@@ -296,6 +311,21 @@ app.addEventListener('submit',event=>{
 });
 
 app.addEventListener('click',event=>{
+  const card=event.target.closest('[data-bank]');
+  if(card){
+    const select=app.querySelector('#choose-set select');
+    select.value=card.dataset.bank;
+    select.dispatchEvent(new Event('change',{bubbles:true}));
+    select.form.requestSubmit();
+    return;
+  }
+  if(event.target.id==='bank-more'){
+    const first=bankLimit;
+    bankLimit+=12;
+    app.querySelector('#bank-results').innerHTML=bankCards(findBanks());
+    app.querySelectorAll('[data-bank]')[first]?.focus();
+    return;
+  }
   const control=event.target.closest('button[data-action]');
   if(!control) return;
   const [action,slot]=control.dataset.action.split(':');
@@ -338,8 +368,10 @@ app.addEventListener('click',event=>{
 
 if(mode==='project') document.querySelector('#header').hidden=true;
 if(mode==='host'){
+  const covers=import('./covers/cover.js').catch(()=>null);
   try {
     const catalog=await api('catalog');
+    coverHTML=(await covers)?.coverHTML??coverHTML;
     games=catalog.games;
     reviewEnabled=catalog.reviewEnabled;
     teacherSetsConfigured=catalog.teacherSetsConfigured;
@@ -354,6 +386,7 @@ if(mode==='host'){
   app.addEventListener('change',event=>{
     if(event.target.name==='bank'){
       setupChoices.bank=event.target.value;
+      for(const card of app.querySelectorAll('[data-bank]'))card.setAttribute('aria-pressed',card.dataset.bank===setupChoices.bank);
       setUnavailable=setupChoices.bank===unavailableSet;
       const submit=app.querySelector('#choose-set button[type=submit]');
       if(submit)submit.disabled=setUnavailable||!setupChoices.bank;
@@ -371,7 +404,9 @@ if(mode==='host'){
     const selected=matching.some(bank=>bank.id===previous)?previous:matching[0]?.id;
     if(selected)setupChoices.bank=selected;
     setUnavailable=setupChoices.bank===unavailableSet;
+    bankLimit=12;
     select.innerHTML=bankOptions(matching);
+    app.querySelector('#bank-results').innerHTML=bankCards(matching);
     const submit=app.querySelector('#choose-set button[type=submit]');
     if(submit)submit.disabled=setUnavailable||!matching.length;
   });
