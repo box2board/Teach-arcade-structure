@@ -104,3 +104,7 @@ Look for the small interaction marker in Room 101, the library, science lab, art
 ## 0.22.0 • Keepsakes
 
 Each close-up offers one optional keepsake. Solve the desk riddle or read the telescope engraving to unlock those two keepsakes. At the bookshelf, printmaking table, and light board, any selection reveals the collect button. Previous close-up choices still count when players revisit. Collecting adds the item once to Locker 108 without moving existing decorations or changing XP, credits, or quest progress.
+
+## 0.23.0 • The Missing Star Chart
+
+Read the Skywatch log on the library bookshelf and magnify the telescope plate in the science lab. Both clues are saved in either order. Compare the clues at the observatory display to restore its chart. The optional mystery adds a journal entry and makes the restored chart visible in the science lab.

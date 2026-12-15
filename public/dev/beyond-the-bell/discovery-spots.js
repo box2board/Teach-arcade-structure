@@ -1,3 +1,4 @@
+import {CHART_CLUES} from './star-chart.js';
 const option=(id,label,color,detail)=>({id,label,color,detail});
 function spot(id,name,zone,x,y,scene,prompt,options){
   return {id,name,zone,x,y,scene,prompt,options,station:'spot:'+id};
@@ -14,13 +15,13 @@ export const DISCOVERY_SPOTS=[
     'Pull a book from the local history shelf.',[
       option('yearbook','1958 yearbook','#a56b50','The first Westwood yearbook has a handwritten note: “We picked the Wildcat by one vote.”'),
       option('garden','Garden notebook','#658361','The first school garden started with beans grown in milk cartons on a classroom windowsill.'),
-      option('sky','Skywatch log','#637ca7','One fall, the astronomy club drew the evening sky from the gym roof. One sketch shows a silver star on the old observatory door.')
+      option('sky','Skywatch log','#637ca7',CHART_CLUES.log)
     ]),
   spot('lens-bench','Lens workbench','upper',850,308,'lens',
     'Try a lens over the tiny engraving on a retired telescope plate.',[
       option('clear','Clear pane','#a8bdb9','The engraving is still too small to read.'),
       option('concave','Concave lens','#82a8b9','The plate looks smaller through this lens.'),
-      option('convex','Convex lens','#d0ad71','The lens magnifies the plate: “Westwood Astronomy Club · 1958.” A star is engraved below the date.')
+      option('convex','Convex lens','#d0ad71',CHART_CLUES.plate)
     ]),
   spot('print-table','Printmaking table','upper',1184,327,'print',
     'Choose an ink palette for a Wildcat print. Your latest proof stays on the table.',[

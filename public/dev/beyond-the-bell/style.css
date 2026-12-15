@@ -299,3 +299,11 @@ footer{font-size:11px}
 .locker-shelf [data-item="yearbook-bookmark"] { width: 19px; height: 38px; }
 .locker-shelf [data-item="wildcat-print"] { width: 31px; height: 36px; border: 4px solid #e9d6b3; }
 .locker-shelf [data-item="theater-ticket"] { border-inline-style: dashed; }
+
+.star-chart-board {
+  display: block;
+  width: min(100%,420px);
+  height: auto;
+  margin: 0 auto;
+  border-radius: 6px;
+}

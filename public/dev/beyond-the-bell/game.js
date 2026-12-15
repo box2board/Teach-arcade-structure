@@ -1,3 +1,4 @@
+import {CHART_TITLE,CHART_CLUES,CHART_TARGETS,chartObjective,recordChartClue,restoreChart,paintStarChart} from './star-chart.js';
 import {DISCOVERY_SPOTS,spotById,keepsakeForSpot,availableKeepsake,visitSpot,chooseAtSpot,currentSpotChoice,renderSpot} from './discovery-spots.js';
 import {displayItem,placeOnShelf,renderLockerDisplay,takeClipping,collectKeepsake} from './locker-display.js';
 import {GYM_YARD_DOOR} from './campus-links.js';
@@ -98,6 +99,9 @@ function hud(){guideAt=-Infinity;$('quick-xp').textContent=state.xp+' XP';$('qui
   $('route-toggle').setAttribute('aria-pressed',String(state.mascot.guide));
   $('route-toggle').textContent='Route guide: '+(state.mascot.guide?'on':'off');
   const foundSpots=DISCOVERY_SPOTS.filter(spot=>state.spotRecords[spot.id]);
+  const chart=state.starChart;
+  $('star-chart-journal').hidden=!(chart.seen||chart.log||chart.plate);
+  $('star-chart-objective').textContent=chartObjective(chart);
   $('spot-count').textContent=foundSpots.length+' / '+DISCOVERY_SPOTS.length+' close-ups found';
   $('spot-found').textContent=foundSpots.length?foundSpots.map(spot=>spot.name).join(' · '):'Look closely at furniture and displays around Westwood.';
   const crop=cropFor(state.planter);
@@ -249,6 +253,11 @@ function renderDiscoverySpot(focusChoice,message=''){
   $('panel-message').textContent=message||currentSpotChoice(spotRecords,spot)?.detail||'';
   renderSpot(body,spot,spotRecords,choice=>{
     state={...state,spotRecords:chooseAtSpot(state.spotRecords,spot.id,choice)};
+    const chart=recordChartClue(state.starChart,spot.id,choice);
+    if(chart!==state.starChart){
+      state={...state,starChart:chart};
+      hud();
+    }
     save();
     audio.effect('interact');
     renderDiscoverySpot(choice);
@@ -274,7 +283,62 @@ function renderDiscoverySpot(focusChoice,message=''){
     }));
   }
 }
-function renderPanel(message=''){if(panelMode.startsWith('spot:')){renderDiscoverySpot();return;}if(panelMode==='greenhouse'){renderGreenhouse(message);return;}if(panelMode.startsWith('mascot-')){renderMascotPanel();return;}if(panelMode==='event'){const e=todayEvent(state.day),body=$('panel-body');body.replaceChildren();$('panel-title').textContent=e.name;$('panel-message').textContent=message;const info=document.createElement('p');info.textContent=e.description;body.append(info);if(state.events[e.id].lastDay===state.day){const done=document.createElement('p');done.textContent='You already entered today. This event returns next school week.';body.append(done);return;}if(!e.activity){body.append(makeButton('Check in',()=>{const r=finishEvent(state,e.id,1);state=r.state;hud();save();renderPanel(r.message);}));return;}const rivals=document.createElement('p');rivals.textContent='Simulated opponents: '+e.rivals.map(r=>r.name+' '+r.score).join(' · ');body.append(rivals,makeButton('Enter competition',()=>{eventRun=e;panelMode='activity:'+e.activity;activityUI.open(e.activity,state.activities[e.activity],{event:true,questions:e.id==='science-fair'?SCIENCE_QUESTIONS:undefined});}));return;}if(panelMode==='clubs'){const body=$('panel-body');body.replaceChildren();$('panel-title').textContent='Westwood clubs';$('panel-message').textContent=message;for(const c of CLUBS){const r=state.clubs[c.id],card=document.createElement('div');card.className='club-card';const heading=document.createElement('h3');heading.textContent=c.name;const desc=document.createElement('p');desc.textContent=c.description;const details=document.createElement('p');details.textContent=r?RANKS[clubRank(r.points)]+' · '+r.points+'/'+nextClubGoal(r.points)+' club points':'Not a member';card.append(heading,desc,details);if(!r)card.append(makeButton('Join club',()=>{state=joinClub(state,c.id);hud();save();renderPanel('Welcome to '+c.name+'!');}));else{const instruction=document.createElement('small');instruction.textContent=c.activity?'Qualifying rounds earn club points (up to three daily).':'Complete the marked club project once daily.';card.append(instruction);}body.append(card);}return;}if(panelMode.startsWith('activity:')){const id=panelMode.split(':')[1],a=ACTIVITIES.find(a=>a.id===id);$('panel-title').textContent=a.name;activityUI.open(id,state.activities[id]);return;}const p=state.profile,body=$('panel-body');body.replaceChildren();$('panel-title').textContent=panelMode==='shop'?'Westwood school store':panelMode==='locker'?'Personal locker 108':'Create your student';$('panel-message').textContent=message;const addText=t=>{const el=document.createElement('p');el.textContent=t;body.append(el);};if(panelMode==='shop'){addText('Available credits: '+state.credits+' • Level '+levelFor(state.xp));for(const i of CATALOG.filter(i=>i.price>0)){const owned=p.owned.includes(i.id),locked=levelFor(state.xp)<i.level;const row=document.createElement('div');row.className='shop-row';const label=document.createElement('span');label.textContent=i.name+' · '+i.price+' credits'+(locked?' · Level '+i.level:'');row.append(label,makeButton(owned?'Owned':'Buy',()=>{const result=buy(state,i.id);state=result.state;hud();save();renderPanel(result.message);},owned||locked||state.credits<i.price));body.append(row);}return;}if(panelMode==='locker'){
+function renderStarChart(message=''){
+  const body=$('panel-body');
+  const display=ZONES.upper.objects.find(object=>object.station==='star-chart');
+  if(!state.starChart.seen){
+    state=visitObject({...state,starChart:{...state.starChart,seen:true}},display);
+    hud();
+    save();
+  }
+  const chart=state.starChart;
+  $('panel-title').textContent=CHART_TITLE;
+  $('panel-message').textContent=message;
+  const board=document.createElement('canvas');
+  board.width=420;
+  board.height=170;
+  board.className='star-chart-board';
+  board.setAttribute('role','img');
+  board.setAttribute('aria-label',chart.restored?'Restored star chart of Orion':'Empty star chart frame');
+  paintStarChart(board.getContext('2d'),0,0,board.width,board.height,chart.restored);
+  const direction=document.createElement('p');
+  direction.textContent=chartObjective(chart);
+  const photo=document.createElement('small');
+  photo.textContent=display.description;
+  body.replaceChildren(board,direction,photo);
+  if(chart.restored)return;
+
+  const clues=document.createElement('ul');
+  for(const clue of ['log','plate']){
+    if(!chart[clue])continue;
+    const entry=document.createElement('li');
+    entry.textContent=CHART_CLUES[clue];
+    clues.append(entry);
+  }
+  if(clues.children.length)body.append(clues);
+  if(!chart.log||!chart.plate)return;
+
+  const actions=document.createElement('div');
+  actions.className='case-actions spot-actions';
+  for(const target of CHART_TARGETS){
+    const button=makeButton(target.name,()=>{
+      const next=restoreChart(state.starChart,target.id);
+      if(next===state.starChart){
+        $('panel-message').textContent='That chart does not match the club’s final observation. Compare the letter on the plate with the list in the log.';
+        return;
+      }
+      state={...state,starChart:next};
+      hud();
+      save();
+      audio.effect('quest');
+      renderStarChart('The observatory display lights up with the club’s restored chart.');
+      $('panel-close').focus();
+    });
+    actions.append(button);
+  }
+  body.append(actions);
+}
+function renderPanel(message=''){if(panelMode==='star-chart'){renderStarChart(message);return;}if(panelMode.startsWith('spot:')){renderDiscoverySpot();return;}if(panelMode==='greenhouse'){renderGreenhouse(message);return;}if(panelMode.startsWith('mascot-')){renderMascotPanel();return;}if(panelMode==='event'){const e=todayEvent(state.day),body=$('panel-body');body.replaceChildren();$('panel-title').textContent=e.name;$('panel-message').textContent=message;const info=document.createElement('p');info.textContent=e.description;body.append(info);if(state.events[e.id].lastDay===state.day){const done=document.createElement('p');done.textContent='You already entered today. This event returns next school week.';body.append(done);return;}if(!e.activity){body.append(makeButton('Check in',()=>{const r=finishEvent(state,e.id,1);state=r.state;hud();save();renderPanel(r.message);}));return;}const rivals=document.createElement('p');rivals.textContent='Simulated opponents: '+e.rivals.map(r=>r.name+' '+r.score).join(' · ');body.append(rivals,makeButton('Enter competition',()=>{eventRun=e;panelMode='activity:'+e.activity;activityUI.open(e.activity,state.activities[e.activity],{event:true,questions:e.id==='science-fair'?SCIENCE_QUESTIONS:undefined});}));return;}if(panelMode==='clubs'){const body=$('panel-body');body.replaceChildren();$('panel-title').textContent='Westwood clubs';$('panel-message').textContent=message;for(const c of CLUBS){const r=state.clubs[c.id],card=document.createElement('div');card.className='club-card';const heading=document.createElement('h3');heading.textContent=c.name;const desc=document.createElement('p');desc.textContent=c.description;const details=document.createElement('p');details.textContent=r?RANKS[clubRank(r.points)]+' · '+r.points+'/'+nextClubGoal(r.points)+' club points':'Not a member';card.append(heading,desc,details);if(!r)card.append(makeButton('Join club',()=>{state=joinClub(state,c.id);hud();save();renderPanel('Welcome to '+c.name+'!');}));else{const instruction=document.createElement('small');instruction.textContent=c.activity?'Qualifying rounds earn club points (up to three daily).':'Complete the marked club project once daily.';card.append(instruction);}body.append(card);}return;}if(panelMode.startsWith('activity:')){const id=panelMode.split(':')[1],a=ACTIVITIES.find(a=>a.id===id);$('panel-title').textContent=a.name;activityUI.open(id,state.activities[id]);return;}const p=state.profile,body=$('panel-body');body.replaceChildren();$('panel-title').textContent=panelMode==='shop'?'Westwood school store':panelMode==='locker'?'Personal locker 108':'Create your student';$('panel-message').textContent=message;const addText=t=>{const el=document.createElement('p');el.textContent=t;body.append(el);};if(panelMode==='shop'){addText('Available credits: '+state.credits+' • Level '+levelFor(state.xp));for(const i of CATALOG.filter(i=>i.price>0)){const owned=p.owned.includes(i.id),locked=levelFor(state.xp)<i.level;const row=document.createElement('div');row.className='shop-row';const label=document.createElement('span');label.textContent=i.name+' · '+i.price+' credits'+(locked?' · Level '+i.level:'');row.append(label,makeButton(owned?'Owned':'Buy',()=>{const result=buy(state,i.id);state=result.state;hud();save();renderPanel(result.message);},owned||locked||state.credits<i.price));body.append(row);}return;}if(panelMode==='locker'){
   renderLockerDisplay(body,state,(index,id)=>{
     state=placeOnShelf(state,index,id);
     hud();
@@ -366,6 +430,9 @@ const cx=Math.round(cam.x*z)/z,cy=Math.round(cam.y*z)/z;
 c.setTransform(scale*z,0,0,scale*z,0,0);c.translate(-cx,-cy);
 const scene=currentArt();
 c.drawImage(scene,cx,cy,viewW,viewH,cx,cy,viewW,viewH);
+if(state.zone==='upper'&&roomView.room?.id==='science'){
+  paintStarChart(c,878,312,44,24,state.starChart.restored,{label:false});
+}
 if(state.zone==='upper'&&roomView.room?.id==='auditorium'){
   const light=currentSpotChoice(state.spotRecords,spotById('light-board'));
   if(light){
