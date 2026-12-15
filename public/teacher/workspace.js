@@ -1,3 +1,4 @@
+import {coverHTML} from '../multiplayer/covers/cover.js';
 import {teacherSetsRequest} from './sets-client.js';
 import {teacherSetId} from './set-contract.js';
 import {matchesSetSearch,matchesSetFields,mountSetFilters,originalSetLine} from '../review-lab/set-filters.js';
@@ -96,6 +97,7 @@ function renderRecentSets(){
   const actions=node('div',undefined,'set-actions'),edit=node('a','Edit set','primary');
   edit.href='/teacher/sets/?view=mine&edit='+encodeURIComponent(set.id);
   edit.setAttribute('aria-label','Edit '+set.title);
+  card.insertAdjacentHTML('afterbegin',coverHTML(set));
   card.append(node('p',set.visibility==='public'?'Public':'Private draft','eyebrow'),node('h3',set.title),
    node('p',`${set.subject} · ${set.question_count} ${set.question_count===1?'question':'questions'}`,'muted'),actions);
   actions.append(edit);
@@ -184,7 +186,7 @@ function render(){
  const matches=QUESTION_SETS.filter(s=>(!savedView||saved.has(s.id))&&matchesSetFields(s,selected)&&matchesSetSearch(s,q));
  $('count').textContent=`${matches.length} question sets${savedView?' saved':''} · Showing ${Math.min(limit,matches.length)}`;
  const cards=matches.slice(0,limit).map(s=>{
-  const card=node('article',undefined,'set');card.dataset.subject=s.subject;card.append(node('p','★ TEACH ARCADE ORIGINAL · '+s.subject,'eyebrow'),node('h2',s.title),node('p',originalSetLine(s),'muted'));
+  const card=node('article',undefined,'set');card.dataset.subject=s.subject;card.insertAdjacentHTML('afterbegin',coverHTML(s));card.append(node('p','★ TEACH ARCADE ORIGINAL · '+s.subject,'eyebrow'),node('h2',s.title),node('p',originalSetLine(s),'muted'));
   const actions=node('div',undefined,'set-actions'),play=node('button','Choose a game →','primary'),preview=node('button','Preview questions'),save=node('button',accountLoading?'Loading your Cabinet…':saved.has(s.id)?'In My Cabinet ✓':configured?'Add to My Cabinet':'Saving unavailable');
   play.onclick=()=>chooseGame(s);play.setAttribute('aria-label',`Choose a game for ${s.title}`);
   save.disabled=accountLoading||accountFailed||!configured;save.title=accountLoading?'Checking your account…':configured?'Save to your teacher account':'Saving becomes available when teacher accounts are connected.';

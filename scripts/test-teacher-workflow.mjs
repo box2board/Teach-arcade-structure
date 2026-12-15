@@ -1,3 +1,6 @@
+import {matchesSetSearch,matchesSetFields,originalSetLine} from '../public/review-lab/set-filters.js';
+import {teacherSetId} from '../public/teacher/set-contract.js';
+import {coverHTML} from '../public/multiplayer/covers/cover.js';
 // Interaction-level DOM simulation; not a substitute for visual browser QA.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
@@ -8,6 +11,7 @@ import {TOOLS,CABINET_GAMES} from '../public/teacher/cabinet-catalog.js';
 const html=await readFile(new URL('../public/teacher/index.html',import.meta.url),'utf8');
 const source=(await readFile(new URL('../public/teacher/workspace.js',import.meta.url),'utf8')).replace(/^import .*;\n/gm,'');
 class Element{
+ insertAdjacentHTML(position,markup){assert.equal(position,'afterbegin');assert.match(markup,/class="set-cover /);this.cover=markup;}
  constructor(tag='div',text=''){this.tagName=tag;this.textContent=text;this.children=[];this.value='';this.hidden=false;this.dataset={};this.attributes={};this.open=false;}
  append(...nodes){this.children.push(...nodes);}
  replaceChildren(...nodes){this.children=[...nodes];}
@@ -24,7 +28,9 @@ class Element{
 function setup(configured=false,fetchOverride){
  const elements=Object.fromEntries([...html.matchAll(/id="([^"]+)"/g)].map(m=>[m[1],new Element()]));
  let now=Date.now(),hash='';const location={search:'',assign(url){this.assigned=url;},get hash(){return hash;},set hash(value){hash=value.startsWith('#')?value:`#${value}`;}},handlers={};
- const context=vm.createContext({QUESTION_SETS,GAMES,TOOLS,CABINET_GAMES,loadQuestionSet,gamesForSet,gameUrl,URLSearchParams,
+ const context=vm.createContext({teacherSetId,coverHTML,matchesSetSearch,matchesSetFields,originalSetLine,
+ initFeatureAvailability(){},isComingSoon:()=>false,mountProjects:()=>()=>{},request:async()=>({enabled:false}),
+ mountSetFilters:()=>({values:()=>({}),reset(){}}),teacherSetsRequest:async()=>({sets:[]}),QUESTION_SETS,GAMES,TOOLS,CABINET_GAMES,loadQuestionSet,gamesForSet,gameUrl,URLSearchParams,
  document:{getElementById:id=>{assert.ok(elements[id],`Unknown element ${id}`);return elements[id];},createElement:tag=>new Element(tag),querySelectorAll:()=>[],querySelector:()=>null},
  Option:class extends Element{constructor(text,value){super('option',text);this.value=value;}},location,
  Date:class extends Date{static now(){return now;}},setInterval:fn=>{handlers.tick=fn;return 1;},clearInterval:()=>{delete handlers.tick;},
@@ -109,10 +115,11 @@ test('invalid topic links recover to library and future features are not navigat
  assert.ok(!html.includes('href="/review-lab/acorn-dash/"'));
 });
 test('HQ topic picker keeps chosen topic and makes reselection optional; public entry unchanged',async()=>{
- const picker=(await readFile(new URL('../public/review-lab/topic-picker.js',import.meta.url),'utf8')).replace('export function','function');
+ const picker=(await readFile(new URL('../public/review-lab/topic-picker.js',import.meta.url),'utf8')).replace(/^import .*;\n/gm,'').replace('export function','function');
  for(const from of ['teacher-hq','public']){
   const select=new Element('select');select.id='topic';select.value=QUESTION_SETS[0].id;
-  const context=vm.createContext({URLSearchParams,location:{search:`?set=${select.value}&from=${from}`},document:{createElement:tag=>new Element(tag)},select,sets:QUESTION_SETS});
+  const context=vm.createContext({matchesSetSearch,matchesSetFields,mountSetFilters:()=>({values:()=>({})}),
+   Option:class extends Element{constructor(text,value){super('option',text);this.value=value;}},URLSearchParams,location:{search:`?set=${select.value}&from=${from}`},document:{createElement:tag=>new Element(tag)},select,sets:QUESTION_SETS});
   vm.runInContext(picker+'; enhanceTopicPicker(select,sets);',context);
   const fieldset=select.beforeNodes[0];
   assert.equal(select.value,QUESTION_SETS[0].id);

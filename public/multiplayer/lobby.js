@@ -371,11 +371,11 @@ if(mode==='host'){
   const covers=import('./covers/cover.js').catch(()=>null);
   try {
     const catalog=await api('catalog');
-    coverHTML=(await covers)?.coverHTML??coverHTML;
     games=catalog.games;
     reviewEnabled=catalog.reviewEnabled;
     teacherSetsConfigured=catalog.teacherSetsConfigured;
     await useGame(games.find(game=>game.id===params.get('game'))??games[0]);
+    coverHTML=(await covers)?.coverHTML??coverHTML;
     if(!current&&params.has('set')&&!setUnavailable)stage='mode';
     if(!current&&(boatsPilot||magnetPilot||reviewEnabled&&Object.hasOwn(miniGames,reviewGame))){
       stage='settings';
