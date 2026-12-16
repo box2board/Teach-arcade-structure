@@ -3,7 +3,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node scripts/build-question-bank.mjs && node scripts/question-covers.mjs && node scripts/build-cabinet-catalog.mjs && node scripts/build-resource-cards.mjs && node tests/feature-registry.mjs && node scripts/check-crossword-assets.mjs && node scripts/sync-interactive-content.mjs && node scripts/normalize-seo-host.mjs && node scripts/generate-sitemap.mjs && node scripts/build-search-index.mjs && node scripts/build-availability-catalog.mjs --check && node scripts/wire-availability-listings.mjs && node scripts/generate-robots.mjs && echo 'static site'",
+    "build": "node scripts/build-question-bank.mjs && node scripts/question-covers.mjs && node scripts/images/tiles.mjs && node scripts/build-cabinet-catalog.mjs && node scripts/build-resource-cards.mjs && node scripts/images/publish.mjs && node tests/feature-registry.mjs && node scripts/check-crossword-assets.mjs && node scripts/sync-interactive-content.mjs && node scripts/normalize-seo-host.mjs && node scripts/generate-sitemap.mjs && node scripts/build-search-index.mjs && node scripts/build-availability-catalog.mjs --check && node scripts/wire-availability-listings.mjs && node scripts/generate-robots.mjs && echo 'static site'",
+    "images:refresh": "node scripts/question-covers.mjs --write && node scripts/images/tiles.mjs && node scripts/build-cabinet-catalog.mjs && node scripts/build-resource-cards.mjs && node scripts/images/publish.mjs --write && node scripts/images/inventory.mjs --write",
+    "images:check": "node scripts/question-covers.mjs && node scripts/images/tiles.mjs --check && node scripts/build-resource-cards.mjs --check && node scripts/images/publish.mjs && node scripts/images/inventory.mjs --check && node --test scripts/images/test.mjs",
     "audit": "node scripts/audit-site.mjs",
     "test:territory": "node scripts/test-territory-takedown.mjs && node scripts/test-territory-layered.mjs",
     "test:question-bank": "node scripts/test-question-bank.mjs",
@@ -14,7 +16,7 @@
     "test:science-lab": "node scripts/test-science-lab.mjs",
     "dev:midway": "node lib/multiplayer/serve.js",
     "test:midway": "node tests/midway-classroom.mjs",
-    "build:cards": "node scripts/build-cabinet-catalog.mjs && node scripts/build-resource-cards.mjs",
+    "build:cards": "node scripts/images/tiles.mjs && node scripts/build-cabinet-catalog.mjs && node scripts/build-resource-cards.mjs",
     "build:availability": "node scripts/build-availability-catalog.mjs",
     "test:feature-gate": "node tests/feature-gate.mjs && node tests/feature-gate-runtime.mjs && node tests/site-availability.mjs",
     "test:feature-registry": "node tests/feature-registry.mjs"

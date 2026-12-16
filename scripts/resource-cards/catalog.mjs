@@ -1,3 +1,4 @@
+import {assigned,placements} from '../images/library.mjs';
 import {readFile, readdir, access} from 'node:fs/promises';
 import {CABINET_GAMES, TOOLS} from '../../public/teacher/cabinet-catalog.js';
 
@@ -53,7 +54,9 @@ export async function loadCards() {
       await checkFile(image);
       homeArt = {image, imageSrcset: await responsiveSources({image})};
     }
-    resources.set(id, {...record,imageSrcset,homeArt,id});
+    const replacement=assigned(id);
+    resources.set(id, {...record,imageSrcset,homeArt,id,...replacement});
+    if(replacement && homeArt)resources.get(id).homeArt=replacement;
   }
   for (const record of [...CABINET_GAMES,...TOOLS]) {
     await add(record.id,record);
@@ -63,5 +66,6 @@ export async function loadCards() {
     const records = JSON.parse(await readFile(new URL(file,directory),'utf8'));
     for (const [id, record] of Object.entries(records)) await add(id,record);
   }
+  for(const id of Object.keys(placements))if(!resources.has(id))throw Error('Unknown image placement '+id);
   return resources;
 }

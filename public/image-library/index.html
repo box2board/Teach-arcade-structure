@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Image library and credits | Teach Arcade</title>
+<meta name="description" content="Explore the sources, artists, photographers and educational diagrams behind Teach Arcade's classroom materials.">
+<link rel="stylesheet" href="./gallery.css">
+<script type="module" src="./gallery.js"></script></head>
+<body>
+<header><a href="/"><img src="/assets/images/homepage/header-logo.webp" alt="" height="46">Teach Arcade</a><a href="/subjects/">Explore subjects ↗</a></header>
+<main>
+<div class="intro"><div><span>TEACH ARCADE &nbsp; / &nbsp; COLLECTIONS</span>
+<h1>Image library</h1><p>Explore classroom artwork, maps and diagrams. Select an image for its original source and credits.</p></div>
+<a href="/multiplayer/covers/credits.html">Question set credits ↗</a></div>
+<section aria-label="Search images"><label>Search the collection<input id="query" type="search" placeholder="Try Egypt, Earth, or fractions"></label>
+<label>Collection<select id="type"><option value="">All collections</option><option>Art and photography</option><option>Maps</option><option>Diagrams and examples</option></select></label>
+<label>Rights<select id="rights"><option value="">All rights records</option><option>CC0</option><option>Public domain</option><option>Teach Arcade</option></select></label></section>
+<div id="count" role="status">Loading image credits…</div>
+<div id="grid"></div><button id="more" hidden>Show more images</button>
+<dialog aria-labelledby="heading"><form method="dialog"><button aria-label="Close" autofocus>×</button></form><img alt=""><div class="info"><h2 id="heading"></h2><p></p><div></div></div></dialog>
+<noscript><a href="/multiplayer/covers/registry.json">Read the image registry</a></noscript>
+</main></body></html>

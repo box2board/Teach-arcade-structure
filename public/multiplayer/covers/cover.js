@@ -50,9 +50,10 @@ function usable(data){
 // Called once per Studio page. Keep controls, focus and lazy loading intact.
 export async function refreshClassroomCovers(findSet){
   if(location.hostname!=='play.teacharcade.com')return false;
+  // No UI awaits this fetch. Allow a cold connection to finish behind local artwork.
   try{
     const response=await fetch(website+'library-v1.json',{
-      credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal:AbortSignal.timeout(4500)
+      credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal:AbortSignal.timeout(20000)
     });
     if(!response.ok)return false;
     const data=await response.json();

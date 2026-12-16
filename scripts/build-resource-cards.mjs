@@ -38,7 +38,11 @@ export function renderPlacements(html, resources, unavailable) {
     throw Error('Unpaired resource-list marker');
   if (singles !== (html.match(/<!-- resource-card /g)??[]).length || singles !== (html.match(/<!-- \/resource-card -->/g)??[]).length)
     throw Error('Unpaired resource-card marker');
-  return {html:result,count};
+  const credit='<p class="library-credits"><a href="/image-library/">Image sources and credits</a></p>';
+  const fallback='<script defer src="/image-library/fallback.js"></script>';
+  const clean=result.replace(credit,'').replace(fallback,'');
+  const htmlWithCredits=clean.includes(' library-art"')?clean.replace(/<\/main>/i,credit+'</main>').replace(/<\/head>/i,fallback+'</head>'):clean;
+  return {html:htmlWithCredits,count};
 }
 
 export async function buildResourceCards({check=false}={}) {

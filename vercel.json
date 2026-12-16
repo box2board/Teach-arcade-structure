@@ -24,6 +24,12 @@
     { "source": "/arcade-review-games/category-clash/:path*", "destination": "/review-lab/category-clash/:path*", "permanent": true }
   ],
   "rewrites": [
+    { "source": "/assets/images/social/ta-social-card.png", "destination": "/assets/images/teach-arcade-logo.png" },
+    { "source": "/assets/block-builder/block-builder-tile.svg", "destination": "/assets/block-builder/block-builder-social-card.svg" },
+    { "source": "/favicon.ico", "destination": "/assets/images/homepage/brand-joystick-pixel-128.webp" },
+    { "source": "/assets/teach-arcade-arcade-review-games.png", "destination": "/assets/images/homepage/arcade-review-games-flat-768.webp" },
+    { "source": "/assets/teach-arcade-pyramid-escape-run.png", "destination": "/assets/images/arcade-games/pyramid-escape-run-box-768.webp" },
+    { "source": "/assets/teach-arcade-wwi.png", "destination": "/assets/images/arcade-games/wwi-trench-run-box-768.webp" },
     { "source": "/join", "destination": "/multiplayer/join/index.html" },
     { "source": "/join/", "destination": "/multiplayer/join/index.html" },
     { "source": "/mini-games/games/red-light-green-light/service-health", "destination": "https://red-light-green-light-preview-review.up.railway.app/health" },
