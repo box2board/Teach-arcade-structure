@@ -14,3 +14,14 @@
 .artdesk :is(select,input,textarea){width:100%;padding:11px;border:1px solid #a9bdd2;border-radius:8px;background:#fff;color:#183452}
 .artdesk summary{font-weight:650;cursor:pointer}.artdesk :focus-visible{outline:3px solid #1484c4;outline-offset:3px}
 .artdesk button:disabled{opacity:.55;cursor:default}.artdesk dialog button{margin-right:10px}
+.artdesk .artmetrics{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+.artmetrics button{height:100%;margin:0;font-size:13px;border-top:4px solid #4383b7}
+.artmetrics button:nth-child(n+3){border-top-color:#bb7530}
+.artmetrics button[aria-pressed=true]{background:#133958;color:white;border-color:#133958}
+.auditnote{background:#e1f2ee;color:#125646;padding:16px 20px;border-radius:12px;margin:20px 0 12px}
+.auditnote p{margin:4px 0 0;color:#20524e;font-size:14px}
+.comparisons button{vertical-align:top;background:#eef4fa;color:#193550;max-width:230px;white-space:normal}
+.artdesk .artgrid button{white-space:normal;min-width:0}
+.artdesk .artfilters>*{min-width:0}
+@media(max-width:950px){.artdesk .artmetrics{grid-template-columns:repeat(3,1fr)}.artfilters>*{flex-basis:42%!important}}
+@media(max-width:580px){.artdesk{padding:16px}.artdesk .artmetrics{grid-template-columns:repeat(2,1fr)}.artfilters>*{flex-basis:100%!important}.artdesk .artbar button{width:auto;white-space:normal}}
