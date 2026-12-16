@@ -69,3 +69,5 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
 }
 
 // Isolated shared-build-script Vercel test; no behavior change.
+
+// Retest after diagnostic PR is open.
