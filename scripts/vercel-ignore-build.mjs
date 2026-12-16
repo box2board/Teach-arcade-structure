@@ -67,3 +67,5 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     ' [reason=' + result.reason + (result.pathCount === undefined ? '' : '; paths=' + result.pathCount) + ']');
   process.exitCode = result.skip ? 0 : 1;
 }
+
+// Isolated shared-build-script Vercel test; no behavior change.
