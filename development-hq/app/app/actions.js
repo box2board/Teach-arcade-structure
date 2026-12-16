@@ -3,6 +3,8 @@ import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
 import { requireAdmin, auth } from '../lib/neon';
 import { SOURCE_REPOSITORY } from '../lib/projects';
+import { parsePullRequest } from '../lib/work-items.mjs';
+import { getWorkDelivery } from '../lib/integrations';
 
 const CATEGORIES = ['Gameplay feature','Bug fix','Visual quality','New game prototype','Testing and QA'];
 const TASK_STATUSES = ['draft','ready','in_progress','review','complete','archived'];
@@ -34,6 +36,8 @@ export async function createTask(formData) {
   revalidatePath('/');
   redirect('/?created=1');
 }
+
+function taskId(id) { return /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(id); }
 
 function field(formData, name) { return String(formData.get(name) ?? '').trim(); }
 
@@ -110,4 +114,65 @@ export async function signOut() {
   await requireAdmin();
   await auth.signOut();
   redirect('/auth/sign-in');
+}
+
+export async function saveWorkItem(formData) {
+  const { user, sql } = await requireAdmin();
+  const id = field(formData, 'id');
+  const title = field(formData, 'title');
+  const assignedTo = field(formData, 'assigned_to');
+  const enteredLink = field(formData, 'pull_request_url');
+  const source = parsePullRequest(enteredLink);
+  const testPlan = field(formData, 'test_plan');
+  if (!taskId(id) || !title || title.length > 100 || assignedTo.length > 100 ||
+      testPlan.length > 2500 || (enteredLink && !source)) redirect('/?work=invalid#tasks');
+  const link = source?.url ?? null;
+  try {
+    await sql`UPDATE devhq_tasks SET
+      work_title=${title}, assigned_to=${assignedTo || null}, pull_request_url=${link},
+      test_plan=${testPlan || null}, updated_at=now(),
+      status=CASE WHEN status='draft' AND ${link}::text IS NOT NULL THEN 'in_progress' ELSE status END,
+      reviewed_commit=CASE WHEN pull_request_url IS DISTINCT FROM ${link} THEN null ELSE reviewed_commit END,
+      test_decision=CASE WHEN pull_request_url IS DISTINCT FROM ${link} THEN null ELSE test_decision END,
+      review_notes=CASE WHEN pull_request_url IS DISTINCT FROM ${link} THEN null ELSE review_notes END
+      WHERE id=${id}::uuid AND owner_id=${user.id} AND status <> 'archived'`;
+  } catch {
+    redirect('/?work=failed#tasks');
+  }
+  revalidatePath('/');
+  redirect('/?work=saved#tasks');
+}
+
+export async function recordWorkTest(formData) {
+  const { user, sql } = await requireAdmin();
+  const id = field(formData, 'id');
+  const decision = field(formData, 'decision');
+  const notes = field(formData, 'review_notes');
+  const commit = field(formData, 'commit');
+  if (!taskId(id) || !['passed', 'changes_requested'].includes(decision) || notes.length > 2500)
+    redirect('/?work=invalid#tasks');
+
+  let task;
+  try {
+    [task] = await sql`SELECT pull_request_url FROM devhq_tasks
+      WHERE id=${id}::uuid AND owner_id=${user.id} AND status NOT IN ('draft','complete','archived')`;
+  } catch {
+    redirect('/?work=failed#tasks');
+  }
+  if (!task?.pull_request_url) redirect('/?work=changed#tasks');
+  const delivery = await getWorkDelivery(task.pull_request_url, { fresh: true });
+  if (delivery.commit !== commit || !delivery.previews?.some(preview => preview.state === 'ready'))
+    redirect('/?work=changed#tasks');
+  let changed;
+  try {
+    changed = await sql`UPDATE devhq_tasks SET test_decision=${decision}, reviewed_commit=${commit},
+      review_notes=${notes || null}, status=${decision === 'passed' ? 'review' : 'in_progress'}, updated_at=now()
+      WHERE id=${id}::uuid AND owner_id=${user.id} AND pull_request_url=${task.pull_request_url}
+        AND status NOT IN ('draft','complete','archived') RETURNING id`;
+  } catch {
+    redirect('/?work=failed#tasks');
+  }
+  if (!changed.length) redirect('/?work=changed#tasks');
+  revalidatePath('/');
+  redirect('/?work=recorded#tasks');
 }

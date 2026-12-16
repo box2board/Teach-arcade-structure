@@ -1,11 +1,13 @@
+import { parsePullRequest } from './work-items.mjs';
+
 const OWNER = 'box2board';
 const REPO = 'Teach-arcade-structure';
 const BRANCH = 'prototype/development-hq-two-mode-foundation';
 
-async function githubJson(path) {
+async function githubJson(path, freshness = { cache: 'no-store' }) {
   const response = await fetch(`https://api.github.com${path}`, {
     headers: { Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' },
-    cache: 'no-store', signal: AbortSignal.timeout(5000),
+    ...freshness, signal: AbortSignal.timeout(5000),
   });
   if (!response.ok) throw new Error(`GitHub returned ${response.status}`);
   return response.json();
@@ -63,4 +65,44 @@ export async function getVercelStatus() {
       target: d.target ?? 'preview', branch: d.meta?.githubCommitRef ?? null, createdAt: d.createdAt ?? null,
     })) };
   } catch (error) { return { connected: false, deployments: [], error: error.message }; }
+}
+
+function previewUrl(value) {
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:' && !url.username && !url.password && !url.port &&
+      url.hostname.endsWith('.vercel.app') ? url.toString() : null;
+  } catch {
+    return null;
+  }
+}
+
+export async function getWorkDelivery(link, { fresh = false } = {}) {
+  const source = parsePullRequest(link);
+  if (!source) return { unavailable: true };
+  const freshness = fresh ? { cache: 'no-store' } : { next: { revalidate: 90 } };
+  const repo = `/repos${source.path}`;
+  try {
+    const pull = await githubJson(`${repo}/pulls/${source.number}`, freshness);
+    const commit = pull.head?.sha;
+    if (!/^[a-f0-9]{40}$/i.test(commit ?? '')) return { unavailable: true };
+    if (pull.state === 'closed') return { commit, closed: true, merged: pull.merged, previews: [] };
+    const deployments = await githubJson(`${repo}/deployments?sha=${commit}&per_page=20`, freshness);
+    const latest = new Map();
+    for (const deployment of deployments) {
+      if (deployment.sha !== commit || deployment.production_environment ||
+          !/^Preview(?:$| [–-] )/i.test(deployment.environment ?? '')) continue;
+      if (!latest.has(deployment.environment)) latest.set(deployment.environment, deployment);
+    }
+    const previews = await Promise.all([...latest.values()].slice(0, 4).map(async deployment => {
+      const [status] = await githubJson(`${repo}/deployments/${deployment.id}/statuses?per_page=1`, freshness);
+      const url = previewUrl(status?.environment_url || status?.target_url);
+      const state = status?.state === 'success' && url ? 'ready'
+        : ['error', 'failure', 'inactive'].includes(status?.state) ? 'failed' : 'pending';
+      return { project: deployment.environment.replace(/^Preview(?: [–-] )?/i, ''), state, url: state === 'ready' ? url : null };
+    }));
+    return { commit, previews };
+  } catch {
+    return { unavailable: true };
+  }
 }
