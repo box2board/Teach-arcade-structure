@@ -9,6 +9,11 @@ const arrow = '<span aria-hidden="true">→</span>';
 
 function image(resource, className, sizes, height = 512, width = 768) {
   if (!resource.image) return '';
+  if(resource.libraryId){
+    width=640;
+    height=360;
+    className+=' library-art';
+  }
   const responsive = resource.imageSrcset
     ? ` srcset="${escapeHTML(resource.imageSrcset)}" sizes="${sizes}"` : '';
   return `<img class="${className}" src="${escapeHTML(resource.image)}"${responsive} width="${width}" height="${height}" alt="" loading="lazy" decoding="async">`;

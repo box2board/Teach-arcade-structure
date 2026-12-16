@@ -69,3 +69,7 @@
   }
   .topic-art-copy { padding: 17px 18px 19px; }
 }
+
+/* Shared 16:9 artwork keeps equations and archival details in frame. */
+img.library-art {aspect-ratio:16 / 9;object-fit:contain;background:#e6edf4}
+.library-credits {font-size:.875rem;margin:1.25rem 0}

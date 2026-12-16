@@ -1,0 +1,58 @@
+[
+  {
+    "id": "drawing-tablet",
+    "title": "Graphics tablet and stylus on a desk",
+    "path": "/assets/images/library/drawing-tablet.webp",
+    "creator": "Spnq",
+    "source": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Minimalistic_workspace_with_tablet.jpg",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "attribution": "None required",
+    "accessed": "2026-12-16",
+    "changes": "16:9 crop, resampled to 640 × 360, metadata removed and encoded as WebP",
+    "reviewedBy": "Codex, source-page license and crop review"
+  },
+  {
+    "id": "stylus",
+    "title": "Digital drawing stylus",
+    "path": "/assets/images/library/stylus.webp",
+    "creator": "Piotr Krzemiński",
+    "source": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Stylus_graphics_tablet.jpg",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Stylus_graphics_tablet.jpg#Licensing",
+    "attribution": "None required",
+    "accessed": "2026-12-16",
+    "changes": "16:9 crop, resampled to 640 × 360, metadata removed and encoded as WebP",
+    "reviewedBy": "Codex, source-page license and crop review"
+  },
+  {
+    "id": "film-reel",
+    "title": "Film reel and strip of film",
+    "path": "/assets/images/library/film-reel.webp",
+    "creator": "Kemacho",
+    "source": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Old_Film.png",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "attribution": "None required",
+    "accessed": "2026-12-16",
+    "changes": "16:9 crop, resampled to 640 × 360, metadata removed and encoded as WebP",
+    "reviewedBy": "Codex, source-page license and crop review"
+  },
+  {
+    "id": "orion",
+    "title": "Orion with constellation lines",
+    "path": "/assets/images/library/orion.webp",
+    "creator": "Madonka",
+    "source": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Constellation_Orion.jpg",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "attribution": "None required",
+    "accessed": "2026-12-16",
+    "changes": "16:9 crop, resampled to 640 × 360, metadata removed and encoded as WebP, midtones lifted with gamma 2.5",
+    "reviewedBy": "Codex, source-page license and crop review"
+  }
+]
