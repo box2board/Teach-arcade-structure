@@ -15,8 +15,11 @@ function link(value){
 export async function prepareRelease(plan,rows,bytes){
   check(plan?.version===1&&Array.isArray(plan.targets)&&plan.targets.length<=30,'Choose up to 30 placements.');
   const original=rows.find(r=>r.key===plan.original);
+  check(!plan.original||original,'The original image is no longer available.');
+  if(original)check(JSON.stringify(plan.fingerprints)===JSON.stringify(original.variants.map(v=>v[2])),'Original changed since review.');
   const valid=new Set([...(original?.cards||[]),...(original?.tiles||[])]);
   check(plan.targets.every(k=>valid.has(k))&&new Set(plan.targets).size===plan.targets.length,'Invalid or repeated placement.');
+  check(!original||plan.targets.length,'Choose at least one placement.');
   const release={targets:plan.targets,original:original?.key||'',id:plan.id};
   if(!bytes){
     const next=rows.find(r=>r.id&&r.id===plan.id&&r.status==='approved');

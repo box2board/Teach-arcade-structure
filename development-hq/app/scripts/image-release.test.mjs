@@ -8,7 +8,7 @@ import {prepareRelease,stage,changes,digest} from '../lib/image-release.js';
 const {rows}=JSON.parse(gunzipSync(Buffer.from(encoded,'base64')));
 const old=rows.find(r=>r.cards.length),target=old.cards[0];
 const next=rows.find(r=>r.id&&r!==old&&r.status==='approved');
-const plan={version:1,original:old.key,targets:[target],id:next.id};
+const plan={version:1,original:old.key,fingerprints:old.variants.map(v=>v[2]),targets:[target],id:next.id};
 const credit={title:'Test art',creator:'Example',url:'https://example.org/source',licenseUrl:'https://example.org/terms',license:'CC0',confirmed:true,attribution:'Example'};
 const png=await sharp({create:{width:1000,height:500,channels:3,background:'#4a77bb'}}).png().toBuffer();
 test('resizes, removes metadata, derives immutable paths and supports standalone uploads',async()=>{
@@ -19,7 +19,7 @@ test('resizes, removes metadata, derives immutable paths and supports standalone
   assert.equal(Object.keys(changes(r,{additions:[]})).length,2);
 });
 test('reject invalid inputs, unapproved art and unrelated assignments',async()=>{
-  for(const candidate of [{...plan,targets:['../bad']},{...plan,id:'none'},{...plan,targets:[]},{...plan,targets:[target,target]}])
+  for(const candidate of [{...plan,fingerprints:[]},{...plan,targets:['../bad']},{...plan,id:'none'},{...plan,targets:[]},{...plan,targets:[target,target]}])
     await assert.rejects(prepareRelease(candidate,rows));
   for(const candidate of [{...credit,license:'unknown'},{...credit,confirmed:false},{...credit,url:'javascript:void(0)'}])
     await assert.rejects(prepareRelease({...plan,credit:candidate},rows,png));

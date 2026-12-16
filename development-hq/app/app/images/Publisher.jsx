@@ -17,6 +17,7 @@ export default function Publisher({rows,enabled=false,initial=null}){
   const [current,setCurrent]=useState(initial?.key||'');
   const [mode,setMode]=useState(initial?'library':'upload');
   const [target,setTarget]=useState([]);
+  const [search,setSearch]=useState('');
   const [id,setId]=useState('');
   const [file,setFile]=useState(null),[preview,setPreview]=useState('');
   const [busy,setBusy]=useState(false),[result,setResult]=useState(null);
@@ -24,6 +25,7 @@ export default function Publisher({rows,enabled=false,initial=null}){
   const original=rows.find(r=>r.key===current);
   const choices=rows.filter(r=>r.id&&r.status==='approved'&&r.key!==current);
   const next=choices.find(r=>r.id===id);
+  const available=choices.filter(r=>r.id===id||[r.title,r.id,r.creator,...r.tags,...r.sets.flat()].join(' ').toLowerCase().includes(search.toLowerCase().trim()));
   const upload=mode==='upload';
   const after=upload?preview:url(next);
   async function load(e){
@@ -42,7 +44,7 @@ export default function Publisher({rows,enabled=false,initial=null}){
     e.preventDefault();
     const stage=e.nativeEvent.submitter?.value==='stage';
     const fields=new FormData(e.currentTarget);
-    const plan={version:1,original:current,targets:target,id:upload?'':id,
+    const plan={version:1,fingerprints:original?.variants.map(v=>v[2])||[],original:current,targets:target,id:upload?'':id,
       credit:upload?{...Object.fromEntries(fields),confirmed:fields.has('confirmed')}:null};
     if(stage&&!window.confirm('Create a review draft in GitHub? Uploaded artwork and credits will be included in the repository. The public site stays unchanged until merge.'))return;
     setBusy(true);
@@ -72,20 +74,21 @@ export default function Publisher({rows,enabled=false,initial=null}){
     </fieldset>
     <fieldset disabled={busy}><legend>2. Select artwork</legend>
       <div className="pubtabs"><button type="button" aria-pressed={upload} onClick={()=>{setMode('upload');setResult(null)}}>Upload new</button>
-      <button type="button" disabled={!current} aria-pressed={!upload} onClick={()=>{setMode('library');setResult(null)}}>Use approved image</button></div>
+      <button type="button" disabled={!current} aria-pressed={!upload} onClick={()=>{setMode('library');setResult(null);setPreview('');setFile(null);sequence.current++}}>Use approved image</button></div>
       {upload?<><label>JPEG, PNG or WebP · up to 3.5 MB<input type="file" accept="image/png,image/jpeg,image/webp" onChange={load}/></label>
         <div className="pubpair">{[['title','Image title'],['creator','Creator'],['url','Source page'],['licenseUrl','Rights statement'],['attribution','Credit line']].map(([k,l])=>
           <label key={k}>{l}<input name={k} required maxLength={250} type={['url','licenseUrl'].includes(k)?'url':'text'} placeholder={['url','licenseUrl'].includes(k)?'https://':''} pattern={['url','licenseUrl'].includes(k)?'https://.+':undefined}/></label>)}
         <label>License<select required name="license" defaultValue=""><option value="">Choose license</option><option>CC0</option><option>Public domain</option></select></label></div>
         <label className="pick"><input type="checkbox" required name="confirmed"/>I verified this image’s rights and public credits.</label></>:
-        <label>Replacement<select required value={id} onChange={e=>setId(e.target.value)}><option value="">Choose artwork</option>{choices.map(r=><option key={r.id} value={r.id}>{r.title} · {r.id}</option>)}</select></label>}
+        <><label>Find approved artwork<input type="search" value={search} onChange={e=>{setSearch(e.target.value);setId('')}} placeholder="Search titles, creators and set names"/></label><label>Replacement<select required value={id} onChange={e=>setId(e.target.value)}><option value="">Choose artwork</option>{available.map(r=><option key={r.id} value={r.id}>{r.title} · {r.id}</option>)}</select></label></>}
     </fieldset>
     <fieldset disabled={busy}><legend>3. Review and publish</legend>
       <div className="pubpair">{[['Current image',url(original)],['Proposed image',after]].map(([title,src])=><div key={title}><b>{title}</b>{src?<img src={src} alt={title}/>:<div className="placeholder">{title==='Current image'?'No placement selected':'Choose a replacement'}</div>}</div>)}</div>
       <p>{target.length} placements selected · {upload?'Centered 640 × 360 crop':'Approved library artwork'}. Confirm the final layout in the website preview.</p>
       {!enabled&&<p>Review mode · export a proposal. GitHub publishing is disabled here.</p>}
-      <button disabled={!after||!!current&&!target.length||target.length>30} value="export">Export proposal</button>
+      <button disabled={busy||!after||!!current&&!target.length||target.length>30} value="export">Export proposal</button>
       <button disabled={!enabled||!after||!!current&&!target.length||target.length>30||!!result?.url} value="stage">{busy?'Preparing…':'Create publishing draft'}</button>
+      {enabled&&<p>Publishing requires a successful build and final approval in GitHub. <a href="https://github.com/box2board/Teach-arcade-structure/pulls?q=is%3Apr+%22Image+review%22+in%3Atitle" target="_blank" rel="noreferrer">Review publishing history ↗</a></p>}
       <p role="status">{result?.message} {result?.url&&<a href={result.url} target="_blank" rel="noreferrer">Review in GitHub ↗</a>}</p>
     </fieldset>
   </form>;
