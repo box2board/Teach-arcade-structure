@@ -1,6 +1,7 @@
 'use client';
 import {useEffect,useState,useRef,useMemo} from 'react';
 
+import Publisher from './Publisher';
 const website='https://www.teacharcade.com';
 const storage='devhq-image-review-v1';
 const size=b=>b>=1e6?(b/1e6).toFixed(1)+' MB':(b/1000).toFixed(1)+' KB';
@@ -13,7 +14,9 @@ function Photo({row,large=false}){
   const path=(large?row.variants.at(-1):row.variants[0])[0];
   return <img alt="" src={website+path} onError={()=>setBroken(true)} referrerPolicy="no-referrer" loading="lazy" decoding="async"/>;
 }
-export default function Browser({report,rows,matches}){
+export default function Browser({report,rows,matches,enabled=false}){
+  const [start,setStart]=useState(null);
+  const panel=useRef(null);
   const [sort,setSort]=useState('title');
   const similar=useMemo(()=>{
     const byHash=new Map(rows.map(r=>[r.variants.at(-1)[2],r]));
@@ -76,6 +79,9 @@ export default function Browser({report,rows,matches}){
     <a href="/">← Development HQ</a>
     <div className="artbar"><div><div className="eyebrow">Teach Arcade / Asset review</div><h1>Image library</h1><p>Private inventory · {report.files.toLocaleString()} files · {size(report.bytes)}</p></div>
     <button disabled={!Object.keys(edits).length} onClick={exportPlan}>Export review ({Object.keys(edits).length})</button></div>
+    <details className="pubpanel" ref={panel}><summary>Upload or replace artwork</summary>
+      <Publisher key={start?.key||'new'} initial={start} rows={rows} enabled={enabled}/>
+    </details>
     <div className="artmetrics">{[['Images',report.images,''],['Approved',rows.filter(r=>(edits[r.key]?.status||r.status)==='approved').length,'approved'],...['unknown','large','similar'].map(k=>[checks[k][0],rows.filter(checks[k][1]).length,k]),['No detected use',report.unlinked,'unlinked']].map(([label,n,value])=>
     <button key={label} aria-pressed={filter===value} onClick={()=>{setFilter(value);setSection('');setQuery('');setPage(0)}}><strong>{n.toLocaleString()}</strong>{label}</button>)}</div>
     <aside className="auditnote"><strong>{report.duplicates.length} exact duplicate groups · {report.missing.length} unresolved paths</strong>
@@ -98,6 +104,7 @@ export default function Browser({report,rows,matches}){
       <button key={r.key} onClick={()=>{setItem(r);dialog.current.showModal()}}><Photo row={r}/><span>{r.section} · {r.origin}</span><b>{r.title}</b><small>{summary(r)}</small><span>{edits[r.key]?'Draft · ':''}{statuses[edits[r.key]?.status||r.status]} · {size(r.bytes)}</span></button>)}</section>
     <dialog ref={dialog} aria-label="Image review" onClose={()=>setItem(null)}>{item&&<>
       <button onClick={()=>dialog.current.close()}>Close</button>
+      {!!(item.cards.length||item.tiles?.length)&&<button onClick={()=>{setStart(item);dialog.current.close();panel.current.open=true;panel.current.scrollIntoView()}}>Replace on selected cards</button>}
       <h2>{item.title}</h2><Photo key={item.key} row={item} large/>
       {similar.has(item.key)&&<section className="comparisons"><h3>Possible visual matches</h3>{similar.get(item.key).map(r=><button key={r.key} onClick={()=>{setItem(r);dialog.current.scrollTop=0}}><Photo row={r}/>{r.title} · {size(r.bytes)}</button>)}<p>Save any edits before opening another image.</p></section>}
       <p>{item.origin} · {item.creator||'Creator unverified'} · {item.accessed}</p>

@@ -1,0 +1,42 @@
+name: Prepare HQ image preview
+on:
+  push:
+    branches: ['hq-images/**']
+    paths: ['data/images/**', 'public/assets/images/library/**']
+permissions:
+  contents: write
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Check the submission against main
+        run: |
+          set -eu
+          [[ "$GITHUB_REF_NAME" =~ ^hq-images/[0-9a-f]{24}$ ]]
+          test "$(git rev-parse HEAD^)" = "$(git ls-remote origin refs/heads/main | cut -f1)"
+          git diff --name-only HEAD^ HEAD | grep -Ev '^(data/images/(additions|placements|tiles)\.json|public/assets/images/library/hq-[a-f0-9]{24}\.webp)$' > /tmp/unexpected || true
+          test ! -s /tmp/unexpected
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Generate and verify preview files
+        run: |
+          npm ci --ignore-scripts
+          python -m pip install Pillow==11.3.0
+          npm run images:refresh
+          python scripts/images/compare.py
+          npm run images:check
+          git add -u -- public development-hq/app/lib/image-inventory.js development-hq/app/lib/image-matches.json
+          git diff --cached --stat
+          git config user.name "Teach Arcade image publisher"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git commit -m "Generate reviewed image placements and inventory"
+          npm run build
+          git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
