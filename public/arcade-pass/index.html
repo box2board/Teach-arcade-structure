@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-disable-third-party-tracking>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#12192c">
+<title>Arcade Pass | Teach Arcade</title>
+<link rel="icon" href="/assets/images/teach-arcade-logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar"><div class="top-inner"><a href="/" class="brand"><img src="/assets/images/teach-arcade-logo.png" alt="" width="38" height="38"><span>Teach Arcade</span></a><div class="balance"><span>PLAY TIME</span><strong id="balance">0:00</strong></div></div></header>
+<main class="shell" id="library">
+<section class="hero">
+<div class="hero-copy"><h1>Arcade <span>Pass</span></h1><p>Play your favorite games by putting your knowledge to the test.</p></div>
+<div class="earn-card">
+<div class="ticket-icon" aria-hidden="true">✓</div>
+<div><h2 id="earn-heading">Earn play time</h2><p id="earn-copy">10 correct answers = 5 minutes of play.</p></div>
+<button class="primary" id="earn" type="button">Start learning challenge <span aria-hidden="true">→</span></button>
+</div>
+</section>
+<p id="notice" class="notice" role="status" hidden></p>
+<section aria-labelledby="games-heading" class="games-section">
+<div class="section-head"><h2 id="games-heading">The arcade</h2><span id="arcade-status" class="status">Locked · Earn a pass to play</span></div>
+<div id="games" class="games"></div>
+<p class="footnote">Your play time is saved in this tab. Time only counts down while a game is open.</p>
+</section>
+</main>
+<dialog id="learn-dialog" aria-labelledby="learn-title">
+<div class="dialog-header"><h2 id="learn-title">Choose a question set</h2><button id="close-learn" class="icon-button" type="button" aria-label="Close learning challenge">✕</button></div>
+<section id="choose">
+<label for="search">Search topics</label><input id="search" type="search" placeholder="Try Cold War, fractions, biology…">
+<div id="filters" class="filters"></div>
+<label for="set">Question set</label><select id="set"></select><p class="muted" id="result-count" role="status"></p>
+<button class="primary full" id="start" type="button">Start challenge</button><p id="load-error" class="feedback" role="alert" hidden></p>
+</section>
+<section id="quiz" hidden>
+<div class="quiz-top"><span id="topic" class="muted"></span><strong id="progress-label">0 / 10 correct</strong></div>
+<progress id="progress" value="0" max="10"></progress>
+<h3 id="question" tabindex="-1"></h3><p class="muted" id="instruction"></p>
+<fieldset id="answers" aria-labelledby="question"></fieldset>
+<button class="primary full" id="submit" type="button" disabled>Check answer</button>
+<p class="feedback" id="feedback" role="status" hidden></p>
+<button class="primary full" id="next" type="button" hidden>Next question</button>
+</section>
+</dialog>
+<section id="player" class="player" aria-label="Arcade game" hidden>
+<div class="player-top"><button class="secondary" id="back" type="button">← Back to arcade</button><strong id="playing-title"></strong><span class="player-time"><span>TIME LEFT</span> <strong id="play-time">0:00</strong></span></div>
+<p id="loading-game" role="status">Loading game…</p><div id="frame-slot"></div>
+<div id="warning" class="time-warning" role="status" hidden>30 seconds left!</div>
+</section>
+<template id="game-template"><article class="game-card"><div class="art"><img alt="" width="768" height="432" decoding="async"><span class="lock" aria-hidden="true">LOCKED</span></div><div class="card-copy"><span class="category"></span><h3></h3><p></p><button type="button" class="play secondary" disabled>Locked</button></div></article></template>
+<script type="module" src="app.js"></script>
+</body>
+</html>
