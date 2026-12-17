@@ -3,9 +3,9 @@
 Direct preview route: /arcade-pass/ (noindex; no global navigation entry yet).
 This is an optional **single-player, self-directed** mode; no change to the other
 game launch paths, mini-game runtime, question-bank authoring, teacher assignments,
-account infrastructure, or HQ. The curated pilot games are RV Road Trip Mayhem,
-Jump Rush and solo Midway Skee-Ball. Cards use local WebP frames sampled from those
-games' actual Canvas 2D rendering code, with ordinary game inputs simulated for the
+account infrastructure, or HQ. The initial pilot game is RV Road Trip Mayhem only. Future games are deferred
+until separately approved. The card uses a local WebP frame sampled from the
+game's actual Canvas 2D rendering code, with ordinary game inputs simulated for the
 capture. They are not stock illustration or generated game art. Revisit image-library
 inventory/placement workflows before production launch.
 
@@ -27,7 +27,7 @@ inventory/placement workflows before production launch.
   entry and again before launch; an already running game is not monitored continuously.
 - The embedded same-origin games are trusted first-party content. The iframe blocks
   top navigation and popups as a convenience; the launcher returns home on game links.
-  RV, Jump Rush and Skee-Ball do not require new game-engine code.
+  RV Road Trip Mayhem does not require new game-engine code.
 - This is a client-side **motivational gate**, not an enforcement/security boundary:
   direct game URLs, devtools, copied tabs or edited storage can bypass it. Teacher
   assignments need a server-authoritative assignment/session and access model.
@@ -37,7 +37,7 @@ inventory/placement workflows before production launch.
 Run `node --test tests/arcade-pass.mjs`. Browser preview checklist:
 1. Verify at 1366x768, 1024x768 and a narrow touch viewport; artwork loads.
 2. Browse topics, filter/search, answer incorrectly then correctly, verify count.
-3. Earn play time; launch each game, interact, return, check balance does not decrement
+3. Earn play time; launch RV Road Trip Mayhem, interact, return, check balance does not decrement
    in library; reload; earn again; verify unlocked and capped to 15 minutes.
 4. Wait for zero, verify frame is destroyed, library relocks, and earn again.
 5. Configure a game unavailable using an isolated test environment, verify it stays blocked.

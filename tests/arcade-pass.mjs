@@ -54,3 +54,8 @@ test('every registered game has existing route, availability ID and local previe
   assert(existsSync(new URL('../public/arcade-pass/'+g.image,import.meta.url)));
  }
 });
+
+test('initial Arcade Pass lineup contains only RV Road Trip Mayhem',()=>{
+ assert.deepEqual(GAMES.map(g=>g.id),['rv']);
+ assert.equal(GAMES[0].path,'/brain-arcade/rv-road-trip-mayhem/');
+});
