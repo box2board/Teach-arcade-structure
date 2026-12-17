@@ -1,0 +1,44 @@
+.artdesk{max-width:1260px;padding:28px;margin:auto;overflow-wrap:anywhere}
+.artdesk a{color:#1854a5}.artdesk p,.artdesk small{color:#53657c}
+.artbar,.artmetrics,.artfilters{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:18px 0}
+.artmetrics button,.artgrid button{background:#fff;color:#213750;border:1px solid #cedae8;text-align:left;padding:16px;flex:1}
+.artmetrics strong{display:block;font-size:26px;margin-bottom:6px}
+.artdesk button[aria-pressed=true],.artgrid button:hover{border-color:#2472c8;box-shadow:0 0 0 2px #2472c8}
+.artfilters input{flex:2;min-width:220px}.artfilters select{flex:1;min-width:170px}
+.artgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:16px}
+.artgrid button{padding:0 0 14px;display:grid;gap:8px;align-content:start;overflow:hidden}
+.artdesk img,.artdesk .placeholder{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#e8eff7}
+.artgrid :is(span,b,small){margin:0 14px}.artgrid span{color:#235c85;font-size:12px}
+.artgrid b{font-size:16px}.artdesk dialog{border:none;border-radius:16px;color:#193550;width:min(94vw,610px);padding:24px}
+.artdesk dialog::backdrop{background:#10243ac9}.artdesk label{display:block;margin:12px 0}
+.artdesk :is(select,input,textarea){width:100%;padding:11px;border:1px solid #a9bdd2;border-radius:8px;background:#fff;color:#183452}
+.artdesk summary{font-weight:650;cursor:pointer}.artdesk :focus-visible{outline:3px solid #1484c4;outline-offset:3px}
+.artdesk button:disabled{opacity:.55;cursor:default}.artdesk dialog button{margin-right:10px}
+.artdesk .artmetrics{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+.artmetrics button{height:100%;margin:0;font-size:13px;border-top:4px solid #4383b7}
+.artmetrics button:nth-child(n+3){border-top-color:#bb7530}
+.artmetrics button[aria-pressed=true]{background:#133958;color:white;border-color:#133958}
+.auditnote{background:#e1f2ee;color:#125646;padding:16px 20px;border-radius:12px;margin:20px 0 12px}
+.auditnote p{margin:4px 0 0;color:#20524e;font-size:14px}
+.comparisons button{vertical-align:top;background:#eef4fa;color:#193550;max-width:230px;white-space:normal}
+.artdesk .artgrid button{white-space:normal;min-width:0}
+.artdesk .artfilters>*{min-width:0}
+@media(max-width:950px){.artdesk .artmetrics{grid-template-columns:repeat(3,1fr)}.artfilters>*{flex-basis:42%!important}}
+@media(max-width:580px){.artdesk{padding:16px}.artdesk .artmetrics{grid-template-columns:repeat(2,1fr)}.artfilters>*{flex-basis:100%!important}.artdesk .artbar button{width:auto;white-space:normal}}
+.pubpanel{border:1px solid #b2cadd;border-radius:14px;background:white;padding:18px;margin:18px 0}
+.pubpanel summary{color:#12549a;font-size:18px}
+.imagepublish fieldset{border:0;min-width:0;margin:18px 0 0;padding:4px 0}
+.imagepublish legend{font-size:18px;font-weight:750;color:#174566}
+.imagepublish .pick{display:flex;align-items:center;gap:12px;background:#eef5fc;border-radius:8px;padding:10px}
+.artdesk .pick input{width:19px;height:19px;flex-shrink:0}
+.pubpair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pubpair label{margin:0}.pubpair img,.pubpair .placeholder{border-radius:10px;margin-top:10px}
+.artdesk .pubpair img{object-fit:cover}
+.pubpair .placeholder{display:grid;place-content:center;color:#4b647c}
+.imagepublish button{margin:6px 10px 6px 0;white-space:normal}
+.pubtabs button[aria-pressed=false]{color:#235c85;background:#edf4fa}
+@media(max-width:650px){.pubpair{grid-template-columns:1fr}.pubpanel{padding:12px}}
+.drafttools,.releasebox{padding:16px;margin:16px 0;border-radius:12px;background:#eaf3fa}
+.drafttools button,.releasebox button{margin:0 8px 8px 0;white-space:normal}
+.drafttools small,.releasebox label{display:block}
+.releasebox h3{margin-top:0}
