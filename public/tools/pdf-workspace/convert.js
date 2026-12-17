@@ -149,21 +149,11 @@ async function readAI(text, pages) {
       : {};
   if (action !== 'Summarize' && !input)
     throw Error('Enter a question or language code.');
-  if (!api || (await api.availability(options)) === 'unavailable') {
-    if (action !== 'Translate') {
-      $('answer').textContent = localExcerpts(
-        pages,
-        action === 'Summarize' ? '' : input,
-      );
-      $('result').showModal();
-      return;
-    }
-    throw Error(
-      'This browser does not support the selected local AI tool. Try extracting text.',
-    );
-  }
-  const session = await api.create(options);
+  let session;
   try {
+    if (!api || (await api.availability(options)) === 'unavailable')
+      throw Error('Local model unavailable');
+    session = await api.create(options);
     $('answer').textContent = await (action === 'Summarize'
       ? session.summarize(text)
       : action === 'Translate'
@@ -174,10 +164,30 @@ async function readAI(text, pages) {
               '\nQuestion: ' +
               input,
           ));
-    $('result').showModal();
+    // Some Chromium builds expose stub language APIs that echo their input.
+    if (
+      !/^(?:on-device )?model (?:is )?not available in Chromium/i.test(
+        $('answer').textContent.trim(),
+      ) &&
+      $('answer').textContent.trim()
+    ) {
+      $('result').showModal();
+      return;
+    }
+  } catch {
+    // The model can be blocked by school policies or lack room for the selected text.
   } finally {
-    session.destroy();
+    session?.destroy();
   }
+  if (action === 'Translate')
+    throw Error(
+      'Local translation unavailable. Check the language code and browser model support, or try a shorter range.',
+    );
+  $('answer').textContent = localExcerpts(
+    pages,
+    action === 'Summarize' ? '' : input,
+  );
+  $('result').showModal();
 }
 export async function convert(bytes, type, notify) {
   if (type === 'pdfa') {

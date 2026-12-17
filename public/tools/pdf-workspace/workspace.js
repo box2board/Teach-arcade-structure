@@ -175,7 +175,18 @@ async function addFiles(files) {
   );
 }
 $('add').onclick = $('browse').onclick = () => $('files').click();
-$('files').onchange = (e) => addFiles(Array.from(e.target.files));
+const resetPicker = () => {
+  $('files').accept = formats.map((f) => '.' + f).join(',');
+  delete $('files').dataset.after;
+};
+$('files').oncancel = resetPicker;
+$('files').onchange = async (e) => {
+  const after = e.target.dataset.after,
+    files = Array.from(e.target.files);
+  resetPicker();
+  await addFiles(files);
+  if (after && pages.length) $(after).click();
+};
 $('rotate').onclick = () => {
   remember();
   const p = pages.find((p) => p.id === selected);
@@ -221,6 +232,10 @@ $('clear').onclick = () => {
   }
   refresh();
   updateOptions();
+  $('share').hidden = true;
+  $('share').onclick = null;
+  $('answer').textContent = '';
+  $('pen').value = 'Text';
   notify('Workspace cleared. Undo to restore your pages.');
 };
 $('download').onclick = () => run('pdf');

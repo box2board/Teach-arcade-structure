@@ -7,6 +7,26 @@ export function directory(hasPages, notify) {
     dialog.close();
     const [key, value] = tool.action.split(':');
     const target = $(key);
+    if (key === 'add' && tool.group === 'To PDF') {
+      const type = tool.reference.split('/').pop().split('-to-pdf')[0];
+      const extensions = {
+        image: 'jpg,jpeg,png,webp,heic,heif,bmp,gif,tif,tiff,svg,jfif',
+        word: 'doc,docx',
+        excel: 'xls,xlsx',
+        jpg: 'jpg,jpeg',
+        tiff: 'tif,tiff',
+        html: 'html,htm',
+        ebook: 'epub,mobi,fb2',
+        djvu: 'djvu,djv',
+      };
+      if (type !== 'convert')
+        $('files').accept = (extensions[type] || type)
+          .split(',')
+          .map((ext) => '.' + ext)
+          .join(',');
+    }
+    if (!hasPages() && (key === 'pen' || key === 'viewer'))
+      $('files').dataset.after = key === 'pen' ? 'edit' : 'viewer';
     if (key === 'pen') {
       $('pen').value = value;
       if (hasPages()) $('edit').click();
