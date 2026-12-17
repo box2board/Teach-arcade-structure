@@ -26,7 +26,7 @@ function renderScores(){
   $('phase').textContent=waiting?'WAITING ROOM':finished?'FINAL STANDINGS':'LIVE STANDINGS';
   $('subject').textContent=[room.questionSetTitle,room.individual.ending].filter(Boolean).join(' · ');
   $('heading').textContent=waiting?'Class roster':room.individual.unit || 'Score';
-  $('count').textContent=roster.length+' joined · '+(waiting?roster.filter(p=>p.ready).length+' devices ready':room.individual.game==='slime-slinger'?(finished?'Time over':'Playing for points'):roster.filter(p=>p.done).length+' completed');
+  $('count').textContent=roster.length+' joined · '+(waiting?roster.filter(p=>p.ready).length+' devices ready':['flagship-world','slime-slinger'].includes(room.individual.game)?(finished?'Time over':'Playing for points'):roster.filter(p=>p.done).length+' completed');
   const ready=roster.filter(p=>p.ready).length;
   $('room').classList.toggle('waiting',waiting);
   $('project').hidden=$('copy').hidden=student || !waiting;
@@ -138,7 +138,7 @@ function display(){
 
 function loadGame(){
   if(readProgress || !frame.classroom)return;
-  const url=new URL(gameUrl(room.individual.game,room.individual.bank==='classroom-set'?null:room.individual.bank).replace(/\/(?=\?|$)/,'/index.html'),location.origin);
+  const url=new URL(room.individual.game==='flagship-world'?'/multiplayer/individual/world/index.html':gameUrl(room.individual.game,room.individual.bank==='classroom-set'?null:room.individual.bank).replace(/\/(?=\?|$)/,'/index.html'),location.origin);
   if(attempts)url.searchParams.set('retry',attempts);
   attempts++;
   frame.src=url.href;
