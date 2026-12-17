@@ -14,7 +14,7 @@ function Photo({row,large=false}){
   const path=(large?row.variants.at(-1):row.variants[0])[0];
   return <img alt="" src={website+path} onError={()=>setBroken(true)} referrerPolicy="no-referrer" loading="lazy" decoding="async"/>;
 }
-export default function Browser({report,rows,matches,enabled=false}){
+export default function Browser({report,rows,matches,enabled=false,allowPublish=false}){
   const [start,setStart]=useState(null);
   const panel=useRef(null);
   const [sort,setSort]=useState('title');
@@ -80,7 +80,7 @@ export default function Browser({report,rows,matches,enabled=false}){
     <div className="artbar"><div><div className="eyebrow">Teach Arcade / Asset review</div><h1>Image library</h1><p>Private inventory · {report.files.toLocaleString()} files · {size(report.bytes)}</p></div>
     <button disabled={!Object.keys(edits).length} onClick={exportPlan}>Export review ({Object.keys(edits).length})</button></div>
     <details className="pubpanel" ref={panel}><summary>Upload or replace artwork</summary>
-      <Publisher key={start?.key||'new'} initial={start} rows={rows} enabled={enabled}/>
+      <Publisher allowPublish={allowPublish} key={start?.key||'new'} initial={start} rows={rows} enabled={enabled}/>
     </details>
     <div className="artmetrics">{[['Images',report.images,''],['Approved',rows.filter(r=>(edits[r.key]?.status||r.status)==='approved').length,'approved'],...['unknown','large','similar'].map(k=>[checks[k][0],rows.filter(checks[k][1]).length,k]),['No detected use',report.unlinked,'unlinked']].map(([label,n,value])=>
     <button key={label} aria-pressed={filter===value} onClick={()=>{setFilter(value);setSection('');setQuery('');setPage(0)}}><strong>{n.toLocaleString()}</strong>{label}</button>)}</div>

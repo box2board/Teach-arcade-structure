@@ -38,7 +38,7 @@ test('replace one card without altering its siblings, reject stale inventory and
   }
   await assert.rejects(stage(r,'stale',request));
   assert.equal(writes.length,0);
-  await stage(r,encoded,request);
+  await stage(r,encoded,request,'test');
   assert.match(writes.at(-2)[1].ref,/^refs\/heads\/hq-images\/[a-f0-9]{24}$/);
   assert.equal(writes.at(-1)[1].draft,true);
   assert.deepEqual(writes.map(w=>w[0]),['/git/blobs','/git/trees','/git/commits','/git/refs','/pulls']);
