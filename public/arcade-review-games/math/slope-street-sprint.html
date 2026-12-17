@@ -1,7 +1,1434 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="index,follow"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Slope Street Sprint · Free Slope & Linear Functions Game | Teach Arcade</title><meta name="description" content="Play Slope Street Sprint, a free Teach Arcade math review game with real hills and grades, 10 randomized questions on slope and linear functions, and Easy, Medium, and Hard modes."><link rel="canonical" href="https://teacharcade.com/arcade-review-games/math/slope-street-sprint.html"><meta property="og:title" content="Slope Street Sprint · Free Slope & Linear Functions Game | Teach Arcade"><meta property="og:description" content="Run a six-zone street course with real changing grades while reviewing slope, y-intercept, rate of change, and linear functions."><meta property="og:type" content="website"><meta property="og:url" content="https://teacharcade.com/arcade-review-games/math/slope-street-sprint.html"><meta property="og:image" content="https://teacharcade.com/assets/images/social/ta-social-card.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"EducationalGame","name":"Slope Street Sprint","url":"https://teacharcade.com/arcade-review-games/math/slope-street-sprint.html","description":"A free arcade-style math review game with real changing road grades and randomized questions on slope and linear functions.","learningResourceType":"Review Game","educationalUse":"Practice","isAccessibleForFree":true,"about":["Slope","Linear functions","Rate of change","Slope-intercept form"],"provider":{"@type":"Organization","name":"Teach Arcade","url":"https://teacharcade.com/"}}</script>
-<style>:root{--bg:#31454c;--panel:#4a585d;--line:#74858a;--text:#fff8e8;--muted:#e5dccb;--accent:#f0bd45}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:linear-gradient(#88b8ca,#d5b17d);color:var(--text);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.wrap{width:min(100%,1040px);margin:auto;padding:14px}.top{display:flex;align-items:end;justify-content:space-between;gap:14px;margin-bottom:10px}.eyebrow{color:#ffe09a;font-size:.72rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase}.top h1{font-size:1.35rem;margin:3px 0}.sub{color:var(--muted);font-size:.84rem;margin:0}.back{color:#fff0bd;text-decoration:none;font-size:.8rem;font-weight:800}.hud{display:grid;grid-template-columns:minmax(200px,1fr) minmax(160px,300px) auto auto;align-items:center;gap:12px;background:rgba(49,61,65,.95);border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin-bottom:8px;font-size:.86rem}.progress{height:8px;background:#59676b;border-radius:999px;overflow:hidden}.progress i{display:block;height:100%;width:2%;background:linear-gradient(90deg,#df653f,#f0bd45);border-radius:inherit}.zone-name{font-weight:900;color:#ffe09a;white-space:nowrap}canvas{display:block;width:100%;height:auto;border:2px solid #697b80;border-radius:14px;background:#9ed4ee;box-shadow:0 18px 55px #2a211b88}.controls{display:flex;justify-content:center;gap:12px;margin:12px 0}.controls button,#question-choices button,.result-actions button{font:inherit;font-weight:850;border:0;border-radius:12px}.controls button{min-width:105px;padding:15px 22px;background:#fff4dc;color:#343a3d;touch-action:none}.hint{text-align:center;color:#fff0d6;font-size:.77rem}.debug-panel{margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);font-size:.8rem}.debug-panel[hidden],#question-modal[hidden],#results-modal[hidden]{display:none}dialog{border:2px solid #69777b;border-radius:18px;max-width:560px;width:92%;padding:22px;box-shadow:0 25px 80px #0008;background:#fffaf0;color:#30383b}#question-meta,#results-meta{font-size:.78rem;font-weight:900;color:#6a5a49;text-transform:uppercase;letter-spacing:.05em}#question-choices{display:grid;gap:9px}#question-choices button{padding:14px 18px;text-align:left;background:#ebe4d7;color:#30383b;border:2px solid transparent}#question-choices button.correct{background:#dcfce7;border-color:#16a34a}#question-choices button.wrong{background:#fee2e2;border-color:#dc2626}#question-feedback{font-weight:800;min-height:1.5em}.result-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:16px 0}.result-card{background:#eee6d8;border-radius:12px;padding:12px}.result-card b{display:block;font-size:1.35rem}.result-card span{font-size:.75rem;color:#6a5a49;font-weight:900;text-transform:uppercase}.result-actions button{width:100%;padding:13px;background:#4f5c60;color:#fff}@media(max-width:700px){.top{display:block}.back{display:inline-block;margin-top:6px}.hud{grid-template-columns:1fr}.keys{display:none}.wrap{padding:8px}.controls{gap:8px}.controls button{min-width:0;flex:1;padding:16px 10px}.sub{font-size:.78rem}}</style></head><body><main class="wrap"><header class="top"><div><div class="eyebrow">Math · Slope &amp; Linear Functions</div><h1>Slope Street Sprint</h1><p class="sub">The road is the level: climb real grades, carry momentum downhill, clear a construction cut, and finish the final descent.</p></div><a class="back" href="/arcade-review-games/">← Arcade Review Games</a></header>
-<div class="hud"><span id="status">Preparing graded street course…</span><span class="progress"><i id="progress-fill"></i></span><span id="question-stats">Q 0/10 · Correct 0</span><span id="zone-name" class="zone-name" aria-live="polite">Warm-Up Grade</span><span class="keys">← → / A D · Jump ↑ W Space</span></div><canvas id="game" width="960" height="480" aria-label="Slope Street Sprint math review game"></canvas><div class="controls"><button data-control="arrowleft">◀ LEFT</button><button data-control=" ">JUMP</button><button data-control="arrowright">RIGHT ▶</button></div><p class="hint">10 randomized slope and linear-functions questions · Easy, Medium, and Hard · Keyboard and touch controls</p><div id="level-debug" class="debug-panel" hidden></div></main>
-<div id="question-modal" hidden><dialog open><p id="question-meta"></p><h2>Slope Check</h2><p id="question-text"></p><div id="question-choices"></div><p id="question-feedback"></p></dialog></div>
-<div id="results-modal" hidden><dialog open><p id="results-meta">STREET REPORT</p><h2 id="results-title">Slope Street Cleared!</h2><div class="result-grid"><div class="result-card"><b id="results-score">0</b><span>Score</span></div><div class="result-card"><b id="results-accuracy">0/10</b><span>Accuracy</span></div><div class="result-card"><b id="results-items">0/7</b><span>Markers</span></div><div class="result-card"><b id="results-time">0:00</b><span>Time</span></div><div class="result-card"><b id="results-respawns">0</b><span>Respawns</span></div><div class="result-card"><b id="results-enemies">0</b><span>Enemies stomped</span></div></div><div class="result-actions"><button id="replay">Run Again</button></div></dialog></div>
-<script src="/arcade-review-games/side-scroller-engine/v1.2/version.js?v=1.2.0"></script><script src="/arcade-review-games/side-scroller-engine/v1.2/physics-presets.js?v=2"></script><script src="/arcade-review-games/side-scroller-engine/v1.2/level-builder.js?v=2"></script><script src="/arcade-review-games/math/slope-street-sprint-v3/level.js?v=2"></script><script src="/arcade-review-games/math/slope-street-sprint-v3/questions.js?v=2"></script><script src="/arcade-review-games/math/slope-street-sprint-v3/theme.js?v=2"></script><script src="/arcade-review-games/math/slope-street-sprint-v3/renderer.js?v=6"></script><script src="/arcade-review-games/side-scroller-engine/v1.2/gameplay-validator.js?v=2"></script><script src="/arcade-review-games/side-scroller-engine/v1.2/visual-validator.js?v=2"></script><script src="/arcade-review-games/side-scroller-engine/v1.2/level-design-validator.js?v=3"></script><script src="/arcade-review-games/side-scroller-engine/v1.2/sound-manager.js?v=1.2.1"></script><script src="/arcade-review-games/side-scroller-engine/v1.2/core.js?v=1.2.1"></script><script src="/arcade-review-games/math/slope-street-sprint-v3/game.js?v=2"></script><script>document.getElementById('replay').addEventListener('click',()=>location.reload())</script><script src="/arcade-review-games/side-scroller-engine/v1.2/shell.js?v=1.2.1"></script><script src="/arcade-review-games/shared/arcade-results.js?v=2" defer></script>
-</body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="index,follow" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <title>
+      Slope Street Sprint · Free Slope & Linear Functions Game | Teach Arcade
+    </title>
+    <meta
+      name="description"
+      content="Play Slope Street Sprint, a free Teach Arcade math review game with real hills and grades, 12 randomized challenges on slope and linear functions, and Easy, Medium, and Hard modes."
+    />
+    <link
+      rel="canonical"
+      href="https://teacharcade.com/arcade-review-games/math/slope-street-sprint.html"
+    />
+    <meta
+      property="og:title"
+      content="Slope Street Sprint · Free Slope & Linear Functions Game | Teach Arcade"
+    />
+    <meta
+      property="og:description"
+      content="Skate a six-zone street course with real changing grades while reviewing slope, y-intercept, rate of change, and linear functions."
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:url"
+      content="https://teacharcade.com/arcade-review-games/math/slope-street-sprint.html"
+    />
+    <meta
+      property="og:image"
+      content="https://teacharcade.com/assets/images/social/ta-social-card.png"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "EducationalGame",
+        "name": "Slope Street Sprint",
+        "url": "https://teacharcade.com/arcade-review-games/math/slope-street-sprint.html",
+        "description": "A free arcade-style math review game with real changing road grades and randomized questions on slope and linear functions.",
+        "learningResourceType": "Review Game",
+        "educationalUse": "Practice",
+        "isAccessibleForFree": true,
+        "about": [
+          "Slope",
+          "Linear functions",
+          "Rate of change",
+          "Slope-intercept form"
+        ],
+        "provider": {
+          "@type": "Organization",
+          "name": "Teach Arcade",
+          "url": "https://teacharcade.com/"
+        }
+      }
+    </script>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #0b0c21;
+        color: #f6f6ff;
+        font: 600 16px system-ui;
+        min-height: 100vh;
+        display: grid;
+        align-items: center;
+      }
+      main {
+        width: min(1180px, 97vw, (100dvh - 118px) * 2);
+        min-width: min(97vw, 720px);
+        margin: auto;
+        container-type: inline-size;
+      }
+      header,
+      footer,
+      nav,
+      #hud {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      header,
+      footer {
+        padding: 9px 0;
+        flex-wrap: wrap;
+        font-size: 14px;
+        color: #bbbdda;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+        margin-right: auto;
+      }
+      button,
+      select {
+        cursor: pointer;
+        font: inherit;
+        background: #282950;
+        color: white;
+        border: 1px solid #535583;
+        border-radius: 9px;
+        padding: 10px 16px;
+        touch-action: manipulation;
+      }
+      button:hover,
+      button:focus-visible,
+      select:focus-visible {
+        outline: 3px solid #fff;
+        outline-offset: 2px;
+      }
+      button:disabled {
+        opacity: 0.48;
+        cursor: default;
+        outline: none;
+      }
+      #stage {
+        position: relative;
+        overflow: hidden;
+        border-radius: 16px;
+        box-shadow: 0 16px 60px #0006;
+      }
+      canvas {
+        width: 100%;
+        display: block;
+        touch-action: none;
+      }
+      #home {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          100deg,
+          #110e39f5,
+          #160f4299 38%,
+          transparent 65%
+        );
+        padding: 5cqw;
+      }
+      h1 {
+        margin: 1.5cqw 0;
+        font:
+          italic 1000 7.3cqw/0.92 Arial,
+          sans-serif;
+        letter-spacing: -0.45cqw;
+        text-shadow:
+          -0.45cqw 0.5cqw #231650,
+          -0.75cqw 0.85cqw #fa346d;
+        text-transform: uppercase;
+      }
+      h1 span {
+        display: block;
+        color: #fff050;
+        font-size: 11.4cqw;
+        letter-spacing: -0.75cqw;
+      }
+      b {
+        color: #55ffe1;
+      }
+      small {
+        font: bold 1.35cqw monospace;
+        letter-spacing: 0.18em;
+        color: #5bffe3;
+      }
+      #home p {
+        font-size: 1.7cqw;
+        margin: 2.5cqw 0 2cqw;
+        line-height: 1.5;
+      }
+      nav {
+        font-size: 1.8cqw;
+      }
+      nav > * {
+        padding: 1.2cqw 2cqw;
+      }
+      .go {
+        background: #60ffda;
+        color: #111536;
+        font-weight: 900;
+        border: 0;
+        box-shadow: 0 4px #149eab;
+      }
+      #hud {
+        position: absolute;
+        inset: 0 0 auto;
+        background: #0d0b29d9;
+        padding: 1.4cqw 2cqw;
+        font: bold 1.65cqw monospace;
+        justify-content: space-between;
+      }
+      progress {
+        width: 22%;
+        accent-color: #5fffd7;
+      }
+      #panel {
+        max-height: 87%;
+        overflow: auto;
+        position: absolute;
+        right: 2%;
+        top: 12%;
+        width: 41%;
+        padding: 2cqw;
+        background: #10112bf7;
+        border: 2px solid #9182ee;
+        border-radius: 16px;
+        font-size: 1.65cqw;
+        box-shadow: 0 8px 25px #1116;
+      }
+      h2 {
+        font-size: 2.25cqw;
+        margin: 1cqw 0;
+        line-height: 1.16;
+      }
+      #choices {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.8cqw;
+      }
+      #choices button {
+        padding: 1cqw 0.4cqw;
+        font-weight: 800;
+      }
+      #feedback {
+        margin: 1cqw 0;
+        line-height: 1.26;
+        color: #ffe998;
+      }
+      #next {
+        width: 100%;
+        padding: 1cqw;
+      }
+      footer span {
+        margin-right: auto;
+      }
+      #notice {
+        position: absolute;
+        top: 15%;
+        left: 4%;
+        font: bold italic 2.2cqw Arial;
+        text-shadow: 2px 2px #261542;
+        background: #151239dd;
+        border-radius: 8px;
+        padding: 0.7cqw 1.2cqw;
+      }
+      [hidden],
+      #notice:empty {
+        display: none !important;
+      }
+      main:fullscreen {
+        width: 100%;
+        background: #0b0c21;
+        overflow: auto;
+        padding: 0 max(0px, (100vw - (100dvh - 120px) * 2)/2);
+      }
+      @container (max-width:740px) {
+        #stage:has(#panel:not([hidden])) canvas {
+          width: 175%;
+          margin-left: -12%;
+          margin-top: -9%;
+          margin-bottom: -8%;
+        }
+        #stage:has(#panel:not([hidden])) #panel {
+          max-height: none;
+          position: relative;
+          inset: auto;
+          width: 100%;
+          font-size: 16px;
+          padding: 14px;
+        }
+        #panel h2 {
+          font-size: 19px;
+        }
+        #panel small {
+          font-size: 13px;
+        }
+        #hud {
+          font-size: 2.45cqw;
+          gap: 4px;
+        }
+        progress {
+          width: 12%;
+        }
+        #home p {
+          font-size: 2.4cqw;
+        }
+        nav {
+          font-size: 3cqw;
+        }
+        #home small {
+          font-size: 2cqw;
+        }
+        header,
+        footer {
+          font-size: 12px;
+          gap: 5px;
+        }
+        button {
+          padding: 9px;
+        }
+        footer span {
+          width: 100%;
+        }
+      }
+      @media (max-height: 500px) {
+        body {
+          align-items: start;
+        }
+        header,
+        footer {
+          padding: 3px;
+        }
+        main:fullscreen {
+          padding: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main id="app">
+      <header>
+        <a href="/arcade-review-games/">← Teach Arcade / Review Games</a
+        ><button id="sound">Sound off</button
+        ><button id="full">Full screen</button
+        ><button id="pause" hidden>Pause</button>
+      </header>
+      <div id="stage">
+        <canvas
+          width="1000"
+          height="500"
+          aria-label="Skate right automatically. Jump over cones and collect gold. At gaps, solve for the missing ramp."
+        ></canvas>
+        <section id="home">
+          <small>TA / ROOFTOP SERIES &nbsp; 01</small>
+          <h1>Slope Street<span>Sprint</span></h1>
+          <p>
+            Skate six districts. Build 12 ramps.<br />Land tricks and master
+            rise over run.
+          </p>
+          <nav>
+            <select id="mode" aria-label="Difficulty">
+              <option>Easy</option>
+              <option>Medium</option>
+              <option>Hard</option></select
+            ><button class="go" id="start">Start run →</button>
+          </nav>
+        </section>
+        <div id="hud" hidden>
+          <b id="district"></b><progress max="12" value="0"></progress
+          ><span id="count"></span><span id="points"></span
+          ><span id="chain"></span>
+        </div>
+        <div id="notice" role="status"></div>
+        <section id="panel" hidden aria-label="Ramp challenge">
+          <small id="tag"></small>
+          <h2 id="prompt"></h2>
+          <div id="choices"></div>
+          <div id="feedback" aria-live="polite"></div>
+          <button id="next" class="go" hidden></button>
+        </section>
+      </div>
+      <footer>
+        <span
+          >Auto-skate · Space or tap to jump · Jump again to flip · ↓ slide · P
+          to pause</span
+        ><button id="slide" hidden>Slide ↓</button
+        ><button id="jump" class="go" hidden>Jump / Flip ↑</button>
+      </footer>
+    </main>
+    <script src="/arcade-review-games/shared/arcade-results.js?v=2"></script>
+    <script>
+      (() => {
+        "use strict";
+        const $ = (s) => document.querySelector(s),
+          canvas = $("canvas"),
+          c = canvas.getContext("2d");
+        const ink = "#141334",
+          mint = "#5fffd9",
+          gold = "#ffe54b",
+          pink = "#ff3768",
+          white = "#fff9ee";
+        const zones = [
+          "Sunset Pier",
+          "Cobalt Heights",
+          "Cherry Park",
+          "Gold Coast",
+          "Midnight Mile",
+          "Skyline Summit",
+        ];
+        const skies = [
+          ["#493696", "#fb6896", "#ffbf69"],
+          ["#14347b", "#459eec", "#70f6ea"],
+          ["#78288c", "#fc5981", "#ffc797"],
+          ["#752c79", "#ff8852", "#ffda7a"],
+          ["#101043", "#4839a7", "#cf64ea"],
+          ["#3b268c", "#df538f", "#ffce76"],
+        ];
+        const rect = (x, y, w, h, f) => {
+          c.fillStyle = f;
+          c.fillRect(x, y, w, h);
+        };
+        function poly(f, ...a) {
+          c.fillStyle = f;
+          c.beginPath();
+          for (let i = 0; i < a.length; i += 2) c.lineTo(a[i], a[i + 1]);
+          c.closePath();
+          c.fill();
+        }
+        function line(f, w, ...a) {
+          c.strokeStyle = f;
+          c.lineWidth = w;
+          c.beginPath();
+          for (let i = 0; i < a.length; i += 2) c.lineTo(a[i], a[i + 1]);
+          c.stroke();
+        }
+        function dot(x, y, r, f) {
+          c.fillStyle = f;
+          c.beginPath();
+          c.arc(x, y, r, 0, 7);
+          c.fill();
+        }
+        function label(t, x, y, s, f = white) {
+          c.fillStyle = f;
+          c.font = "900 " + s + "px monospace";
+          c.textAlign = "center";
+          c.fillText(t, x, y);
+        }
+        function hash(i) {
+          let n = Math.sin(i * 76.123) * 29736;
+          return n - Math.floor(n);
+        }
+        // Cache the skyline layers; only their offsets change while skating.
+        let layers = [];
+        function skyline(zone) {
+          layers = [0, 1, 2].map((k) => {
+            const tile = document.createElement("canvas");
+            tile.width = 1200;
+            tile.height = 500;
+            const g = tile.getContext("2d"),
+              palette = skies[zone];
+            if (!k) {
+              let grad = g.createLinearGradient(0, 0, 0, 340);
+              palette.forEach((v, i) => grad.addColorStop(i / 2, v));
+              g.fillStyle = grad;
+              g.fillRect(0, 0, 1200, 500);
+              for (let i = 0; i < 75; i++) {
+                g.fillStyle = "#fff9";
+                g.fillRect(hash(i) * 1000, hash(i + 7) * 170, 2, 2);
+              }
+              g.save();
+              g.beginPath();
+              g.arc(743, 192, 120, 0, 7);
+              g.clip();
+              for (let j = 0; j < 16; j++) {
+                g.fillStyle = j < 7 ? "#fff7af" : "#ffdb76";
+                g.fillRect(620, 72 + j * 16, 250, j < 7 ? 16 : 22 - j);
+              }
+              g.restore();
+              for (let i = 0; i < 19; i++) {
+                g.fillStyle = "#ffcbb755";
+                g.fillRect(
+                  hash(i) * 1000,
+                  80 + hash(i + 1) * 176,
+                  60 + hash(i + 2) * 116,
+                  2 + (i % 5),
+                );
+              }
+            } else {
+              for (let i = 0; i < 24; i++) {
+                let x = i * 50,
+                  y = Math.floor(
+                    (k === 1 ? 165 : 248) + hash(i + k + zone * 15) * 145,
+                  ),
+                  f = k === 1 ? "#55418e99" : "#272359";
+                g.fillStyle = f;
+                g.fillRect(x, y, 49, 500 - y);
+                g.fillRect(x + 9, y - 10, 26, 10);
+                g.fillStyle = "#fc8fa866";
+                g.fillRect(x + 45, y, 4, 500 - y);
+                if (i % 4 === 0) {
+                  g.fillStyle = f;
+                  g.fillRect(x + 15, y - 54, 3, 46);
+                  g.fillStyle = "#ff5986";
+                  g.fillRect(x + 14, y - 56, 5, 5);
+                }
+                for (let j = 0; j < 15; j++)
+                  for (let l = 0; l < 4; l++)
+                    if (hash(i * 101 + j * 7 + l) > 0.55) {
+                      g.fillStyle =
+                        k === 1 ? "#ffb3aa77" : j % 3 ? "#9670dd" : "#ffb082";
+                      g.fillRect(x + 4 + l * 10, y + 7 + j * 11, 6, 4);
+                    }
+              }
+            }
+            return tile;
+          });
+        }
+        function back(d) {
+          c.drawImage(layers[0], 0, 0);
+          for (let k = 1; k < 3; k++) {
+            let a = (d * k * 0.16) % 1200;
+            c.drawImage(layers[k], -a, 0);
+            c.drawImage(layers[k], 1200 - a, 0);
+          }
+          for (let i = 0; i < 3; i++) {
+            let x = i * 560 + 84 - ((d * 0.54) % 560);
+            line(ink, 6, x, 420, x + 10, 201, x + 35, 155);
+            for (let j = -1; j <= 1; j += 2)
+              for (let k = 0; k < 4; k++) {
+                let y = 107 + k * 24;
+                poly(
+                  ink,
+                  x + 35,
+                  158,
+                  x + 35 + j * 42,
+                  y - 17,
+                  x + 35 + j * (74 - k * 6),
+                  y + 8,
+                  x + 35 + j * 36,
+                  y - 2,
+                );
+              }
+          }
+        }
+        function rider(x, y, scale, tilt, t, air, spin) {
+          c.save();
+          c.translate(x, y);
+          c.scale(scale, scale);
+          c.rotate(tilt);
+          c.lineCap = "round";
+          c.lineJoin = "round";
+          const bob = air ? 7 : 2 * Math.sin(t * 9);
+          for (let i = 0; i < 3; i++)
+            line(
+              [mint, white, pink][i],
+              2,
+              -28,
+              -7 - i * 5,
+              -60 - 12 * Math.sin(i + t * 8),
+              -7 - i * 5,
+            );
+          c.save();
+          c.rotate(spin);
+          for (let a of [-19, 19]) {
+            dot(a, -5, 5, ink);
+            dot(a, -5, 3, gold);
+          }
+          line(ink, 7, -33, -15, -25, -10, 25, -10, 33, -15);
+          line(mint, 3, -33, -15, -25, -10, 25, -10, 33, -15);
+          c.restore();
+          c.translate(0, bob);
+          for (let side of [-1, 1]) {
+            const p = [-8, -43, side * 15 + 4, -33, side * 17, -17 - bob];
+            line(ink, 15, ...p);
+            line(side < 0 ? "#383175" : "#5840ad", 9, ...p);
+            line(ink, 10, side * 17 - 3, -17 - bob, side * 17 + 6, -17 - bob);
+            line(white, 6, side * 17 - 3, -17 - bob, side * 17 + 6, -17 - bob);
+          }
+          line(ink, 12, 1, -62, 15, -50, 31, -54);
+          line("#b91b59", 7, 1, -62, 15, -50, 31, -54);
+          poly(ink, -24, -39, -16, -65, 5, -73, 15, -59, 2, -36);
+          poly(pink, -20, -44, -12, -64, 4, -69, 11, -59, 0, -41);
+          line(ink, 13, -6, -60, -27, -52, -40, -59);
+          line("#ff6358", 8, -6, -60, -27, -52, -40, -59);
+          line(gold, 4, -20, -53, -23, -59);
+          poly(
+            gold,
+            4,
+            -66,
+            -27,
+            -76,
+            -51,
+            -72 + Math.sin(t * 10) * 4,
+            -29,
+            -70,
+            3,
+            -59,
+          );
+          dot(11, -78, 17, ink);
+          dot(13, -78, 14, "#ec8351");
+          rect(9, -82, 20, 9, ink);
+          rect(17, -81, 10, 4, mint);
+          dot(11, -85, 15, ink);
+          dot(11, -85, 12, mint);
+          line(ink, 7, -2, -83, 33, -86);
+          line(mint, 3, 0, -84, 33, -87);
+          rect(5, -95, 5, 8, white);
+          rect(17, -70, 6, 2, white);
+          c.restore();
+        }
+        const pick = (a) => a[Math.floor(Math.random() * a.length)];
+        function shuffle(a) {
+          for (let i = a.length - 1; i > 0; i--) {
+            let j = Math.floor(Math.random() * (i + 1));
+            [a[i], a[j]] = [a[j], a[i]];
+          }
+          return a;
+        }
+        function frac(a, b) {
+          if (!b) return "Undefined";
+          if (!a) return "0";
+          let x = Math.abs(a),
+            y = b;
+          while (y) [x, y] = [y, x % y];
+          return a / x + (b === x ? "" : "/" + b / x);
+        }
+        let difficulty,
+          route,
+          state = "home",
+          pos,
+          score,
+          streak,
+          best,
+          correct,
+          coins,
+          flips,
+          misses,
+          idx,
+          vy,
+          height,
+          spin,
+          boost,
+          slow,
+          items,
+          tipTime = 0,
+          enabled = false,
+          audio,
+          wrong,
+          attempts,
+          elapsed;
+        const span = 1900,
+          unit = 40,
+          gate = (i) => 1500 + i * span;
+        function challenge(i) {
+          const run = difficulty === 0 ? 4 : pick([4, 5, 6]);
+          let rise =
+            pick(difficulty === 0 ? [1, 2] : [1, 2, 3]) *
+            [1, -1, 1, -1, 0, 1, -1, 1, -1, 1, -1, 1][i];
+          let x = difficulty === 2 ? pick([-6, -3, -2, 1]) : 0,
+            y = pick([1, 2, 3, 4]),
+            m = frac(rise, run);
+          const points =
+            "(" + x + ", " + y + ") → (" + (x + run) + ", " + (y + rise) + ")";
+          let title = "Which slope connects A to B?",
+            answer = m,
+            skill = "Rise / run",
+            pool = [
+              frac(-rise, run),
+              frac(run, Math.abs(rise)),
+              String(rise),
+              frac(rise, run + 1),
+              "0",
+              "Undefined",
+              "-1",
+              "1",
+            ];
+          let why =
+            "Rise = " +
+            (y + rise) +
+            " − " +
+            y +
+            " = " +
+            rise +
+            ". Run = " +
+            (x + run) +
+            " − (" +
+            x +
+            ") = " +
+            run +
+            ". So m = " +
+            rise +
+            "/" +
+            run +
+            (m === rise + "/" + run ? "" : " = " + m) +
+            ".";
+          if (i === 4) {
+            why =
+              "Both heights are " +
+              y +
+              ". Zero rise makes the slope 0. A vertical line has zero run and undefined slope.";
+            skill = "Horizontal lines";
+          }
+          if (i === 3 || i === 9) {
+            skill = "Missing height";
+            title =
+              "Start at y = " +
+              y +
+              ". Go right " +
+              run +
+              " at m = " +
+              m +
+              ". Find the landing height.";
+            answer = String(y + rise);
+            pool = [y - rise, y, y + run, rise, y + rise + 1, y + rise - 1].map(
+              String,
+            );
+            why =
+              "Rise = slope × run = " +
+              m +
+              " × " +
+              run +
+              " = " +
+              rise +
+              ". Add the rise to " +
+              y +
+              " to land at y = " +
+              answer +
+              ".";
+          }
+          if (i === 5 || i === 10) {
+            skill = "Rate of change";
+            title =
+              "A drone moves " +
+              Math.abs(rise * 2) +
+              " m " +
+              (rise > 0 ? "up" : "down") +
+              " over " +
+              run * 2 +
+              " m east. Match its slope.";
+            why =
+              "For each meter east, height changes by " +
+              rise * 2 +
+              " / " +
+              run * 2 +
+              " = " +
+              m +
+              " m.";
+          }
+          if (i === 6 || i === 11) {
+            skill = "Linear equations";
+            x = 0;
+            title =
+              "Which line starts at (0, " +
+              y +
+              ") and reaches (" +
+              run +
+              ", " +
+              (y + rise) +
+              ")?";
+            let eq = (s, b) => "y = " + s + "x + " + b;
+            answer = eq(m, y);
+            pool = [
+              eq(frac(-rise, run), y),
+              eq(m, y + 1),
+              eq(frac(-rise, run), y + 1),
+            ];
+            why =
+              "In y = mx + b, the starting height b is " +
+              y +
+              ". The slope m is " +
+              rise +
+              "/" +
+              run +
+              " = " +
+              m +
+              ".";
+          }
+          if (i === 7) {
+            skill = "Vertical lines";
+            title =
+              "The roof lift goes straight up from (2, 1) to (2, 5). What is its slope?";
+            answer = "Undefined";
+            pool = ["0", "4", "1/4"];
+            why =
+              "Run = 2 − 2 = 0. Division by zero is undefined. The lift unlocks your next ramp.";
+          }
+          if (i === 8) {
+            skill = "Slope-intercept form";
+            title =
+              "Build the grade in y = " +
+              m +
+              "x + " +
+              y +
+              ". Which value is m?";
+            pool = [String(y), frac(-rise, run), "0"];
+            why =
+              "The coefficient of x gives the slope " +
+              m +
+              ". The + " +
+              y +
+              " sets the starting height.";
+            x = 0;
+          }
+          if (difficulty === 2 && [1, 2].includes(i)) {
+            title = "Find the slope from B back to A.";
+            why =
+              "Reverse both changes. " +
+              -rise +
+              " / (" +
+              -run +
+              ") = " +
+              m +
+              ". The slope stays the same.";
+          }
+          const choices = shuffle([
+            answer,
+            ...[...new Set(pool)].filter((a) => a !== answer).slice(0, 3),
+          ]);
+          return {
+            x,
+            y,
+            run,
+            rise,
+            m,
+            title,
+            answer,
+            choices,
+            why,
+            skill,
+            points,
+            base: 0,
+          };
+        }
+        function tone(hz, d = 0.13) {
+          if (!enabled || !audio) return;
+          const o = audio.createOscillator(),
+            g = audio.createGain();
+          o.frequency.value = hz;
+          o.type = "triangle";
+          g.gain.value = 0.09;
+          g.gain.exponentialRampToValueAtTime(0.001, audio.currentTime + d);
+          o.connect(g).connect(audio.destination);
+          o.start();
+          o.stop(audio.currentTime + d);
+        }
+        $("#sound").onclick = () => {
+          enabled = !enabled;
+          if (enabled && window.AudioContext) {
+            audio ??= new AudioContext();
+            audio.resume();
+            tone(660);
+          }
+          $("#sound").textContent = enabled ? "Sound on" : "Sound off";
+        };
+        $("#full").onclick = async () => {
+          try {
+            if (document.fullscreenElement) await document.exitFullscreen();
+            else await $("#app").requestFullscreen();
+          } catch {
+            $("#full").textContent = "Unavailable";
+          }
+        };
+        document.onfullscreenchange = () =>
+          ($("#full").textContent = document.fullscreenElement
+            ? "Exit full screen"
+            : "Full screen");
+        function hud() {
+          $("#district").textContent = zones[Math.min(5, idx >> 1)];
+          $("progress").value = idx;
+          $("#count").textContent = idx + "/12 ramps";
+          $("#points").textContent = score + " pts";
+          $("#chain").textContent = "⚡ " + streak + " streak";
+        }
+        function notice(msg, time = 1.2) {
+          $("#notice").textContent = msg;
+          tipTime = time;
+        }
+        let slideTime = 0;
+        function slide() {
+          if (state === "run" && !height && slideTime <= 0) {
+            slideTime = 0.83;
+            tone(255);
+            $("#slide").blur();
+          }
+        }
+        $("#slide").onclick = slide;
+        function start() {
+          slideTime = 0;
+          difficulty = $("#mode").selectedIndex;
+          route = Array.from({ length: 12 }, (_, i) => challenge(i));
+          let base = 0;
+          items = [];
+          route.forEach((q, i) => {
+            q.base = base;
+            base -= q.rise * unit;
+            for (let j = 0; j < 2; j++) {
+              let center = gate(i) - 1050 + j * 590 + pick([-60, 0, 60]);
+              const drone =
+                i >= 2 && (j === i % 2 || (i > 6 && Math.random() < 0.35));
+              items.push({ x: center, cone: !drone, drone });
+              for (let n = -2; n <= 2; n++)
+                items.push({
+                  x: center + n * 42,
+                  h: drone ? 24 : 125 - n * n * 17,
+                });
+            }
+          });
+          pos =
+            score =
+            streak =
+            best =
+            correct =
+            coins =
+            flips =
+            idx =
+            vy =
+            height =
+            spin =
+            boost =
+            slow =
+            elapsed =
+              0;
+          misses = [];
+          state = "run";
+          $("#home").hidden = true;
+          for (let id of ["#hud", "#pause", "#slide", "#jump"])
+            $(id).hidden = false;
+          skyline(0);
+          hud();
+          notice("Jump over cones • Double tap for a flip", 2);
+        }
+        $("#start").onclick = start;
+        function ask() {
+          state = "ask";
+          wrong = null;
+          attempts = 0;
+          notice("");
+          $("#pause").hidden = $("#slide").hidden = $("#jump").hidden = true;
+          $("#panel").hidden = false;
+          $("#next").hidden = true;
+          let q = route[idx];
+          $("#tag").textContent =
+            "RAMP " + (idx + 1) + " / 12   •   " + q.skill.toUpperCase();
+          $("#prompt").textContent = q.title;
+          $("#feedback").textContent =
+            idx === 7
+              ? "Think about the horizontal change."
+              : q.skill === "Missing height"
+                ? "Rise = slope × run"
+                : (difficulty === 0
+                    ? "Slope = change in y ÷ change in x. "
+                    : "") +
+                  (q.skill === "Rise / run" || idx === 4 ? q.points : "");
+          $("#choices").replaceChildren();
+          q.choices.forEach((a, i) => {
+            let btn = document.createElement("button");
+            btn.textContent = a;
+            btn.ariaLabel = i + 1 + ". " + a;
+            btn.onclick = () => answer(btn, a);
+            $("#choices").append(btn);
+          });
+          $("#choices button").focus({ preventScroll: true });
+        }
+        let wrongOffset = 0;
+        function answer(btn, a) {
+          if (state !== "ask" || btn.disabled) return;
+          let q = route[idx];
+          if (a !== q.answer) {
+            attempts++;
+            tone(138);
+            btn.disabled = true;
+            btn.style.background = "#ae2449";
+            streak = 0;
+            hud();
+            wrongOffset =
+              q.skill === "Linear equations"
+                ? (Number(a.split(" + ")[1]) - q.y) * unit
+                : 0;
+            let v = a.replace("y = ", "").split("x")[0].split("/").map(Number);
+            wrong =
+              q.skill === "Missing height"
+                ? (Number(a) - q.y) / q.run
+                : v[0] / (v[1] || 1);
+            let hint =
+              idx === 7
+                ? "No change in x means a zero denominator."
+                : q.skill === "Missing height"
+                  ? "Multiply the slope by " + q.run + ", then add " + q.y + "."
+                  : q.skill === "Linear equations"
+                    ? "Check both the sign of m and the starting height."
+                    : q.rise === 0
+                      ? "The road is flat. Its height never changes."
+                      : "Move right " +
+                        q.run +
+                        " and " +
+                        (q.rise > 0 ? "up " : "down ") +
+                        Math.abs(q.rise) +
+                        ". Divide the signed rise by the run.";
+            $("#feedback").textContent =
+              attempts > 1 ? q.why : "Try again. " + hint;
+            $("#choices button:enabled").focus({ preventScroll: true });
+            return;
+          }
+          state = "solved";
+          wrong = null;
+          if (!attempts) {
+            streak++;
+            best = Math.max(best, streak);
+            correct++;
+            score += 100 + 10 * Math.min(streak, 5);
+          } else {
+            score += 30;
+            misses.push(
+              q.skill +
+                " · " +
+                q.title +
+                " " +
+                (["Rise / run", "Horizontal lines"].includes(q.skill)
+                  ? q.points + " "
+                  : "") +
+                q.why,
+            );
+          }
+          tone(880, 0.32);
+          hud();
+          btn.style.background = "#167367";
+          for (let b of $("#choices").children) b.disabled = true;
+          btn.style.opacity = 1;
+          $("#feedback").textContent = q.why;
+          $("#next").textContent = attempts
+            ? "Ride ramp →"
+            : "Perfect! Ride with boost →";
+          $("#next").hidden = false;
+          $("#next").focus({ preventScroll: true });
+        }
+        $("#next").onclick = () => {
+          state = "run";
+          $("#panel").hidden = true;
+          $("#pause").hidden = $("#slide").hidden = $("#jump").hidden = false;
+          idx++;
+          boost = attempts ? 0 : 2.4;
+          if (idx % 2 === 0 && idx < 12) skyline(idx / 2);
+          hud();
+          notice(
+            "m = " + route[idx - 1].m + (boost ? "   ⚡ BOOST" : ""),
+            1.15,
+          );
+        };
+        function finish() {
+          state = "done";
+          notice("");
+          $("#slide").hidden = $("#jump").hidden = $("#pause").hidden = true;
+          let metrics = {
+            "First try": correct + "/12",
+            Score: score,
+            "Best streak": best,
+            Gold: coins + "/120",
+            Flips: flips,
+            "Skate time": Math.round(elapsed) + "s",
+          };
+          let result = {
+            game: "Slope Street Sprint",
+            mode: $("#mode").value,
+            outcome: "Skyline cleared!",
+            metrics: Object.entries(metrics).map(([label, value]) => ({
+              label,
+              value: String(value),
+            })),
+            details: misses.length
+              ? ["Review these ramps", ...misses]
+              : ["All 12 ramps solved on the first try."],
+          };
+          function reset() {
+            state = "home";
+            $("#home").hidden = false;
+            $("#hud").hidden = true;
+            skyline(0);
+            $("#start").focus();
+          }
+          if (window.TAArcadeResults) TAArcadeResults.show(result, reset);
+          else {
+            $("#panel").hidden = false;
+            $("#tag").textContent = result.outcome;
+            $("#prompt").textContent =
+              correct + "/12 first try · " + score + " pts";
+            $("#choices").replaceChildren();
+            $("#feedback").textContent =
+              "Best streak " +
+              best +
+              " · " +
+              coins +
+              " gold · " +
+              flips +
+              " flips";
+            $("#next").textContent = "Play again";
+            $("#next").onclick = () => location.reload();
+          }
+        }
+        function pause() {
+          if (!["run", "paused"].includes(state)) return;
+          state = state === "run" ? "paused" : "run";
+          $("#pause").textContent = state === "run" ? "Pause" : "Resume";
+          notice(state === "paused" ? "Paused • P to resume" : "");
+        }
+        $("#pause").onclick = () => {
+          $("#pause").blur();
+          pause();
+        };
+        document.onvisibilitychange = () => {
+          if (document.hidden && state === "run") pause();
+        };
+        function jump() {
+          if (state !== "run") return;
+          if (!height) {
+            slideTime = 0;
+            vy = 605;
+            height = 0.1;
+            tone(390);
+          } else if (!spin && vy > -120) {
+            spin = 0.001;
+            tone(540);
+          }
+        }
+        $("#jump").onclick = jump;
+        canvas.onpointerdown = jump;
+        document.addEventListener("keydown", (e) => {
+          if (
+            e.repeat &&
+            ["Space", "ArrowUp", "ArrowDown"].includes(e.code) &&
+            state === "run"
+          )
+            e.preventDefault();
+          if (e.repeat || e.altKey || e.ctrlKey || e.metaKey) return;
+          if (state === "run" && ["KeyS", "ArrowDown"].includes(e.code)) {
+            e.preventDefault();
+            slide();
+          }
+          if (e.code === "KeyP" || e.code === "Escape") pause();
+          if (state === "ask" && /^[1-4]$/.test(e.key))
+            $("#choices").children[Number(e.key) - 1].click();
+          if (
+            state === "run" &&
+            ["Space", "ArrowUp", "KeyW"].includes(e.code) &&
+            !e.target.matches("button:not(#jump)")
+          ) {
+            e.preventDefault();
+            jump();
+          }
+        });
+        // Camera follows the piecewise linear road. A grid square is 40 world pixels on both axes.
+        function road(x) {
+          let i = Math.max(0, Math.min(11, Math.floor((x - 1500) / span)));
+          let q = route[i];
+          return (
+            q.base -
+            q.rise *
+              unit *
+              Math.max(0, Math.min(1, (x - gate(i)) / (q.run * unit)))
+          );
+        }
+        function step(dt) {
+          elapsed += dt;
+          slideTime -= dt;
+          tipTime -= dt;
+          if (tipTime <= 0 && $("#notice").textContent) notice("");
+          boost -= dt;
+          slow -= dt;
+          let velocity =
+            ([245, 295, 350][difficulty] +
+              (boost > 0 ? 85 : 0) +
+              (road(pos) - road(pos - 5)) * -10) *
+            (slow > 0 ? 0.48 : 1);
+          pos += velocity * dt;
+          if (height) {
+            vy -= 1520 * dt;
+            height += vy * dt;
+            if (spin) spin = Math.min(1, spin + dt * 3.25);
+            if (height <= 0) {
+              if (spin) {
+                flips++;
+                score += 40;
+                notice("Kickflip +40", 0.65);
+                hud();
+                tone(680);
+              }
+              spin = height = vy = 0;
+            }
+          }
+          for (let obj of items) {
+            if (obj.hit || Math.abs(obj.x - pos) > 24) continue;
+            if (obj.drone) {
+              obj.hit = true;
+              if (slideTime > 0) {
+                score += 60;
+                notice("Low pass +60", 0.8);
+                tone(780);
+                hud();
+              } else {
+                slow = 0.85;
+                boost = 0;
+                tone(110);
+                notice("Slide ↓ under drones", 1.1);
+              }
+            } else if (obj.cone) {
+              if (height < 34) {
+                slow = 0.7;
+                boost = 0;
+                obj.hit = true;
+                tone(110);
+                notice("Cone! Jump a little earlier", 0.85);
+              }
+            } else if (Math.abs(obj.h - height - 33) < 53) {
+              obj.hit = true;
+              score += 5;
+              coins++;
+              tone(710 + (coins % 5) * 72);
+              hud();
+            }
+          }
+          if (idx < 12 && pos >= gate(idx) - 65) {
+            pos = gate(idx) - 65;
+            slideTime = spin = height = vy = 0;
+            ask();
+          }
+          if (pos >= gate(11) + 760) finish();
+        }
+        function street(x, y, X, Y, ramp = false) {
+          c.save();
+          c.translate(x, y);
+          c.transform(1, (Y - y) / (X - x), 0, 1, 0, 0);
+          let w = X - x;
+          rect(0, 0, w, 500, "#151234");
+          rect(0, 0, w, 34, "#373064");
+          rect(0, 0, w, 6, ramp ? mint : "#fff4d1");
+          rect(0, 7, w, 4, ramp ? "#109493" : pink);
+          rect(0, 32, w, 4, "#7350a1");
+          c.beginPath();
+          c.rect(0, 0, w, 500);
+          c.clip();
+          for (let j = 0; j < w; j += 60) {
+            rect(j, 19, 36, 4, ramp ? mint : "#f9a66e");
+            rect(j + 8, 54, 42, 100, "#211e4b");
+            rect(j + 9, 56, 39, 6, "#463474");
+            for (let a = 0; a < 4; a++)
+              rect(
+                j + 14,
+                73 + a * 20,
+                28,
+                9,
+                hash(j + a) > 0.68 ? "#dd5082" : "#373374",
+              );
+          }
+          c.restore();
+        }
+        function graph(q, x, y) {
+          const w = q.run * unit,
+            h = q.rise * unit;
+          rect(x - 42, y - 159, w + 84, 318, "#100d34e8");
+          for (let n = -3; n <= 3; n++)
+            line("#524d7c", 1, x - 20, y + n * 40, x + w + 20, y + n * 40);
+          for (let n = 0; n <= q.run; n++)
+            line("#524d7c", 1, x + n * 40, y - 145, x + n * 40, y + 145);
+          if (idx === 7) {
+            line(mint, 6, x + 80, y + 80, x + 80, y - 80);
+            for (let a of [-1, 1]) {
+              dot(x + 80, y + a * 80, 8, gold);
+              label(a === 1 ? "(2, 1)" : "(2, 5)", x + 126, y + a * 80, 16);
+            }
+            return;
+          }
+          let help = difficulty === 0 || attempts || state === "solved";
+          if (help) {
+            line(gold, 3, x, y, x + w, y, x + w, y - h);
+            label("run " + q.run, x + w / 2, y + (h < 0 ? -62 : 62), 17, gold);
+            if (h && !(q.skill === "Missing height" && state === "ask"))
+              label(
+                "rise " + q.rise,
+                x + w / 2,
+                y + (h < 0 ? -87 : 87),
+                16,
+                gold,
+              );
+          }
+          if (wrong !== null) {
+            c.save();
+            c.beginPath();
+            c.rect(x - 20, y - 149, w + 40, 298);
+            c.clip();
+            const offset = wrongOffset;
+            if (isFinite(wrong))
+              line(pink, 5, x, y - offset, x + w, y - w * wrong - offset);
+            else line(pink, 5, x, y - 145, x, y + 145);
+            c.restore();
+          }
+          c.setLineDash(state === "solved" ? [] : [7, 7]);
+          line(mint, 4, x, y, x + w, y - h);
+          c.setLineDash([]);
+          dot(x, y, 8, mint);
+          dot(x + w, y - h, 8, mint);
+          label(
+            "A (" + q.x + "," + q.y + ")",
+            x + 14,
+            y + (h < 0 ? -17 : 26),
+            16,
+          );
+          label(
+            "B (" +
+              (q.x + q.run) +
+              "," +
+              (q.skill === "Missing height" && state === "ask"
+                ? "?"
+                : q.y + q.rise) +
+              ")",
+            x + w - 12,
+            y - h + (h < 0 ? 26 : -17),
+            16,
+          );
+        }
+        function draw(t) {
+          if (state === "home") {
+            back(t * 28);
+            street(-100, 595, 1100, 330);
+            c.save();
+            c.translate(745, 337 + Math.sin(t * 2) * 5);
+            c.rotate(-0.18);
+            rider(0, 0, 2.5, 0, t, true, 0.12);
+            c.restore();
+            for (let j = 0; j < 3; j++) {
+              let x = 873 + j * 43,
+                y = 251 - j * 21;
+              dot(x, y, 16, ink);
+              dot(x, y, 13, gold);
+              label("♦", x, y + 7, 21, "#ed8325");
+            }
+            return;
+          }
+          back(pos);
+          const stopped = state === "ask" || state === "solved";
+          let origin = pos - 185,
+            base = (stopped ? 275 : 335) - road(pos);
+          for (let i = 0; i <= 12; i++) {
+            let left = i ? gate(i - 1) + route[i - 1].run * unit : -500,
+              right = gate(i);
+            if (right + 240 < origin || left > origin + 1000) continue;
+            let y = road(left) + base;
+            street(left - origin, y, right - origin, y);
+            if (i < 12) {
+              let x = right - origin,
+                q = route[i];
+              if (i < idx)
+                street(x, y, x + q.run * unit, y - q.rise * unit, true);
+              else if (!stopped) {
+                rect(x - 12, y - 103, 6, 103, ink);
+                rect(x - 78, y - 118, 87, 40, ink);
+                label("m = ?", x - 34, y - 91, 20, mint);
+                for (let a = 0; a < 3; a++)
+                  line(
+                    gold,
+                    5,
+                    x - 107 - a * 28,
+                    y - 40,
+                    x - 97 - a * 28,
+                    y - 30,
+                    x - 107 - a * 28,
+                    y - 20,
+                  );
+              }
+            }
+          }
+          if (stopped) graph(route[idx], 250, 275);
+          for (let obj of items) {
+            let x = obj.x - origin;
+            if (obj.hit || x < -24 || x > 1024) continue;
+            let y = road(obj.x) + base;
+            if (obj.drone) {
+              let cy = y - 84 + Math.sin(t * 7) * 3;
+              rect(x - 46, cy - 52, 92, 24, ink);
+              label("SLIDE ↓", x, cy - 34, 18, mint);
+              for (let j of [-1, 1]) {
+                rect(x + j * 26 - 4, cy - 18, 8, 20, ink);
+                rect(x + j * 26 - 14, cy - 20, 28, 4, mint);
+              }
+              rect(x - 31, cy - 10, 62, 25, ink);
+              rect(x - 24, cy - 5, 48, 15, pink);
+              rect(x - 14, cy - 3, 28, 8, ink);
+              rect(x - 7, cy, 14, 3, gold);
+            } else if (obj.cone) {
+              poly(ink, x - 20, y, x - 4, y - 45, x + 4, y - 45, x + 20, y);
+              poly("#ff542d", x - 15, y - 4, x, y - 41, x + 15, y - 4);
+              rect(x - 8, y - 23, 16, 7, white);
+              rect(x - 21, y - 6, 42, 6, pink);
+            } else {
+              y -= obj.h + Math.sin(t * 5 + x * 0.02) * 3;
+              dot(x, y, 15, ink);
+              dot(x, y, 12, gold);
+              dot(x, y, 9, "#ff9c22");
+              label("♦", x, y + 6, 18, gold);
+            }
+          }
+          let end = gate(11) + 760 - origin;
+          if (end < 1000) {
+            let y = base + road(gate(11) + 760);
+            rect(end, y - 180, 7, 180, white);
+            for (let i = 0; i < 6; i++)
+              for (let j = 0; j < 3; j++)
+                rect(
+                  end + i * 16,
+                  y - 180 + j * 16,
+                  16,
+                  16,
+                  (i + j) % 2 ? white : ink,
+                );
+          }
+          let y = base + road(pos);
+          if (boost > 0)
+            for (let i = 0; i < 9; i++)
+              rect(80 + hash(i + t) * 58, y - height - i * 8, 44, 2, mint);
+          c.save();
+          if (slideTime > 0) {
+            c.translate(0, y * 0.45);
+            c.scale(1, 0.55);
+          }
+          rider(
+            185,
+            y - height,
+            1,
+            (road(pos + 3) - road(pos - 3)) / 7,
+            t,
+            height,
+            spin * Math.PI * 2,
+          );
+          c.restore();
+        }
+        let last = 0;
+        function frame(now) {
+          let dt = Math.min(0.06, (now - last) / 1000);
+          last = now;
+          while (dt > 0 && state === "run") {
+            step(Math.min(dt, 1 / 120));
+            dt -= 1 / 120;
+          }
+          if (state !== "paused" && state !== "done") draw(now / 1000);
+          requestAnimationFrame(frame);
+        }
+        skyline(0);
+        requestAnimationFrame(frame);
+      })();
+    </script>
+  </body>
+</html>
