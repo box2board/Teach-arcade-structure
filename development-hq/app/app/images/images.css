@@ -38,3 +38,7 @@
 .imagepublish button{margin:6px 10px 6px 0;white-space:normal}
 .pubtabs button[aria-pressed=false]{color:#235c85;background:#edf4fa}
 @media(max-width:650px){.pubpair{grid-template-columns:1fr}.pubpanel{padding:12px}}
+.drafttools,.releasebox{padding:16px;margin:16px 0;border-radius:12px;background:#eaf3fa}
+.drafttools button,.releasebox button{margin:0 8px 8px 0;white-space:normal}
+.drafttools small,.releasebox label{display:block}
+.releasebox h3{margin-top:0}

@@ -1,3 +1,4 @@
+import {seal,reverse} from './image-approval.js';
 import {createHash} from 'node:crypto';
 import sharp from 'sharp';
 
@@ -54,11 +55,18 @@ export function changes(release,files){
   }
   for(const name of ['placements','tiles']){
     const targets=release.targets.filter(k=>k.startsWith('/')===(name==='tiles'));
-    if(targets.length)set(name,{...files[name],...Object.fromEntries(targets.map(k=>[k,release.id]))});
+    if(targets.length){
+      const updated={...files[name]};
+      for(const k of targets){
+        if(release.restore?.[k]===null)delete updated[k];
+        else updated[k]=release.restore?.[k]??release.id;
+      }
+      set(name,updated);
+    }
   }
   return result;
 }
-export async function stage(release,encoded,request){
+export async function stage(release,encoded,request,key,rollback){
   const base=(await request('/commits/main')).sha;
   async function file(path){
     const remote=await request('/contents/'+path+'?ref='+base);
@@ -68,20 +76,23 @@ export async function stage(release,encoded,request){
   check(inventory.split('"')[1]===encoded,'The inventory changed. Refresh HQ before continuing.');
   const names=['additions','placements','tiles'];
   const files=Object.fromEntries(await Promise.all(names.map(async n=>[n,JSON.parse(await file('data/images/'+n+'.json'))])));
+  if(rollback)release=reverse(rollback.data,files,rollback.rows);
   const updates=changes(release,files);
+  const before=release.targets.map(k=>[k,files[k.startsWith('/')?'tiles':'placements'][k]??null]);
+  const after=Object.fromEntries(release.targets.map(k=>[k,release.restore?release.restore[k]:release.id]));
   const tree=await Promise.all(Object.entries(updates).map(async ([path,value])=>{
     const blob=await request('/git/blobs',{encoding:'base64',content:Buffer.from(value).toString('base64')});
     return {path,mode:'100644',type:'blob',sha:blob.sha};
   }));
-  const branch='hq-images/'+digest(base+JSON.stringify(tree)).slice(0,24);
+  const branch='hq-images/'+digest(base+JSON.stringify(tree)+crypto.randomUUID()).slice(0,24);
   const root=await request('/git/trees',{base_tree:base,tree});
   const commit=await request('/git/commits',{message:'Stage reviewed artwork '+release.id,tree:root.sha,parents:[base]});
   check((await request('/commits/main')).sha===base,'Website changed during review. Retry with current data.');
   await request('/git/refs',{ref:'refs/heads/'+branch,sha:commit.sha});
   try{
     const pr=await request('/pulls',{head:branch,base:'main',draft:true,title:'Image review • '+release.id,
-      body:['Review the generated image build and website preview before approving.','Previous image: '+(release.original||'none'),'Assignments: '+(release.targets.join(', ')||'library only'),'Source revision: '+base].join('\n\n')});
-    return {url:pr.html_url,message:'Draft created. Wait for the generated files and review the preview before merging.'};
+      body:['<!-- image-receipt:'+seal({branch,base,source:commit.sha,before,after,id:release.id},key)+' -->','Review the generated image build and website preview before approving.','Previous image: '+(release.original||'none'),'Assignments: '+(release.targets.join(', ')||'library only'),'Source revision: '+base].join('\n\n')});
+    return {number:pr.number,url:pr.html_url,message:'Draft created. Wait for the generated files and review the preview before merging.'};
   }catch{
     return {url:'https://github.com/box2board/Teach-arcade-structure/compare/main...'+branch,message:'Branch created. Open the comparison to finish creating the draft.'};
   }
