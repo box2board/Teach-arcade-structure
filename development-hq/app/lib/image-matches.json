@@ -1,28 +1,7 @@
 {
-  "compared": 1068,
-  "skipped": 684,
-  "failures": [
-    "/brain-arcade/jigsaw-puzzle/assets/autumn-train-journey-thumb.webp",
-    "/brain-arcade/jigsaw-puzzle/assets/autumn-train-journey.webp",
-    "/brain-arcade/jigsaw-puzzle/assets/coral-reef-garden-thumb.webp",
-    "/brain-arcade/jigsaw-puzzle/assets/coral-reef-garden.webp",
-    "/brain-arcade/jigsaw-puzzle/assets/enchanted-waterfall-thumb.webp",
-    "/brain-arcade/jigsaw-puzzle/assets/enchanted-waterfall.webp",
-    "/brain-arcade/jigsaw-puzzle/assets/harvest-market-thumb.webp",
-    "/brain-arcade/jigsaw-puzzle/assets/harvest-market.webp",
-    "/brain-arcade/jigsaw-puzzle/assets/lakeside-campout-thumb.webp",
-    "/brain-arcade/jigsaw-puzzle/assets/lakeside-campout.webp",
-    "/brain-arcade/jigsaw-puzzle/assets/lighthouse-bay-thumb.webp",
-    "/brain-arcade/jigsaw-puzzle/assets/lighthouse-bay.webp",
-    "/brain-arcade/jigsaw-puzzle/assets/moonlit-observatory-thumb.webp",
-    "/brain-arcade/jigsaw-puzzle/assets/moonlit-observatory.webp",
-    "/brain-arcade/jigsaw-puzzle/assets/mountain-meadow-thumb.webp",
-    "/brain-arcade/jigsaw-puzzle/assets/mountain-meadow.webp",
-    "/brain-arcade/jigsaw-puzzle/assets/secret-garden-thumb.webp",
-    "/brain-arcade/jigsaw-puzzle/assets/secret-garden.webp",
-    "/brain-arcade/jigsaw-puzzle/assets/woodland-treehouse-thumb.webp",
-    "/brain-arcade/jigsaw-puzzle/assets/woodland-treehouse.webp"
-  ],
+  "compared": 1078,
+  "skipped": 694,
+  "failures": [],
   "pairs": [
     [
       "fbb5280ff868d9d7",
@@ -281,5 +260,5 @@
       "14af48b83ea07786"
     ]
   ],
-  "snapshot": "82fe7e29ee21fce6a882607bd7ff8dc3f20b3ca7a1f292526119988792a055e6"
+  "snapshot": "a09b9a17089945ef2b3a7dd1090ea43c9d14f048606413dfdf55edf2079b26f7"
 }

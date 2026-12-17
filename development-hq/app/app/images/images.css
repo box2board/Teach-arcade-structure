@@ -25,3 +25,20 @@
 .artdesk .artfilters>*{min-width:0}
 @media(max-width:950px){.artdesk .artmetrics{grid-template-columns:repeat(3,1fr)}.artfilters>*{flex-basis:42%!important}}
 @media(max-width:580px){.artdesk{padding:16px}.artdesk .artmetrics{grid-template-columns:repeat(2,1fr)}.artfilters>*{flex-basis:100%!important}.artdesk .artbar button{width:auto;white-space:normal}}
+.pubpanel{border:1px solid #b2cadd;border-radius:14px;background:white;padding:18px;margin:18px 0}
+.pubpanel summary{color:#12549a;font-size:18px}
+.imagepublish fieldset{border:0;min-width:0;margin:18px 0 0;padding:4px 0}
+.imagepublish legend{font-size:18px;font-weight:750;color:#174566}
+.imagepublish .pick{display:flex;align-items:center;gap:12px;background:#eef5fc;border-radius:8px;padding:10px}
+.artdesk .pick input{width:19px;height:19px;flex-shrink:0}
+.pubpair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pubpair label{margin:0}.pubpair img,.pubpair .placeholder{border-radius:10px;margin-top:10px}
+.artdesk .pubpair img{object-fit:cover}
+.pubpair .placeholder{display:grid;place-content:center;color:#4b647c}
+.imagepublish button{margin:6px 10px 6px 0;white-space:normal}
+.pubtabs button[aria-pressed=false]{color:#235c85;background:#edf4fa}
+@media(max-width:650px){.pubpair{grid-template-columns:1fr}.pubpanel{padding:12px}}
+.drafttools,.releasebox{padding:16px;margin:16px 0;border-radius:12px;background:#eaf3fa}
+.drafttools button,.releasebox button{margin:0 8px 8px 0;white-space:normal}
+.drafttools small,.releasebox label{display:block}
+.releasebox h3{margin-top:0}

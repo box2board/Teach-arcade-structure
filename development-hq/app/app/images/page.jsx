@@ -11,5 +11,7 @@ export default async function Images(){
   await requireAdmin();
   const inventory=JSON.parse(gunzipSync(Buffer.from(encoded,'base64')).toString());
   const fresh=createHash('sha256').update(encoded).digest('hex')===matches.snapshot;
-  return <Browser {...inventory} matches={fresh?matches:null}/>;
+  const enabled=!!process.env.HQ_IMAGE_GITHUB_TOKEN&&process.env.HQ_IMAGE_STAGING==='enabled';
+  const allowPublish=enabled&&process.env.HQ_IMAGE_PUBLISH==='enabled'&&process.env.VERCEL_ENV==='production';
+  return <Browser allowPublish={allowPublish} enabled={enabled} {...inventory} matches={fresh?matches:null}/>;
 }
