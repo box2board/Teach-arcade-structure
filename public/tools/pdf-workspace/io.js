@@ -1,7 +1,7 @@
 import { unzipSync, zipSync, strToU8, strFromU8 } from './modules/browser.js';
 const { PDFDocument } = PDFLib;
 export const formats =
-  'pdf jpg jpeg jfif png webp gif bmp svg heic heif tif tiff txt csv md xml html htm docx pptx xlsx odt ods odp epub fb2 zip cbz'.split(
+  'pdf jpg jpeg jfif png webp gif bmp svg heic heif tif tiff txt csv md xml html htm docx pptx xlsx odt ods odp epub fb2 zip cbz doc xls ppt rtf wps djvu djv dwg dxf pages pub ai chm hwp cbr eml mobi xps oxps'.split(
     ' ',
   );
 export const ext = (name) => name.split('.').pop().toLowerCase();
@@ -57,7 +57,7 @@ export async function render(page, scale, rotation = 0) {
   await page.render({ canvasContext: c.getContext('2d'), viewport }).promise;
   return c;
 }
-function unpack(bytes, include) {
+export function unpack(bytes, include) {
   let size = 0,
     count = 0;
   return unzipSync(bytes, {
@@ -72,7 +72,7 @@ function unpack(bytes, include) {
 const parse = (bytes) =>
   new DOMParser().parseFromString(strFromU8(bytes), 'application/xml');
 const nodes = (xml, name) => Array.from(xml.getElementsByTagNameNS('*', name));
-function textContent(bytes, type) {
+export function textContent(bytes, type) {
   if (['txt', 'csv', 'md', 'xml'].includes(type)) return strFromU8(bytes);
   if (['html', 'htm'].includes(type)) {
     const template = document.createElement('template');
@@ -123,7 +123,7 @@ function textContent(bytes, type) {
     })
     .join('\n\n');
 }
-async function addText(doc, text, limit) {
+export async function addText(doc, text, limit) {
   if (!text.trim()) throw Error('No readable text');
   if (text.length > 600000) throw Error('Document too long');
   const font = await doc.embedFont('Helvetica'),
@@ -171,18 +171,16 @@ export async function tiff() {
   }
   return window.UTIF;
 }
-async function addImage(doc, bytes, type, limit) {
+export async function addImage(doc, bytes, type, limit) {
   const place = async (c) => {
     if (doc.getPageCount() >= limit) throw Error('Too many pages');
     const image = await doc.embedPng(c.toDataURL());
     const fit = image.scale(Math.min(576 / image.width, 756 / image.height));
-    doc
-      .addPage([612, 792])
-      .drawImage(image, {
-        x: (612 - fit.width) / 2,
-        y: (792 - fit.height) / 2,
-        ...fit,
-      });
+    doc.addPage([612, 792]).drawImage(image, {
+      x: (612 - fit.width) / 2,
+      y: (792 - fit.height) / 2,
+      ...fit,
+    });
   };
   if (['tif', 'tiff'].includes(type)) {
     const u = await tiff();
@@ -225,7 +223,39 @@ export async function source(file, limit) {
   if (!formats.includes(type)) throw Error('Unsupported file type');
   let bytes = new Uint8Array(await file.arrayBuffer()),
     doc;
-  if (type === 'pdf') {
+  const required = ['doc', 'xls', 'ppt', 'rtf'].includes(type);
+  const useOffice =
+    required ||
+    (document.getElementById('layout').checked &&
+      [
+        'docx',
+        'xlsx',
+        'pptx',
+        'odt',
+        'ods',
+        'odp',
+        'csv',
+        'html',
+        'htm',
+      ].includes(type));
+  if (useOffice) {
+    if (
+      !document.getElementById('layout').checked &&
+      !confirm(
+        'This file needs the optional Office engine (78 MB first download). Load it now?',
+      )
+    )
+      throw Error('Import cancelled.');
+    document.getElementById('status').textContent =
+      'Loading Office layout engine and converting ' + file.name + '…';
+    bytes = await (await import('./office.js')).office(bytes, file.name);
+  }
+  if (
+    type === 'ai' &&
+    !new TextDecoder().decode(bytes.slice(0, 1024)).includes('%PDF-')
+  )
+    throw Error('Save with PDF compatibility enabled in Illustrator.');
+  if (type === 'pdf' || type === 'ai' || useOffice) {
     try {
       doc = await PDFDocument.load(bytes);
     } catch (e) {
@@ -243,7 +273,13 @@ export async function source(file, limit) {
   } else {
     doc = await PDFDocument.create();
     const imageTypes = formats.slice(1, 13);
-    if (['zip', 'cbz'].includes(type)) {
+    if (
+      'wps djvu djv dwg dxf pages pub chm hwp cbr eml mobi xps oxps'
+        .split(' ')
+        .includes(type)
+    ) {
+      await (await import('./imports.js')).extra(doc, bytes, type, limit, file);
+    } else if (['zip', 'cbz'].includes(type)) {
       const entries = unpack(
         bytes,
         (n) => imageTypes.includes(ext(n)) && !n.startsWith('__MACOSX'),

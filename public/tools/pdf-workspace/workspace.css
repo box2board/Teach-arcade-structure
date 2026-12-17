@@ -485,3 +485,91 @@ dialog form button {
 dialog label {
   overflow-wrap: anywhere;
 }
+#catalog {
+  background: #142e52;
+  color: white;
+}
+#catalog:hover {
+  background: #28548c;
+}
+#directory {
+  width: 1080px;
+  padding: clamp(12px, 2vw, 26px);
+}
+#directory h2 {
+  margin: 0;
+  font-size: 22px;
+}
+#closeTools {
+  margin-left: auto;
+}
+#categories {
+  margin-top: 12px;
+}
+#categories [aria-pressed='true'] {
+  background: #214cdc;
+  color: white;
+}
+#choices {
+  max-height: 55vh;
+  overflow: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(225px, 100%), 1fr));
+  gap: 10px;
+  padding: 5px;
+}
+#choices button {
+  display: flex;
+  align-items: start;
+  flex-direction: column;
+  gap: 9px;
+  padding: 16px;
+  text-align: left;
+}
+#choices strong {
+  font-size: 15px;
+}
+#choices span {
+  font-weight: 400;
+  line-height: 1.45;
+  color: #4c617e;
+}
+#choices small {
+  margin-top: auto;
+  color: #315a99;
+}
+#stampColor {
+  height: 42px;
+  padding: 4px;
+}
+[hidden] {
+  display: none !important;
+}
+#reader {
+  width: 1100px;
+}
+#reader #pageNo {
+  width: 76px;
+}
+#reader #findText {
+  width: min(60%, 350px);
+}
+#paperPreview {
+  height: 64vh;
+  background: #dce4ef;
+  overflow: auto;
+  padding: 12px;
+}
+#paperPreview canvas {
+  display: block;
+  margin: auto;
+  box-shadow: 0 2px 12px #10203026;
+}
+#found {
+  font-size: 13px;
+  max-height: 4em;
+  overflow: auto;
+}
+#share {
+  overflow-wrap: anywhere;
+}

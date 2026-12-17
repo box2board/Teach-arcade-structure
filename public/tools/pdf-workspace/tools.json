@@ -1,0 +1,786 @@
+[
+  {
+    "name": "PDF Summarizer",
+    "group": "Read & AI",
+    "action": "ai:Summarize",
+    "status": "Device dependent",
+    "detail": "Use a local model to summarize pages, or review key sentences when unavailable.",
+    "reference": "https://pdfcandy.com/pdf-summarizer.html"
+  },
+  {
+    "name": "Chat with PDF",
+    "group": "Read & AI",
+    "action": "ai:Ask a question",
+    "status": "Device dependent",
+    "detail": "Ask about packet text. Without a browser model, see matching passages instead.",
+    "reference": "https://pdfcandy.com/pdf-chat.html"
+  },
+  {
+    "name": "Translate PDF",
+    "group": "Read & AI",
+    "action": "ai:Translate",
+    "status": "Device dependent",
+    "detail": "Translate from English to a supported browser language. Text output only.",
+    "reference": "https://pdfcandy.com/pdf-translator.html"
+  },
+  {
+    "name": "PDF Editor",
+    "group": "Edit",
+    "action": "pen:Text",
+    "status": "Limited",
+    "detail": "Place text, draw, sign and add pictures. Applying edits flattens the edited page.",
+    "reference": "https://pdfcandy.com/edit-pdf.html"
+  },
+  {
+    "name": "Compress PDF",
+    "group": "Print & protect",
+    "action": "quality:lossless",
+    "status": "Available",
+    "detail": "Try lossless repacking or flatten to JPEG at two resolutions. Size savings depend on content.",
+    "reference": "https://pdfcandy.com/compress-pdf.html"
+  },
+  {
+    "name": "Merge PDF",
+    "group": "Organize",
+    "action": "add",
+    "status": "Available",
+    "detail": "Combine documents and photos in import order. Reorder thumbnails before export.",
+    "reference": "https://pdfcandy.com/merge-pdf.html"
+  },
+  {
+    "name": "Split PDF",
+    "group": "Organize",
+    "action": "group",
+    "status": "Available",
+    "detail": "Separate every page, split in half, use fixed groups or enter comma-separated ranges.",
+    "reference": "https://pdfcandy.com/split-pdf.html"
+  },
+  {
+    "name": "Unlock PDF",
+    "group": "Print & protect",
+    "action": "add",
+    "status": "Available",
+    "detail": "Open a protected file with its password and export without a new password.",
+    "reference": "https://pdfcandy.com/unlock-pdf.html"
+  },
+  {
+    "name": "Protect PDF",
+    "group": "Print & protect",
+    "action": "password",
+    "status": "Available",
+    "detail": "Set a password to encrypt exported PDFs with AES-256.",
+    "reference": "https://pdfcandy.com/protect-pdf.html"
+  },
+  {
+    "name": "Rotate PDF",
+    "group": "Organize",
+    "action": "rotateAll",
+    "status": "Available",
+    "detail": "Rotate a single thumbnail or a page range in 90° steps.",
+    "reference": "https://pdfcandy.com/rotate-pdf.html"
+  },
+  {
+    "name": "Crop PDF",
+    "group": "Organize",
+    "action": "pen:Crop",
+    "status": "Limited",
+    "detail": "Drag over the area to keep on an edited page, or set a uniform margin in Page layout.",
+    "reference": "https://pdfcandy.com/crop-pdf.html"
+  },
+  {
+    "name": "Sign PDF",
+    "group": "Edit",
+    "action": "pen:Sign",
+    "status": "Available",
+    "detail": "Draw a signature. Use Text to type or Image to place a saved signature. No certificate signing.",
+    "reference": "https://pdfcandy.com/sign-pdf.html"
+  },
+  {
+    "name": "Edit PDF Metadata",
+    "group": "Print & protect",
+    "action": "author",
+    "status": "Limited",
+    "detail": "Use the output name as title and set author and subject for the new packet.",
+    "reference": "https://pdfcandy.com/edit-pdf-meta.html"
+  },
+  {
+    "name": "Delete PDF Pages",
+    "group": "Organize",
+    "action": "deleteRange",
+    "status": "Available",
+    "detail": "Delete a selected page or range, with undo.",
+    "reference": "https://pdfcandy.com/delete-pages.html"
+  },
+  {
+    "name": "Rearrange PDF Pages",
+    "group": "Organize",
+    "action": "range",
+    "status": "Available",
+    "detail": "Drag pages, use arrow buttons or specify a custom output order.",
+    "reference": "https://pdfcandy.com/rearrange-pdf.html"
+  },
+  {
+    "name": "Extract Pages from PDF",
+    "group": "Organize",
+    "action": "range",
+    "status": "Available",
+    "detail": "Download one page or enter a range. Use split for separate files.",
+    "reference": "https://pdfcandy.com/extract-pages-from-pdf.html"
+  },
+  {
+    "name": "Extract Text from PDF",
+    "group": "From PDF",
+    "action": "format:txt",
+    "status": "Limited",
+    "detail": "Export selectable text from the current range. Use OCR for scanned pages.",
+    "reference": "https://pdfcandy.com/extract-text.html"
+  },
+  {
+    "name": "Word to PDF",
+    "group": "To PDF",
+    "action": "add",
+    "status": "Available",
+    "detail": "DOC and DOCX. Legacy files require the Office engine.",
+    "reference": "https://pdfcandy.com/word-to-pdf.html"
+  },
+  {
+    "name": "JPG to PDF",
+    "group": "To PDF",
+    "action": "add",
+    "status": "Available",
+    "detail": "Decode the image and fit it to a Letter page.",
+    "reference": "https://pdfcandy.com/jpg-to-pdf.html"
+  },
+  {
+    "name": "PNG to PDF",
+    "group": "To PDF",
+    "action": "add",
+    "status": "Available",
+    "detail": "Decode the image and fit it to a Letter page.",
+    "reference": "https://pdfcandy.com/png-to-pdf.html"
+  },
+  {
+    "name": "EPUB to PDF",
+    "group": "To PDF",
+    "action": "add",
+    "status": "Limited",
+    "detail": "Extract chapter text in filename order. Images and book styling are omitted.",
+    "reference": "https://pdfcandy.com/epub-to-pdf.html"
+  },
+  {
+    "name": "to PDF",
+    "group": "To PDF",
+    "action": "add",
+    "status": "Available",
+    "detail": "Add local files to combine them into a single packet.",
+    "reference": "https://pdfcandy.com/convert-to-pdf.html"
+  },
+  {
+    "name": "DOCX to PDF",
+    "group": "To PDF",
+    "action": "add",
+    "status": "Available",
+    "detail": "Enable Office layout to retain formatting, or import text only.",
+    "reference": "https://pdfcandy.com/docx-to-pdf.html"
+  },
+  {
+    "name": "Excel to PDF",
+    "group": "To PDF",
+    "action": "add",
+    "status": "Available",
+    "detail": "Import XLS or XLSX. Standard XLSX import extracts cells. Use Office layout for formatting.",
+    "reference": "https://pdfcandy.com/excel-to-pdf.html"
+  },
+  {
+    "name": "Image to PDF",
+    "group": "To PDF",
+    "action": "add",
+    "status": "Available",
+    "detail": "Combine supported photos and graphics as Letter pages.",
+    "reference": "https://pdfcandy.com/image-to-pdf.html"
+  },
+  {
+    "name": "PPT to PDF",
+    "group": "To PDF",
+    "action": "add",
+    "status": "Available",
+    "detail": "Legacy slides use the optional Office engine.",
+    "reference": "https://pdfcandy.com/ppt-to-pdf.html"
+  },
+  {
+    "name": "PPTX to PDF",
+    "group": "To PDF",
+    "action": "add",
+    "status": "Available",
+    "detail": "Choose Office layout for rendered slides, or extract slide text.",
+    "reference": "https://pdfcandy.com/pptx-to-pdf.html"
+  },
+  {
+    "name": "HEIC to PDF",
+    "group": "To PDF",
+    "action": "add",
+    "status": "Available",
+    "detail": "Decode the image and fit it to a Letter page.",
+    "reference": "https://pdfcandy.com/heic-to-pdf.html"
+  },
+  {
+    "name": "HTML to PDF",
+    "group": "To PDF",
+    "action": "add",
+    "status": "Limited",
+    "detail": "Extract HTML text or use Office layout on saved HTML. Scripts are not run.",
+    "reference": "https://pdfcandy.com/html-to-pdf.html"
+  },
+  {
+    "name": "DjVu to PDF",
+    "group": "To PDF",
+    "action": "add",
+    "status": "Limited",
+    "detail": "Render bundled DjVu pages as images. External page dependencies are unsupported.",
+    "reference": "https://pdfcandy.com/djvu-to-pdf.html"
+  },
+  {
+    "name": "PAGES to PDF",
+    "group": "To PDF",
+    "action": "add",
+    "status": "Limited",
+    "detail": "Use an embedded Quick Look PDF or explicitly import only the cover preview.",
+    "reference": "https://pdfcandy.com/pages-to-pdf.html"
+  },
+  {
+    "name": "TIFF to PDF",
+    "group": "To PDF",
+    "action": "add",
+    "status": "Available",
+    "detail": "Render frames from supported TIFF images as individual pages.",
+    "reference": "https://pdfcandy.com/tiff-to-pdf.html"
+  },
+  {
+    "name": "TXT to PDF",
+    "group": "To PDF",
+    "action": "add",
+    "status": "Available",
+    "detail": "Wrap plain text on Letter pages.",
+    "reference": "https://pdfcandy.com/txt-to-pdf.html"
+  },
+  {
+    "name": "ODT to PDF",
+    "group": "To PDF",
+    "action": "add",
+    "status": "Available",
+    "detail": "Choose Office layout for formatting or import text only.",
+    "reference": "https://pdfcandy.com/odt-to-pdf.html"
+  },
+  {
+    "name": "SVG to PDF",
+    "group": "To PDF",
+    "action": "add",
+    "status": "Limited",
+    "detail": "Render SVG graphics as a page image.",
+    "reference": "https://pdfcandy.com/svg-to-pdf.html"
+  },
+  {
+    "name": "CSV to PDF",
+    "group": "To PDF",
+    "action": "add",
+    "status": "Available",
+    "detail": "Import CSV as text or use the optional Office layout engine.",
+    "reference": "https://pdfcandy.com/csv-to-pdf.html"
+  },
+  {
+    "name": "RTF to PDF",
+    "group": "To PDF",
+    "action": "add",
+    "status": "Available",
+    "detail": "Render formatted RTF with the optional Office engine.",
+    "reference": "https://pdfcandy.com/rtf-to-pdf.html"
+  },
+  {
+    "name": "MOBI to PDF",
+    "group": "To PDF",
+    "action": "add",
+    "status": "Limited",
+    "detail": "Extract text from unencrypted plain or PalmDOC-compressed MOBI books.",
+    "reference": "https://pdfcandy.com/mobi-to-pdf.html"
+  },
+  {
+    "name": "DWG to PDF",
+    "group": "To PDF",
+    "action": "add",
+    "status": "Experimental",
+    "detail": "Basic model-space lines, polylines and circles only. Other geometry and text may be absent.",
+    "reference": "https://pdfcandy.com/dwg-to-pdf.html"
+  },
+  {
+    "name": "PUB to PDF",
+    "group": "To PDF",
+    "action": "add",
+    "status": "Experimental",
+    "detail": "Attempt text extraction from a Publisher Quill stream. No layout or images.",
+    "reference": "https://pdfcandy.com/pub-to-pdf.html"
+  },
+  {
+    "name": "XPS to PDF",
+    "group": "To PDF",
+    "action": "add",
+    "status": "Limited",
+    "detail": "Extract Unicode glyph text only. Paths and outlines are omitted.",
+    "reference": "https://pdfcandy.com/xps-to-pdf.html"
+  },
+  {
+    "name": "XML to PDF",
+    "group": "To PDF",
+    "action": "add",
+    "status": "Limited",
+    "detail": "Print XML source as plain text.",
+    "reference": "https://pdfcandy.com/xml-to-pdf.html"
+  },
+  {
+    "name": "PDF OCR",
+    "group": "From PDF",
+    "action": "format:ocr",
+    "status": "Limited",
+    "detail": "Choose one of six languages. Export plain text, editable Word or a searchable PDF.",
+    "reference": "https://pdfcandy.com/pdf-ocr.html"
+  },
+  {
+    "name": "PDF to Word",
+    "group": "From PDF",
+    "action": "format:docx",
+    "status": "Limited",
+    "detail": "Export the text in reading order without the original layout.",
+    "reference": "https://pdfcandy.com/pdf-to-word.html"
+  },
+  {
+    "name": "PDF to JPG",
+    "group": "From PDF",
+    "action": "format:JPG",
+    "status": "Available",
+    "detail": "Render one image per page. Multiple images download in a ZIP.",
+    "reference": "https://pdfcandy.com/pdf-to-jpg.html"
+  },
+  {
+    "name": "PDF to PNG",
+    "group": "From PDF",
+    "action": "format:PNG",
+    "status": "Available",
+    "detail": "Render one image per page. Multiple images download in a ZIP.",
+    "reference": "https://pdfcandy.com/pdf-to-png.html"
+  },
+  {
+    "name": "PDF to EPUB",
+    "group": "From PDF",
+    "action": "format:epub",
+    "status": "Limited",
+    "detail": "Export the text in reading order without the original layout.",
+    "reference": "https://pdfcandy.com/pdf-to-epub.html"
+  },
+  {
+    "name": "PDF to DOCX",
+    "group": "From PDF",
+    "action": "format:docx",
+    "status": "Limited",
+    "detail": "Export the text in reading order without the original layout.",
+    "reference": "https://pdfcandy.com/pdf-to-docx.html"
+  },
+  {
+    "name": "PDF to Excel",
+    "group": "From PDF",
+    "action": "format:xlsx",
+    "status": "Limited",
+    "detail": "Estimate rows and columns from text positions. No formula recovery.",
+    "reference": "https://pdfcandy.com/pdf-to-excel.html"
+  },
+  {
+    "name": "PDF to Image",
+    "group": "From PDF",
+    "action": "format:PNG",
+    "status": "Available",
+    "detail": "Render one image per page. Multiple images download in a ZIP.",
+    "reference": "https://pdfcandy.com/pdf-to-image.html"
+  },
+  {
+    "name": "PDF to PPT",
+    "group": "From PDF",
+    "action": "format:pptx",
+    "status": "Limited",
+    "detail": "Create a PPTX slide deck with one image per page.",
+    "reference": "https://pdfcandy.com/pdf-to-ppt.html"
+  },
+  {
+    "name": "PDF to TIFF",
+    "group": "From PDF",
+    "action": "format:TIFF",
+    "status": "Available",
+    "detail": "Render one image per page. Multiple images download in a ZIP.",
+    "reference": "https://pdfcandy.com/pdf-to-tiff.html"
+  },
+  {
+    "name": "PDF to ODT",
+    "group": "From PDF",
+    "action": "format:odt",
+    "status": "Limited",
+    "detail": "Export the text in reading order without the original layout.",
+    "reference": "https://pdfcandy.com/pdf-to-odt.html"
+  },
+  {
+    "name": "PDF to PDF/A",
+    "group": "From PDF",
+    "action": "format:pdfa",
+    "status": "Experimental",
+    "detail": "Use the optional 78 MB engine for PDF/A-2b. Check compliance independently before archival use.",
+    "reference": "https://pdfcandy.com/pdf-to-pdfa.html"
+  },
+  {
+    "name": "PDF to SVG",
+    "group": "From PDF",
+    "action": "format:SVG",
+    "status": "Limited",
+    "detail": "Embed a rasterized page in SVG. Paths are not reconstructed.",
+    "reference": "https://pdfcandy.com/pdf-to-svg.html"
+  },
+  {
+    "name": "PDF to CSV",
+    "group": "From PDF",
+    "action": "format:csv",
+    "status": "Limited",
+    "detail": "Estimate rows and columns from text positions. No formula recovery.",
+    "reference": "https://pdfcandy.com/pdf-to-csv.html"
+  },
+  {
+    "name": "PDF to RTF",
+    "group": "From PDF",
+    "action": "format:rtf",
+    "status": "Limited",
+    "detail": "Export the text in reading order without the original layout.",
+    "reference": "https://pdfcandy.com/pdf-to-rtf.html"
+  },
+  {
+    "name": "PDF to MOBI",
+    "group": "From PDF",
+    "action": "format:mobi",
+    "status": "Limited",
+    "detail": "Create a text-only MOBI 6 book from selectable PDF text.",
+    "reference": "https://pdfcandy.com/pdf-to-mobi.html"
+  },
+  {
+    "name": "PDF to GIF",
+    "group": "From PDF",
+    "action": "format:GIF",
+    "status": "Available",
+    "detail": "Render one image per page. Multiple images download in a ZIP.",
+    "reference": "https://pdfcandy.com/pdf-to-gif.html"
+  },
+  {
+    "name": "Extract Images from PDF",
+    "group": "From PDF",
+    "action": "format:images",
+    "status": "Limited",
+    "detail": "Extract supported embedded raster images as PNG files. Vector art is excluded.",
+    "reference": "https://pdfcandy.com/extract-images.html"
+  },
+  {
+    "name": "Add Page Numbers to PDF",
+    "group": "Print & protect",
+    "action": "numbers",
+    "status": "Available",
+    "detail": "Choose one of nine positions, three number styles, a start number and optional cover skips.",
+    "reference": "https://pdfcandy.com/add-page-numbers.html"
+  },
+  {
+    "name": "Edit PDF Text",
+    "group": "Edit",
+    "action": "pen:Replace text",
+    "status": "Limited",
+    "detail": "Select a detected line to visually replace it on a white background. The page becomes an image.",
+    "reference": "https://pdfcandy.com/edit-pdf-text.html"
+  },
+  {
+    "name": "PDF Viewer",
+    "group": "Read & AI",
+    "action": "viewer",
+    "status": "Limited",
+    "detail": "Preview the packet with stamps, navigate by page number, zoom and search selectable text.",
+    "reference": "https://pdfcandy.com/pdf-reader.html"
+  },
+  {
+    "name": "Add Watermark to PDF",
+    "group": "Print & protect",
+    "action": "watermark",
+    "status": "Available",
+    "detail": "Place translucent text or a JPG or PNG logo in one of nine positions.",
+    "reference": "https://pdfcandy.com/add-watermark.html"
+  },
+  {
+    "name": "Add Text to PDF",
+    "group": "Edit",
+    "action": "pen:Text",
+    "status": "Limited",
+    "detail": "Set text, color and size, then click the page to place it. Applied text is rasterized.",
+    "reference": "https://pdfcandy.com/add-text-to-pdf.html"
+  },
+  {
+    "name": "Add Image to PDF",
+    "group": "Edit",
+    "action": "pen:Image",
+    "status": "Available",
+    "detail": "Choose a JPG or PNG and drag a rectangle to place it.",
+    "reference": "https://pdfcandy.com/add-image-to-pdf.html"
+  },
+  {
+    "name": "Flatten PDF",
+    "group": "Print & protect",
+    "action": "quality:2",
+    "status": "Limited",
+    "detail": "Render pages as images, including visible marks. Interactive fields and selectable text are lost.",
+    "reference": "https://pdfcandy.com/flatten-pdf.html"
+  },
+  {
+    "name": "Annotate PDF",
+    "group": "Edit",
+    "action": "pen:Arrow",
+    "status": "Available",
+    "detail": "Draw lines, arrows, ellipses, rectangles and freehand marks. Undo or redo marks.",
+    "reference": "https://pdfcandy.com/annotate-pdf.html"
+  },
+  {
+    "name": "Highlight PDF",
+    "group": "Edit",
+    "action": "pen:Highlight",
+    "status": "Available",
+    "detail": "Drag to highlight an area, or select underline or strikethrough.",
+    "reference": "https://pdfcandy.com/highlight-pdf.html"
+  },
+  {
+    "name": "Create PDF",
+    "group": "Edit",
+    "action": "blank",
+    "status": "Available",
+    "detail": "Add blank Letter pages, then add text, drawings and pictures.",
+    "reference": "https://pdfcandy.com/create-pdf.html"
+  },
+  {
+    "name": "Remove PDF Metadata",
+    "group": "Print & protect",
+    "action": "strip",
+    "status": "Limited",
+    "detail": "Omit the output document info dictionary. This does not sanitize embedded objects.",
+    "reference": "https://pdfcandy.com/remove-metadata.html"
+  },
+  {
+    "name": "Resize PDF",
+    "group": "Print & protect",
+    "action": "paper",
+    "status": "Available",
+    "detail": "Fit pages to Letter, Legal, A3, A4 or A5 while respecting orientation.",
+    "reference": "https://pdfcandy.com/resize-pdf.html"
+  },
+  {
+    "name": "Whiteout PDF",
+    "group": "Edit",
+    "action": "pen:Whiteout",
+    "status": "Available",
+    "detail": "Paint white rectangles on the flattened copy. Intended for corrections, not secure redaction.",
+    "reference": "https://pdfcandy.com/whiteout-pdf.html"
+  },
+  {
+    "name": "Grayscale PDF",
+    "group": "Print & protect",
+    "action": "gray",
+    "status": "Limited",
+    "detail": "Render grayscale page images for printing. Selectable text is lost.",
+    "reference": "https://pdfcandy.com/pdf-to-black-and-white.html"
+  },
+  {
+    "name": "Add Header and Footer to PDF",
+    "group": "Print & protect",
+    "action": "topline",
+    "status": "Available",
+    "detail": "Add header and footer text with alignment and color controls.",
+    "reference": "https://pdfcandy.com/header-footer.html"
+  },
+  {
+    "name": "Repair PDF",
+    "group": "Print & protect",
+    "action": "add",
+    "status": "Limited",
+    "detail": "Automatic fallback to qpdf on parse failure. Severely damaged files may be unrecoverable.",
+    "reference": "https://pdfcandy.com/repair-pdf.html"
+  },
+  {
+    "name": "PDF Filler",
+    "group": "Edit",
+    "action": "add",
+    "status": "Limited",
+    "detail": "Fill supported AcroForm controls at import and flatten, or add marks and dates manually.",
+    "reference": "https://pdfcandy.com/pdf-filler.html"
+  },
+  {
+    "name": "Organize PDF Pages",
+    "group": "Organize",
+    "action": "range",
+    "status": "Available",
+    "detail": "Combine, duplicate, rotate, remove, move and extract pages.",
+    "reference": "https://pdfcandy.com/organize-pdf.html"
+  },
+  {
+    "name": "WebP to PDF",
+    "group": "To PDF",
+    "action": "add",
+    "status": "Available",
+    "detail": "Decode the image and fit it to a Letter page.",
+    "reference": "https://pdfcandy.com/webp-to-pdf.html"
+  },
+  {
+    "name": "HEIF to PDF",
+    "group": "To PDF",
+    "action": "add",
+    "status": "Available",
+    "detail": "Decode the image and fit it to a Letter page.",
+    "reference": "https://pdfcandy.com/heif-to-pdf.html"
+  },
+  {
+    "name": "JFIF to PDF",
+    "group": "To PDF",
+    "action": "add",
+    "status": "Available",
+    "detail": "Decode the image and fit it to a Letter page.",
+    "reference": "https://pdfcandy.com/jfif-to-pdf.html"
+  },
+  {
+    "name": "GIF to PDF",
+    "group": "To PDF",
+    "action": "add",
+    "status": "Limited",
+    "detail": "Render a single frame of each GIF.",
+    "reference": "https://pdfcandy.com/gif-to-pdf.html"
+  },
+  {
+    "name": "BMP to PDF",
+    "group": "To PDF",
+    "action": "add",
+    "status": "Available",
+    "detail": "Decode the image and fit it to a Letter page.",
+    "reference": "https://pdfcandy.com/bmp-to-pdf.html"
+  },
+  {
+    "name": "HWP to PDF",
+    "group": "To PDF",
+    "action": "add",
+    "status": "Experimental",
+    "detail": "Extract paragraph text from supported unlocked HWP 5 files.",
+    "reference": "https://pdfcandy.com/hwp-to-pdf.html"
+  },
+  {
+    "name": "CHM to PDF",
+    "group": "To PDF",
+    "action": "add",
+    "status": "Experimental",
+    "detail": "Extract readable HTML topic text from compiled help files.",
+    "reference": "https://pdfcandy.com/chm-to-pdf.html"
+  },
+  {
+    "name": "FB2 to PDF",
+    "group": "To PDF",
+    "action": "add",
+    "status": "Limited",
+    "detail": "Extract FB2 paragraphs. Illustrations are omitted.",
+    "reference": "https://pdfcandy.com/fb2-to-pdf.html"
+  },
+  {
+    "name": "ZIP to PDF",
+    "group": "To PDF",
+    "action": "add",
+    "status": "Limited",
+    "detail": "Import a ZIP of supported images in natural filename order.",
+    "reference": "https://pdfcandy.com/zip-to-pdf.html"
+  },
+  {
+    "name": "URL to PDF",
+    "group": "To PDF",
+    "action": "address",
+    "status": "Device dependent",
+    "detail": "Read text from public HTTPS pages that allow browser cross-origin access. No script rendering.",
+    "reference": "https://pdfcandy.com/url-to-pdf.html"
+  },
+  {
+    "name": "WPS to PDF",
+    "group": "To PDF",
+    "action": "add",
+    "status": "Experimental",
+    "detail": "Extract text from Quill-based Microsoft Works documents. Other WPS variants may fail.",
+    "reference": "https://pdfcandy.com/wps-to-pdf.html"
+  },
+  {
+    "name": "EML to PDF",
+    "group": "To PDF",
+    "action": "add",
+    "status": "Limited",
+    "detail": "Convert email subject, sender, date and body to text. Attachments are excluded.",
+    "reference": "https://pdfcandy.com/eml-to-pdf.html"
+  },
+  {
+    "name": "Markdown to PDF",
+    "group": "To PDF",
+    "action": "add",
+    "status": "Limited",
+    "detail": "Print Markdown source text. Formatting syntax is preserved.",
+    "reference": "https://pdfcandy.com/md-to-pdf.html"
+  },
+  {
+    "name": "eBook to PDF",
+    "group": "To PDF",
+    "action": "add",
+    "status": "Limited",
+    "detail": "Extract text from supported EPUB, MOBI and FB2 books.",
+    "reference": "https://pdfcandy.com/ebook-to-pdf.html"
+  },
+  {
+    "name": "DXF to PDF",
+    "group": "To PDF",
+    "action": "add",
+    "status": "Limited",
+    "detail": "Plot basic 2D lines, polylines and circles only. Complex geometry is omitted.",
+    "reference": "https://pdfcandy.com/dxf-to-pdf.html"
+  },
+  {
+    "name": "CBZ to PDF",
+    "group": "To PDF",
+    "action": "add",
+    "status": "Available",
+    "detail": "Import comic images sorted by filename.",
+    "reference": "https://pdfcandy.com/cbz-to-pdf.html"
+  },
+  {
+    "name": "AI to PDF",
+    "group": "To PDF",
+    "action": "add",
+    "status": "Limited",
+    "detail": "Requires an Illustrator document saved with an embedded PDF representation.",
+    "reference": "https://pdfcandy.com/ai-to-pdf.html"
+  },
+  {
+    "name": "CBR to PDF",
+    "group": "To PDF",
+    "action": "add",
+    "status": "Experimental",
+    "detail": "Extract JPG, PNG and WebP comic pages from supported RAR files.",
+    "reference": "https://pdfcandy.com/cbr-to-pdf.html"
+  },
+  {
+    "name": "PDF to BMP",
+    "group": "From PDF",
+    "action": "format:BMP",
+    "status": "Available",
+    "detail": "Render one image per page. Multiple images download in a ZIP.",
+    "reference": "https://pdfcandy.com/pdf-to-bmp.html"
+  },
+  {
+    "name": "PDF Converter",
+    "group": "From PDF",
+    "action": "format",
+    "status": "Available",
+    "detail": "Choose a document, image or text format for the selected page range.",
+    "reference": "https://pdfcandy.com/pdf-converter.html"
+  }
+]

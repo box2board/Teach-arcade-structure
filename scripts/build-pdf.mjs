@@ -1,7 +1,45 @@
-import { mkdir, copyFile, readFile, writeFile } from 'node:fs/promises';
+import { gzipSync } from 'node:zlib';
+import { cp, mkdir, copyFile, readFile, writeFile } from 'node:fs/promises';
 const dest = 'public/tools/pdf-workspace/modules/';
 await mkdir(dest, { recursive: true });
+await (
+  await import('esbuild')
+).build({
+  entryPoints: ['node_modules/djvujs-dist/library/src/DjVuDocument.js'],
+  bundle: true,
+  format: 'esm',
+  outfile: dest + 'djvu.js',
+});
+for (const path of [
+  'dist/libredwg-web.js',
+  'wasm/libredwg-web.wasm',
+  'wasm/libredwg-web.js',
+])
+  await cp('node_modules/@mlightcad/libredwg-web/' + path, dest + path);
 const assets = {
+  'djvujs-dist': ['GNU_GPL_v2', 'THE_UNLICENSE'],
+  '@mlightcad/libredwg-web': [],
+  '@file-viewer/renderer-chm': [
+    'dist/chm_wasm.js',
+    'dist/chm_wasm_bg.wasm',
+    'THIRD_PARTY_NOTICES.md',
+    'rust/THIRD_PARTY_LICENSES.md',
+  ],
+  'libarchive.js': [
+    'dist/libarchive.js',
+    'dist/libarchive.wasm',
+    'dist/worker-bundle.js',
+  ],
+  pngjs: [],
+  'postal-mime': [],
+  cfb: ['dist/cfb.min.js'],
+  'dxf-parser': ['dist/dxf-parser.js'],
+  '@matbee/libreoffice-converter': [
+    'dist/browser.worker.global.js',
+    'wasm/soffice.js',
+    'wasm/soffice.worker.js',
+  ],
+
   '@neslinesli93/qpdf-wasm': ['dist/qpdf.js', 'dist/qpdf.wasm'],
   fflate: ['esm/browser.js'],
   'tesseract.js': [
@@ -18,6 +56,22 @@ const assets = {
   gifenc: ['dist/gifenc.esm.js'],
   'heic-to': ['dist/csp/heic-to.js'],
 };
+for (const lang of ['spa', 'fra', 'ita', 'deu', 'por'])
+  assets['@tesseract.js-data/' + lang] = [
+    '4.0.0_best_int/' + lang + '.traineddata.gz',
+  ];
+await cp('node_modules/postal-mime/dist/esm', dest + 'mail', {
+  recursive: true,
+});
+const office = 'node_modules/@matbee/libreoffice-converter/';
+await copyFile(office + 'dist/browser.js', dest + 'office.js');
+for (const suffix of ['wasm', 'data']) {
+  const name = 'soffice.' + suffix;
+  await writeFile(
+    dest + name + '.bin',
+    gzipSync(await readFile(office + 'wasm/' + name), { level: 4 }),
+  );
+}
 let notices = '';
 for (const [name, paths] of Object.entries(assets)) {
   const dir = 'node_modules/' + name + '/';
@@ -37,9 +91,19 @@ for (const [name, paths] of Object.entries(assets)) {
     '-' +
     version +
     '.tgz\n';
-  if (name === 'heic-to')
+  if (name === 'djvujs-dist')
+    notices += await readFile(dir + 'LICENSE.md', 'utf8');
+  else if (name === '@mlightcad/libredwg-web')
+    notices +=
+      'https://www.gnu.org/licenses/gpl-3.0.txt https://github.com/mlightcad/libredwg-web\n';
+  else if (name === 'heic-to')
     notices += 'https://www.gnu.org/licenses/lgpl-3.0.txt\n';
-  else if (name !== '@tesseract.js-data/eng')
+  else if (name === '@matbee/libreoffice-converter')
+    notices +=
+      'https://www.mozilla.org/MPL/2.0/ https://www.libreoffice.org/about-us/licenses/ https://github.com/matbeedotcom/libreoffice-document-converter\n';
+  else if (name === 'postal-mime')
+    notices += await readFile(dir + 'LICENSE.txt', 'utf8');
+  else if (!name.startsWith('@tesseract.js-data/'))
     notices += await readFile(
       dir +
         (['gifenc', 'tesseract.js'].includes(name) ? 'LICENSE.md' : 'LICENSE'),

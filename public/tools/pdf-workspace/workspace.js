@@ -21,14 +21,18 @@ function refresh() {
     index < 0 ? 'Select a page to edit' : `Page ${index + 1} selected`;
   $('empty').hidden = pages.length > 0;
 
-  for (const id of ['blank', 'add', 'browse']) $(id).disabled = busy;
+  for (const id of ['blank', 'add', 'browse', 'web', 'catalog'])
+    $(id).disabled = busy;
   for (const id of [
     'convert',
     'read',
     'split',
     'copy',
     'edit',
+    'viewer',
     'rotate',
+    'rotateAll',
+    'deleteRange',
     'remove',
     'extract',
   ])
@@ -61,7 +65,25 @@ function refresh() {
     sub.textContent = `${p.name} · ${p.index + 1}`;
     sub.title = sub.textContent;
     card.append(img, label, sub);
-    card.onclick = () => {
+    card.onclick = (event) => {
+      if (event.shiftKey) {
+        try {
+          const items = $('range').value.trim() ? new Set(range()) : new Set();
+          if (items.has(p)) items.delete(p);
+          else items.add(p);
+          $('range').value = [...items]
+            .map((item) => pages.indexOf(item) + 1)
+            .join(', ');
+          notify(
+            $('range').value
+              ? 'Export pages · ' + $('range').value
+              : 'Exporting all pages.',
+          );
+        } catch (e) {
+          notify(e.message);
+        }
+      }
+
       selected = p.id;
       refresh();
     };
@@ -123,6 +145,7 @@ async function addFiles(files) {
           page,
           Math.min(1, 300 / base.width, 450 / base.height),
         );
+        page.cleanup();
         incoming.push({
           id: ++nextId,
           doc,
@@ -132,6 +155,7 @@ async function addFiles(files) {
           rotation: 0,
           thumb: canvas.toDataURL('image/jpeg', 0.8),
         });
+        canvas.width = 0;
       }
       pages.push(...incoming);
       added += incoming.length;
@@ -187,10 +211,16 @@ $('clear').onclick = () => {
   selected = null;
   for (const el of document.querySelectorAll('aside input,aside select')) {
     if (el.type === 'checkbox') el.checked = false;
-    else if (el.tagName === 'SELECT') el.selectedIndex = 0;
+    else if (el.tagName === 'SELECT')
+      el.selectedIndex = ['numPos', 'wmPos'].includes(el.id)
+        ? el.id === 'numPos'
+          ? 7
+          : 4
+        : 0;
     else el.value = el.defaultValue;
   }
   refresh();
+  updateOptions();
   notify('Workspace cleared. Undo to restore your pages.');
 };
 $('download').onclick = () => run('pdf');
@@ -236,8 +266,7 @@ $('edit').onclick = () =>
     });
     notify('Editor closed.');
   });
-function range() {
-  const raw = $('range').value.trim();
+function range(raw = $('range').value.trim()) {
   if (!raw) return pages;
   const items = [];
   for (const part of raw.split(',')) {
@@ -258,10 +287,28 @@ async function packet(items) {
   const out = await PDFDocument.create();
   const margin = Number($('crop').value);
   if (!$('crop').checkValidity()) throw Error('Check crop size.');
-  const paper = { Letter: [612, 792], Legal: [612, 1008], A4: [595, 842] }[
-    $('paper').value
-  ];
+  const paper = {
+    Letter: [612, 792],
+    A3: [842, 1191],
+    A5: [420, 595],
+    Legal: [612, 1008],
+    A4: [595, 842],
+  }[$('paper').value];
   const font = await out.embedFont(StandardFonts.Helvetica);
+  const logo = $('logo').files[0];
+  if (logo?.size > 5000000) throw Error('Choose a watermark image under 5 MB.');
+  const mark = logo
+    ? await (logo.type === 'image/png'
+        ? out.embedPng(await logo.arrayBuffer())
+        : out.embedJpg(await logo.arrayBuffer()))
+    : null;
+  const color = rgb(
+    ...$('stampColor')
+      .value.slice(1)
+      .match(/../g)
+      .map((s) => parseInt(s, 16) / 255),
+  );
+  const opacity = Math.max(0.01, Math.min(1, +$('opacity').value / 100));
   // Copy shared resources once for each source, even when packets interleave documents.
   const groups = new Map();
   for (const [position, item] of items.entries()) {
@@ -294,30 +341,90 @@ async function packet(items) {
     const { x, y, width: w, height: h } = page.getCropBox();
     const W = angle % 180 ? h : w,
       H = angle % 180 ? w : h;
-    function stamp(text, v, size, opacity = 1) {
-      if (!text) return;
-      size = Math.min(size, (W - 8) / font.widthOfTextAtSize(text, 1));
-      const u = (W - font.widthOfTextAtSize(text, size)) / 2;
+    function position(u, v) {
       const [a, d] = {
         0: [u, v],
         90: [w - v, u],
         180: [w - u, h - v],
         270: [v, h - u],
       }[angle];
+      return { x: x + a, y: y + d, rotate: degrees(angle) };
+    }
+    function anchor(pos, width, height) {
+      const [row, col] = pos.split(' ');
+      const u =
+        col === 'Left'
+          ? 14
+          : col === 'Right'
+            ? W - width - 14
+            : (W - width) / 2;
+      const v =
+        row === 'Top'
+          ? H - height - 14
+          : row === 'Bottom'
+            ? 14
+            : (H - height) / 2;
+      return [u, v];
+    }
+    function stamp(text, pos, size, alpha = 1, shift = 0) {
+      if (!text) return;
+      size = Math.min(
+        size,
+        Math.max(1, W - 28) / font.widthOfTextAtSize(text, 1),
+      );
+      const [u, v] = anchor(pos, font.widthOfTextAtSize(text, size), size);
       page.drawText(text, {
-        x: x + a,
-        y: y + d,
+        ...position(u, v + shift),
         font,
         size,
-        rotate: degrees(angle),
-        opacity,
-        color: rgb(0.14, 0.22, 0.35),
+        opacity: alpha,
+        color,
       });
     }
-    stamp($('topline').value, H - 22, 11);
-    stamp($('bottomline').value, $('numbers').checked ? 28 : 14, 11);
-    if ($('numbers').checked) stamp(i + 1 + ' / ' + items.length, 14, 10);
-    stamp($('watermark').value, H / 2, 54, 0.24);
+    const numbered =
+      $('numbers').checked &&
+      !(i === 0 && $('skipFirst').checked) &&
+      !(i === items.length - 1 && $('skipLast').checked);
+    const location = $('numPos').value;
+    for (const [side, key] of [
+      ['Top', 'topline'],
+      ['Bottom', 'bottomline'],
+    ]) {
+      const pos = side + ' ' + $('align').value;
+      stamp(
+        $(key).value,
+        pos,
+        11,
+        1,
+        numbered && pos === location ? (side === 'Top' ? -15 : 15) : 0,
+      );
+    }
+    if (numbered) {
+      const start = Math.max(0, Math.floor(+$('first').value));
+      const n = i + start - Number($('skipFirst').checked);
+      const last =
+        start +
+        items.length -
+        1 -
+        Number($('skipFirst').checked) -
+        Number($('skipLast').checked);
+      stamp(
+        [n + ' / ' + last, String(n), 'Page ' + n][$('numStyle').selectedIndex],
+        location,
+        10,
+      );
+    }
+    if (mark) {
+      const fit = mark.scale(
+        Math.min((W * 0.35) / mark.width, (H * 0.25) / mark.height),
+      );
+      page.drawImage(mark, {
+        ...fit,
+        ...position(...anchor($('wmPos').value, fit.width, fit.height)),
+        opacity,
+      });
+    }
+    stamp($('watermark').value, $('wmPos').value, 54, opacity);
     if (paper) {
       if (!page.node.Contents()) page.drawText(' ');
       const embedded = await out.embedPage(page, {
@@ -420,9 +527,26 @@ function run(mode) {
       suffix = 'pdf';
     if (mode === 'split') {
       const files = {};
-      for (const [i, item] of items.entries())
+      const groups = [];
+      if ($('group').value === 'ranges') {
+        if (!$('range').value.trim())
+          throw Error('Enter ranges such as 1-3, 4-6.');
+        for (const part of $('range').value.split(','))
+          groups.push(range(part));
+      } else {
+        const chunk = {
+          1: 1,
+          halves: Math.ceil(items.length / 2),
+          fixed: Number($('chunk').value),
+        }[$('group').value];
+        if (!Number.isInteger(chunk) || chunk < 1 || chunk > 150)
+          throw Error('Choose a group size between 1 and 150.');
+        for (let i = 0; i < items.length; i += chunk)
+          groups.push(items.slice(i, i + chunk));
+      }
+      for (const [i, group] of groups.entries())
         files[name + '-' + (i + 1) + '.pdf'] = await finish(
-          await packet([item]),
+          await packet(group),
         );
       data = zip(files);
       suffix = 'zip';
@@ -456,6 +580,20 @@ function run(mode) {
     a.download =
       name + (mode === 'single' ? '-selected-page' : '') + '.' + suffix;
     a.click();
+    const artifact = new File([data], a.download, {
+      type: suffix === 'pdf' ? 'application/pdf' : 'application/octet-stream',
+    });
+    $('share').hidden = !navigator.canShare?.({ files: [artifact] });
+    $('share').textContent = 'Share ' + a.download;
+    $('share').onclick = async () => {
+      try {
+        await navigator.share({ files: [artifact] });
+      } catch (e) {
+        if (e.name !== 'AbortError')
+          notify('File sharing unavailable. Use your download instead.');
+      }
+    };
+
     setTimeout(() => URL.revokeObjectURL(url), 60000);
     notify(
       'Ready · ' +
@@ -468,3 +606,100 @@ function run(mode) {
 }
 for (const mode of ['split', 'convert', 'read'])
   $(mode).onclick = () => run(mode);
+
+for (const key of ['wmPos', 'numPos']) {
+  for (const row of ['Top', 'Middle', 'Bottom'])
+    for (const col of ['Left', 'Center', 'Right'])
+      $(key).add(new Option(row + ' ' + col));
+  $(key).selectedIndex = key === 'numPos' ? 7 : 4;
+}
+function updateOptions() {
+  $('numberSettings').hidden = !$('numbers').checked;
+  $('groupSize').hidden = $('group').value !== 'fixed';
+  $('langs').hidden = !['ocr', 'ocrdoc', 'searchable'].includes(
+    $('format').value,
+  );
+}
+for (const key of ['numbers', 'format', 'group'])
+  $(key).onchange = updateOptions;
+for (const id of ['rotateAll', 'deleteRange'])
+  $(id).onclick = () => {
+    try {
+      const set = new Set(range());
+      if (
+        id === 'deleteRange' &&
+        !confirm('Remove ' + set.size + ' pages from this packet?')
+      )
+        return;
+      remember();
+      if (id === 'rotateAll')
+        for (const page of set) page.rotation = (page.rotation + 90) % 360;
+      else {
+        pages = pages.filter((page) => !set.has(page));
+        selected = pages[0]?.id ?? null;
+        $('range').value = '';
+      }
+      refresh();
+      notify('Updated ' + set.size + ' pages.');
+    } catch (e) {
+      notify(e.message);
+    }
+  };
+$('web').onclick = async () => {
+  if (busy) return;
+  busy = true;
+  refresh();
+  let file;
+  try {
+    const url = new URL($('address').value);
+    if (url.protocol !== 'https:' || url.username || url.password)
+      throw Error();
+    const response = await fetch(url, {
+      credentials: 'omit',
+      referrerPolicy: 'no-referrer',
+      signal: AbortSignal.timeout(15000),
+    });
+    if (
+      !response.ok ||
+      !response.headers.get('content-type')?.includes('text/html')
+    )
+      throw Error();
+    const stream = response.body.getReader(),
+      chunks = [];
+    let size = 0;
+    for (;;) {
+      const { done, value } = await stream.read();
+      if (done) break;
+      size += value.length;
+      if (size > 5000000) {
+        await stream.cancel();
+        throw Error();
+      }
+      chunks.push(value);
+    }
+    file = new File(chunks, url.hostname + '.html');
+  } catch {
+    notify(
+      'Unable to read that web page. Try a public HTTPS page that permits cross-origin access or import a saved HTML file.',
+    );
+  } finally {
+    busy = false;
+    refresh();
+  }
+  if (file) await addFiles([file]);
+};
+import { directory } from './directory.js';
+directory(() => pages.length > 0, notify);
+
+$('viewer').onclick = () =>
+  task(async () => {
+    const items = range(),
+      doc = await packet(items);
+    const { preview } = await import('./reader.js');
+    const index = await preview(
+      await doc.save(),
+      Math.max(1, items.findIndex((item) => item.id === selected) + 1),
+    );
+    selected = items[index - 1].id;
+    notify('Selected page from preview.');
+  });

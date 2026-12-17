@@ -91,7 +91,51 @@ async function embedded(page, save) {
     c.width = 0;
   }
 }
-async function readAI(text) {
+function localExcerpts(pages, question) {
+  const ignored = new Set(
+    'and are from that the with what why how when where which who does this for have was can could would about'.split(
+      ' ',
+    ),
+  );
+  const terms = (s) =>
+    new Set(
+      (s.toLowerCase().match(/[\p{L}\d]{3,}/gu) || []).filter(
+        (t) => !ignored.has(t),
+      ),
+    );
+  const ranked = [],
+    frequency = new Map(),
+    query = terms(question);
+  for (const [index, page] of pages.entries()) {
+    for (const line of page.split(/(?<=[.!?])\s+|\n+/)) {
+      const words = terms(line);
+      if (!words.size) continue;
+      for (const word of words)
+        frequency.set(word, 1 + (frequency.get(word) || 0));
+      ranked.push({ index, line, words, order: ranked.length });
+    }
+  }
+  for (const r of ranked)
+    r.score =
+      [...r.words].reduce(
+        (sum, t) => sum + (question ? Number(query.has(t)) : frequency.get(t)),
+        0,
+      ) / Math.sqrt(r.words.size);
+  const selected = ranked
+    .filter((r) => r.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 5);
+  if (!question) selected.sort((a, b) => a.order - b.order);
+  return (
+    'Local AI unavailable. ' +
+    (question ? 'Matching passages' : 'Key sentences from the selected pages') +
+    ' (page numbers within export range)\n\n' +
+    (selected
+      .map((r) => 'Page ' + (r.index + 1) + ' · ' + r.line.trim())
+      .join('\n\n') || 'No matching passages.')
+  );
+}
+async function readAI(text, pages) {
   const action = $('ai').value,
     input = $('prompt').value.trim();
   const api = {
@@ -105,10 +149,19 @@ async function readAI(text) {
       : {};
   if (action !== 'Summarize' && !input)
     throw Error('Enter a question or language code.');
-  if (!api || (await api.availability(options)) === 'unavailable')
+  if (!api || (await api.availability(options)) === 'unavailable') {
+    if (action !== 'Translate') {
+      $('answer').textContent = localExcerpts(
+        pages,
+        action === 'Summarize' ? '' : input,
+      );
+      $('result').showModal();
+      return;
+    }
     throw Error(
       'This browser does not support the selected local AI tool. Try extracting text.',
     );
+  }
   const session = await api.create(options);
   try {
     $('answer').textContent = await (action === 'Summarize'
@@ -127,9 +180,18 @@ async function readAI(text) {
   }
 }
 export async function convert(bytes, type, notify) {
+  if (type === 'pdfa') {
+    notify('Preparing PDF/A-2b with the optional Office engine…');
+    return [
+      await (await import('./office.js')).office(bytes, 'packet.pdf', true),
+      'pdf',
+    ];
+  }
   const pdf = await view(bytes),
     files = {},
     texts = [];
+  const searchable =
+    type === 'searchable' ? await PDFLib.PDFDocument.create() : null;
   let worker,
     deck,
     total = 0;
@@ -145,10 +207,10 @@ export async function convert(bytes, type, notify) {
     ] = data;
   };
   try {
-    if (type === 'ocr') {
+    if (['ocr', 'ocrdoc', 'searchable'].includes(type)) {
       if (!window.Tesseract) await script('tesseract.min');
       const url = new URL('modules/', location.href).href;
-      worker = await Tesseract.createWorker('eng', 1, {
+      worker = await Tesseract.createWorker($('language').value, 1, {
         workerPath: url + 'worker.min.js',
         corePath: url + 'tesseract-core-lstm.wasm.js',
         langPath: url.slice(0, -1),
@@ -176,23 +238,34 @@ export async function convert(bytes, type, notify) {
           'svg',
           'pptx',
           'ocr',
+          'ocrdoc',
+          'searchable',
         ].includes(type)
       ) {
         const c = await render(page, worker ? 2.5 : 1.75);
-        if (worker) texts.push((await worker.recognize(c)).data.text);
-        else if (deck) {
+        if (worker) {
+          const { data } = await worker.recognize(
+            c,
+            {},
+            type === 'searchable' ? { pdf: true, text: true } : { text: true },
+          );
+          texts.push(data.text);
+          if (type === 'searchable') {
+            const part = await PDFLib.PDFDocument.load(data.pdf);
+            const [copy] = await searchable.copyPages(part, [0]);
+            searchable.addPage(copy);
+          }
+        } else if (deck) {
           const scale = Math.min(13.333 / c.width, 7.5 / c.height),
             w = c.width * scale,
             h = c.height * scale;
-          deck
-            .addSlide()
-            .addImage({
-              data: c.toDataURL('image/jpeg', 0.92),
-              w,
-              h,
-              x: (13.333 - w) / 2,
-              y: (7.5 - h) / 2,
-            });
+          deck.addSlide().addImage({
+            data: c.toDataURL('image/jpeg', 0.92),
+            w,
+            h,
+            x: (13.333 - w) / 2,
+            y: (7.5 - h) / 2,
+          });
         } else save(await image(c, type), type);
         c.width = 0;
       } else {
@@ -214,6 +287,7 @@ export async function convert(bytes, type, notify) {
       }
       page.cleanup();
     }
+    if (searchable) return [await searchable.save(), 'pdf'];
     if (deck)
       return [
         new Uint8Array(await deck.write({ outputType: 'arraybuffer' })),
@@ -227,7 +301,10 @@ export async function convert(bytes, type, notify) {
     if (type === 'images') throw Error('No embedded images found.');
     const text = texts.join('\n\n').trim();
     if (!text) throw Error('No readable text. Try English OCR for scans.');
-    if (type === 'ai') return readAI(text);
+    if (type === 'ai') return readAI(text, texts);
+    if (type === 'mobi')
+      return [(await import('./ebooks.js')).book(text), 'mobi'];
+    if (type === 'ocrdoc') return [documentBytes(text, 'docx'), 'docx'];
     return [documentBytes(text, type), worker ? 'txt' : type];
   } finally {
     await worker?.terminate();

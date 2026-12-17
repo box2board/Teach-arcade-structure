@@ -40,17 +40,25 @@ export async function edit(item, commit) {
     dialog = $('editor');
   c.width = original.width;
   c.height = original.height;
-  let marks = [],
+  let redo = [],
+    marks = [],
     active,
     image;
   const ratio = c.width / w;
-  function repaint() {
+  function repaint(preview = true) {
     ctx.drawImage(original, 0, 0);
     for (const { tool, x, y, end, points, color, size, text, photo } of marks) {
       ctx.save();
       ctx.scale(ratio, ratio);
       ctx.fillStyle = ctx.strokeStyle = color;
-      if (tool === 'Replace text') {
+      if (tool === 'Crop') {
+        if (preview) {
+          ctx.strokeStyle = '#165bf5';
+          ctx.lineWidth = 2;
+          ctx.setLineDash([6, 4]);
+          ctx.strokeRect(x, y, end.x - x, end.y - y);
+        }
+      } else if (tool === 'Replace text') {
         ctx.translate(x, y);
         ctx.rotate(end.angle);
         ctx.fillStyle = 'white';
@@ -61,6 +69,48 @@ export async function edit(item, commit) {
       } else if (tool === 'Text') {
         ctx.font = size + 'px sans-serif';
         ctx.fillText(text, x, y);
+      } else if (tool === 'Date' || tool === 'Check mark') {
+        ctx.font = size + 'px sans-serif';
+        ctx.fillText(
+          tool === 'Date' ? new Date().toLocaleDateString() : '✓',
+          x,
+          y,
+        );
+      } else if (tool === 'Rectangle') {
+        ctx.lineWidth = 2;
+        ctx.strokeRect(x, y, end.x - x, end.y - y);
+      } else if (tool === 'Ellipse') {
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.ellipse(
+          (x + end.x) / 2,
+          (y + end.y) / 2,
+          Math.abs(x - end.x) / 2,
+          Math.abs(y - end.y) / 2,
+          0,
+          0,
+          2 * Math.PI,
+        );
+        ctx.stroke();
+      } else if (
+        ['Line', 'Arrow', 'Underline', 'Strikethrough'].includes(tool)
+      ) {
+        const ey = ['Underline', 'Strikethrough'].includes(tool) ? y : end.y;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.lineTo(end.x, ey);
+        if (tool === 'Arrow') {
+          const angle = Math.atan2(ey - y, end.x - x);
+          for (const delta of [-0.5, 0.5]) {
+            ctx.moveTo(end.x, ey);
+            ctx.lineTo(
+              end.x - 12 * Math.cos(angle + delta),
+              ey - 12 * Math.sin(angle + delta),
+            );
+          }
+        }
+        ctx.stroke();
       } else if (tool === 'Image')
         ctx.drawImage(photo, x, y, end.x - x, end.y - y);
       else if (tool === 'Highlight' || tool === 'Whiteout') {
@@ -76,6 +126,7 @@ export async function edit(item, commit) {
       }
       ctx.restore();
     }
+    $('redo').disabled = !redo.length;
     $('back').disabled = !marks.length;
     $('apply').disabled = !marks.length;
   }
@@ -109,6 +160,7 @@ export async function edit(item, commit) {
         match.text,
       );
       if (replacement !== null) {
+        redo = [];
         marks.push({
           ...match,
           end: match,
@@ -133,6 +185,7 @@ export async function edit(item, commit) {
       text,
       photo: image,
     };
+    redo = [];
     marks.push(active);
     repaint();
   };
@@ -149,13 +202,15 @@ export async function edit(item, commit) {
     $('caption').hidden = tool !== 'Text';
     $('photo').hidden = tool !== 'Image';
     $('tip').textContent =
-      (tool === 'Text'
-        ? 'Click to place text. '
-        : tool === 'Replace text'
-          ? 'Click a text line to replace it on a white background. '
-          : tool === 'Sign'
-            ? 'Draw a handwritten signature. '
-            : 'Drag on the page. ') +
+      (tool === 'Crop'
+        ? 'Drag around the area to keep. Only the last crop applies. '
+        : tool === 'Text'
+          ? 'Click to place text. '
+          : tool === 'Replace text'
+            ? 'Click a text line to replace it on a white background. '
+            : tool === 'Sign'
+              ? 'Draw a handwritten signature. '
+              : 'Drag on the page. ') +
       'Applying edits saves this page as an image. Use whiteout only for visual corrections.';
   };
   $('photo').onchange = async () => {
@@ -169,24 +224,45 @@ export async function edit(item, commit) {
     }
   };
   $('photo').value = $('caption').value = '';
-  $('pen').value = 'Text';
   $('pen').onchange();
+  $('redo').onclick = () => {
+    marks.push(redo.pop());
+    repaint();
+  };
   $('back').onclick = () => {
-    marks.pop();
+    redo.push(marks.pop());
     repaint();
   };
   $('cancel').onclick = () => dialog.close();
   $('apply').onclick = async () => {
     $('apply').disabled = true;
     try {
+      let output = c;
+      const crop = marks.findLast((mark) => mark.tool === 'Crop');
+      if (crop) {
+        const left = Math.max(0, Math.min(crop.x, crop.end.x)),
+          top = Math.max(0, Math.min(crop.y, crop.end.y));
+        const width = Math.min(w, Math.max(crop.x, crop.end.x)) - left,
+          height = Math.min(h, Math.max(crop.y, crop.end.y)) - top;
+        if (width < 5 || height < 5) throw Error('Drag a larger crop area.');
+        repaint(false);
+        output = document.createElement('canvas');
+        output.width = Math.round(width * ratio);
+        output.height = Math.round(height * ratio);
+        output.getContext('2d').drawImage(c, -left * ratio, -top * ratio);
+      }
       const doc = await PDFLib.PDFDocument.create(),
-        img = await doc.embedPng(c.toDataURL());
-      doc.addPage([w, h]).drawImage(img, { x: 0, y: 0, width: w, height: h });
+        img = await doc.embedPng(output.toDataURL());
+      const width = output.width / ratio,
+        height = output.height / ratio;
+      doc
+        .addPage([width, height])
+        .drawImage(img, { x: 0, y: 0, width, height });
       const bytes = await doc.save();
       const thumb = document.createElement('canvas');
       thumb.width = 300;
-      thumb.height = (300 * h) / w;
-      thumb.getContext('2d').drawImage(c, 0, 0, 300, thumb.height);
+      thumb.height = Math.min(1200, (300 * height) / width);
+      thumb.getContext('2d').drawImage(output, 0, 0, 300, thumb.height);
       commit({
         doc,
         bytes,
