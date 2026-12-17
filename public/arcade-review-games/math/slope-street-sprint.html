@@ -267,25 +267,48 @@
         margin: 0.4cqw 0;
         line-height: 1.13;
       }
-      #choices {
+
+      #calc {
         grid-column: 2;
         grid-row: 1/4;
+        width: 100%;
         display: grid;
-        grid-template-columns: 1fr 1fr;
         gap: 0.7cqw;
       }
-      #choices button {
-        font-size: 1.85cqw;
-        padding: 1.2cqw 0.2cqw;
-        font-weight: 800;
+      #fields {
+        display: flex;
+        gap: 0.6cqw;
       }
-      #choices button::before {
-        content: attr(data-key);
-        float: left;
-        color: #a1b1d8;
-        font: 600 0.75em monospace;
-        margin-left: 0.65em;
-        margin-top: 0.22em;
+      #fields label {
+        flex: 1;
+        min-width: 0;
+        color: #b7f5eb;
+        font-size: max(14px, 1.36cqw);
+      }
+      #fields input {
+        background: #262d51;
+        color: white;
+        border: 1px solid #778bb5;
+        border-radius: 7px;
+        width: 100%;
+        font: bold max(16px, 1.75cqw) monospace;
+        padding: 0.8cqw;
+        margin-top: 0.28cqw;
+      }
+      #fields input:focus {
+        outline: 2px solid #64ffdc;
+      }
+      #calc button {
+        padding: 0.85cqw;
+      }
+      @container (max-width:740px) {
+        #calc {
+          gap: 9px;
+        }
+        #fields input,
+        #calc button {
+          min-height: 44px;
+        }
       }
       #feedback {
         color: #ffe998;
@@ -296,9 +319,6 @@
         grid-row: 1/4;
         font-size: 2cqw;
         padding: 1.3cqw;
-      }
-      #panel:has(#next:not([hidden])) #choices {
-        display: none;
       }
       footer span {
         margin-right: auto;
@@ -340,11 +360,10 @@
           padding: 14px;
         }
         #panel h2,
-        #choices button,
         #next {
           font-size: 17px;
         }
-        #choices button,
+
         #next {
           min-height: 44px;
         }
@@ -419,7 +438,7 @@
               <option>Easy</option>
               <option>Medium</option>
               <option>Hard</option></select
-            ><button class="go" id="start">Start run →</button>
+            ><button class="go" id="start">Learn & skate →</button>
           </nav>
         </section>
         <div id="hud" hidden>
@@ -445,15 +464,18 @@
             </div>
             <button class="go" id="checkBuild">Check ramp</button>
           </div>
-          <div id="choices"></div>
+          <form id="calc" hidden autocomplete="off">
+            <div id="fields"></div>
+            <button class="go" type="submit">Check calculation →</button>
+          </form>
           <div id="feedback" aria-live="polite"></div>
           <button id="next" class="go" hidden></button>
         </section>
       </div>
       <footer>
         <span
-          >Auto-skate · Space or tap to jump · Flip midair · Land on rails · ↓
-          slide · P to pause</span
+          >Auto-skate · Space or tap to jump · Jump again to flip · ↓ slide · P
+          to pause</span
         ><button id="slide" hidden>Slide ↓</button
         ><button id="jump" class="go" hidden>Jump / Flip ↑</button>
       </footer>
@@ -944,13 +966,6 @@
           c.restore();
         }
         const pick = (a) => a[Math.floor(Math.random() * a.length)];
-        function shuffle(a) {
-          for (let i = a.length - 1; i > 0; i--) {
-            let j = Math.floor(Math.random() * (i + 1));
-            [a[i], a[j]] = [a[j], a[i]];
-          }
-          return a;
-        }
         function frac(a, b) {
           if (!b) return "Undefined";
           if (!a) return "0";
@@ -969,7 +984,6 @@
           correct,
           coins,
           flips,
-          misses,
           idx,
           vy,
           height,
@@ -980,191 +994,244 @@
           tipTime = 0,
           enabled = false,
           audio,
-          wrong,
           attempts,
           elapsed;
         const span = 3060,
           unit = 40,
           gate = (i) => 2690 + i * span;
-        function challenge(i) {
-          const run = difficulty === 0 ? 4 : pick([4, 5, 6]);
-          let rise =
-            pick(difficulty === 0 ? [1, 2] : [1, 2, 3]) *
-            [1, -1, 1, -1, 0, 1, -1, 1, -1, 1, -1, 1][i];
-          let x = difficulty === 2 ? pick([-6, -3, -2, 1]) : 0,
-            y = pick([1, 2, 3, 4]),
+        const concepts = [
+          "Uphill",
+          "Downhill",
+          "Two points",
+          "Horizontal",
+          "Rate of change",
+          "Build from slope",
+          "Landing height",
+          "Vertical",
+          "Signed coordinates",
+          "Reverse direction",
+          "Linear equations",
+          "Linear equations",
+        ];
+        function challenge(i, previous) {
+          const skill = concepts[i],
+            phase = i < 4 ? "Practice" : i < 8 ? "Apply" : "Master";
+          const sign = [1, -1, 1, 0, -1, 1, -1, 0, -1, 1, 1, -1][i];
+          const options = [];
+          for (let run of [3, 4, 5, 6])
+            for (let a of [1, 2, 3]) {
+              const rise = a * sign;
+              if (i === 0 && 3 * a === run) continue;
+              if (a >= run || (difficulty === 0 && run === 5)) continue;
+              if (
+                previous &&
+                (sign
+                  ? rise * previous.run === previous.rise * run
+                  : run === previous.run)
+              )
+                continue;
+              options.push({ run, rise });
+            }
+          const { run, rise } = pick(options),
             m = frac(rise, run);
-          const points =
-            "(" + x + ", " + y + ") → (" + (x + run) + ", " + (y + rise) + ")";
-          let title = "Which slope connects A to B?",
-            answer = m,
-            skill = "Rise / run",
-            pool = [
-              frac(-rise, run),
-              frac(run, Math.abs(rise)),
-              String(rise),
-              frac(rise, run + 1),
-              "0",
-              "Undefined",
-              "-1",
-              "1",
-            ];
+          const x = i >= 8 ? -pick([1, 2, 3]) : pick([0, 1, 2]);
+          let y = pick(i >= 8 ? [-4, -2, -1] : [1, 2, 3, 4]);
+          if (previous && y === previous.y) y += i >= 8 ? -1 : 1;
+          const pt = (a, b) => "(" + a + ", " + b + ")",
+            A = pt(x, y),
+            B = pt(x + run, y + rise);
+          let prompt,
+            hint =
+              "Moving up gives positive rise. Moving down gives negative rise. Divide vertical change by horizontal change.";
+          let fields = ["Rise", "Run", "Slope"],
+            answers = [rise, run, m];
           let why =
             "Rise = " +
-            (y + rise) +
-            " − " +
-            y +
-            " = " +
             rise +
-            ". Run = " +
-            (x + run) +
-            " − (" +
-            x +
-            ") = " +
+            ", run = " +
             run +
-            ". So m = " +
+            ". Divide to get m = " +
             rise +
             "/" +
             run +
             (m === rise + "/" + run ? "" : " = " + m) +
             ".";
-          if (i === 4) {
+          if (i < 2)
+            prompt =
+              "The bridge " +
+              (i ? "drops " : "climbs ") +
+              Math.abs(rise) +
+              " m over " +
+              run +
+              " m to the right. Find the slope.";
+          if ([2, 3, 8, 9].includes(i)) {
+            prompt =
+              "Travel from " +
+              (i === 9 ? B + " to " + A : A + " to " + B) +
+              ". Find the signed changes and slope.";
+            const reverse = i === 9,
+              dx = reverse ? -run : run,
+              dy = reverse ? -rise : rise;
+            answers = [dy, dx, m];
+            hint =
+              "Subtract start from finish for both coordinates. Use the same direction for both changes.";
             why =
-              "Both heights are " +
-              y +
-              ". Zero rise makes the slope 0. A vertical line has zero run and undefined slope.";
-            skill = "Horizontal lines";
+              "Δy = " +
+              (reverse ? y : y + rise) +
+              " − (" +
+              (reverse ? y + rise : y) +
+              ") = " +
+              dy +
+              ". Δx = " +
+              (reverse ? x : x + run) +
+              " − (" +
+              (reverse ? x + run : x) +
+              ") = " +
+              dx +
+              ". So m = " +
+              dy +
+              " ÷ (" +
+              dx +
+              ") = " +
+              m +
+              ".";
           }
-          if (i === 3 || i === 9) {
-            skill = "Missing height";
-            title =
+          if (i === 4) {
+            prompt =
+              "A trail drops " +
+              -2 * rise +
+              " m over " +
+              2 * run +
+              " m east. Find its signed changes and slope.";
+            answers = [2 * rise, 2 * run, m];
+            why =
+              "The drop is negative. Divide " +
+              2 * rise +
+              " by " +
+              2 * run +
+              " to get " +
+              m +
+              ". The model uses half both distances.";
+          }
+          if (i === 5 || i === 6) {
+            prompt =
               "Start at y = " +
               y +
               ". Go right " +
               run +
               " at m = " +
               m +
-              ". Find the landing height.";
-            answer = String(y + rise);
-            pool = [y - rise, y, y + run, rise, y + rise + 1, y + rise - 1].map(
-              String,
-            );
+              ". Calculate rise and landing height.";
+            fields = ["Rise", "Final y"];
+            answers = [rise, y + rise];
+            hint =
+              "Multiply slope by horizontal change. Add that signed rise to the starting height.";
             why =
-              "Rise = slope × run = " +
+              "Rise = " +
               m +
               " × " +
               run +
               " = " +
               rise +
-              ". Add the rise to " +
+              ". Landing y = " +
               y +
-              " to land at y = " +
-              answer +
-              ".";
-          }
-          if (i === 5 || i === 10) {
-            skill = "Rate of change";
-            title =
-              "A drone moves " +
-              Math.abs(rise * 2) +
-              " m " +
-              (rise > 0 ? "up" : "down") +
-              " over " +
-              run * 2 +
-              " m east. Match its slope.";
-            why =
-              "For each meter east, height changes by " +
-              rise * 2 +
-              " / " +
-              run * 2 +
-              " = " +
-              m +
-              " m.";
-          }
-          if (i === 6 || i === 11) {
-            skill = "Linear equations";
-            x = 0;
-            title =
-              "Which line starts at (0, " +
-              y +
-              ") and reaches (" +
-              run +
-              ", " +
-              (y + rise) +
-              ")?";
-            let eq = (s, b) => "y = " + s + "x + " + b;
-            answer = eq(m, y);
-            pool = [
-              eq(frac(-rise, run), y),
-              eq(m, y + 1),
-              eq(frac(-rise, run), y + 1),
-            ];
-            why =
-              "In y = mx + b, the starting height b is " +
-              y +
-              ". The slope m is " +
+              " + (" +
               rise +
-              "/" +
-              run +
-              " = " +
-              m +
+              ") = " +
+              (y + rise) +
               ".";
           }
           if (i === 7) {
-            skill = "Vertical lines";
-            title =
-              "A moving van’s lift goes straight up from (2, 1) to (2, 5). What is its slope?";
-            answer = "Undefined";
-            pool = ["0", "4", "1/4"];
+            prompt =
+              "A lift moves from " +
+              A +
+              " to " +
+              pt(x, y + run) +
+              ". Find the changes and slope.";
+            fields = ["Rise", "Run", "Slope"];
+            answers = [run, 0, "undefined"];
+            hint =
+              "Check which coordinate stays fixed. Can you divide by the horizontal change?";
             why =
-              "Run = 2 − 2 = 0. Division by zero is undefined. The lift unlocks your next ramp.";
+              "Rise = " +
+              run +
+              ". Run = " +
+              x +
+              " − " +
+              x +
+              " = 0. Division by zero is undefined. A horizontal line has zero rise instead.";
           }
-          if (i === 8) {
-            skill = "Slope-intercept form";
-            title =
-              "Build the grade in y = " +
+          if (i >= 10) {
+            const b = run * y,
+              term = (rise < 0 ? " + " : " − ") + Math.abs(rise) + "x";
+            prompt =
+              "For " +
+              run +
+              "y" +
+              term +
+              " = " +
+              b +
+              ", find the slope and y-intercept.";
+            fields = ["Slope", "Intercept"];
+            answers = [m, y];
+            hint =
+              "Isolate y. Divide every term by the coefficient of y, then identify m and b.";
+            why =
+              run +
+              "y = " +
+              rise +
+              "x − " +
+              Math.abs(b) +
+              ". Divide by " +
+              run +
+              " to get y = " +
               m +
-              "x + " +
+              "x − " +
+              Math.abs(y) +
+              ". So m = " +
+              m +
+              " and b = " +
               y +
-              ". Which value is m?";
-            pool = [String(y), frac(-rise, run), "0"];
-            why =
-              "The coefficient of x gives the slope " +
-              m +
-              ". The + " +
-              y +
-              " sets the starting height.";
-            x = 0;
+              ".";
           }
-          if (difficulty === 2 && [1, 2].includes(i)) {
-            title = "Find the slope from B back to A.";
-            why =
-              "Reverse both changes. " +
-              -rise +
-              " / (" +
-              -run +
-              ") = " +
-              m +
-              ". The slope stays the same.";
-          }
-          const choices = shuffle([
-            answer,
-            ...[...new Set(pool)].filter((a) => a !== answer).slice(0, 3),
-          ]);
           return {
-            x,
-            y,
+            phase,
+            skill,
+            prompt,
+            fields,
+            answers,
+            why,
+            hint,
             run,
             rise,
             m,
-            title,
-            answer,
-            choices,
-            why,
-            skill,
-            points,
+            y,
+            x,
             base: 0,
           };
+        }
+        // Compare integer ratios exactly. Never evaluate input as an expression.
+        function ratio(raw) {
+          const s = raw
+            .trim()
+            .replaceAll("−", "-")
+            .replace(/\s*\/\s*/g, "/")
+            .toLowerCase();
+          if (s === "undefined") return { vertical: true };
+          if (
+            !/^[+-]?(?:\d{1,5}(?:\/[+-]?\d{1,5}|\.\d{1,6})?|\.\d{1,6})$/.test(s)
+          )
+            return null;
+          if (s.includes(".")) {
+            const d = 10 ** s.split(".")[1].length;
+            return { n: Number(s.replace(".", "")), d };
+          }
+          const [n, d = 1] = s.split("/").map(Number);
+          return d ? { n, d } : null;
+        }
+        function equal(a, b) {
+          if (a.vertical || b.vertical) return !!a.vertical === !!b.vertical;
+          return a.n * b.d === b.n * a.d;
         }
         function tone(hz, d = 0.13) {
           if (!enabled || !audio) return;
@@ -1202,7 +1269,7 @@
         function hud() {
           $("#district").textContent = zones[Math.min(5, idx >> 1)];
           $("progress").value = idx;
-          $("#count").textContent = idx + "/12 ramps";
+          $("#count").textContent = idx + "/12 stops";
           $("#points").textContent = score + " pts";
           $("#chain").textContent = combo
             ? "🔥 ×" + combo + " combo"
@@ -1282,164 +1349,388 @@
             slow =
             elapsed =
               0;
-          misses = [];
+
           state = "run";
           $("#home").hidden = true;
           for (let id of ["#hud", "#pause", "#slide", "#jump"])
             $(id).hidden = false;
           neighborhood(0);
           hud();
-          notice("Jump twice to flip • Land on rails to grind", 2);
+          stopRecords = [];
+          demoStep = 0;
+          demo();
         }
         $("#start").onclick = start;
-        function ask() {
-          state = "ask";
-          wrong = null;
-          attempts = 0;
-          notice("");
-          $("#pause").hidden = $("#slide").hidden = $("#jump").hidden = true;
+        let phaseStart = 0,
+          demoStep = 0,
+          trial = null,
+          record,
+          stopRecords = [],
+          lastSubmission = "",
+          replacement = false;
+        const design = { run: 1, rise: 0 };
+        let dragId = null;
+        function showPanel(mode, title, question, feedback, action) {
+          state = mode;
+          phaseStart = performance.now();
+          trial = null;
           $("#panel").hidden = false;
-          $("#next").hidden = true;
-          let q = route[idx];
-          $("#tag").textContent =
-            "RAMP " + (idx + 1) + " / 12   •   " + q.skill.toUpperCase();
-          $("#build").hidden = !editing();
-          $("#choices").hidden = editing();
-          if (editing()) {
-            $("#tag").textContent =
-              "RAMP " + (idx + 1) + " / 12   •   BUILD IT";
-            $("#prompt").textContent = task(q);
-            adjust(2, 0);
-            $("#checkBuild").focus({ preventScroll: true });
-            return;
+          for (const el of ["#pause", "#slide", "#jump"]) $(el).hidden = true;
+          $("#tag").textContent = title;
+          $("#prompt").textContent = question;
+          $("#feedback").textContent = feedback;
+          $("#calc").hidden = mode !== "calc";
+          $("#build").hidden = mode !== "build";
+          $("#next").hidden = !action;
+          if (action) {
+            $("#next").textContent = action;
+            $("#next").focus({ preventScroll: true });
           }
-          $("#prompt").textContent = q.title;
-          $("#feedback").textContent =
-            idx === 7
-              ? "Think about the horizontal change."
-              : q.skill === "Missing height"
-                ? "Rise = slope × run"
-                : (difficulty === 0
-                    ? "Slope = change in y ÷ change in x. "
-                    : "") +
-                  (q.skill === "Rise / run" || idx === 4 ? q.points : "");
-          $("#choices").replaceChildren();
-          q.choices.forEach((a, i) => {
-            let btn = document.createElement("button");
-            btn.textContent = a;
-            btn.dataset.key = i + 1;
-            btn.ariaLabel = i + 1 + ". " + a;
-            btn.onclick = () => answer(btn, a);
-            $("#choices").append(btn);
-          });
-          $("#choices button").focus({ preventScroll: true });
         }
-        let wrongOffset = 0;
-        function answer(btn, a) {
-          if (state !== "ask" || btn.disabled) return;
-          let q = route[idx];
-          if (a !== q.answer) {
-            attempts++;
-            tone(138);
-            btn.disabled = true;
-            btn.style.background = "#ae2449";
-            streak = 0;
-            hud();
-            wrongOffset =
-              q.skill === "Linear equations"
-                ? (Number(a.split(" + ")[1]) - q.y) * unit
-                : 0;
-            let v = a.replace("y = ", "").split("x")[0].split("/").map(Number);
-            wrong =
-              q.skill === "Missing height"
-                ? (Number(a) - q.y) / q.run
-                : v[0] / (v[1] || 1);
-            let hint =
-              idx === 7
-                ? "No change in x means a zero denominator."
-                : q.skill === "Missing height"
-                  ? "Multiply the slope by " + q.run + ", then add " + q.y + "."
-                  : q.skill === "Linear equations"
-                    ? "Check both the sign of m and the starting height."
-                    : q.rise === 0
-                      ? "The road is flat. Its height never changes."
-                      : "Move right " +
-                        q.run +
-                        " and " +
-                        (q.rise > 0 ? "up " : "down ") +
-                        Math.abs(q.rise) +
-                        ". Divide the signed rise by the run.";
-            $("#feedback").textContent =
-              attempts > 1 ? q.why : "Try again. " + hint;
-            $("#choices button:enabled").focus({ preventScroll: true });
+        function demo() {
+          const steps = [
+            [
+              "Count the run",
+              "From (0, 1) to (6, 3), move right 6 squares. The horizontal change is 6.",
+            ],
+            [
+              "Count the rise",
+              "Move up 2 squares. The vertical change is 3 − 1 = 2. A drop would give a negative rise.",
+            ],
+            [
+              "Divide rise by run",
+              "Slope = 2 ÷ 6 = 1/3. For every 3 squares right, go up 1. Both triangles show the same slope.",
+            ],
+          ];
+          showPanel(
+            "demo",
+            "LEARN   •   EXAMPLE " + (demoStep + 1) + " / 3",
+            ...steps[demoStep],
+            ["Show rise →", "Find slope →", "Start skating →"][demoStep],
+          );
+        }
+        function heading(q) {
+          return (
+            (replacement ? "Independent check" : q.phase) +
+            "  •  " +
+            (idx + 1) +
+            " / 12"
+          );
+        }
+        function ask() {
+          notice("");
+          attempts = 0;
+          replacement = false;
+          record = {
+            skill: route[idx].skill,
+            errors: 0,
+            help: 0,
+            checks: 0,
+            entries: [],
+            initialMath: null,
+          };
+          beginProblem();
+        }
+        function beginProblem() {
+          const q = route[idx];
+          lastSubmission = "";
+          showPanel(
+            "calc",
+            heading(q),
+            q.prompt,
+            "Use reduced fractions, exact decimals or integers." +
+              (idx === 7 ? " Words are allowed." : ""),
+          );
+          $("#fields").replaceChildren();
+          q.fields.forEach((name) => {
+            const label = document.createElement("label"),
+              input = document.createElement("input");
+            input.required = true;
+            input.maxLength = 16;
+            input.autocomplete = "off";
+            input.spellcheck = false;
+            input.setAttribute("autocapitalize", "off");
+            input.setAttribute("aria-label", name);
+            label.append(name, input);
+            $("#fields").append(label);
+          });
+          $("#fields input").focus({ preventScroll: true });
+        }
+        function miss(q, msg, visual, tip) {
+          attempts++;
+          record.errors++;
+          record.help = Math.max(record.help, attempts);
+          streak = 0;
+          hud();
+          tone(150);
+          if (attempts >= 3) {
+            record.entries.push("Walkthrough shown. " + q.why);
+            showPanel(
+              "worked",
+              "WORKED EXAMPLE   •   " + q.skill,
+              q.prompt,
+              q.why,
+              "Try a new problem →",
+            );
             return;
           }
-          btn.style.background = "#167367";
-          btn.style.opacity = 1;
-          complete(q);
+          $("#feedback").textContent = attempts === 1 ? msg : tip;
+          trial = visual;
+          phaseStart = performance.now();
+        }
+        function newCheck() {
+          const old = route[idx],
+            fresh = challenge(idx, old);
+          fresh.base = old.base;
+          route[idx] = fresh;
+          for (let i = idx + 1; i < 12; i++)
+            route[i].base = route[i - 1].base - route[i - 1].rise * unit;
+          attempts = 0;
+          replacement = true;
+          record.checks++;
+          record.entries.push("Independent recheck " + record.checks);
+          beginProblem();
+        }
+        $("#calc").onsubmit = (e) => {
+          e.preventDefault();
+          if (state !== "calc") return;
+          const q = route[idx],
+            raw = Array.from(document.querySelectorAll("#fields input"), (el) =>
+              el.value.trim(),
+            ),
+            values = raw.map(ratio);
+          if (
+            values.some((v, i) => !v || (v.vertical && q.fields[i] !== "Slope"))
+          ) {
+            $("#feedback").textContent =
+              "Check the format. Use numbers for distances and a nonzero denominator for fractions.";
+            return;
+          }
+          // Format checks run before grading, whether or not the value is correct.
+          const column = q.fields.indexOf("Slope");
+          if (column >= 0 && raw[column].includes("/")) {
+            let a = Math.abs(values[column].n),
+              b = Math.abs(values[column].d);
+            while (b) [a, b] = [b, a % b];
+            if (a > 1) {
+              $("#feedback").textContent =
+                "Reduce the fraction first. Divide both parts by a common factor.";
+              return;
+            }
+          }
+          const key = values
+            .map((v) => (v.vertical ? "vertical" : v.n / v.d))
+            .join("|");
+          if (key === lastSubmission) {
+            $("#feedback").textContent =
+              "Change your calculation before checking again.";
+            return;
+          }
+          lastSubmission = key;
+          const ok = values.every((v, i) =>
+            equal(v, ratio(String(q.answers[i]))),
+          );
+          if (record.initialMath === null) record.initialMath = ok;
+          record.entries.push(
+            q.prompt +
+              "  " +
+              q.fields.map((f, i) => f + " " + raw[i]).join(", ") +
+              "  " +
+              (ok ? "✓" : "×"),
+          );
+          if (!ok) {
+            const v = values[Math.max(0, q.fields.indexOf("Slope"))];
+            const dy = v.vertical
+              ? null
+              : (v.n / v.d) * (q.fields.includes("Slope") ? q.run : 1);
+            const msg =
+              idx === 7
+                ? "The lift must travel straight up. Recheck all three entries."
+                : dy === null
+                  ? "That line cannot cross the gap."
+                  : Math.abs(dy - q.rise) < 1e-9
+                    ? "The grade fits. Check your other entry."
+                    : dy > q.rise
+                      ? "That path passes above the landing."
+                      : "That path falls short of the landing height.";
+            miss(
+              q,
+              msg,
+              { run: q.run, rise: dy, angleOnly: idx === 7 },
+              q.hint,
+            );
+            return;
+          }
+          if (idx === 7) {
+            complete(q);
+            return;
+          }
+          const prompt =
+            idx === 9
+              ? "Build the same line going right " + q.run + " units."
+              : idx === 4
+                ? "Model the " +
+                  -q.rise * 2 +
+                  " m drop over " +
+                  q.run * 2 +
+                  " m at half scale."
+                : idx >= 10
+                  ? "Use your slope from the intercept. Go right " + q.run + "."
+                  : idx === 5 || idx === 6
+                    ? "Build the ramp at m = " +
+                      q.m +
+                      " over " +
+                      q.run +
+                      " units."
+                    : "Build the ramp for this trip. " +
+                      q.prompt.split(". ")[0] +
+                      ".";
+          showPanel(
+            "build",
+            heading(q) + "   •   BUILD",
+            prompt,
+            "Drag the dot or use arrows. Match both distances.",
+          );
+          lastSubmission = "";
+          adjust(1, 0);
+          $("#checkBuild").focus({ preventScroll: true });
+        };
+        function editing() {
+          return state === "build";
+        }
+        function adjust(run, rise) {
+          if (!editing()) return;
+          design.run = Math.max(1, Math.min(7, run));
+          design.rise = Math.max(-3, Math.min(3, rise));
+          $("#runValue").textContent = "Run " + design.run;
+          $("#riseValue").textContent = "Rise " + design.rise;
+          $("#reading").textContent = "Set horizontal and vertical change";
+          if (trial)
+            $("#feedback").textContent = "Test the revised ramp when ready.";
+          trial = null;
+        }
+        function checkBuild() {
+          if (!editing()) return;
+          const q = route[idx],
+            key = design.run + "|" + design.rise;
+          if (key === lastSubmission) {
+            $("#feedback").textContent = "Adjust the ramp before trying again.";
+            return;
+          }
+          lastSubmission = key;
+          const ok = design.run === q.run && design.rise === q.rise;
+          record.entries.push(
+            $("#prompt").textContent +
+              " Built rise " +
+              design.rise +
+              ", run " +
+              design.run +
+              " " +
+              (ok ? "✓" : "×"),
+          );
+          if (ok) {
+            complete(q);
+            return;
+          }
+          const msg =
+            design.run !== q.run
+              ? design.run < q.run
+                ? "The ramp ends before the gap closes."
+                : "The ramp extends past the landing."
+              : design.rise < q.rise
+                ? "You fall below the landing."
+                : "You overshoot the landing height.";
+          miss(
+            q,
+            msg,
+            { ...design },
+            "Use horizontal distance for run. Multiply it by the signed slope to find rise.",
+          );
         }
         function complete(q) {
-          $("#build").hidden = true;
-          state = "solved";
-          wrong = null;
-          if (!attempts) {
+          if (replacement && attempts) {
+            showPanel(
+              "retry",
+              "ONE MORE   •   " + q.skill,
+              "You corrected it. Now solve a fresh one independently.",
+              q.why,
+              "New check →",
+            );
+            return;
+          }
+          const clean = !record.errors;
+          if (clean) {
+            correct++;
             streak++;
             best = Math.max(best, streak);
-            correct++;
-            score += 100 + 10 * Math.min(streak, 5);
-          } else {
-            score += 30;
-            misses.push(
-              q.skill +
-                " · " +
-                q.title +
-                " " +
-                (["Rise / run", "Horizontal lines"].includes(q.skill)
-                  ? q.points + " "
-                  : "") +
-                q.why,
-            );
-          }
+          } else streak = 0;
+          stopRecords.push(record);
           tone(880, 0.32);
           hud();
-
-          for (let b of $("#choices").children) b.disabled = true;
-
-          $("#feedback").textContent = q.why;
-          $("#next").textContent = attempts
-            ? "Ride ramp →"
-            : "Perfect! Ride with boost →";
-          $("#next").hidden = false;
-          $("#next").focus({ preventScroll: true });
+          showPanel(
+            "solved",
+            clean
+              ? "FIRST TRY"
+              : replacement
+                ? "INDEPENDENT RECHECK PASSED"
+                : "CORRECTED",
+            idx === 7 ? "Lift unlocked." : "Ramp connected!",
+            q.why,
+            clean ? "Ride with boost →" : "Continue →",
+          );
         }
         $("#next").onclick = () => {
+          if (state === "demo") {
+            if (++demoStep < 3) {
+              demo();
+              return;
+            }
+            $("#panel").hidden = true;
+            state = "run";
+            for (const id of ["#pause", "#slide", "#jump"])
+              $(id).hidden = false;
+            notice("Jump twice to flip • Land on rails to grind", 2);
+            return;
+          }
+          if (state === "worked" || state === "retry") {
+            newCheck();
+            return;
+          }
+          if (state !== "solved") return;
           state = "run";
           $("#panel").hidden = true;
           $("#pause").hidden = $("#slide").hidden = $("#jump").hidden = false;
           idx++;
-          boost = attempts ? 0 : 2.4;
+          boost = record.errors ? 0 : 2.4;
           if (idx % 2 === 0 && idx < 12) neighborhood(idx / 2);
           hud();
           notice(
-            "m = " + route[idx - 1].m + (boost ? "   ⚡ BOOST" : ""),
-            1.15,
+            (idx === 8 ? "Lift cleared" : "m = " + route[idx - 1].m) +
+              (boost ? "   ⚡ BOOST" : ""),
+            1.1,
           );
         };
         function finish() {
           state = "done";
           notice("");
           $("#slide").hidden = $("#jump").hidden = $("#pause").hidden = true;
-          let metrics = {
-            "First try": correct + "/12",
-            Score: score,
-            "Best streak": best,
+          const helped = stopRecords.filter((r) => r.help >= 2).length;
+          const rechecks = stopRecords.filter((r) => r.checks > 0).length;
+          const metrics = {
+            "First calculation correct":
+              stopRecords.filter((r) => r.initialMath).length + "/12",
+            "Entire stop first try": correct + "/12",
+            "Self-corrected": stopRecords.filter((r) => r.help === 1).length,
+            "Hint used, no walkthrough": helped - rechecks,
+            "Passed after walkthrough": rechecks,
+            "Arcade points": score,
             "Best combo": maxCombo + "×",
             Grinds: grinds,
-            Gold: coins + "/240",
             Flips: flips,
-            "Skate time": Math.round(elapsed) + "s",
+            Gold: coins + "/240",
+            "Skating time": Math.round(elapsed) + "s",
           };
-          let result = {
+          const result = {
             game: "Slope Street Sprint",
             mode: $("#mode").value,
             outcome: "Neighborhood cleared!",
@@ -1447,9 +1738,26 @@
               label,
               value: String(value),
             })),
-            details: misses.length
-              ? ["Review these ramps", ...misses]
-              : ["All 12 ramps solved on the first try."],
+            details: stopRecords.map(
+              (r, i) =>
+                i +
+                1 +
+                ". " +
+                r.skill +
+                " · " +
+                [
+                  "First try",
+                  "Self-corrected",
+                  "Concept hint",
+                  "Worked example + independent recheck",
+                ][r.help] +
+                (r.errors ? " · " + r.errors + " incorrect" : ""),
+            ),
+            reportLines: stopRecords.flatMap((r, i) => [
+              "",
+              "Stop " + (i + 1) + " • " + r.skill,
+              ...r.entries,
+            ]),
           };
           function reset() {
             state = "home";
@@ -1460,20 +1768,13 @@
           }
           if (window.TAArcadeResults) TAArcadeResults.show(result, reset);
           else {
-            $("#panel").hidden = false;
-            $("#tag").textContent = result.outcome;
-            $("#prompt").textContent =
-              correct + "/12 first try · " + score + " pts";
-            $("#choices").replaceChildren();
-            $("#feedback").textContent =
-              "Best streak " +
-              best +
-              " · " +
-              coins +
-              " gold · " +
-              flips +
-              " flips";
-            $("#next").textContent = "Play again";
+            showPanel(
+              "summary",
+              result.outcome,
+              correct + "/12 first try · " + score + " arcade points",
+              helped + " assisted · " + rechecks + " independent rechecks",
+              "Play again",
+            );
             $("#next").onclick = () => location.reload();
           }
         }
@@ -1502,130 +1803,6 @@
           }
         }
         $("#jump").onclick = jump;
-        const buildStops = new Set([0, 1, 2, 4, 5, 9, 10, 11]);
-        const design = { run: 2, rise: 0 };
-        let dragId = null;
-        function editing() {
-          return state === "ask" && buildStops.has(idx);
-        }
-        function task(q) {
-          if (idx < 2)
-            return (
-              "Connect A " +
-              "(" +
-              q.x +
-              ", " +
-              q.y +
-              ") to B (" +
-              (q.x + q.run) +
-              ", " +
-              (q.y + q.rise) +
-              ")."
-            );
-          if (idx === 4)
-            return "Build a level path " + q.run + " squares to the right.";
-          if (idx === 5 || idx === 10)
-            return (
-              "Match a " +
-              Math.abs(q.rise * 2) +
-              " m " +
-              (q.rise > 0 ? "climb" : "drop") +
-              " over " +
-              q.run * 2 +
-              " m. Use a run of " +
-              q.run +
-              "."
-            );
-          if (idx === 11)
-            return (
-              "Build y = " +
-              q.m +
-              "x + " +
-              q.y +
-              " from x = 0 to x = " +
-              q.run +
-              "."
-            );
-          if (idx === 9)
-            return (
-              "Start at y = " +
-              q.y +
-              ". Go right " +
-              q.run +
-              " at m = " +
-              q.m +
-              ". Find the landing."
-            );
-          return (
-            "Go right " +
-            q.run +
-            " and land at y = " +
-            (q.y + q.rise) +
-            ". Start at y = " +
-            q.y +
-            "."
-          );
-        }
-        function adjust(run, rise) {
-          if (!editing()) return;
-          design.run = Math.max(1, Math.min(7, run));
-          design.rise = Math.max(-3, Math.min(3, rise));
-          $("#runValue").textContent = "Run " + design.run;
-          $("#riseValue").textContent = "Rise " + design.rise;
-          $("#reading").textContent =
-            "m = " +
-            design.rise +
-            "/" +
-            design.run +
-            " = " +
-            frac(design.rise, design.run) +
-            "   •   y = " +
-            (route[idx].y + design.rise);
-          $("#feedback").textContent = attempts
-            ? "Adjust the orange endpoint, then check again."
-            : "Drag the orange dot or use the arrow keys.";
-        }
-        function checkBuild() {
-          if (!editing()) return;
-          const q = route[idx];
-          if (design.run === q.run && design.rise === q.rise) {
-            q.m = frac(design.rise, design.run);
-            q.skill = "Ramp design";
-
-            q.why =
-              "Rise " +
-              q.rise +
-              " ÷ run " +
-              q.run +
-              " gives m = " +
-              q.m +
-              ". Landing height = " +
-              (q.y + q.rise) +
-              ".";
-            q.title = task(q);
-            complete(q);
-            return;
-          }
-          attempts++;
-          streak = 0;
-          hud();
-          tone(155);
-          const dx = q.run - design.run,
-            dy = q.rise - design.rise;
-          $("#feedback").textContent = dx
-            ? "Run is " +
-              Math.abs(dx) +
-              " too " +
-              (dx > 0 ? "short. Move right." : "long. Move left.")
-            : attempts > 1
-              ? "Rise = " +
-                q.rise +
-                ". Move " +
-                Math.abs(dy) +
-                (dy > 0 ? " up." : " down.")
-              : "Run is right. Your landing is too " +
-                (dy > 0 ? "low. Increase rise." : "high. Decrease rise.");
-        }
         function moveDot(e) {
           const r = canvas.getBoundingClientRect();
           adjust(
@@ -1659,41 +1836,158 @@
               design.rise + Number(b.dataset.y || 0),
             );
         };
-        function blueprint(q, t) {
-          const solved = state === "solved",
-            reveal = idx < 2 || solved,
-            x = 360,
+        function lessonScene(t) {
+          const q = route[idx],
+            learn = state === "demo",
+            reveal = ["solved", "worked", "retry"].includes(state);
+          const x = 360,
             y = 206,
-            X = x + design.run * 40,
-            Y = y - design.rise * 40;
-          street(-5, y, x, y);
-          if (reveal)
-            street(x + q.run * 40, y - q.rise * 40, 1005, y - q.rise * 40);
-          rider(295, y, 1, 0, t, 0, 0);
-          rect(313, 53, 381, 299, "#0b1b35f5");
+            age = Math.max(0, (performance.now() - phaseStart) / 1000);
+          const progress = Math.min(1, age * 1.5);
+          const grid = (a, b) => [x + a * 40, y - b * 40];
+          street(-10, y, x, y);
+          if (!trial) rider(277, y, 1, 0, t, 0, 0);
+          rect(314, 53, 374, 300, "#0b1b35f5");
           for (let i = 0; i <= 7; i++)
-            line("#475b76", 1, x + i * 40, 75, x + i * 40, 337);
+            line("#475b76", 1, x + i * 40, 72, x + i * 40, 337);
           for (let i = -3; i <= 3; i++)
-            line("#475b76", 1, 344, y + i * 40, 659, y + i * 40);
-          if (reveal) {
-            const tx = x + q.run * 40,
-              ty = y - q.rise * 40;
-            dot(tx, ty, 14, mint);
-            dot(tx, ty, 9, ink);
-            label("B", tx + 24, ty + 6, 19, mint);
+            line("#475b76", 1, 337, y + i * 40, 662, y + i * 40);
+          dot(x, y, 7, mint);
+          if (learn) {
+            const run = demoStep ? 6 : 6 * progress;
+            line(gold, 4, x, y, ...grid(run, 0));
+            label("run 6", 480, 233, 18, gold);
+            if (demoStep > 0) {
+              line(
+                gold,
+                4,
+                ...grid(6, 0),
+                ...grid(6, demoStep === 1 ? 2 * progress : 2),
+              );
+              label("rise 2", 638, 171, 17, gold);
+            }
+            if (demoStep === 2) {
+              line(mint, 6, x, y, ...grid(6 * progress, 2 * progress));
+              line(white, 2, x, y, ...grid(3, 0), ...grid(3, 1));
+              dot(...grid(3, 1), 6, white);
+              label("m = 2/6 = 1/3", 500, 292, 22, mint);
+            }
+            dot(...grid(6, 2), 8, mint);
+            label("(6, 3)", 600, 104, 17, white);
+            label("(0, 1)", 389, 235, 17, white);
+            return;
           }
-          c.setLineDash([6, 5]);
-          line(gold, 3, x, y, X, y, X, Y);
-          c.setLineDash([]);
-          line(ink, 13, x, y, X, Y);
-          line(solved ? mint : white, 7, x, y, X, Y);
-          dot(x, y, 8, mint);
-          label("A", x - 20, y + 6, 19, mint);
-          dot(X, Y, 16 + Math.sin(t * 5) * 2, ink);
-          dot(X, Y, 12, solved ? mint : "#ff8432");
-          dot(X, Y, 4, white);
+          if (reveal && idx === 7) {
+            line(mint, 5, 488, 296, 488, 106);
+            dot(488, 106, 8, gold);
+            dot(488, 296, 8, gold);
+            label("run = 0", 548, 201, 18, white);
+            return;
+          }
+          if (reveal || editing() || trial) {
+            const path = reveal ? q : trial || design;
+            if (path.angleOnly && path.rise === null) {
+              line(pink, 5, 500, 295, 500, 107);
+              label("Check the distances", 500, 325, 17, white);
+              return;
+            }
+            if (path.rise === null) {
+              line(pink, 5, x, y, x, 75);
+              label("No forward motion", 513, 119, 17, pink);
+              return;
+            }
+            const [X, Y] = grid(path.run, path.rise);
+            const color = trial ? pink : reveal ? mint : "#ff953e";
+            if (reveal) street(X, Y, 1010, Y);
+            c.save();
+            c.beginPath();
+            c.rect(315, 54, 372, 298);
+            c.clip();
+            if (!trial) {
+              c.setLineDash([6, 5]);
+              line(gold, 3, x, y, X, y, X, Y);
+              c.setLineDash([]);
+            }
+            line(ink, 12, x, y, X, Y);
+            line(trial ? pink : reveal ? mint : white, 6, x, y, X, Y);
+            dot(X, Y, 13, color);
+            dot(X, Y, 4, white);
+            c.restore();
+            if (trial) {
+              const k = Math.min(
+                progress,
+                1,
+                (Y < y ? 94 : 128) / Math.max(1, Math.abs(y - Y)),
+              );
+              const px = x + (X - x) * k,
+                py = y + (Y - y) * k;
+              const fall = path.run < q.run || path.rise < q.rise;
+              const offset = fall
+                ? Math.min(62, Math.max(0, age - 0.66) ** 2 * 500)
+                : 0;
+              c.save();
+              c.beginPath();
+              c.rect(310, 53, 385, 299);
+              c.clip();
+              rider(
+                px,
+                py + offset,
+                0.55,
+                Math.atan2(Y - y, X - x) + offset * 0.009,
+                t,
+                0,
+                0,
+              );
+              c.restore();
+            }
+            return;
+          }
+          // Only show quantities supplied in the prompt. No landing preview during independent work.
+          if (idx < 2) {
+            line(gold, 3, x, y, ...grid(q.run, 0));
+            label("run " + q.run, x + q.run * 20, idx ? 184 : 235, 18, gold);
+            const [X, Y] = grid(q.run, q.rise);
+            line(gold, 3, X, y, X, Y);
+            dot(X, Y, 8, mint);
+            label(
+              (idx ? "down " : "up ") + Math.abs(q.rise),
+              X + 37,
+              (Y + y) / 2,
+              16,
+              gold,
+            );
+          } else {
+            label(
+              idx < 4 ? "PRACTICE" : idx < 8 ? "APPLY" : "MASTER",
+              500,
+              115,
+              18,
+              mint,
+            );
+            label(
+              idx === 7
+                ? "Lift inspection"
+                : idx >= 10
+                  ? "Street survey"
+                  : "Bridge plans",
+              500,
+              163,
+              25,
+              white,
+            );
+            for (let n = 0; n < 5; n++) {
+              rect(409 + n * 39, 186, 26, 10, n === 0 ? gold : "#395777");
+            }
+            label(
+              idx === 7 ? "Calculate the changes" : "Calculate before building",
+              500,
+              243,
+              19,
+              gold,
+            );
+            label("No time limit", 500, 286, 16, white);
+          }
         }
-
         document.addEventListener("keydown", (e) => {
           if (
             e.repeat &&
@@ -1722,14 +2016,19 @@
               return;
             }
           }
+          if (e.repeat && e.key === "Enter") {
+            e.preventDefault();
+            return;
+          }
+          if (e.target.matches("input")) {
+            return;
+          }
           if (e.repeat || e.altKey || e.ctrlKey || e.metaKey) return;
           if (state === "run" && ["KeyS", "ArrowDown"].includes(e.code)) {
             e.preventDefault();
             slide();
           }
           if (e.code === "KeyP" || e.code === "Escape") pause();
-          if (!editing() && state === "ask" && /^[1-4]$/.test(e.key))
-            $("#choices").children[Number(e.key) - 1].click();
           if (
             state === "run" &&
             ["Space", "ArrowUp", "KeyW"].includes(e.code) &&
@@ -2015,70 +2314,6 @@
           }
           c.restore();
         }
-        function graph(q, x, y) {
-          const w = q.run * unit,
-            h = q.rise * unit;
-          rect(x - 42, y - 160, w + 84, 304, "#100d34e8");
-          for (let n = -3; n <= 3; n++)
-            line("#524d7c", 1, x - 20, y + n * 40, x + w + 20, y + n * 40);
-          for (let n = 0; n <= q.run; n++)
-            line("#524d7c", 1, x + n * 40, y - 145, x + n * 40, y + 145);
-          if (idx === 7) {
-            line(mint, 6, x + 80, y + 80, x + 80, y - 80);
-            for (let a of [-1, 1]) {
-              dot(x + 80, y + a * 80, 8, gold);
-              label(a === 1 ? "(2, 1)" : "(2, 5)", x + 126, y + a * 80, 16);
-            }
-            return;
-          }
-          let help = difficulty === 0 || attempts || state === "solved";
-          if (help) {
-            line(gold, 3, x, y, x + w, y, x + w, y - h);
-            label("run " + q.run, x + w / 2, y + (h < 0 ? -62 : 62), 17, gold);
-            if (h && !(q.skill === "Missing height" && state === "ask"))
-              label(
-                "rise " + q.rise,
-                x + w / 2,
-                y + (h < 0 ? -87 : 87),
-                16,
-                gold,
-              );
-          }
-          if (wrong !== null) {
-            c.save();
-            c.beginPath();
-            c.rect(x - 20, y - 149, w + 40, 298);
-            c.clip();
-            const offset = wrongOffset;
-            if (isFinite(wrong))
-              line(pink, 5, x, y - offset, x + w, y - w * wrong - offset);
-            else line(pink, 5, x, y - 145, x, y + 145);
-            c.restore();
-          }
-          c.setLineDash(state === "solved" ? [] : [7, 7]);
-          line(mint, 4, x, y, x + w, y - h);
-          c.setLineDash([]);
-          dot(x, y, 8, mint);
-          dot(x + w, y - h, 8, mint);
-          label(
-            "A (" + q.x + "," + q.y + ")",
-            x + 14,
-            y + (h < 0 ? -17 : 26),
-            16,
-          );
-          label(
-            "B (" +
-              (q.x + q.run) +
-              "," +
-              (q.skill === "Missing height" && state === "ask"
-                ? "?"
-                : q.y + q.rise) +
-              ")",
-            x + w - 12,
-            y - h + (h < 0 ? 19 : -17),
-            16,
-          );
-        }
         function draw(t) {
           if (state === "home") {
             back(t * 28);
@@ -2098,28 +2333,13 @@
             return;
           }
           back(pos);
-          const stopped = state === "ask" || state === "solved";
-          if (stopped && buildStops.has(idx)) {
-            blueprint(route[idx], t);
-            return;
-          }
-          if (stopped) {
-            const q = route[idx],
-              gx = 500 - (q.run * unit) / 2;
-            street(-10, 210, gx, 210);
-            street(
-              gx + q.run * unit,
-              210 - q.rise * unit,
-              1010,
-              210 - q.rise * unit,
-            );
-            rider(gx - 82, 210, 1, 0, t, 0, 0);
-            graph(q, gx, 210);
+          if (state !== "run") {
+            lessonScene(t);
             return;
           }
           // Follow the student-built segment as the grid fades back into the course.
           const crossing =
-            idx > 0 && buildStops.has(idx - 1)
+            idx > 0 && idx !== 8
               ? Math.max(0, 1 - (pos - gate(idx - 1) + 65) / 480)
               : 0;
           const mix = crossing * crossing * (3 - 2 * crossing);
