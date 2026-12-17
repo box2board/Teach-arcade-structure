@@ -573,3 +573,24 @@ dialog label {
 #share {
   overflow-wrap: anywhere;
 }
+.page.omitted img {
+  opacity: 0.35;
+}
+.page.omitted strong::after {
+  content: ' · skipped';
+  font-weight: 500;
+  color: #824614;
+}
+#range[aria-invalid='true'] {
+  border: 2px solid #ac3a23;
+}
+#stopExport {
+  float: right;
+  margin: 4px 10px;
+  min-height: 30px;
+  padding: 6px;
+}
+#exportCount {
+  font-size: 12px;
+  color: #1b4d98;
+}

@@ -36,7 +36,7 @@
           Blank page</button
         ><button id="viewer">Preview</button
         ><button id="edit">Edit &amp; sign</button
-        ><button id="undo">↶ Undo</button
+        ><button id="undo">↶ Undo</button><button id="redoPacket">Redo ↷</button
         ><button id="clear" class="quiet">Start over</button
         ><button id="share" hidden>Share file</button
         ><button id="download" class="primary">Download PDF ↓</button>
@@ -84,7 +84,11 @@
                 placeholder="All pages or 1-3, 6, 4"
             /></label>
             <div class="tool-grid">
-              <button id="rotateAll">Rotate range</button
+              <button id="odd">Odd pages</button
+              ><button id="even">Even pages</button
+              ><button id="allPages">All pages</button
+              ><button id="reverse">Reverse order</button
+              ><button id="rotateAll">Rotate range</button
               ><button id="deleteRange">Delete range</button>
             </div>
             <label
@@ -92,6 +96,7 @@
                 <option value="1">Single pages</option>
                 <option value="ranges">Each comma-separated range</option>
                 <option value="fixed">Fixed-size groups</option>
+                <option value="source">Original files</option>
                 <option value="halves">Two halves</option>
               </select></label
             >
@@ -105,7 +110,33 @@
             ><button id="split">Download split PDFs</button>
           </details>
           <details>
+            <summary>Find &amp; replace</summary>
+            <p class="hint">
+              Check the export range for exact, case-sensitive matches. Leave
+              replacement blank to remove matching text. Text split across
+              objects may be skipped.
+            </p>
+            <label>Find<input id="matchText" maxlength="160" /></label>
+            <label
+              >Replace with<input id="replacement" maxlength="160"
+            /></label>
+            <button id="replaceAll">Review matches</button>
+          </details>
+          <details>
             <summary>Page layout &amp; stamps</summary>
+            <label
+              >Print layout<select id="impose">
+                <option value="1">One page per side</option>
+                <option value="2">2 pages per side</option>
+                <option value="4">4 pages per side</option>
+                <option value="booklet">Folded booklet</option>
+              </select></label
+            >
+            <p class="hint" id="printHint" hidden>
+              Uses Letter unless you select a paper size. For booklets, print
+              double-sided, flip on the short edge and fold. Blank pages fill
+              the last sheet. Applies to PDF and preview.
+            </p>
             <label
               >Paper size<select id="paper">
                 <option value="">Original</option>
@@ -184,6 +215,7 @@
             <label
               >PDF output<select id="quality">
                 <option value="">Keep original quality</option>
+                <option value="smart">Optimize photos · keep text</option>
                 <option value="lossless">Lossless compression</option>
                 <option value="2">Flatten to images · fine</option>
                 <option value="1.25">Compress to images · small</option>
@@ -194,8 +226,9 @@
               pages</label
             >
             <p class="hint">
-              Image modes remove selectable text, links and interactive fields.
-              File size may increase.
+              Optimize photos reduces large RGB pictures when possible.
+              Flattening and grayscale remove selectable text, links and
+              interactive fields. File size may increase.
             </p>
             <label
               >New PDF password (optional)<input
@@ -233,8 +266,8 @@
                   <option value="xlsx">Excel · XLSX</option>
                   <option value="html">HTML</option>
                 </optgroup>
-                <optgroup label="Page images">
-                  <option value="pptx">PowerPoint · PPTX</option>
+                <optgroup label="Slides and images">
+                  <option value="pptx">Editable PowerPoint · PPTX</option>
                   <option>PNG</option>
                   <option>JPG</option>
                   <option>WebP</option>
@@ -246,23 +279,41 @@
                 </optgroup>
               </select></label
             >
-            <p class="hint">
-              Document formats export text in reading order. Spreadsheets
-              estimate columns. Slides and SVG contain page images. Use OCR for
-              scans.
+            <p class="hint" id="exportInfo">
+              Tables and reading order are estimated. Use OCR for scans.
             </p>
-            <label id="langs" hidden
-              >OCR language<select id="language">
-                <option value="eng">English</option>
-                <option value="spa">Spanish</option>
-                <option value="fra">French</option>
-                <option value="deu">German</option>
-                <option value="ita">Italian</option>
-                <option value="por">Portuguese</option>
-              </select></label
-            ><button id="convert" class="primary">
-              Convert &amp; download
-            </button>
+            <label id="slideOptions" hidden class="check"
+              ><input type="checkbox" id="flatSlide" /> Use page images instead
+              of editable text</label
+            >
+            <label id="svgOptions" hidden class="check"
+              ><input type="checkbox" id="flatSvg" /> Embed a page image for
+              complex artwork</label
+            >
+            <div id="langs" hidden>
+              <label>OCR language<select id="language"></select></label>
+              <label
+                >Second language<select id="secondLanguage">
+                  <option value="">None</option>
+                </select></label
+              >
+              <label
+                >Scan detail<select id="ocrScale">
+                  <option value="2.5">Standard · 180 dpi</option>
+                  <option value="1.75">Fast · 126 dpi</option>
+                  <option value="4">Fine · up to 288 dpi</option>
+                </select></label
+              >
+              <label class="check"
+                ><input type="checkbox" id="cleanScan" /> Increase contrast for
+                faint scans</label
+              >
+              <label class="check"
+                ><input type="checkbox" id="skipDigital" /> Skip pages with
+                selectable text</label
+              >
+            </div>
+            <button id="convert" class="primary">Convert &amp; download</button>
           </details>
           <details>
             <summary>Read with AI</summary>
@@ -300,8 +351,9 @@
         <section class="stage" aria-label="Document pages">
           <div class="stage-bar">
             <h2>Your pages <span id="count">0</span></h2>
-            <span id="selection"></span>
+            <span id="exportCount"></span><span id="selection"></span>
           </div>
+          <button hidden id="stopExport">Cancel conversion</button>
           <p id="status" role="status" aria-live="polite">
             Ready when you are.
           </p>
@@ -406,6 +458,10 @@
         aria-label="Text to place"
         placeholder="Type here, then click the page to place text"
       /><input hidden id="photo" type="file" accept="image/png,image/jpeg" />
+      <label class="check"
+        ><input type="checkbox" id="raster" /> Flatten edited page to an
+        image</label
+      >
       <p class="hint" id="tip"></p>
       <canvas id="sheet"></canvas>
     </dialog>

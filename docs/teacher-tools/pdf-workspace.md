@@ -8,7 +8,8 @@ The December 17, 2026 review found 98 distinct English tool pages across the [ca
 
 - Local file picking, drop, multi-file packets, downloads, split ZIP and device sharing where supported. No connected Drive or Dropbox accounts, hosted download links, email delivery, QR sharing, online accounts or saved cloud history. Files stay on the device unless the user explicitly shares an output. Web import contacts the requested page without credentials. Browser models can require additional downloads.
 - Up to 25 MB per input, 150 pages and 20 undo steps. Reload to discard the session. Test heavy files separately on managed Chromebooks. The optional Office engine downloads about 78 MB compressed and expands to about 237 MB before execution. Enable it under Import options for supported modern Office files. Older Office formats and RTF request it automatically. Scoped cross-origin isolation is required.
-- Preserve originals for interactive fields, signed files and bookmarks. Annotation edits save the affected page as an image. Crop, whiteout and metadata omission are not secure redaction. Office exports reconstruct text, cells or slide images. OCR supports English, Spanish, German, French, Italian and Portuguese. The AI tools depend on local model capabilities and language availability.
+- Keep originals for interactive fields, signed files and bookmarks. The editor keeps supported text selectable and adds vector marks. Flattening converts an edited page to an image. Crop, whiteout and metadata omission are unsafe for redaction. Find and replace works within individual horizontal text objects and substitutes standard fonts. Check the preview for overflow.
+- Office exports infer structure from page geometry. Check tables, text placement and reading order. OCR supports up to two languages at once from 18 available. Recognition accuracy varies by scan. AI features depend on browser model availability.
 - Available means the main action is implemented. Limited identifies material differences. Experimental marks specialty paths requiring representative documents or independent validation. Device dependent covers browser models and website access restrictions.
 
 ## Verification
@@ -17,29 +18,33 @@ Run npm ci, npm run build:pdf and node tests/pdf-workspace.mjs. Serve public/ wi
 
 Chromium checks included search, preview, zoom, visual cropping, undo and redo, split ranges, numbering, multilingual OCR, searchable PDF, readable PDF/A output with archival metadata, rendered Office imports, multi-page image archives and text extraction from specialty files. The PDF/A result still needs independent conformance testing. Representative samples do not establish every format variant. The new browser modules have license notices under modules/licenses.txt after build. Review distribution obligations, especially the GPL decoders, before production.
 
+### Phase 1 browser checks
+
+Chromium tests used a generated two-page worksheet with a graphic, a table with a missing value and a separate scan. Reopen DOCX, XLSX and PPTX downloads with independent readers and check for editable text, tables, images, numeric cells, missing values and slide count. Check English and Spanish OCR together on a mixed packet. Replace one of two matches, export, undo and compare extracted text on both pages. Compare print order for handouts and booklets. Test photo optimization with uncompressed RGB input and verify digital text survives. A 30-page repeated worksheet exercised packet handling. Managed Chromebook performance remains unverified.
+
 ## Public tool index
 
 | Reference | Workspace coverage | Implementation and boundaries |
 |---|---|---|
 | [Add Image to PDF](https://pdfcandy.com/add-image-to-pdf.html) | Available | Choose a JPG or PNG and drag a rectangle to place it. |
-| [Add Text to PDF](https://pdfcandy.com/add-text-to-pdf.html) | Limited | Set text, color and size, then click the page to place it. Applied text is rasterized. |
-| [Annotate PDF](https://pdfcandy.com/annotate-pdf.html) | Available | Draw lines, arrows, ellipses, rectangles and freehand marks. Undo or redo marks. |
+| [Add Text to PDF](https://pdfcandy.com/add-text-to-pdf.html) | Available | Place selectable text in a standard font with custom size and color. Flatten for unsupported characters. |
+| [Annotate PDF](https://pdfcandy.com/annotate-pdf.html) | Available | Add vector lines, arrows, ellipses, rectangles and freehand marks. Undo or redo changes. |
 | [Create PDF](https://pdfcandy.com/create-pdf.html) | Available | Add blank Letter pages, then add text, drawings and pictures. |
-| [Edit PDF Text](https://pdfcandy.com/edit-pdf-text.html) | Limited | Select a detected line to visually replace it on a white background. The page becomes an image. |
+| [Edit PDF Text](https://pdfcandy.com/edit-pdf-text.html) | Limited | Review exact matches across pages and replace supported horizontal text objects with standard fonts. Scans and fragmented lines may need visual editing. |
 | [Highlight PDF](https://pdfcandy.com/highlight-pdf.html) | Available | Drag to highlight an area, or select underline or strikethrough. |
-| [PDF Editor](https://pdfcandy.com/edit-pdf.html) | Limited | Place text, draw, sign and add pictures. Applying edits flattens the edited page. |
+| [PDF Editor](https://pdfcandy.com/edit-pdf.html) | Limited | Add selectable text, vector marks, signatures and pictures. Edit supported text or flatten the edited page for visual corrections. |
 | [PDF Filler](https://pdfcandy.com/pdf-filler.html) | Limited | Fill supported AcroForm controls at import and flatten, or add marks and dates manually. |
 | [Sign PDF](https://pdfcandy.com/sign-pdf.html) | Available | Draw a signature. Use Text to type or Image to place a saved signature. No certificate signing. |
-| [Whiteout PDF](https://pdfcandy.com/whiteout-pdf.html) | Available | Paint white rectangles on the flattened copy. Intended for corrections, not secure redaction. |
+| [Whiteout PDF](https://pdfcandy.com/whiteout-pdf.html) | Available | Cover an area with white. Underlying text can remain accessible. Never use this for redaction. |
 | [Extract Images from PDF](https://pdfcandy.com/extract-images.html) | Limited | Extract supported embedded raster images as PNG files. Vector art is excluded. |
 | [Extract Text from PDF](https://pdfcandy.com/extract-text.html) | Limited | Export selectable text from the current range. Use OCR for scanned pages. |
 | [PDF Converter](https://pdfcandy.com/pdf-converter.html) | Available | Choose a document, image or text format for the selected page range. |
-| [PDF OCR](https://pdfcandy.com/pdf-ocr.html) | Limited | Choose one of six languages. Export plain text, editable Word or a searchable PDF. |
+| [PDF OCR](https://pdfcandy.com/pdf-ocr.html) | Limited | Choose up to two of 18 languages, adjust quality and contrast, and skip digital pages. Export text, Word or searchable PDF. |
 | [PDF to BMP](https://pdfcandy.com/pdf-to-bmp.html) | Available | Render one image per page. Multiple images download in a ZIP. |
-| [PDF to CSV](https://pdfcandy.com/pdf-to-csv.html) | Limited | Estimate rows and columns from text positions. No formula recovery. |
-| [PDF to DOCX](https://pdfcandy.com/pdf-to-docx.html) | Limited | Export the text in reading order without the original layout. |
+| [PDF to CSV](https://pdfcandy.com/pdf-to-csv.html) | Limited | Infer rows and gaps from positioned text. Check merged columns and missing values. Formula-like fields are escaped. |
+| [PDF to DOCX](https://pdfcandy.com/pdf-to-docx.html) | Limited | Rebuild editable paragraphs, simple tables, images and page breaks. Fonts and complex layouts may change. |
 | [PDF to EPUB](https://pdfcandy.com/pdf-to-epub.html) | Limited | Export the text in reading order without the original layout. |
-| [PDF to Excel](https://pdfcandy.com/pdf-to-excel.html) | Limited | Estimate rows and columns from text positions. No formula recovery. |
+| [PDF to Excel](https://pdfcandy.com/pdf-to-excel.html) | Limited | Infer cells from positions, preserve common numeric values and create a sheet per page. Check column alignment. Formulas cannot be recovered. |
 | [PDF to GIF](https://pdfcandy.com/pdf-to-gif.html) | Available | Render one image per page. Multiple images download in a ZIP. |
 | [PDF to Image](https://pdfcandy.com/pdf-to-image.html) | Available | Render one image per page. Multiple images download in a ZIP. |
 | [PDF to JPG](https://pdfcandy.com/pdf-to-jpg.html) | Available | Render one image per page. Multiple images download in a ZIP. |
@@ -47,23 +52,23 @@ Chromium checks included search, preview, zoom, visual cropping, undo and redo, 
 | [PDF to ODT](https://pdfcandy.com/pdf-to-odt.html) | Limited | Export the text in reading order without the original layout. |
 | [PDF to PDF/A](https://pdfcandy.com/pdf-to-pdfa.html) | Experimental | Use the optional 78 MB engine for PDF/A-2b. Check compliance independently before archival use. |
 | [PDF to PNG](https://pdfcandy.com/pdf-to-png.html) | Available | Render one image per page. Multiple images download in a ZIP. |
-| [PDF to PPT](https://pdfcandy.com/pdf-to-ppt.html) | Limited | Create a PPTX slide deck with one image per page. |
+| [PDF to PPT](https://pdfcandy.com/pdf-to-ppt.html) | Limited | Export editable horizontal text over page artwork or choose full-page images for visual fidelity. Font substitutions may affect spacing. |
 | [PDF to RTF](https://pdfcandy.com/pdf-to-rtf.html) | Limited | Export the text in reading order without the original layout. |
-| [PDF to SVG](https://pdfcandy.com/pdf-to-svg.html) | Limited | Embed a rasterized page in SVG. Paths are not reconstructed. |
+| [PDF to SVG](https://pdfcandy.com/pdf-to-svg.html) | Limited | Export supported paths, text and embedded images as SVG. Choose image mode for complex pages. |
 | [PDF to TIFF](https://pdfcandy.com/pdf-to-tiff.html) | Available | Render one image per page. Multiple images download in a ZIP. |
-| [PDF to Word](https://pdfcandy.com/pdf-to-word.html) | Limited | Export the text in reading order without the original layout. |
-| [Crop PDF](https://pdfcandy.com/crop-pdf.html) | Limited | Drag over the area to keep on an edited page, or set a uniform margin in Page layout. |
+| [PDF to Word](https://pdfcandy.com/pdf-to-word.html) | Limited | Rebuild editable paragraphs, simple tables, images and page breaks. Fonts and complex layouts may change. |
+| [Crop PDF](https://pdfcandy.com/crop-pdf.html) | Limited | Drag to crop or set margins. Hidden content may remain in the file. |
 | [Delete PDF Pages](https://pdfcandy.com/delete-pages.html) | Available | Delete a selected page or range, with undo. |
 | [Extract Pages from PDF](https://pdfcandy.com/extract-pages-from-pdf.html) | Available | Download one page or enter a range. Use split for separate files. |
 | [Merge PDF](https://pdfcandy.com/merge-pdf.html) | Available | Combine documents and photos in import order. Reorder thumbnails before export. |
-| [Organize PDF Pages](https://pdfcandy.com/organize-pdf.html) | Available | Combine, duplicate, rotate, remove, move and extract pages. |
-| [Rearrange PDF Pages](https://pdfcandy.com/rearrange-pdf.html) | Available | Drag pages, use arrow buttons or specify a custom output order. |
+| [Organize PDF Pages](https://pdfcandy.com/organize-pdf.html) | Available | Combine, duplicate, rotate, reverse, select odd or even pages and prepare two-up, four-up or booklet layouts. |
+| [Rearrange PDF Pages](https://pdfcandy.com/rearrange-pdf.html) | Available | Drag pages, use arrows, reverse order or enter a custom sequence. |
 | [Rotate PDF](https://pdfcandy.com/rotate-pdf.html) | Available | Rotate a single thumbnail or a page range in 90° steps. |
-| [Split PDF](https://pdfcandy.com/split-pdf.html) | Available | Separate every page, split in half, use fixed groups or enter comma-separated ranges. |
+| [Split PDF](https://pdfcandy.com/split-pdf.html) | Available | Split by source, individual pages, halves, fixed groups or custom ranges. |
 | [Add Header and Footer to PDF](https://pdfcandy.com/header-footer.html) | Available | Add header and footer text with alignment and color controls. |
 | [Add Page Numbers to PDF](https://pdfcandy.com/add-page-numbers.html) | Available | Choose one of nine positions, three number styles, a start number and optional cover skips. |
 | [Add Watermark to PDF](https://pdfcandy.com/add-watermark.html) | Available | Place translucent text or a JPG or PNG logo in one of nine positions. |
-| [Compress PDF](https://pdfcandy.com/compress-pdf.html) | Available | Try lossless repacking or flatten to JPEG at two resolutions. Size savings depend on content. |
+| [Compress PDF](https://pdfcandy.com/compress-pdf.html) | Available | Repack, optimize compatible photos while keeping text, or flatten to JPEG. Savings depend on image encoding and content. |
 | [Edit PDF Metadata](https://pdfcandy.com/edit-pdf-meta.html) | Limited | Use the output name as title and set author and subject for the new packet. |
 | [Flatten PDF](https://pdfcandy.com/flatten-pdf.html) | Limited | Render pages as images, including visible marks. Interactive fields and selectable text are lost. |
 | [Grayscale PDF](https://pdfcandy.com/pdf-to-black-and-white.html) | Limited | Render grayscale page images for printing. Selectable text is lost. |

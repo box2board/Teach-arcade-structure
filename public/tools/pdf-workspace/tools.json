@@ -28,7 +28,7 @@
     "group": "Edit",
     "action": "pen:Text",
     "status": "Limited",
-    "detail": "Place text, draw, sign and add pictures. Applying edits flattens the edited page.",
+    "detail": "Add selectable text, vector marks, signatures and pictures. Edit supported text or flatten the edited page for visual corrections.",
     "reference": "https://pdfcandy.com/edit-pdf.html"
   },
   {
@@ -36,7 +36,7 @@
     "group": "Print & protect",
     "action": "quality:lossless",
     "status": "Available",
-    "detail": "Try lossless repacking or flatten to JPEG at two resolutions. Size savings depend on content.",
+    "detail": "Repack, optimize compatible photos while keeping text, or flatten to JPEG. Savings depend on image encoding and content.",
     "reference": "https://pdfcandy.com/compress-pdf.html"
   },
   {
@@ -52,7 +52,7 @@
     "group": "Organize",
     "action": "group",
     "status": "Available",
-    "detail": "Separate every page, split in half, use fixed groups or enter comma-separated ranges.",
+    "detail": "Split by source, individual pages, halves, fixed groups or custom ranges.",
     "reference": "https://pdfcandy.com/split-pdf.html"
   },
   {
@@ -84,7 +84,7 @@
     "group": "Organize",
     "action": "pen:Crop",
     "status": "Limited",
-    "detail": "Drag over the area to keep on an edited page, or set a uniform margin in Page layout.",
+    "detail": "Drag to crop or set margins. Hidden content may remain in the file.",
     "reference": "https://pdfcandy.com/crop-pdf.html"
   },
   {
@@ -116,7 +116,7 @@
     "group": "Organize",
     "action": "range",
     "status": "Available",
-    "detail": "Drag pages, use arrow buttons or specify a custom output order.",
+    "detail": "Drag pages, use arrows, reverse order or enter a custom sequence.",
     "reference": "https://pdfcandy.com/rearrange-pdf.html"
   },
   {
@@ -340,7 +340,7 @@
     "group": "From PDF",
     "action": "format:ocr",
     "status": "Limited",
-    "detail": "Choose one of six languages. Export plain text, editable Word or a searchable PDF.",
+    "detail": "Choose up to two of 18 languages, adjust quality and contrast, and skip digital pages. Export text, Word or searchable PDF.",
     "reference": "https://pdfcandy.com/pdf-ocr.html"
   },
   {
@@ -348,7 +348,7 @@
     "group": "From PDF",
     "action": "format:docx",
     "status": "Limited",
-    "detail": "Export the text in reading order without the original layout.",
+    "detail": "Rebuild editable paragraphs, simple tables, images and page breaks. Fonts and complex layouts may change.",
     "reference": "https://pdfcandy.com/pdf-to-word.html"
   },
   {
@@ -380,7 +380,7 @@
     "group": "From PDF",
     "action": "format:docx",
     "status": "Limited",
-    "detail": "Export the text in reading order without the original layout.",
+    "detail": "Rebuild editable paragraphs, simple tables, images and page breaks. Fonts and complex layouts may change.",
     "reference": "https://pdfcandy.com/pdf-to-docx.html"
   },
   {
@@ -388,7 +388,7 @@
     "group": "From PDF",
     "action": "format:xlsx",
     "status": "Limited",
-    "detail": "Estimate rows and columns from text positions. No formula recovery.",
+    "detail": "Infer cells from positions, preserve common numeric values and create a sheet per page. Check column alignment. Formulas cannot be recovered.",
     "reference": "https://pdfcandy.com/pdf-to-excel.html"
   },
   {
@@ -404,7 +404,7 @@
     "group": "From PDF",
     "action": "format:pptx",
     "status": "Limited",
-    "detail": "Create a PPTX slide deck with one image per page.",
+    "detail": "Export editable horizontal text over page artwork or choose full-page images for visual fidelity. Font substitutions may affect spacing.",
     "reference": "https://pdfcandy.com/pdf-to-ppt.html"
   },
   {
@@ -436,7 +436,7 @@
     "group": "From PDF",
     "action": "format:SVG",
     "status": "Limited",
-    "detail": "Embed a rasterized page in SVG. Paths are not reconstructed.",
+    "detail": "Export supported paths, text and embedded images as SVG. Choose image mode for complex pages.",
     "reference": "https://pdfcandy.com/pdf-to-svg.html"
   },
   {
@@ -444,7 +444,7 @@
     "group": "From PDF",
     "action": "format:csv",
     "status": "Limited",
-    "detail": "Estimate rows and columns from text positions. No formula recovery.",
+    "detail": "Infer rows and gaps from positioned text. Check merged columns and missing values. Formula-like fields are escaped.",
     "reference": "https://pdfcandy.com/pdf-to-csv.html"
   },
   {
@@ -492,7 +492,7 @@
     "group": "Edit",
     "action": "pen:Replace text",
     "status": "Limited",
-    "detail": "Select a detected line to visually replace it on a white background. The page becomes an image.",
+    "detail": "Review exact matches across pages and replace supported horizontal text objects with standard fonts. Scans and fragmented lines may need visual editing.",
     "reference": "https://pdfcandy.com/edit-pdf-text.html"
   },
   {
@@ -515,8 +515,8 @@
     "name": "Add Text to PDF",
     "group": "Edit",
     "action": "pen:Text",
-    "status": "Limited",
-    "detail": "Set text, color and size, then click the page to place it. Applied text is rasterized.",
+    "status": "Available",
+    "detail": "Place selectable text in a standard font with custom size and color. Flatten for unsupported characters.",
     "reference": "https://pdfcandy.com/add-text-to-pdf.html"
   },
   {
@@ -540,7 +540,7 @@
     "group": "Edit",
     "action": "pen:Arrow",
     "status": "Available",
-    "detail": "Draw lines, arrows, ellipses, rectangles and freehand marks. Undo or redo marks.",
+    "detail": "Add vector lines, arrows, ellipses, rectangles and freehand marks. Undo or redo changes.",
     "reference": "https://pdfcandy.com/annotate-pdf.html"
   },
   {
@@ -580,7 +580,7 @@
     "group": "Edit",
     "action": "pen:Whiteout",
     "status": "Available",
-    "detail": "Paint white rectangles on the flattened copy. Intended for corrections, not secure redaction.",
+    "detail": "Cover an area with white. Underlying text can remain accessible. Never use this for redaction.",
     "reference": "https://pdfcandy.com/whiteout-pdf.html"
   },
   {
@@ -620,7 +620,7 @@
     "group": "Organize",
     "action": "range",
     "status": "Available",
-    "detail": "Combine, duplicate, rotate, remove, move and extract pages.",
+    "detail": "Combine, duplicate, rotate, reverse, select odd or even pages and prepare two-up, four-up or booklet layouts.",
     "reference": "https://pdfcandy.com/organize-pdf.html"
   },
   {

@@ -3,7 +3,7 @@ import { documentBytes } from './documents.js';
 const $ = (id) => document.getElementById(id);
 async function image(c, type) {
   const { width: w, height: h } = c;
-  if (type === 'svg')
+  if (type === 'svgImage')
     return encode(
       `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><image width="100%" height="100%" href="${c.toDataURL()}"/></svg>`,
     );
@@ -49,7 +49,13 @@ async function image(c, type) {
 async function embedded(page, save) {
   const ops = await page.getOperatorList();
   const seen = new Set();
+  const stack = [];
+  let matrix = page.getViewport({ scale: 1 }).transform;
   for (const [i, op] of ops.fnArray.entries()) {
+    if (op === pdfjsLib.OPS.save) stack.push(matrix);
+    if (op === pdfjsLib.OPS.restore) matrix = stack.pop() || matrix;
+    if (op === pdfjsLib.OPS.transform)
+      matrix = pdfjsLib.Util.transform(matrix, ops.argsArray[i]);
     const { paintImageXObject, paintInlineImageXObject } = pdfjsLib.OPS;
     if (op !== paintImageXObject && op !== paintInlineImageXObject) continue;
     const key = ops.argsArray[i][0];
@@ -87,7 +93,11 @@ async function embedded(page, save) {
       }
       ctx.putImageData(pixels, 0, 0);
     }
-    save(await image(c, 'png'));
+    save(await image(c, 'png'), {
+      width: w,
+      height: h,
+      y: Math.min(matrix[5], matrix[5] + matrix[3]),
+    });
     c.width = 0;
   }
 }
@@ -189,7 +199,27 @@ async function readAI(text, pages) {
   );
   $('result').showModal();
 }
-export async function convert(bytes, type, notify) {
+async function vectorPage(page) {
+  const ops = await page.getOperatorList();
+  const graphics = new pdfjsLib.SVGGraphics(page.commonObjs, page.objs, true);
+  graphics.embedFonts = true;
+  const svg = await graphics.getSVG(ops, page.getViewport({ scale: 1 }));
+  if (!svg.querySelector('path,rect,text,image,ellipse,line,polygon'))
+    throw Error('No vector content found. Choose image SVG.');
+  return encode(new XMLSerializer().serializeToString(svg));
+}
+export async function convert(bytes, type, notify, signal) {
+  const checkpoint = async () => {
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    signal?.throwIfAborted();
+  };
+  const structured = ['xlsx', 'docx', 'csv'].includes(type);
+  const ocr = ['ocr', 'ocrdoc', 'searchable'].includes(type);
+  const pages = [];
+  const { pageRows, csv } = await import('./layout.js');
+  const { workbook, word, addSlide } = await import('./office-export.js');
+  let objects, source;
+
   if (type === 'pdfa') {
     notify('Preparing PDF/A-2b with the optional Office engine…');
     return [
@@ -197,7 +227,7 @@ export async function convert(bytes, type, notify) {
       'pdf',
     ];
   }
-  const pdf = await view(bytes),
+  const pdf = await view(bytes, type === 'svg'),
     files = {},
     texts = [];
   const searchable =
@@ -217,66 +247,118 @@ export async function convert(bytes, type, notify) {
     ] = data;
   };
   try {
-    if (['ocr', 'ocrdoc', 'searchable'].includes(type)) {
+    async function getWorker() {
+      if (worker) return worker;
       if (!window.Tesseract) await script('tesseract.min');
       const url = new URL('modules/', import.meta.url).href;
-      worker = await Tesseract.createWorker($('language').value, 1, {
+      const languages = [$('language').value, $('secondLanguage').value].filter(
+        (v, i, a) => v && a.indexOf(v) === i,
+      );
+      notify('Loading OCR · ' + languages.join(' + '));
+      worker = await Tesseract.createWorker(languages, 1, {
         workerPath: url + 'worker.min.js',
         corePath: url + 'tesseract-core-lstm.wasm.js',
         langPath: url.slice(0, -1),
         workerBlobURL: false,
         cacheMethod: 'none',
       });
+      return worker;
     }
     if (type === 'pptx') {
       if (!window.PptxGenJS) await script('pptxgen.bundle');
       deck = new PptxGenJS();
       deck.layout = 'LAYOUT_WIDE';
+      if (!$('flatSlide').checked)
+        objects = await (await import('./page-objects.js')).openObjects(bytes);
     }
     for (let i = 1; i <= pdf.numPages; i++) {
-      notify('Converting page ' + i + ' of ' + pdf.numPages);
-      const page = await pdf.getPage(i);
-      if (type === 'images') await embedded(page, (data) => save(data, 'png'));
-      else if (
-        [
-          'jpg',
-          'png',
-          'webp',
-          'gif',
-          'tiff',
-          'bmp',
-          'svg',
-          'pptx',
-          'ocr',
-          'ocrdoc',
-          'searchable',
-        ].includes(type)
-      ) {
-        const c = await render(page, worker ? 2.5 : 1.75);
-        if (worker) {
+      await checkpoint();
+      const progress = 'Page ' + i + ' of ' + pdf.numPages;
+      notify(progress + ' · Converting…');
+      const page = await pdf.getPage(i),
+        viewport = page.getViewport({ scale: 1 });
+      if (structured) {
+        const rows = await pageRows(page),
+          pictures = [];
+        if (type === 'docx') {
+          await embedded(page, (bytes, geometry) => {
+            total += bytes.length;
+            if (total > 130000000) throw Error('Choose a smaller page range.');
+            pictures.push({ bytes, ...geometry });
+          });
+        }
+        pages.push({ rows, pictures });
+      } else if (ocr) {
+        const native = $('skipDigital').checked
+          ? (await page.getTextContent()).items
+              .map((t) => t.str + (t.hasEOL ? '\n' : ' '))
+              .join('')
+              .trim()
+          : '';
+        if (native) {
+          texts.push(native);
+          if (searchable) {
+            source ??= await PDFLib.PDFDocument.load(bytes);
+            const [copy] = await searchable.copyPages(source, [i - 1]);
+            searchable.addPage(copy);
+          }
+        } else {
+          await getWorker();
+          await checkpoint();
+          notify(progress + ' · Recognizing text…');
+          const scale = Math.min(
+            Number($('ocrScale').value),
+            Math.sqrt(12000000 / (viewport.width * viewport.height)),
+            4200 / Math.max(viewport.width, viewport.height),
+          );
+          const c = await render(page, scale);
+          if ($('cleanScan').checked) {
+            const ctx = c.getContext('2d');
+            ctx.filter = 'grayscale(1) contrast(1.45)';
+            ctx.drawImage(c, 0, 0);
+          }
           const { data } = await worker.recognize(
             c,
             {},
-            type === 'searchable' ? { pdf: true, text: true } : { text: true },
+            searchable ? { pdf: true, text: true } : { text: true },
           );
+          c.width = 0;
           texts.push(data.text);
-          if (type === 'searchable') {
+          if (searchable) {
             const part = await PDFLib.PDFDocument.load(data.pdf);
             const [copy] = await searchable.copyPages(part, [0]);
+            const before = copy.getSize();
+            copy.scale(
+              viewport.width / before.width,
+              viewport.height / before.height,
+            );
             searchable.addPage(copy);
           }
-        } else if (deck) {
-          const scale = Math.min(13.333 / c.width, 7.5 / c.height),
-            w = c.width * scale,
-            h = c.height * scale;
-          deck.addSlide().addImage({
-            data: c.toDataURL('image/jpeg', 0.92),
-            w,
-            h,
-            x: (13.333 - w) / 2,
-            y: (7.5 - h) / 2,
+        }
+      } else if (type === 'images')
+        await embedded(page, (data) => save(data, 'png'));
+      else if (type === 'svg' && !$('flatSvg').checked) {
+        save(await vectorPage(page), 'svg');
+      } else if (objects) {
+        const slide = objects.slide(i - 1, viewport);
+        total += slide.background.length;
+        if (total > 160000000) throw Error('Choose a smaller page range.');
+        addSlide(deck, viewport, slide);
+      } else if (
+        ['jpg', 'png', 'webp', 'gif', 'tiff', 'bmp', 'svg', 'pptx'].includes(
+          type,
+        )
+      ) {
+        const c = await render(
+          page,
+          Math.min(1.75, 3500 / Math.max(viewport.width, viewport.height)),
+        );
+        if (deck)
+          addSlide(deck, viewport, {
+            background: c.toDataURL('image/jpeg', 0.92),
+            items: [],
           });
-        } else save(await image(c, type), type);
+        else save(await image(c, type === 'svg' ? 'svgImage' : type), type);
         c.width = 0;
       } else {
         const { items } = await page.getTextContent();
@@ -297,6 +379,14 @@ export async function convert(bytes, type, notify) {
       }
       page.cleanup();
     }
+    await checkpoint();
+    if (structured) {
+      if (!pages.some((p) => p.rows.length || p.pictures.length))
+        throw Error('No readable content. Try OCR for scans.');
+      if (type === 'docx') return [word(pages), type];
+      const sheets = pages.map((p) => p.rows);
+      return [type === 'xlsx' ? workbook(sheets) : encode(csv(sheets)), type];
+    }
     if (searchable) return [await searchable.save(), 'pdf'];
     if (deck)
       return [
@@ -310,13 +400,25 @@ export async function convert(bytes, type, notify) {
         : [zip(files), 'zip'];
     if (type === 'images') throw Error('No embedded images found.');
     const text = texts.join('\n\n').trim();
-    if (!text) throw Error('No readable text. Try English OCR for scans.');
+    if (!text) throw Error('No readable text. Try OCR for scans.');
     if (type === 'ai') return readAI(text, texts);
     if (type === 'mobi')
       return [(await import('./ebooks.js')).book(text), 'mobi'];
-    if (type === 'ocrdoc') return [documentBytes(text, 'docx'), 'docx'];
+    if (type === 'ocrdoc')
+      return [
+        word(
+          texts.map((s) => ({
+            pictures: [],
+            rows: s
+              .split('\n')
+              .map((text, y) => ({ y, cells: [{ text, size: 11 }] })),
+          })),
+        ),
+        'docx',
+      ];
     return [documentBytes(text, type), worker ? 'txt' : type];
   } finally {
+    objects?.close();
     await worker?.terminate();
     await pdf.destroy();
   }

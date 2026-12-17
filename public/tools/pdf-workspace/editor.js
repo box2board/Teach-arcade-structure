@@ -2,16 +2,17 @@ import { render, view } from './io.js';
 const $ = (id) => document.getElementById(id);
 export async function edit(item, commit) {
   const pdf = await view(item.bytes);
-  let original, w, h, lines;
+  let original, w, h, lines, viewport;
   try {
     const page = await pdf.getPage(item.index + 1);
-    const viewport = page.getViewport({
+    viewport = page.getViewport({
       scale: 1,
       rotation: page.rotate + item.rotation,
     });
     w = viewport.width;
     h = viewport.height;
-    lines = (await page.getTextContent()).items
+    const content = await page.getTextContent();
+    lines = content.items
       .filter((part) => part.str.trim())
       .map((part) => {
         const [a, b, c, d, x, y] = pdfjsLib.Util.transform(
@@ -24,6 +25,9 @@ export async function edit(item, commit) {
           size: Math.hypot(c, d),
           width: part.width,
           text: part.str,
+          bold: /bold|black/i.test(
+            content.styles[part.fontName]?.fontFamily || '',
+          ),
           angle: Math.atan2(b, a),
         };
       });
@@ -47,7 +51,18 @@ export async function edit(item, commit) {
   const ratio = c.width / w;
   function repaint(preview = true) {
     ctx.drawImage(original, 0, 0);
-    for (const { tool, x, y, end, points, color, size, text, photo } of marks) {
+    for (const {
+      tool,
+      x,
+      y,
+      end,
+      points,
+      color,
+      size,
+      text,
+      photo,
+      date,
+    } of marks) {
       ctx.save();
       ctx.scale(ratio, ratio);
       ctx.fillStyle = ctx.strokeStyle = color;
@@ -64,18 +79,14 @@ export async function edit(item, commit) {
         ctx.fillStyle = 'white';
         ctx.fillRect(0, -size, end.width, size * 1.25);
         ctx.fillStyle = color;
-        ctx.font = size + 'px sans-serif';
-        ctx.fillText(text, 0, 0);
+        ctx.font = size + 'px Arial';
+        ctx.fillText(text, 0, 0, end.width);
       } else if (tool === 'Text') {
         ctx.font = size + 'px sans-serif';
         ctx.fillText(text, x, y);
       } else if (tool === 'Date' || tool === 'Check mark') {
         ctx.font = size + 'px sans-serif';
-        ctx.fillText(
-          tool === 'Date' ? new Date().toLocaleDateString() : '✓',
-          x,
-          y,
-        );
+        ctx.fillText(tool === 'Date' ? date : '✓', x, y);
       } else if (tool === 'Rectangle') {
         ctx.lineWidth = 2;
         ctx.strokeRect(x, y, end.x - x, end.y - y);
@@ -133,8 +144,8 @@ export async function edit(item, commit) {
   const point = (e) => {
     const r = c.getBoundingClientRect();
     return {
-      x: ((e.clientX - r.left) * w) / r.width,
-      y: ((e.clientY - r.top) * h) / r.height,
+      x: Math.min(w, Math.max(0, ((e.clientX - r.left) * w) / r.width)),
+      y: Math.min(h, Math.max(0, ((e.clientY - r.top) * h) / r.height)),
     };
   };
   c.onpointerdown = (e) => {
@@ -156,13 +167,14 @@ export async function edit(item, commit) {
         return;
       }
       const replacement = prompt(
-        'Replace this line on the flattened page',
+        'Replace this text. Longer text will shrink to fit.',
         match.text,
       );
       if (replacement !== null) {
         redo = [];
         marks.push({
           ...match,
+          original: match.text,
           end: match,
           tool,
           color: $('ink').value,
@@ -184,6 +196,7 @@ export async function edit(item, commit) {
       tool,
       text,
       photo: image,
+      date: new Date().toLocaleDateString(),
     };
     redo = [];
     marks.push(active);
@@ -211,8 +224,12 @@ export async function edit(item, commit) {
             : tool === 'Sign'
               ? 'Draw a handwritten signature. '
               : 'Drag on the page. ') +
-      'Applying edits saves this page as an image. Use whiteout only for visual corrections.';
+      ($('raster').checked
+        ? 'This page will become an image.'
+        : 'Text and drawings stay selectable where supported. Whiteout and crop can leave hidden content. Do not use for redaction.');
   };
+  $('raster').checked = false;
+  $('raster').onchange = $('pen').onchange;
   $('photo').onchange = async () => {
     image = null;
     const file = $('photo').files[0];
@@ -236,7 +253,17 @@ export async function edit(item, commit) {
   $('cancel').onclick = () => dialog.close();
   $('apply').onclick = async () => {
     $('apply').disabled = true;
+    dialog.inert = true;
     try {
+      if (!$('raster').checked) {
+        const { annotate } = await import('./annotate.js');
+        const updated = await annotate(item, marks, viewport);
+        if (dialog.open) {
+          commit(updated);
+          dialog.close();
+        }
+        return;
+      }
       let output = c;
       const crop = marks.findLast((mark) => mark.tool === 'Crop');
       if (crop) {
@@ -271,15 +298,21 @@ export async function edit(item, commit) {
         thumb: thumb.toDataURL('image/jpeg'),
       });
       dialog.close();
-    } catch {
-      $('tip').textContent = 'Could not save these edits.';
+    } catch (e) {
+      $('tip').textContent =
+        e.message + ' You can also flatten this page to keep its appearance.';
       $('apply').disabled = false;
+    } finally {
+      dialog.inert = false;
     }
   };
   repaint();
   dialog.showModal();
   dialog.scrollTop = 0;
   await new Promise((resolve) => (dialog.onclose = resolve));
+  c.onpointerdown = c.onpointermove = c.onpointerup = c.onpointercancel = null;
+  for (const id of ['apply', 'cancel', 'back', 'redo']) $(id).onclick = null;
+  for (const id of ['raster', 'photo', 'pen']) $(id).onchange = null;
   c.width = 0;
   marks = [];
   original = null;

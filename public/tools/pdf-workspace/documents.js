@@ -9,80 +9,10 @@ const pack = (entries) =>
   zip(
     Object.fromEntries(Object.entries(entries).map(([k, v]) => [k, encode(v)])),
   );
-const ns = 'http://schemas.openxmlformats.org/';
-function office(word, body) {
-  const dir = word ? 'word' : 'xl',
-    file = word ? 'document' : 'workbook',
-    type = word ? 'wordprocessingml' : 'spreadsheetml';
-  const rel = (kind, target) =>
-    `<Relationships xmlns="${ns}package/2006/relationships"><Relationship Id="r1" Type="${ns}officeDocument/2006/relationships/${kind}" Target="${target}"/></Relationships>`;
-  return pack({
-    '[Content_Types].xml': `<Types xmlns="${ns}package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/${dir}/${file}.xml" ContentType="application/vnd.openxmlformats-officedocument.${type}.${word ? 'document' : 'sheet'}.main+xml"/>${word ? '' : '<Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'}</Types>`,
-    '_rels/.rels': rel('officeDocument', dir + '/' + file + '.xml'),
-    ...(word
-      ? {
-          'word/document.xml': `<w:document xmlns:w="${ns}wordprocessingml/2006/main"><w:body>${body}</w:body></w:document>`,
-        }
-      : {
-          'xl/workbook.xml': `<workbook xmlns="${ns}spreadsheetml/2006/main" xmlns:r="${ns}officeDocument/2006/relationships"><sheets><sheet name="Pages" sheetId="1" r:id="r1"/></sheets></workbook>`,
-          'xl/_rels/workbook.xml.rels': rel(
-            'worksheet',
-            'worksheets/sheet1.xml',
-          ),
-          'xl/worksheets/sheet1.xml': `<worksheet xmlns="${ns}spreadsheetml/2006/main"><sheetData>${body}</sheetData></worksheet>`,
-        }),
-  });
-}
 export function documentBytes(text, type) {
   const lines = text.split('\n');
   const paragraphs = lines.map((s) => '<p>' + xml(s) + '</p>').join('');
   switch (type) {
-    case 'docx':
-      return office(
-        true,
-        lines
-          .map(
-            (s) =>
-              '<w:p><w:r><w:t xml:space="preserve">' +
-              xml(s) +
-              '</w:t></w:r></w:p>',
-          )
-          .join(''),
-      );
-    case 'xlsx':
-      return office(
-        false,
-        lines
-          .map(
-            (s) =>
-              '<row>' +
-              s
-                .split('\t')
-                .map(
-                  (v) => '<c t="inlineStr"><is><t>' + xml(v) + '</t></is></c>',
-                )
-                .join('') +
-              '</row>',
-          )
-          .join(''),
-      );
-    case 'csv':
-      return encode(
-        lines
-          .map((s) =>
-            s
-              .split('\t')
-              .map(
-                (v) =>
-                  '"' +
-                  (/^[\s]*[=+@-]/.test(v) ? "'" : '') +
-                  v.replaceAll('"', '""') +
-                  '"',
-              )
-              .join(','),
-          )
-          .join('\r\n'),
-      );
     case 'html':
       return encode(
         '<!doctype html><meta charset="utf-8"><title>PDF export</title>' +

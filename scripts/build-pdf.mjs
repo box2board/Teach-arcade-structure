@@ -6,7 +6,9 @@ await (
   await import('esbuild')
 ).build({
   // Only use decoder source. Its upstream install script installs the unrelated viewer and Cypress.
-  entryPoints: ['scripts/pdf-decoder/node_modules/djvujs-dist/library/src/DjVuDocument.js'],
+  entryPoints: [
+    'scripts/pdf-decoder/node_modules/djvujs-dist/library/src/DjVuDocument.js',
+  ],
   bundle: true,
   format: 'esm',
   outfile: dest + 'djvu.js',
@@ -18,6 +20,11 @@ for (const path of [
 ])
   await cp('node_modules/@mlightcad/libredwg-web/' + path, dest + path);
 const assets = {
+  '@embedpdf/pdfium': [
+    'dist/index.browser.js',
+    'dist/pdfium.wasm',
+    'LICENSE.pdfium',
+  ],
   'djvujs-dist': ['GNU_GPL_v2', 'THE_UNLICENSE'],
   '@mlightcad/libredwg-web': [],
   '@file-viewer/renderer-chm': [
@@ -57,7 +64,25 @@ const assets = {
   gifenc: ['dist/gifenc.esm.js'],
   'heic-to': ['dist/csp/heic-to.js'],
 };
-for (const lang of ['spa', 'fra', 'ita', 'deu', 'por'])
+for (const lang of [
+  'spa',
+  'fra',
+  'ita',
+  'deu',
+  'por',
+  'ara',
+  'chi_sim',
+  'chi_tra',
+  'jpn',
+  'kor',
+  'rus',
+  'ukr',
+  'hin',
+  'vie',
+  'pol',
+  'nld',
+  'tur',
+])
   assets['@tesseract.js-data/' + lang] = [
     '4.0.0_best_int/' + lang + '.traineddata.gz',
   ];
@@ -75,7 +100,11 @@ for (const suffix of ['wasm', 'data']) {
 }
 let notices = '';
 for (const [name, paths] of Object.entries(assets)) {
-  const dir = (name === 'djvujs-dist' ? 'scripts/pdf-decoder/' : '') + 'node_modules/' + name + '/';
+  const dir =
+    (name === 'djvujs-dist' ? 'scripts/pdf-decoder/' : '') +
+    'node_modules/' +
+    name +
+    '/';
   const { version, license } = JSON.parse(await readFile(dir + 'package.json'));
   for (const path of paths)
     await copyFile(dir + path, dest + path.split('/').pop());

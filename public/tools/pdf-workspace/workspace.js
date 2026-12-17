@@ -7,13 +7,67 @@ let pages = [],
   selected = null,
   busy = false,
   history = [],
+  future = [],
   nextId = 0,
   dragged = null;
 const notify = (message) => ($('status').textContent = message);
-function remember() {
-  history.push(pages.map((p) => ({ ...p })));
+function snapshot() {
+  return {
+    pages: pages.map((p) => ({ ...p })),
+    selected,
+    range: $('range').value,
+  };
+}
+function remember(state = snapshot()) {
+  future = [];
+  history.push(state);
   if (history.length > 20) history.shift();
 }
+function restore(from, to, message) {
+  if (busy || !from.length) return;
+  to.push(snapshot());
+  const state = from.pop();
+  pages = state.pages;
+  selected = state.selected;
+  $('range').value = state.range;
+  refresh();
+  notify(message);
+}
+function indicateRange() {
+  let included;
+  try {
+    const items = range();
+    included = new Set(items);
+    $('exportCount').textContent = items.length
+      ? items.length + ' for export'
+      : '';
+    $('range').removeAttribute('aria-invalid');
+  } catch {
+    included = new Set();
+    $('range').setAttribute('aria-invalid', 'true');
+    $('exportCount').textContent = 'Check range';
+  }
+  Array.from($('pages').children).forEach((card, i) =>
+    card.classList.toggle('omitted', !included.has(pages[i])),
+  );
+}
+$('range').oninput = indicateRange;
+for (const id of ['odd', 'even', 'allPages', 'reverse'])
+  $(id).onclick = () => {
+    try {
+      const group =
+        id === 'reverse'
+          ? range().reverse()
+          : pages.filter((p, i) => i % 2 === (id === 'odd' ? 0 : 1));
+      $('range').value =
+        id === 'allPages'
+          ? ''
+          : group.map((p) => pages.indexOf(p) + 1).join(', ');
+      indicateRange();
+    } catch (e) {
+      notify(e.message);
+    }
+  };
 function refresh() {
   const index = pages.findIndex((p) => p.id === selected);
   $('count').textContent = pages.length;
@@ -24,12 +78,16 @@ function refresh() {
   for (const id of ['blank', 'add', 'browse', 'web', 'catalog'])
     $(id).disabled = busy;
   for (const id of [
+    'odd',
+    'allPages',
+    'reverse',
     'convert',
     'read',
     'split',
     'copy',
     'edit',
     'viewer',
+    'replaceAll',
     'rotate',
     'rotateAll',
     'deleteRange',
@@ -39,6 +97,8 @@ function refresh() {
     $(id).disabled = busy || index < 0;
   $('left').disabled = busy || index <= 0;
   $('right').disabled = busy || index < 0 || index === pages.length - 1;
+  $('even').disabled = busy || pages.length < 2;
+  $('redoPacket').disabled = busy || !future.length;
   $('undo').disabled = busy || !history.length;
   $('download').disabled = busy || !pages.length;
   $('clear').disabled = busy || !pages.length;
@@ -114,6 +174,7 @@ function refresh() {
     card.ondragend = () => (dragged = null);
     grid.append(card);
   });
+  indicateRange();
 }
 async function addFiles(files) {
   if (busy) return;
@@ -121,7 +182,7 @@ async function addFiles(files) {
   refresh();
   let added = 0;
   const errors = [];
-  remember();
+  const before = snapshot();
   for (const file of files) {
     let view;
     try {
@@ -137,7 +198,8 @@ async function addFiles(files) {
       )
         bytes = await doc.save();
       view = await openPDF(bytes);
-      const incoming = [];
+      const incoming = [],
+        sourceId = nextId + 1;
       for (let i = 0; i < doc.getPageCount(); i++) {
         const page = await view.getPage(i + 1),
           base = page.getViewport({ scale: 1 });
@@ -148,6 +210,7 @@ async function addFiles(files) {
         page.cleanup();
         incoming.push({
           id: ++nextId,
+          sourceId,
           doc,
           bytes,
           index: i,
@@ -165,7 +228,7 @@ async function addFiles(files) {
       if (view) await view.destroy();
     }
   }
-  if (!added) history.pop();
+  if (added) remember(before);
   if (selected === null && pages.length) selected = pages[0].id;
   busy = false;
   $('files').value = '';
@@ -197,6 +260,7 @@ $('remove').onclick = () => {
   remember();
   const i = pages.findIndex((p) => p.id === selected);
   pages.splice(i, 1);
+  $('range').value = '';
   selected = pages[Math.min(i, pages.length - 1)]?.id ?? null;
   refresh();
   notify('Page removed. Undo to restore it.');
@@ -210,12 +274,9 @@ function move(delta) {
 }
 $('left').onclick = () => move(-1);
 $('right').onclick = () => move(1);
-$('undo').onclick = () => {
-  pages = history.pop();
-  if (!pages.some((p) => p.id === selected)) selected = pages[0]?.id ?? null;
-  refresh();
-  notify('Last change undone.');
-};
+$('undo').onclick = () => restore(history, future, 'Last change undone.');
+$('redoPacket').onclick = () =>
+  restore(future, history, 'Last change restored.');
 $('clear').onclick = () => {
   remember();
   pages = [];
@@ -298,7 +359,8 @@ function range(raw = $('range').value.trim()) {
   }
   return items;
 }
-async function packet(items) {
+async function packet(items, print = false) {
+  const layout = print ? $('impose').value : '1';
   const out = await PDFDocument.create();
   const margin = Number($('crop').value);
   if (!$('crop').checkValidity()) throw Error('Check crop size.');
@@ -440,7 +502,7 @@ async function packet(items) {
       });
     }
     stamp($('watermark').value, $('wmPos').value, 54, opacity);
-    if (paper) {
+    if (paper && layout === '1') {
       if (!page.node.Contents()) page.drawText(' ');
       const embedded = await out.embedPage(page, {
         left: x,
@@ -462,10 +524,18 @@ async function packet(items) {
       });
     } else out.addPage(page);
   }
+  if (layout !== '1')
+    return (await import('./print.js')).impose(
+      out,
+      paper || [612, 792],
+      layout,
+    );
   return out;
 }
 async function finish(doc) {
   const scale = Number($('quality').value) || ($('gray').checked ? 2 : 0);
+  if (!scale && $('quality').value === 'smart')
+    await (await import('./optimize.js')).optimize(doc, notify);
   if (scale) {
     const pdf = await openPDF(await doc.save());
     doc = await PDFDocument.create();
@@ -543,7 +613,14 @@ function run(mode) {
     if (mode === 'split') {
       const files = {};
       const groups = [];
-      if ($('group').value === 'ranges') {
+      if ($('group').value === 'source') {
+        const bySource = new Map();
+        for (const item of items) {
+          if (!bySource.has(item.sourceId)) bySource.set(item.sourceId, []);
+          bySource.get(item.sourceId).push(item);
+        }
+        groups.push(...bySource.values());
+      } else if ($('group').value === 'ranges') {
         if (!$('range').value.trim())
           throw Error('Enter ranges such as 1-3, 4-6.');
         for (const part of $('range').value.split(','))
@@ -566,18 +643,40 @@ function run(mode) {
       data = zip(files);
       suffix = 'zip';
     } else {
-      const doc = await packet(items);
+      const doc = await packet(items, mode === 'pdf');
       if (['convert', 'read'].includes(mode)) {
         if ($('password').value)
           throw Error(
             'Password protection applies only to PDF. Clear the password to continue.',
           );
         const { convert } = await import('./convert.js');
-        const result = await convert(
-          await doc.save(),
-          mode === 'read' ? 'ai' : $('format').value.toLowerCase(),
-          notify,
-        );
+        const controller = new AbortController(),
+          stop = $('stopExport');
+        stop.hidden =
+          ['pdfa', 'ai'].includes($('format').value) || mode === 'read';
+        stop.onclick = () => {
+          controller.abort();
+          notify('Stopping after the current page…');
+        };
+        let result;
+        try {
+          result = await convert(
+            await doc.save(),
+            mode === 'read' ? 'ai' : $('format').value.toLowerCase(),
+            notify,
+            controller.signal,
+          );
+          controller.signal.throwIfAborted();
+        } catch (e) {
+          if (e.name === 'AbortError') {
+            notify('Conversion cancelled.');
+            return;
+          }
+          throw e;
+        } finally {
+          stop.hidden = true;
+          stop.onclick = null;
+        }
         if (!result) {
           notify('Reading complete.');
           return;
@@ -628,14 +727,53 @@ for (const key of ['wmPos', 'numPos']) {
       $(key).add(new Option(row + ' ' + col));
   $(key).selectedIndex = key === 'numPos' ? 7 : 4;
 }
+for (const [value, name] of Object.entries({
+  eng: 'English',
+  spa: 'Spanish',
+  fra: 'French',
+  deu: 'German',
+  ita: 'Italian',
+  por: 'Portuguese',
+  ara: 'Arabic',
+  chi_sim: 'Chinese · Simplified',
+  chi_tra: 'Chinese · Traditional',
+  nld: 'Dutch',
+  hin: 'Hindi',
+  jpn: 'Japanese',
+  kor: 'Korean',
+  pol: 'Polish',
+  rus: 'Russian',
+  tur: 'Turkish',
+  ukr: 'Ukrainian',
+  vie: 'Vietnamese',
+})) {
+  for (const key of ['language', 'secondLanguage'])
+    $(key).add(new Option(name, value));
+}
 function updateOptions() {
+  $('printHint').hidden = $('impose').value === '1';
+  const format = $('format').value.toLowerCase();
+  $('svgOptions').hidden = format !== 'svg';
+  $('slideOptions').hidden = format !== 'pptx';
+  $('exportInfo').textContent =
+    {
+      docx: 'Rebuild paragraphs, tables, embedded pictures and page breaks. Layout can change.',
+      xlsx: 'One sheet per page. Columns and numeric cells are inferred. Check the result before calculating.',
+      csv: 'Approximate columns, with a blank row between pages.',
+      pptx: 'Horizontal text becomes editable where possible. Scans and graphics remain images.',
+      svg: 'Export paths, images and text where supported. Check complex artwork.',
+      ocr: 'Read scans on this device. Choose one or two languages.',
+      searchable:
+        'Preserve searchable pages with Skip enabled. Disable it for mixed pages with scanned sections.',
+    }[format] || 'Exports use your selected page range.';
+
   $('numberSettings').hidden = !$('numbers').checked;
   $('groupSize').hidden = $('group').value !== 'fixed';
   $('langs').hidden = !['ocr', 'ocrdoc', 'searchable'].includes(
     $('format').value,
   );
 }
-for (const key of ['numbers', 'format', 'group'])
+for (const key of ['impose', 'numbers', 'format', 'group'])
   $(key).onchange = updateOptions;
 for (const id of ['rotateAll', 'deleteRange'])
   $(id).onclick = () => {
@@ -709,12 +847,39 @@ directory(() => pages.length > 0, notify);
 $('viewer').onclick = () =>
   task(async () => {
     const items = range(),
-      doc = await packet(items);
+      doc = await packet(items, true);
     const { preview } = await import('./reader.js');
     const index = await preview(
       await doc.save(),
-      Math.max(1, items.findIndex((item) => item.id === selected) + 1),
+      $('impose').value !== '1'
+        ? 1
+        : Math.max(1, items.findIndex((item) => item.id === selected) + 1),
     );
+    if ($('impose').value !== '1') {
+      notify('Print preview closed.');
+      return;
+    }
     selected = items[index - 1].id;
     notify('Selected page from preview.');
+  });
+$('replaceAll').onclick = () =>
+  task(async () => {
+    const { replace } = await import('./replace.js');
+    const updates = await replace(
+      pages,
+      range(),
+      $('matchText').value,
+      $('replacement').value,
+      notify,
+    );
+    if (!updates) return;
+    if (updates.size) {
+      remember();
+      for (const [page, change] of updates) Object.assign(page, change);
+    }
+    notify(
+      'Changed ' +
+        updates.size +
+        ' pages. Preview your packet before downloading.',
+    );
   });

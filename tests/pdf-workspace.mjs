@@ -46,3 +46,36 @@ assert.ok(new TextDecoder().decode(unpackBook(book(text))).includes(text));
 console.log(
   '98 tool bindings, Creation Tools placement and multi-record MOBI round trip passed.',
 );
+
+import {
+  rowsFromRuns,
+  grid,
+  csv,
+} from '../public/tools/pdf-workspace/layout.js';
+import { sheetOrder } from '../public/tools/pdf-workspace/print.js';
+assert.deepEqual(sheetOrder(5, 'booklet'), [
+  [null, 0],
+  [1, null],
+  [null, 2],
+  [3, 4],
+]);
+assert.deepEqual(sheetOrder(3, '2'), [
+  [0, 1],
+  [2, null],
+]);
+assert.deepEqual(sheetOrder(3, '4'), [[0, 1, 2, null]]);
+const rows = rowsFromRuns(
+  [
+    [200, 30, '-2.5'],
+    [0, 10, 'Student'],
+    [100, 10, 'Test'],
+    [200, 10, 'Quiz'],
+    [0, 30, '=A1'],
+  ].map(([x, y, text]) => ({ x, y, text, width: 40, size: 12 })),
+);
+assert.deepEqual(grid(rows), [
+  ['Student', 'Test', 'Quiz'],
+  ['=A1', '', '-2.5'],
+]);
+assert.ok(csv([rows]).endsWith('"\u0027=A1","","-2.5"'));
+console.log('Booklet, handout, table alignment and CSV checks passed.');

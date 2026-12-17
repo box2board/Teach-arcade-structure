@@ -40,10 +40,11 @@ export function canvas(w, h) {
   c.height = Math.ceil(h);
   return c;
 }
-export async function view(bytes) {
+export async function view(bytes, vector = false) {
   return pdfjsLib.getDocument({
     data: bytes.slice(),
     isEvalSupported: false,
+    ...(vector ? { isOffscreenCanvasSupported: false } : {}),
     enableXfa: false,
     maxImageSize: 32000000,
   }).promise;
