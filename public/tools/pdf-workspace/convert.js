@@ -219,7 +219,7 @@ export async function convert(bytes, type, notify) {
   try {
     if (['ocr', 'ocrdoc', 'searchable'].includes(type)) {
       if (!window.Tesseract) await script('tesseract.min');
-      const url = new URL('modules/', location.href).href;
+      const url = new URL('modules/', import.meta.url).href;
       worker = await Tesseract.createWorker($('language').value, 1, {
         workerPath: url + 'worker.min.js',
         corePath: url + 'tesseract-core-lstm.wasm.js',
