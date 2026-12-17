@@ -5,6 +5,7 @@ const navigation = [
   { label: 'Overview', href: '/' },
   { label: 'Work board', href: '/#tasks' },
   { label: 'Feature availability', href: '/availability' },
+  { label: 'Image library', href: '/images' },
   { label: 'Project areas', href: '/#projects' },
   { label: 'Connections', href: '/connections' },
 ];
