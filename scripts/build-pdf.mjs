@@ -5,7 +5,8 @@ await mkdir(dest, { recursive: true });
 await (
   await import('esbuild')
 ).build({
-  entryPoints: ['node_modules/djvujs-dist/library/src/DjVuDocument.js'],
+  // Only use decoder source. Its upstream install script installs the unrelated viewer and Cypress.
+  entryPoints: ['scripts/pdf-decoder/node_modules/djvujs-dist/library/src/DjVuDocument.js'],
   bundle: true,
   format: 'esm',
   outfile: dest + 'djvu.js',
@@ -74,7 +75,7 @@ for (const suffix of ['wasm', 'data']) {
 }
 let notices = '';
 for (const [name, paths] of Object.entries(assets)) {
-  const dir = 'node_modules/' + name + '/';
+  const dir = (name === 'djvujs-dist' ? 'scripts/pdf-decoder/' : '') + 'node_modules/' + name + '/';
   const { version, license } = JSON.parse(await readFile(dir + 'package.json'));
   for (const path of paths)
     await copyFile(dir + path, dest + path.split('/').pop());

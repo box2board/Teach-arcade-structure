@@ -20,7 +20,7 @@
     "build:availability": "node scripts/build-availability-catalog.mjs",
     "test:feature-gate": "node tests/feature-gate.mjs && node tests/feature-gate-runtime.mjs && node tests/site-availability.mjs",
     "test:feature-registry": "node tests/feature-registry.mjs",
-    "build:pdf": "node scripts/build-pdf.mjs"
+    "build:pdf": "npm ci --prefix scripts/pdf-decoder --ignore-scripts --no-audit --no-fund && node scripts/build-pdf.mjs"
   },
   "dependencies": {
     "@neondatabase/serverless": "1.2.0",
@@ -39,7 +39,6 @@
     "@tesseract.js-data/por": "1.0.0",
     "@tesseract.js-data/spa": "1.0.0",
     "cfb": "1.2.2",
-    "djvujs-dist": "0.5.4",
     "dxf-parser": "1.1.2",
     "esbuild": "0.25.12",
     "fflate": "0.8.2",

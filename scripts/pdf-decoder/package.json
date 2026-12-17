@@ -1,0 +1,7 @@
+{
+  "name": "pdf-workspace-djvu-source",
+  "private": true,
+  "dependencies": {
+    "djvujs-dist": "0.5.4"
+  }
+}
