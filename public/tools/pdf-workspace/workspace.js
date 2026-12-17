@@ -57,13 +57,16 @@ for (const id of ['odd', 'even', 'allPages', 'reverse'])
     try {
       const group =
         id === 'reverse'
-          ? range().reverse()
+          ? [...range()].reverse()
           : pages.filter((p, i) => i % 2 === (id === 'odd' ? 0 : 1));
-      $('range').value =
+      const nextRange =
         id === 'allPages'
           ? ''
           : group.map((p) => pages.indexOf(p) + 1).join(', ');
-      indicateRange();
+      if (nextRange === $('range').value) return;
+      remember();
+      $('range').value = nextRange;
+      refresh();
     } catch (e) {
       notify(e.message);
     }
@@ -129,6 +132,7 @@ function refresh() {
       if (event.shiftKey) {
         try {
           const items = $('range').value.trim() ? new Set(range()) : new Set();
+          remember();
           if (items.has(p)) items.delete(p);
           else items.add(p);
           $('range').value = [...items]
