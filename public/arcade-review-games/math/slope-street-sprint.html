@@ -1,7 +1,2749 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="index,follow"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Slope Street Sprint · Free Slope & Linear Functions Game | Teach Arcade</title><meta name="description" content="Play Slope Street Sprint, a free Teach Arcade math review game with real hills and grades, 10 randomized questions on slope and linear functions, and Easy, Medium, and Hard modes."><link rel="canonical" href="https://teacharcade.com/arcade-review-games/math/slope-street-sprint.html"><meta property="og:title" content="Slope Street Sprint · Free Slope & Linear Functions Game | Teach Arcade"><meta property="og:description" content="Run a six-zone street course with real changing grades while reviewing slope, y-intercept, rate of change, and linear functions."><meta property="og:type" content="website"><meta property="og:url" content="https://teacharcade.com/arcade-review-games/math/slope-street-sprint.html"><meta property="og:image" content="https://teacharcade.com/assets/images/social/ta-social-card.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"EducationalGame","name":"Slope Street Sprint","url":"https://teacharcade.com/arcade-review-games/math/slope-street-sprint.html","description":"A free arcade-style math review game with real changing road grades and randomized questions on slope and linear functions.","learningResourceType":"Review Game","educationalUse":"Practice","isAccessibleForFree":true,"about":["Slope","Linear functions","Rate of change","Slope-intercept form"],"provider":{"@type":"Organization","name":"Teach Arcade","url":"https://teacharcade.com/"}}</script>
-<style>:root{--bg:#31454c;--panel:#4a585d;--line:#74858a;--text:#fff8e8;--muted:#e5dccb;--accent:#f0bd45}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:linear-gradient(#88b8ca,#d5b17d);color:var(--text);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.wrap{width:min(100%,1040px);margin:auto;padding:14px}.top{display:flex;align-items:end;justify-content:space-between;gap:14px;margin-bottom:10px}.eyebrow{color:#ffe09a;font-size:.72rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase}.top h1{font-size:1.35rem;margin:3px 0}.sub{color:var(--muted);font-size:.84rem;margin:0}.back{color:#fff0bd;text-decoration:none;font-size:.8rem;font-weight:800}.hud{display:grid;grid-template-columns:minmax(200px,1fr) minmax(160px,300px) auto auto;align-items:center;gap:12px;background:rgba(49,61,65,.95);border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin-bottom:8px;font-size:.86rem}.progress{height:8px;background:#59676b;border-radius:999px;overflow:hidden}.progress i{display:block;height:100%;width:2%;background:linear-gradient(90deg,#df653f,#f0bd45);border-radius:inherit}.zone-name{font-weight:900;color:#ffe09a;white-space:nowrap}canvas{display:block;width:100%;height:auto;border:2px solid #697b80;border-radius:14px;background:#9ed4ee;box-shadow:0 18px 55px #2a211b88}.controls{display:flex;justify-content:center;gap:12px;margin:12px 0}.controls button,#question-choices button,.result-actions button{font:inherit;font-weight:850;border:0;border-radius:12px}.controls button{min-width:105px;padding:15px 22px;background:#fff4dc;color:#343a3d;touch-action:none}.hint{text-align:center;color:#fff0d6;font-size:.77rem}.debug-panel{margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);font-size:.8rem}.debug-panel[hidden],#question-modal[hidden],#results-modal[hidden]{display:none}dialog{border:2px solid #69777b;border-radius:18px;max-width:560px;width:92%;padding:22px;box-shadow:0 25px 80px #0008;background:#fffaf0;color:#30383b}#question-meta,#results-meta{font-size:.78rem;font-weight:900;color:#6a5a49;text-transform:uppercase;letter-spacing:.05em}#question-choices{display:grid;gap:9px}#question-choices button{padding:14px 18px;text-align:left;background:#ebe4d7;color:#30383b;border:2px solid transparent}#question-choices button.correct{background:#dcfce7;border-color:#16a34a}#question-choices button.wrong{background:#fee2e2;border-color:#dc2626}#question-feedback{font-weight:800;min-height:1.5em}.result-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:16px 0}.result-card{background:#eee6d8;border-radius:12px;padding:12px}.result-card b{display:block;font-size:1.35rem}.result-card span{font-size:.75rem;color:#6a5a49;font-weight:900;text-transform:uppercase}.result-actions button{width:100%;padding:13px;background:#4f5c60;color:#fff}@media(max-width:700px){.top{display:block}.back{display:inline-block;margin-top:6px}.hud{grid-template-columns:1fr}.keys{display:none}.wrap{padding:8px}.controls{gap:8px}.controls button{min-width:0;flex:1;padding:16px 10px}.sub{font-size:.78rem}}</style></head><body><main class="wrap"><header class="top"><div><div class="eyebrow">Math · Slope &amp; Linear Functions</div><h1>Slope Street Sprint</h1><p class="sub">The road is the level: climb real grades, carry momentum downhill, clear a construction cut, and finish the final descent.</p></div><a class="back" href="/arcade-review-games/">← Arcade Review Games</a></header>
-<div class="hud"><span id="status">Preparing graded street course…</span><span class="progress"><i id="progress-fill"></i></span><span id="question-stats">Q 0/10 · Correct 0</span><span id="zone-name" class="zone-name" aria-live="polite">Warm-Up Grade</span><span class="keys">← → / A D · Jump ↑ W Space</span></div><canvas id="game" width="960" height="480" aria-label="Slope Street Sprint math review game"></canvas><div class="controls"><button data-control="arrowleft">◀ LEFT</button><button data-control=" ">JUMP</button><button data-control="arrowright">RIGHT ▶</button></div><p class="hint">10 randomized slope and linear-functions questions · Easy, Medium, and Hard · Keyboard and touch controls</p><div id="level-debug" class="debug-panel" hidden></div></main>
-<div id="question-modal" hidden><dialog open><p id="question-meta"></p><h2>Slope Check</h2><p id="question-text"></p><div id="question-choices"></div><p id="question-feedback"></p></dialog></div>
-<div id="results-modal" hidden><dialog open><p id="results-meta">STREET REPORT</p><h2 id="results-title">Slope Street Cleared!</h2><div class="result-grid"><div class="result-card"><b id="results-score">0</b><span>Score</span></div><div class="result-card"><b id="results-accuracy">0/10</b><span>Accuracy</span></div><div class="result-card"><b id="results-items">0/7</b><span>Markers</span></div><div class="result-card"><b id="results-time">0:00</b><span>Time</span></div><div class="result-card"><b id="results-respawns">0</b><span>Respawns</span></div><div class="result-card"><b id="results-enemies">0</b><span>Enemies stomped</span></div></div><div class="result-actions"><button id="replay">Run Again</button></div></dialog></div>
-<script src="/arcade-review-games/side-scroller-engine/v1.2/version.js?v=1.2.0"></script><script src="/arcade-review-games/side-scroller-engine/v1.2/physics-presets.js?v=2"></script><script src="/arcade-review-games/side-scroller-engine/v1.2/level-builder.js?v=2"></script><script src="/arcade-review-games/math/slope-street-sprint-v3/level.js?v=2"></script><script src="/arcade-review-games/math/slope-street-sprint-v3/questions.js?v=2"></script><script src="/arcade-review-games/math/slope-street-sprint-v3/theme.js?v=2"></script><script src="/arcade-review-games/math/slope-street-sprint-v3/renderer.js?v=6"></script><script src="/arcade-review-games/side-scroller-engine/v1.2/gameplay-validator.js?v=2"></script><script src="/arcade-review-games/side-scroller-engine/v1.2/visual-validator.js?v=2"></script><script src="/arcade-review-games/side-scroller-engine/v1.2/level-design-validator.js?v=3"></script><script src="/arcade-review-games/side-scroller-engine/v1.2/sound-manager.js?v=1.2.1"></script><script src="/arcade-review-games/side-scroller-engine/v1.2/core.js?v=1.2.1"></script><script src="/arcade-review-games/math/slope-street-sprint-v3/game.js?v=2"></script><script>document.getElementById('replay').addEventListener('click',()=>location.reload())</script><script src="/arcade-review-games/side-scroller-engine/v1.2/shell.js?v=1.2.1"></script><script src="/arcade-review-games/shared/arcade-results.js?v=2" defer></script>
-</body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="index,follow" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <title>Slope Street Sprint · Free Slope & Linear Functions Game | Teach Arcade</title>
+    <meta
+      name="description"
+      content="Play Slope Street Sprint, a neighborhood skateboarding game. Adjust rise and run to build ramps, practice linear equations and land tricks across six blocks."
+    />
+    <link
+      rel="canonical"
+      href="https://teacharcade.com/arcade-review-games/math/slope-street-sprint.html"
+    />
+    <meta
+      property="og:title"
+      content="Slope Street Sprint · Free Slope & Linear Functions Game | Teach Arcade"
+    />
+    <meta
+      property="og:description"
+      content="Skate a six-zone street course with real changing grades while reviewing slope, y-intercept, rate of change, and linear functions."
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:url"
+      content="https://teacharcade.com/arcade-review-games/math/slope-street-sprint.html"
+    />
+    <meta
+      property="og:image"
+      content="https://teacharcade.com/assets/images/social/ta-social-card.png"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "EducationalGame",
+        "name": "Slope Street Sprint",
+        "url": "https://teacharcade.com/arcade-review-games/math/slope-street-sprint.html",
+        "description": "A free arcade-style math review game with real changing road grades and randomized questions on slope and linear functions.",
+        "learningResourceType": "Review Game",
+        "educationalUse": "Practice",
+        "isAccessibleForFree": true,
+        "about": [
+          "Slope",
+          "Linear functions",
+          "Rate of change",
+          "Slope-intercept form"
+        ],
+        "provider": {
+          "@type": "Organization",
+          "name": "Teach Arcade",
+          "url": "https://teacharcade.com/"
+        }
+      }
+    </script>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #0b0c21;
+        color: #f6f6ff;
+        font: 600 16px system-ui;
+        min-height: 100vh;
+        display: grid;
+        align-items: center;
+      }
+      main {
+        width: min(1180px, 97vw, (100dvh - 118px) * 2);
+        min-width: min(97vw, 720px);
+        margin: auto;
+        container-type: inline-size;
+      }
+      header,
+      footer,
+      nav,
+      #hud {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      header,
+      footer {
+        padding: 9px 0;
+        flex-wrap: wrap;
+        font-size: 14px;
+        color: #bbbdda;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+        margin-right: auto;
+      }
+      button,
+      select {
+        cursor: pointer;
+        font: inherit;
+        background: #282950;
+        color: white;
+        border: 1px solid #535583;
+        border-radius: 9px;
+        padding: 10px 16px;
+        touch-action: manipulation;
+      }
+      button:hover,
+      button:focus-visible,
+      select:focus-visible {
+        outline: 3px solid #fff;
+        outline-offset: 2px;
+      }
+      button:disabled {
+        opacity: 0.48;
+        cursor: default;
+        outline: none;
+      }
+      #stage {
+        position: relative;
+        overflow: hidden;
+        border-radius: 16px;
+        box-shadow: 0 16px 60px #0006;
+      }
+      canvas {
+        width: 100%;
+        display: block;
+        touch-action: none;
+      }
+      #home {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          100deg,
+          #110e39f5,
+          #160f4299 38%,
+          transparent 65%
+        );
+        padding: 5cqw;
+      }
+      h1 {
+        margin: 1.5cqw 0;
+        font:
+          italic 1000 7.3cqw/0.92 Arial,
+          sans-serif;
+        letter-spacing: -0.45cqw;
+        text-shadow:
+          -0.45cqw 0.5cqw #231650,
+          -0.75cqw 0.85cqw #fa346d;
+        text-transform: uppercase;
+      }
+      h1 span {
+        display: block;
+        color: #fff050;
+        font-size: 11.4cqw;
+        letter-spacing: -0.75cqw;
+      }
+      b {
+        color: #55ffe1;
+      }
+      small {
+        font: bold 1.35cqw monospace;
+        letter-spacing: 0.18em;
+        color: #5bffe3;
+      }
+      #home p {
+        font-size: 1.7cqw;
+        margin: 2.5cqw 0 2cqw;
+        line-height: 1.5;
+      }
+      nav {
+        font-size: 1.8cqw;
+      }
+      nav > * {
+        padding: 1.2cqw 2cqw;
+      }
+      .go {
+        background: #60ffda;
+        color: #111536;
+        font-weight: 900;
+        border: 0;
+        box-shadow: 0 4px #149eab;
+      }
+      #hud {
+        position: absolute;
+        inset: 0 0 auto;
+        background: #0d0b29d9;
+        padding: 1.4cqw 2cqw;
+        font: bold 1.65cqw monospace;
+        justify-content: space-between;
+      }
+      progress {
+        width: 22%;
+        accent-color: #5fffd7;
+      }
+
+      #panel {
+        position: absolute;
+        inset: auto 0 0;
+        height: 14.6cqw;
+        padding: 1cqw 2.4cqw;
+        display: grid;
+        grid-template-columns: 1.25fr 1fr;
+        grid-template-rows: auto 1fr auto;
+        column-gap: 2cqw;
+        align-items: center;
+        background: #101934;
+        border-top: 3px solid #53e6c4;
+        font-size: 1.55cqw;
+      }
+
+      #build {
+        grid-column: 2;
+        grid-row: 1/4;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.55cqw;
+        width: 100%;
+        align-items: center;
+      }
+      #build div {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 4px;
+        background: #1f3153;
+        border-radius: 8px;
+      }
+      #build button {
+        font-weight: bold;
+        font-size: 1.9cqw;
+        min-width: 3.6cqw;
+        padding: 0.65cqw;
+      }
+      #reading {
+        grid-column: 1/3;
+        color: #7fffe5;
+        font: bold 1.65cqw monospace;
+        text-align: center;
+      }
+      #checkBuild {
+        grid-column: 1/3;
+      }
+      #stage:has(#build:not([hidden])) canvas {
+        cursor: crosshair;
+      }
+      @container (max-width:740px) {
+        #build {
+          gap: 8px;
+        }
+        #reading {
+          font-size: 16px;
+        }
+        #build button {
+          min-width: 38px;
+          font-size: 17px;
+          padding: 10px 6px;
+        }
+      }
+      #tag {
+        font-size: 1.16cqw;
+      }
+      h2 {
+        font-size: 1.97cqw;
+        margin: 0.4cqw 0;
+        line-height: 1.13;
+      }
+
+      #calc {
+        grid-column: 2;
+        grid-row: 1/4;
+        width: 100%;
+        display: grid;
+        gap: 0.7cqw;
+      }
+      #fields {
+        display: flex;
+        gap: 0.6cqw;
+      }
+      #fields label {
+        flex: 1;
+        min-width: 0;
+        color: #b7f5eb;
+        font-size: max(14px, 1.36cqw);
+      }
+      #fields input {
+        background: #262d51;
+        color: white;
+        border: 1px solid #778bb5;
+        border-radius: 7px;
+        width: 100%;
+        font: bold max(16px, 1.75cqw) monospace;
+        padding: 0.8cqw;
+        margin-top: 0.28cqw;
+      }
+      #fields input:focus {
+        outline: 2px solid #64ffdc;
+      }
+      #calc button {
+        padding: 0.85cqw;
+      }
+      @container (max-width:740px) {
+        #calc {
+          gap: 9px;
+        }
+        #fields input,
+        #calc button {
+          min-height: 44px;
+        }
+      }
+      #feedback {
+        color: #ffe998;
+        line-height: 1.2;
+      }
+      #next {
+        grid-column: 2;
+        grid-row: 1/4;
+        font-size: 2cqw;
+        padding: 1.3cqw;
+      }
+      footer span {
+        margin-right: auto;
+      }
+      #turbo {
+        font-weight: 900;
+        background: linear-gradient(
+          90deg,
+          #ffe75b var(--fill, 100%),
+          #484365 var(--fill, 100%)
+        );
+        color: #17152e;
+        border-color: #ffe75b;
+      }
+      #turbo[aria-disabled="true"] {
+        color: white;
+        text-shadow: 1px 1px 3px #000;
+        background: linear-gradient(
+          90deg,
+          #14766e var(--fill),
+          #2a3352 var(--fill)
+        );
+      }
+      #notice {
+        pointer-events: none;
+        position: absolute;
+        top: 15%;
+        left: 4%;
+        font: bold italic 2.2cqw Arial;
+        text-shadow: 2px 2px #261542;
+        background: #151239dd;
+        border-radius: 8px;
+        padding: 0.7cqw 1.2cqw;
+      }
+      [hidden],
+      #notice:empty {
+        display: none !important;
+      }
+      main:fullscreen {
+        width: 100%;
+        background: #0b0c21;
+        overflow: auto;
+        padding: 0 max(0px, (100vw - (100dvh - 120px) * 2)/2);
+      }
+      @container (max-width:740px) {
+        #stage:has(#panel:not([hidden])) canvas {
+          width: 180%;
+          margin: -2% 0 -25% -40%;
+        }
+        #panel {
+          display: flex;
+          flex-direction: column;
+          align-items: stretch;
+          gap: 8px;
+          position: relative;
+          inset: auto;
+          height: auto;
+          font-size: 16px;
+          padding: 14px;
+        }
+        #panel h2,
+        #next {
+          font-size: 17px;
+        }
+
+        #next {
+          min-height: 44px;
+        }
+        #panel small {
+          font-size: 13px;
+        }
+        #hud {
+          font-size: 2.45cqw;
+          gap: 4px;
+        }
+        progress {
+          width: 12%;
+        }
+        #home p {
+          font-size: 2.4cqw;
+        }
+        nav {
+          font-size: 3cqw;
+        }
+        #home small {
+          font-size: 2cqw;
+        }
+        header,
+        footer {
+          font-size: 12px;
+          gap: 5px;
+        }
+        button {
+          padding: 9px;
+        }
+        footer span {
+          width: 100%;
+        }
+      }
+      @media (max-height: 500px) {
+        body {
+          align-items: start;
+        }
+        header,
+        footer {
+          padding: 3px;
+        }
+        main:fullscreen {
+          padding: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main id="app">
+      <header>
+        <a href="/arcade-review-games/">← Teach Arcade / Review Games</a
+        ><button id="sound">Sound off</button
+        ><button id="full">Full screen</button
+        ><button id="pause" hidden>Pause</button>
+      </header>
+      <div id="stage">
+        <canvas
+          width="1000"
+          height="500"
+          aria-label="Skate right automatically. Jump over cones and collect gold. At gaps, solve for the missing ramp."
+        ></canvas>
+        <section id="home">
+          <small>TA / NEIGHBORHOOD RUN &nbsp; 01</small>
+          <h1>Slope Street<span>Sprint</span></h1>
+          <p>
+            Skate six blocks. Design your ramps.<br />Land tricks and master
+            rise over run.
+          </p>
+          <nav>
+            <select id="mode" aria-label="Difficulty">
+              <option>Easy</option>
+              <option>Medium</option>
+              <option>Hard</option></select
+            ><button class="go" id="start">Learn & skate →</button>
+          </nav>
+        </section>
+        <div id="hud" hidden>
+          <b id="district"></b><progress max="12" value="0"></progress
+          ><span id="count"></span><span id="points"></span
+          ><span id="chain"></span>
+        </div>
+        <div id="notice" role="status"></div>
+        <section id="panel" hidden aria-label="Ramp challenge">
+          <small id="tag"></small>
+          <h2 id="prompt"></h2>
+          <div id="build" hidden>
+            <output id="reading" aria-live="polite"></output>
+            <div>
+              <button aria-label="Reduce run" data-x="-1">←</button
+              ><span id="runValue"></span
+              ><button aria-label="Increase run" data-x="1">→</button>
+            </div>
+            <div>
+              <button aria-label="Lower rise" data-y="-1">↓</button
+              ><span id="riseValue"></span
+              ><button aria-label="Raise rise" data-y="1">↑</button>
+            </div>
+            <button class="go" id="checkBuild">Check ramp</button>
+          </div>
+          <form id="calc" hidden autocomplete="off">
+            <div id="fields"></div>
+            <button class="go" type="submit">Check calculation →</button>
+          </form>
+          <div id="feedback" aria-live="polite"></div>
+          <button id="next" class="go" hidden></button>
+        </section>
+      </div>
+      <footer>
+        <span>Space twice to flip · ↓ slide / dive · → turbo · P pause</span
+        ><button id="turbo" hidden>Turbo →</button
+        ><button id="slide" hidden>Slide ↓</button
+        ><button id="jump" class="go" hidden>Jump / Flip ↑</button>
+      </footer>
+    </main>
+    <script src="/arcade-review-games/shared/arcade-results.js?v=2"></script>
+    <script>
+      (() => {
+        "use strict";
+        const $ = (s) => document.querySelector(s),
+          canvas = $("canvas"),
+          c = canvas.getContext("2d");
+        const ink = "#141334",
+          mint = "#5fffd9",
+          gold = "#ffe54b",
+          pink = "#ff3768",
+          white = "#fff9ee";
+        const zones = [
+          "Maple Lane",
+          "School Lane",
+          "Cherry Park",
+          "Downtown",
+          "Hillcrest",
+          "Sunset Skatepark",
+        ];
+        const rect = (x, y, w, h, f) => {
+          c.fillStyle = f;
+          c.fillRect(x, y, w, h);
+        };
+        function poly(f, ...a) {
+          c.fillStyle = f;
+          c.beginPath();
+          for (let i = 0; i < a.length; i += 2) c.lineTo(a[i], a[i + 1]);
+          c.closePath();
+          c.fill();
+        }
+        function line(f, w, ...a) {
+          c.strokeStyle = f;
+          c.lineWidth = w;
+          c.beginPath();
+          for (let i = 0; i < a.length; i += 2) c.lineTo(a[i], a[i + 1]);
+          c.stroke();
+        }
+        function dot(x, y, r, f) {
+          c.fillStyle = f;
+          c.beginPath();
+          c.arc(x, y, r, 0, 7);
+          c.fill();
+        }
+        function label(t, x, y, s, f = white) {
+          c.fillStyle = f;
+          c.font = "900 " + s + "px monospace";
+          c.textAlign = "center";
+          c.fillText(t, x, y);
+        }
+        function hash(i) {
+          let n = Math.sin(i * 76.123) * 29736;
+          return n - Math.floor(n);
+        }
+        // Paint scenery once per neighborhood. The moving layers only need two blits each.
+        let layers = [];
+        function neighborhood(zone) {
+          const colors = [
+            ["#48bbef", "#fff0bd"],
+            ["#57cef1", "#fdf6d8"],
+            ["#85cbea", "#fee3c5"],
+            ["#f59e70", "#ffedaa"],
+            ["#937ec7", "#ffbd91"],
+            ["#4368ab", "#ffb586"],
+          ][zone];
+          const leaf = [
+            "#42995e",
+            "#3c976f",
+            "#ec8492",
+            "#ee8a3a",
+            "#b35251",
+            "#37736c",
+          ][zone];
+          layers = [0, 1, 2].map((k) => {
+            let tile = document.createElement("canvas");
+            tile.width = 1600;
+            tile.height = 500;
+            let g = tile.getContext("2d");
+            function box(x, y, w, h, f) {
+              g.fillStyle = f;
+              g.fillRect(x, y, w, h);
+            }
+            function ball(x, y, r, f) {
+              g.fillStyle = f;
+              g.beginPath();
+              g.arc(x, y, r, 0, 7);
+              g.fill();
+            }
+            function shape(f, ...pts) {
+              g.fillStyle = f;
+              g.beginPath();
+              for (let i = 0; i < pts.length; i += 2)
+                g.lineTo(pts[i], pts[i + 1]);
+              g.fill();
+            }
+            if (!k) {
+              let sky = g.createLinearGradient(0, 0, 0, 300);
+              sky.addColorStop(0, colors[0]);
+              sky.addColorStop(1, colors[1]);
+              box(0, 0, 1600, 500, sky);
+              ball(832, 112, 70, "#fff7bf40");
+              ball(832, 112, 48, "#fffbcd");
+            } else if (k === 1) {
+              for (let i = 0; i < 7; i++) {
+                let x = 98 + 224 * i,
+                  y = 68 + hash(i + zone) * 65;
+                for (let j = -2; j <= 2; j++)
+                  ball(
+                    x + j * 23,
+                    y - 8 + Math.abs(j) * 4,
+                    34 - Math.abs(j) * 9,
+                    "#fff9eb",
+                  );
+                box(x - 65, y, 130, 16, "#fff9eb");
+              }
+              for (let i = 0; i < 32; i++)
+                ball(25 + i * 50, 287, 66 + hash(i) * 68, "#80b59c");
+            } else {
+              const cream = "#fff3d5",
+                shadow = "#263c50",
+                glass = zone > 3 ? "#ffd878" : "#547e92";
+              function pane(x, y) {
+                box(x - 4, y + 3, 42, 43, "#25304136");
+                box(x - 3, y - 3, 40, 43, cream);
+                box(x, y, 34, 36, glass);
+                box(x, y, 34, 7, "#22284240");
+                box(x + 15, y, 3, 36, cream);
+                box(x, y + 16, 34, 3, cream);
+                box(x - 6, y + 36, 46, 5, cream);
+              }
+              // District landmarks share the cached foreground with the residential blocks.
+              function landmark(x, type) {
+                const dark = "#25354e",
+                  light = "#fff1c8";
+
+                g.save();
+                g.translate(x, 0);
+                if (type === "tower") {
+                  for (let a of [113, 198]) box(a, 166, 10, 132, dark);
+                  for (let j = 0; j < 2; j++) {
+                    let y = 180 + j * 51;
+                    shape(dark, 117, y, 126, y, 206, y + 53, 197, y + 53);
+                    shape(dark, 197, y, 206, y, 126, y + 53, 117, y + 53);
+                  }
+                  box(91, 110, 138, 74, "#3588a9");
+                  box(86, 176, 148, 9, dark);
+                  shape(dark, 78, 111, 160, 78, 242, 111);
+                  g.fillStyle = light;
+                  g.font = "bold 20px sans-serif";
+                  g.fillText("HILLCREST", 103, 151);
+                  for (let j = 0; j < 10; j++) {
+                    ball(18 + j * 31, 280, 22 + hash(j) * 20, "#437855");
+                    ball(18 + j * 31, 277, 18 + hash(j) * 12, "#679751");
+                  }
+                } else if (type === "park") {
+                  box(0, 237, 320, 76, "#7abd60");
+                  for (let k = 0; k < 3; k++) {
+                    ball(32 + k * 124, 212, 39, "#478850");
+                    ball(23 + k * 124, 197, 32, "#7bc860");
+                  }
+                  for (let p of [44, 122]) box(p, 263, 7, 34, dark);
+                  for (let k = 0; k < 3; k++)
+                    box(37, 243 + k * 11, 101, 8, "#aa613b");
+                  for (let p of [176, 268]) {
+                    shape(
+                      dark,
+                      p - 27,
+                      293,
+                      p,
+                      176,
+                      p + 27,
+                      293,
+                      p + 19,
+                      293,
+                      p,
+                      200,
+                      p - 20,
+                      293,
+                    );
+                  }
+                  box(170, 175, 105, 8, "#f74c4b");
+                  for (let p of [207, 237]) box(p, 181, 3, 82, dark);
+                  box(200, 260, 48, 7, "#f9c02e");
+                } else if (type === "school") {
+                  box(8, 153, 304, 132, "#bd5d46");
+                  box(3, 146, 314, 9, dark);
+                  for (let k = 0; k < 7; k++)
+                    for (let j = 0; j < 2; j++) pane(23 + k * 40, 169 + 55 * j);
+                  box(101, 132, 118, 153, "#d98759");
+                  shape(dark, 90, 134, 160, 86, 230, 134);
+                  ball(160, 115, 14, light);
+                  box(159, 104, 2, 12, dark);
+                  box(159, 114, 9, 2, dark);
+                  box(105, 153, 110, 32, dark);
+                  g.fillStyle = light;
+                  g.font = "bold 22px sans-serif";
+                  g.fillText("SCHOOL", 115, 177);
+                  for (let a of [121, 161]) {
+                    box(a, 207, 38, 79, dark);
+                    box(a + 4, 212, 30, 39, "#7ecad1");
+                  }
+                  for (let j = 0; j < 3; j++)
+                    box(
+                      117 - j * 10,
+                      285 + j * 8,
+                      86 + j * 20,
+                      8,
+                      j % 2 ? "#9da7b7" : light,
+                    );
+                } else if (type === "shops") {
+                  for (let j = 0; j < 2; j++) {
+                    let a = 160 * j,
+                      b = j ? 115 : 88;
+                    box(a, b, 159, 285 - b, j ? "#437f90" : "#bb6655");
+                    box(a, b, 159, 7, dark);
+                    for (let m = 0; m < 3; m++) pane(a + 19 + m * 43, b + 15);
+                    box(a, 184, 159, 101, dark);
+                    box(a + 9, 217, 97, 62, "#84c7d2");
+                    box(a + 117, 217, 34, 67, "#d07743");
+                    g.fillStyle = light;
+                    g.font = "900 19px sans-serif";
+                    g.fillText(j ? "RECORDS" : "BOARD SHOP", a + 12, 202);
+                    for (let k = 0; k < 10; k++)
+                      box(
+                        a + 16 * k,
+                        208,
+                        16,
+                        18,
+                        k % 2 ? light : j ? "#ffa128" : "#ef5651",
+                      );
+                  }
+                } else {
+                  box(0, 276, 320, 37, "#a3b0c8");
+                  for (let a of [0, 320]) {
+                    g.save();
+                    g.translate(a, 0);
+                    if (a) g.scale(-1, 1);
+                    for (let j = 0; j <= 6; j++)
+                      box(3 + j * 15, 163, 3, 62, dark);
+                    box(0, 163, 97, 5, dark);
+                    g.fillStyle = "#697791";
+                    g.beginPath();
+                    g.moveTo(0, 199);
+                    g.lineTo(81, 199);
+                    g.quadraticCurveTo(94, 282, 160, 282);
+                    g.lineTo(160, 299);
+                    g.lineTo(0, 299);
+                    g.fill();
+                    box(0, 198, 84, 7, "#ffba48");
+                    g.restore();
+                  }
+                  g.save();
+                  g.translate(11, 260);
+                  g.rotate(-0.18);
+                  g.fillStyle = "#b5ffeb";
+                  g.font = "italic 900 32px sans-serif";
+                  g.fillText("TA", 0, 0);
+                  g.restore();
+                }
+                g.restore();
+              }
+
+              for (let i = 0; i < 5; i++) {
+                const scene = [
+                  null,
+                  "school",
+                  "park",
+                  "shops",
+                  "tower",
+                  "skate",
+                ][zone];
+                if (scene && (i === 1 || i === 3 || zone === 3 || zone === 5)) {
+                  box(i * 320, 279, 320, 221, "#86bc61");
+                  landmark(i * 320, scene);
+                  continue;
+                }
+
+                let x = i * 320,
+                  top = 174 + Math.floor(hash(i + zone) * 34),
+                  paint = [
+                    "#df745e",
+                    "#eab753",
+                    "#5aabab",
+                    "#ac8fb5",
+                    "#7eadd0",
+                  ][(i + zone) % 5];
+                box(x, 279, 320, 221, "#86bc61");
+                box(x + 210, top - 46, 20, 54, "#a55747");
+                box(x + 207, top - 46, 26, 6, shadow);
+                box(x + 70, top, 206, 114, paint);
+                for (let y = top; y < 284; y += 8)
+                  box(x + 70, y, 206, 1, "#34284921");
+                shape(
+                  shadow,
+                  x + 56,
+                  top + 4,
+                  x + 93,
+                  top - 36,
+                  x + 250,
+                  top - 36,
+                  x + 289,
+                  top + 4,
+                );
+                box(x + 63, top + 4, 218, 5, cream);
+                shape(
+                  paint,
+                  x + 69,
+                  top + 7,
+                  x + 131,
+                  top - 49,
+                  x + 193,
+                  top + 7,
+                );
+                shape(
+                  cream,
+                  x + 54,
+                  top + 7,
+                  x + 131,
+                  top - 59,
+                  x + 207,
+                  top + 7,
+                  x + 197,
+                  top + 9,
+                  x + 131,
+                  top - 47,
+                  x + 66,
+                  top + 9,
+                );
+                ball(x + 131, top - 16, 13, cream);
+                ball(x + 131, top - 16, 9, glass);
+                pane(x + 103, top + 23);
+                if ((i + zone) % 3 === 1) {
+                  box(x + 207, top + 24, 66, 84, cream);
+                  box(x + 211, top + 28, 58, 256 - top, "#b1b5b8");
+                  for (let r = top + 28; r < 284; r += 9)
+                    box(x + 211, r, 58, 2, "#899696");
+                  for (let r = 216; r < 266; r += 18)
+                    box(x + r, top + 32, 12, 7, glass);
+                  box(x + 208, 284, 65, 29, "#cbc7b7");
+                } else pane(x + 216, top + 23);
+                box(x + 161, 222, 42, 63, cream);
+                box(x + 165, 226, 34, 59, shadow);
+                box(x + 171, 231, 22, 18, glass);
+                ball(x + 193, 261, 2, gold);
+                box(x + 152, 281, 60, 6, "#b6ac9c");
+                shape(
+                  "#f2ddb2",
+                  x + 152,
+                  287,
+                  x + 212,
+                  287,
+                  x + 238,
+                  318,
+                  x + 130,
+                  318,
+                );
+                for (let j = 0; j < 9; j++) {
+                  let bx = x + 60 + j * 10;
+                  ball(bx, 280, 12 + hash(j) * 7, "#347452");
+                  ball(bx, 274, 9, "#529b54");
+                  ball(bx, 274, 3, j % 2 ? gold : "#ff9079");
+                }
+                box(x + 48, 210, 13, 91, "#74483a");
+                for (let j = 0; j < 6; j++) {
+                  let bx = x + 55 + Math.cos(j) * 26,
+                    by = 200 + Math.sin(j) * 29;
+                  ball(bx, by, 33, "#275c4e");
+                  ball(bx, by - 10, 32, leaf);
+                }
+                ball(x + 55, 188, 43, leaf);
+                ball(x + 38, 158, 25, "#ffed913f");
+                if ((i + zone) % 3 === 1) {
+                  box(x + 287, 220, 5, 91, shadow);
+                  box(x + 266, 204, 47, 34, cream);
+                  box(x + 276, 214, 27, 18, "#ea6743");
+                  box(x + 279, 217, 21, 12, cream);
+                  shape(
+                    "#ffffffb0",
+                    x + 276,
+                    234,
+                    x + 303,
+                    234,
+                    x + 298,
+                    251,
+                    x + 281,
+                    251,
+                  );
+                  box(x + 274, 231, 31, 4, "#ea4e24");
+                } else {
+                  for (let j = 0; j < 8; j++) {
+                    let bx = x + 227 + j * 11;
+                    box(bx, 270, 8, 39, cream);
+                    shape(cream, bx, 270, bx + 4, 264, bx + 8, 270);
+                  }
+                  box(x + 224, 277, 90, 5, cream);
+                  box(x + 224, 295, 90, 5, cream);
+                }
+                if (i % 2 === 0) {
+                  box(x + 132, 278, 5, 35, shadow);
+                  box(x + 119, 271, 31, 15, "#cf4440");
+                  box(x + 141, 265, 3, 15, cream);
+                  box(x + 141, 264, 10, 5, pink);
+                }
+              }
+              box(0, 313, 1600, 187, "#ebdec4");
+              box(0, 329, 1600, 6, "#ada999");
+              for (let x = 0; x < 1600; x += 80) box(x, 313, 2, 16, "#c8baa5");
+            }
+            return tile;
+          });
+        }
+        function back(d) {
+          c.drawImage(layers[0], 0, 0);
+          for (let k = 1; k <= 2; k++) {
+            let off = Math.floor(d * (k === 1 ? 0.17 : 0.72)) % 1600;
+            c.drawImage(layers[k], -off, 0);
+            c.drawImage(layers[k], 1600 - off, 0);
+          }
+        }
+        function rider(x, y, scale, tilt, t, air, spin) {
+          c.save();
+          c.translate(x, y);
+          c.scale(scale, scale);
+          c.rotate(tilt);
+          c.lineCap = "round";
+          c.lineJoin = "round";
+          const bob = air ? 7 : 2 * Math.sin(t * 9);
+          for (let i = 0; i < 3; i++)
+            line(
+              [mint, white, pink][i],
+              2,
+              -28,
+              -7 - i * 5,
+              -60 - 12 * Math.sin(i + t * 8),
+              -7 - i * 5,
+            );
+          c.save();
+          c.rotate(spin);
+          for (let a of [-19, 19]) {
+            dot(a, -5, 5, ink);
+            dot(a, -5, 3, gold);
+          }
+          line(ink, 7, -33, -15, -25, -10, 25, -10, 33, -15);
+          line(mint, 3, -33, -15, -25, -10, 25, -10, 33, -15);
+          c.restore();
+          c.translate(0, bob);
+          for (let side of [-1, 1]) {
+            const p = [-8, -43, side * 15 + 4, -33, side * 17, -17 - bob];
+            line(ink, 15, ...p);
+            line(side < 0 ? "#383175" : "#5840ad", 9, ...p);
+            line(ink, 10, side * 17 - 3, -17 - bob, side * 17 + 6, -17 - bob);
+            line(white, 6, side * 17 - 3, -17 - bob, side * 17 + 6, -17 - bob);
+          }
+          line(ink, 12, 1, -62, 15, -50, 31, -54);
+          line("#b91b59", 7, 1, -62, 15, -50, 31, -54);
+          poly(ink, -24, -39, -16, -65, 5, -73, 15, -59, 2, -36);
+          poly(pink, -20, -44, -12, -64, 4, -69, 11, -59, 0, -41);
+          line(ink, 13, -6, -60, -27, -52, -40, -59);
+          line("#ff6358", 8, -6, -60, -27, -52, -40, -59);
+          line(gold, 4, -20, -53, -23, -59);
+          poly(
+            gold,
+            4,
+            -66,
+            -27,
+            -76,
+            -51,
+            -72 + Math.sin(t * 10) * 4,
+            -29,
+            -70,
+            3,
+            -59,
+          );
+          dot(11, -78, 17, ink);
+          dot(13, -78, 14, "#ec8351");
+          rect(9, -82, 20, 9, ink);
+          rect(17, -81, 10, 4, mint);
+          dot(11, -85, 15, ink);
+          dot(11, -85, 12, mint);
+          line(ink, 7, -2, -83, 33, -86);
+          line(mint, 3, 0, -84, 33, -87);
+          rect(5, -95, 5, 8, white);
+          rect(17, -70, 6, 2, white);
+          c.restore();
+        }
+        const pick = (a) => a[Math.floor(Math.random() * a.length)];
+        function frac(a, b) {
+          if (!b) return "Undefined";
+          if (!a) return "0";
+          let x = Math.abs(a),
+            y = b;
+          while (y) [x, y] = [y, x % y];
+          return a / x + (b === x ? "" : "/" + b / x);
+        }
+        let difficulty,
+          route,
+          state = "home",
+          pos,
+          score,
+          streak,
+          best,
+          correct,
+          coins,
+          flips,
+          idx,
+          vy,
+          height,
+          spin,
+          boost,
+          slow,
+          items,
+          tipTime = 0,
+          enabled = false,
+          audio,
+          attempts,
+          elapsed;
+        const span = 5260,
+          unit = 40,
+          gate = (i) => 4830 + i * span;
+        const concepts = [
+          "Uphill",
+          "Downhill",
+          "Two points",
+          "Horizontal",
+          "Rate of change",
+          "Build from slope",
+          "Landing height",
+          "Vertical",
+          "Signed coordinates",
+          "Reverse direction",
+          "Linear equations",
+          "Linear equations",
+        ];
+        function challenge(i, previous) {
+          const skill = concepts[i],
+            phase = i < 4 ? "Practice" : i < 8 ? "Apply" : "Master";
+          const sign = [1, -1, 1, 0, -1, 1, -1, 0, -1, 1, 1, -1][i];
+          const options = [];
+          for (let run of [3, 4, 5, 6])
+            for (let a of [1, 2, 3]) {
+              const rise = a * sign;
+              if (i === 0 && 3 * a === run) continue;
+              if (a >= run || (difficulty === 0 && run === 5)) continue;
+              if (
+                previous &&
+                (sign
+                  ? rise * previous.run === previous.rise * run
+                  : run === previous.run)
+              )
+                continue;
+              options.push({ run, rise });
+            }
+          const { run, rise } = pick(options),
+            m = frac(rise, run);
+          const x = i >= 8 ? -pick([1, 2, 3]) : pick([0, 1, 2]);
+          let y = pick(i >= 8 ? [-4, -2, -1] : [1, 2, 3, 4]);
+          if (previous && y === previous.y) y += i >= 8 ? -1 : 1;
+          const pt = (a, b) => "(" + a + ", " + b + ")",
+            A = pt(x, y),
+            B = pt(x + run, y + rise);
+          let prompt,
+            hint =
+              "Moving up gives positive rise. Moving down gives negative rise. Divide vertical change by horizontal change.";
+          let fields = ["Rise", "Run", "Slope"],
+            answers = [rise, run, m];
+          let why =
+            "Rise = " +
+            rise +
+            ", run = " +
+            run +
+            ". Divide to get m = " +
+            rise +
+            "/" +
+            run +
+            (m === rise + "/" + run ? "" : " = " + m) +
+            ".";
+          if (i < 2)
+            prompt =
+              "The bridge " +
+              (i ? "drops " : "climbs ") +
+              Math.abs(rise) +
+              " m over " +
+              run +
+              " m to the right. Find the slope.";
+          if ([2, 3, 8, 9].includes(i)) {
+            prompt =
+              "Travel from " +
+              (i === 9 ? B + " to " + A : A + " to " + B) +
+              ". Find the signed changes and slope.";
+            const reverse = i === 9,
+              dx = reverse ? -run : run,
+              dy = reverse ? -rise : rise;
+            answers = [dy, dx, m];
+            hint =
+              "Subtract start from finish for both coordinates. Use the same direction for both changes.";
+            why =
+              "Δy = " +
+              (reverse ? y : y + rise) +
+              " − (" +
+              (reverse ? y + rise : y) +
+              ") = " +
+              dy +
+              ". Δx = " +
+              (reverse ? x : x + run) +
+              " − (" +
+              (reverse ? x + run : x) +
+              ") = " +
+              dx +
+              ". So m = " +
+              dy +
+              " ÷ (" +
+              dx +
+              ") = " +
+              m +
+              ".";
+          }
+          if (i === 4) {
+            prompt =
+              "A trail drops " +
+              -2 * rise +
+              " m over " +
+              2 * run +
+              " m east. Find its signed changes and slope.";
+            answers = [2 * rise, 2 * run, m];
+            why =
+              "The drop is negative. Divide " +
+              2 * rise +
+              " by " +
+              2 * run +
+              " to get " +
+              m +
+              ". The model uses half both distances.";
+          }
+          if (i === 5 || i === 6) {
+            prompt =
+              "Start at y = " +
+              y +
+              ". Go right " +
+              run +
+              " at m = " +
+              m +
+              ". Calculate rise and landing height.";
+            fields = ["Rise", "Final y"];
+            answers = [rise, y + rise];
+            hint =
+              "Multiply slope by horizontal change. Add that signed rise to the starting height.";
+            why =
+              "Rise = " +
+              m +
+              " × " +
+              run +
+              " = " +
+              rise +
+              ". Landing y = " +
+              y +
+              " + (" +
+              rise +
+              ") = " +
+              (y + rise) +
+              ".";
+          }
+          if (i === 7) {
+            prompt =
+              "A lift moves from " +
+              A +
+              " to " +
+              pt(x, y + run) +
+              ". Find the changes and slope.";
+            fields = ["Rise", "Run", "Slope"];
+            answers = [run, 0, "undefined"];
+            hint =
+              "Check which coordinate stays fixed. Can you divide by the horizontal change?";
+            why =
+              "Rise = " +
+              run +
+              ". Run = " +
+              x +
+              " − " +
+              x +
+              " = 0. Division by zero is undefined. A horizontal line has zero rise instead.";
+          }
+          if (i >= 10) {
+            const b = run * y,
+              term = (rise < 0 ? " + " : " − ") + Math.abs(rise) + "x";
+            prompt =
+              "For " +
+              run +
+              "y" +
+              term +
+              " = " +
+              b +
+              ", find the slope and y-intercept.";
+            fields = ["Slope", "Intercept"];
+            answers = [m, y];
+            hint =
+              "Isolate y. Divide every term by the coefficient of y, then identify m and b.";
+            why =
+              run +
+              "y = " +
+              rise +
+              "x − " +
+              Math.abs(b) +
+              ". Divide by " +
+              run +
+              " to get y = " +
+              m +
+              "x − " +
+              Math.abs(y) +
+              ". So m = " +
+              m +
+              " and b = " +
+              y +
+              ".";
+          }
+          return {
+            phase,
+            skill,
+            prompt,
+            fields,
+            answers,
+            why,
+            hint,
+            run,
+            rise,
+            m,
+            y,
+            x,
+            base: 0,
+          };
+        }
+        // Compare integer ratios exactly. Never evaluate input as an expression.
+        function ratio(raw) {
+          const s = raw
+            .trim()
+            .replaceAll("−", "-")
+            .replace(/\s*\/\s*/g, "/")
+            .toLowerCase();
+          if (s === "undefined") return { vertical: true };
+          if (
+            !/^[+-]?(?:\d{1,5}(?:\/[+-]?\d{1,5}|\.\d{1,6})?|\.\d{1,6})$/.test(s)
+          )
+            return null;
+          if (s.includes(".")) {
+            const d = 10 ** s.split(".")[1].length;
+            return { n: Number(s.replace(".", "")), d };
+          }
+          const [n, d = 1] = s.split("/").map(Number);
+          return d ? { n, d } : null;
+        }
+        function equal(a, b) {
+          if (a.vertical || b.vertical) return !!a.vertical === !!b.vertical;
+          return a.n * b.d === b.n * a.d;
+        }
+        function tone(hz, d = 0.13) {
+          if (!enabled || !audio) return;
+          const o = audio.createOscillator(),
+            g = audio.createGain();
+          o.frequency.value = hz;
+          o.type = "triangle";
+          g.gain.value = 0.09;
+          g.gain.exponentialRampToValueAtTime(0.001, audio.currentTime + d);
+          o.connect(g).connect(audio.destination);
+          o.start();
+          o.stop(audio.currentTime + d);
+        }
+        $("#sound").onclick = () => {
+          enabled = !enabled;
+          if (enabled && window.AudioContext) {
+            audio ??= new AudioContext();
+            audio.resume();
+            tone(660);
+          }
+          $("#sound").textContent = enabled ? "Sound on" : "Sound off";
+        };
+        $("#full").onclick = async () => {
+          try {
+            if (document.fullscreenElement) await document.exitFullscreen();
+            else await $("#app").requestFullscreen();
+          } catch {
+            $("#full").textContent = "Unavailable";
+          }
+        };
+        document.onfullscreenchange = () =>
+          ($("#full").textContent = document.fullscreenElement
+            ? "Exit full screen"
+            : "Full screen");
+        function hud() {
+          $("#district").textContent = zones[Math.min(5, idx >> 1)];
+          $("progress").value = idx;
+          $("#count").textContent = idx + "/12 stops";
+          $("#points").textContent = score + " pts";
+          $("#chain").textContent = combo
+            ? "🔥 ×" + combo + " combo"
+            : "⚡ " + streak + " streak";
+        }
+        function notice(msg, time = 1.2) {
+          $("#notice").textContent = msg;
+          tipTime = time;
+        }
+        const pace = [685, 760, 835];
+        const turboButton = $("#turbo");
+        let rings = 0,
+          energy = 100,
+          turbo = 0,
+          bursts = 0,
+          buffer = 0,
+          diving = false,
+          particles = [],
+          impact = 0;
+        function charge(n) {
+          energy = Math.min(100, energy + n);
+          turboButton.style.setProperty("--fill", energy + "%");
+          turboButton.setAttribute("aria-disabled", energy < 100 || turbo > 0);
+        }
+        function spray(color, n) {
+          for (let i = 0; i < n; i++) {
+            const a = Math.random() * Math.PI;
+            particles.push({
+              x: pos,
+              y: road(pos) - height - 18,
+              vx: Math.cos(a) * 240,
+              vy: -Math.sin(a) * 290,
+              life: 0.36 + Math.random() * 0.18,
+              color,
+            });
+          }
+        }
+        function burst() {
+          if (state !== "run" || energy < 100 || turbo > 0) return;
+          turbo = 1.35;
+          energy = 0;
+          bursts++;
+          charge(0);
+          spray(gold, 16);
+          tone(975, 0.26);
+          notice("TURBO • Smash through!", 0.68);
+        }
+        turboButton.onclick = () => {
+          turboButton.blur();
+          burst();
+        };
+        let slideTime = 0;
+        function slide() {
+          if (state === "run" && height && !rail) {
+            vy = -1120;
+            diving = true;
+            return;
+          }
+          if (state === "run" && !height && slideTime <= 0) {
+            slideTime = 0.49;
+            tone(255);
+            $("#slide").blur();
+          }
+        }
+        $("#slide").onclick = slide;
+        const layouts = [
+          ["cone", "ball", "drive", "can"],
+          ["spray", "rail", "cone", "ball"],
+          ["drone", "drive", "ball", "rail"],
+          ["can", "spray", "rail", "drone"],
+          ["ball", "spray", "drive", "rail"],
+          ["spray", "can", "drone", "ball"],
+          ["drive", "rail", "drone", "can"],
+          ["drone", "ball", "rail", "drive"],
+          ["spray", "rail", "can", "drive"],
+          ["drive", "drone", "ball", "rail"],
+          ["rail", "drive", "drone", "rail"],
+          ["drive", "rail", "drive", "rail"],
+        ];
+        function start() {
+          particles = [];
+          diving = false;
+          energy = 100;
+          rings = impact = buffer = bursts = turbo = velocity = 0;
+          charge(0);
+          combo = maxCombo = comboTime = momentum = grinds = 0;
+          rail = null;
+          airTrick = "";
+
+          slideTime = 0;
+          difficulty = $("#mode").selectedIndex;
+          route = Array.from({ length: 12 }, (_, i) => challenge(i));
+          let base = 0;
+          items = [];
+          route.forEach((q, i) => {
+            q.base = base;
+            base -= q.rise * unit;
+            for (let j = 0; j < 6; j++) {
+              let center = gate(i) - 4130 + j * 720 + pick([-35, 0, 35]);
+
+              const kind =
+                j < 4
+                  ? layouts[i][j]
+                  : j === 4
+                    ? pick(["rail", "drive", "ball"])
+                    : pick(i < 2 ? ["cone", "can"] : ["drone", "can", "spray"]);
+              items.push({ x: center, kind });
+              if (kind === "drive") items.push({ x: center + 230, ring: true });
+              for (let n = -2; n <= 2; n++)
+                items.push({
+                  x: center + n * 60,
+                  h:
+                    kind === "drone"
+                      ? 24
+                      : kind === "rail"
+                        ? 98
+                        : kind === "drive"
+                          ? 95 + n * 34
+                          : 125 - n * n * 17,
+                });
+            }
+          });
+          pos =
+            score =
+            streak =
+            best =
+            correct =
+            coins =
+            flips =
+            idx =
+            vy =
+            height =
+            spin =
+            boost =
+            slow =
+            elapsed =
+              0;
+
+          state = "run";
+          $("#home").hidden = true;
+          for (let id of ["#hud", "#pause", "#slide", "#jump", "#turbo"])
+            $(id).hidden = false;
+          neighborhood(0);
+          hud();
+          stopRecords = [];
+          demoStep = 0;
+          demo();
+        }
+        $("#start").onclick = start;
+        let phaseStart = 0,
+          demoStep = 0,
+          trial = null,
+          record,
+          stopRecords = [],
+          lastSubmission = "",
+          replacement = false;
+        const design = { run: 1, rise: 0 };
+        let dragId = null;
+        function showPanel(mode, title, question, feedback, action) {
+          state = mode;
+          phaseStart = performance.now();
+          trial = null;
+          $("#panel").hidden = false;
+          for (const el of ["#pause", "#slide", "#jump", "#turbo"])
+            $(el).hidden = true;
+          $("#tag").textContent = title;
+          $("#prompt").textContent = question;
+          $("#feedback").textContent = feedback;
+          $("#calc").hidden = mode !== "calc";
+          $("#build").hidden = mode !== "build";
+          $("#next").hidden = !action;
+          if (action) {
+            $("#next").textContent = action;
+            $("#next").focus({ preventScroll: true });
+          }
+        }
+        function demo() {
+          const steps = [
+            [
+              "Count the run",
+              "From (0, 1) to (6, 3), move right 6 squares. The horizontal change is 6.",
+            ],
+            [
+              "Count the rise",
+              "Move up 2 squares. The vertical change is 3 − 1 = 2. A drop would give a negative rise.",
+            ],
+            [
+              "Divide rise by run",
+              "Slope = 2 ÷ 6 = 1/3. For every 3 squares right, go up 1. Both triangles show the same slope.",
+            ],
+          ];
+          showPanel(
+            "demo",
+            "LEARN   •   EXAMPLE " + (demoStep + 1) + " / 3",
+            ...steps[demoStep],
+            ["Show rise →", "Find slope →", "Start skating →"][demoStep],
+          );
+        }
+        function heading(q) {
+          return (
+            (replacement ? "Independent check" : q.phase) +
+            "  •  " +
+            (idx + 1) +
+            " / 12"
+          );
+        }
+        function ask() {
+          notice("");
+          attempts = 0;
+          replacement = false;
+          record = {
+            skill: route[idx].skill,
+            errors: 0,
+            help: 0,
+            checks: 0,
+            entries: [],
+            initialMath: null,
+          };
+          beginProblem();
+        }
+        function beginProblem() {
+          const q = route[idx];
+          lastSubmission = "";
+          showPanel(
+            "calc",
+            heading(q),
+            q.prompt,
+            "Use reduced fractions, exact decimals or integers." +
+              (idx === 7 ? " Words are allowed." : ""),
+          );
+          $("#fields").replaceChildren();
+          q.fields.forEach((name) => {
+            const label = document.createElement("label"),
+              input = document.createElement("input");
+            input.required = true;
+            input.maxLength = 16;
+            input.autocomplete = "off";
+            input.spellcheck = false;
+            input.setAttribute("autocapitalize", "off");
+            input.setAttribute("aria-label", name);
+            label.append(name, input);
+            $("#fields").append(label);
+          });
+          $("#fields input").focus({ preventScroll: true });
+        }
+        function miss(q, msg, visual, tip) {
+          attempts++;
+          record.errors++;
+          record.help = Math.max(record.help, attempts);
+          streak = 0;
+          hud();
+          tone(150);
+          if (attempts >= 3) {
+            record.entries.push("Walkthrough shown. " + q.why);
+            showPanel(
+              "worked",
+              "WORKED EXAMPLE   •   " + q.skill,
+              q.prompt,
+              q.why,
+              "Try a new problem →",
+            );
+            return;
+          }
+          $("#feedback").textContent = attempts === 1 ? msg : tip;
+          trial = visual;
+          phaseStart = performance.now();
+        }
+        function newCheck() {
+          const old = route[idx],
+            fresh = challenge(idx, old);
+          fresh.base = old.base;
+          route[idx] = fresh;
+          for (let i = idx + 1; i < 12; i++)
+            route[i].base = route[i - 1].base - route[i - 1].rise * unit;
+          attempts = 0;
+          replacement = true;
+          record.checks++;
+          record.entries.push("Independent recheck " + record.checks);
+          beginProblem();
+        }
+        $("#calc").onsubmit = (e) => {
+          e.preventDefault();
+          if (state !== "calc") return;
+          const q = route[idx],
+            raw = Array.from(document.querySelectorAll("#fields input"), (el) =>
+              el.value.trim(),
+            ),
+            values = raw.map(ratio);
+          if (
+            values.some((v, i) => !v || (v.vertical && q.fields[i] !== "Slope"))
+          ) {
+            $("#feedback").textContent =
+              "Check the format. Use numbers for distances and a nonzero denominator for fractions.";
+            return;
+          }
+          // Format checks run before grading, whether or not the value is correct.
+          const column = q.fields.indexOf("Slope");
+          if (column >= 0 && raw[column].includes("/")) {
+            let a = Math.abs(values[column].n),
+              b = Math.abs(values[column].d);
+            while (b) [a, b] = [b, a % b];
+            if (a > 1) {
+              $("#feedback").textContent =
+                "Reduce the fraction first. Divide both parts by a common factor.";
+              return;
+            }
+          }
+          const key = values
+            .map((v) => (v.vertical ? "vertical" : v.n / v.d))
+            .join("|");
+          if (key === lastSubmission) {
+            $("#feedback").textContent =
+              "Change your calculation before checking again.";
+            return;
+          }
+          lastSubmission = key;
+          const ok = values.every((v, i) =>
+            equal(v, ratio(String(q.answers[i]))),
+          );
+          if (record.initialMath === null) record.initialMath = ok;
+          record.entries.push(
+            q.prompt +
+              "  " +
+              q.fields.map((f, i) => f + " " + raw[i]).join(", ") +
+              "  " +
+              (ok ? "✓" : "×"),
+          );
+          if (!ok) {
+            const v = values[Math.max(0, q.fields.indexOf("Slope"))];
+            const dy = v.vertical
+              ? null
+              : (v.n / v.d) * (q.fields.includes("Slope") ? q.run : 1);
+            const msg =
+              idx === 7
+                ? "The lift must travel straight up. Recheck all three entries."
+                : dy === null
+                  ? "That line cannot cross the gap."
+                  : Math.abs(dy - q.rise) < 1e-9
+                    ? "The grade fits. Check your other entry."
+                    : dy > q.rise
+                      ? "That path passes above the landing."
+                      : "That path falls short of the landing height.";
+            miss(
+              q,
+              msg,
+              { run: q.run, rise: dy, angleOnly: idx === 7 },
+              q.hint,
+            );
+            return;
+          }
+          if (idx === 7) {
+            complete(q);
+            return;
+          }
+          const prompt =
+            idx === 9
+              ? "Build the same line going right " + q.run + " units."
+              : idx === 4
+                ? "Model the " +
+                  -q.rise * 2 +
+                  " m drop over " +
+                  q.run * 2 +
+                  " m at half scale."
+                : idx >= 10
+                  ? "Use your slope from the intercept. Go right " + q.run + "."
+                  : idx === 5 || idx === 6
+                    ? "Build the ramp at m = " +
+                      q.m +
+                      " over " +
+                      q.run +
+                      " units."
+                    : "Build the ramp for this trip. " +
+                      q.prompt.split(". ")[0] +
+                      ".";
+          showPanel(
+            "build",
+            heading(q) + "   •   BUILD",
+            prompt,
+            "Drag the dot or use arrows. Match both distances.",
+          );
+          lastSubmission = "";
+          adjust(1, 0);
+          $("#checkBuild").focus({ preventScroll: true });
+        };
+        function editing() {
+          return state === "build";
+        }
+        function adjust(run, rise) {
+          if (!editing()) return;
+          design.run = Math.max(1, Math.min(7, run));
+          design.rise = Math.max(-3, Math.min(3, rise));
+          $("#runValue").textContent = "Run " + design.run;
+          $("#riseValue").textContent = "Rise " + design.rise;
+          $("#reading").textContent = "Set horizontal and vertical change";
+          if (trial)
+            $("#feedback").textContent = "Test the revised ramp when ready.";
+          trial = null;
+        }
+        function checkBuild() {
+          if (!editing()) return;
+          const q = route[idx],
+            key = design.run + "|" + design.rise;
+          if (key === lastSubmission) {
+            $("#feedback").textContent = "Adjust the ramp before trying again.";
+            return;
+          }
+          lastSubmission = key;
+          const ok = design.run === q.run && design.rise === q.rise;
+          record.entries.push(
+            $("#prompt").textContent +
+              " Built rise " +
+              design.rise +
+              ", run " +
+              design.run +
+              " " +
+              (ok ? "✓" : "×"),
+          );
+          if (ok) {
+            complete(q);
+            return;
+          }
+          const msg =
+            design.run !== q.run
+              ? design.run < q.run
+                ? "The ramp ends before the gap closes."
+                : "The ramp extends past the landing."
+              : design.rise < q.rise
+                ? "You fall below the landing."
+                : "You overshoot the landing height.";
+          miss(
+            q,
+            msg,
+            { ...design },
+            "Use horizontal distance for run. Multiply it by the signed slope to find rise.",
+          );
+        }
+        function complete(q) {
+          if (replacement && attempts) {
+            showPanel(
+              "retry",
+              "ONE MORE   •   " + q.skill,
+              "You corrected it. Now solve a fresh one independently.",
+              q.why,
+              "New check →",
+            );
+            return;
+          }
+          const clean = !record.errors;
+          if (clean) {
+            correct++;
+            streak++;
+            best = Math.max(best, streak);
+          } else streak = 0;
+          stopRecords.push(record);
+          tone(880, 0.32);
+          hud();
+          showPanel(
+            "solved",
+            clean
+              ? "FIRST TRY"
+              : replacement
+                ? "INDEPENDENT RECHECK PASSED"
+                : "CORRECTED",
+            idx === 7 ? "Lift unlocked." : "Ramp connected!",
+            q.why,
+            clean ? "Ride with boost →" : "Continue →",
+          );
+        }
+        $("#next").onclick = () => {
+          if (state === "demo") {
+            if (++demoStep < 3) {
+              demo();
+              return;
+            }
+            $("#panel").hidden = true;
+            state = "run";
+            for (const id of ["#pause", "#slide", "#jump", "#turbo"])
+              $(id).hidden = false;
+            notice("→ Turbo is ready! Tricks refill it.", 2);
+            return;
+          }
+          if (state === "worked" || state === "retry") {
+            newCheck();
+            return;
+          }
+          if (state !== "solved") return;
+          state = "run";
+          $("#panel").hidden = true;
+          $("#pause").hidden =
+            $("#turbo").hidden =
+            $("#slide").hidden =
+            $("#jump").hidden =
+              false;
+          idx++;
+          boost = record.errors ? 0 : 2.4;
+          if (!record.errors) charge(35);
+          if (idx % 2 === 0 && idx < 12) neighborhood(idx / 2);
+          hud();
+          notice(
+            (idx === 8 ? "Lift cleared" : "m = " + route[idx - 1].m) +
+              (boost ? "   ⚡ BOOST" : ""),
+            1.1,
+          );
+        };
+        function finish() {
+          state = "done";
+          notice("");
+          $("#turbo").hidden =
+            $("#slide").hidden =
+            $("#jump").hidden =
+            $("#pause").hidden =
+              true;
+          const helped = stopRecords.filter((r) => r.help >= 2).length;
+          const rechecks = stopRecords.filter((r) => r.checks > 0).length;
+          const metrics = {
+            "First calculation correct":
+              stopRecords.filter((r) => r.initialMath).length + "/12",
+            "Entire stop first try": correct + "/12",
+            "Self-corrected": stopRecords.filter((r) => r.help === 1).length,
+            "Hint used, no walkthrough": helped - rechecks,
+            "Passed after walkthrough": rechecks,
+            "Arcade points": score,
+            "Best combo": maxCombo + "×",
+            Grinds: grinds,
+            "Turbo bursts": bursts,
+            Flips: flips,
+            Gold: coins + "/360",
+            "Ring flips": rings + "/" + items.filter((o) => o.ring).length,
+            "Skating time": Math.round(elapsed) + "s",
+          };
+          const result = {
+            game: "Slope Street Sprint",
+            mode: $("#mode").value,
+            outcome: "Neighborhood cleared!",
+            metrics: Object.entries(metrics).map(([label, value]) => ({
+              label,
+              value: String(value),
+            })),
+            details: stopRecords.map(
+              (r, i) =>
+                i +
+                1 +
+                ". " +
+                r.skill +
+                " · " +
+                [
+                  "First try",
+                  "Self-corrected",
+                  "Concept hint",
+                  "Worked example + independent recheck",
+                ][r.help] +
+                (r.errors ? " · " + r.errors + " incorrect" : ""),
+            ),
+            reportLines: stopRecords.flatMap((r, i) => [
+              "",
+              "Stop " + (i + 1) + " • " + r.skill,
+              ...r.entries,
+            ]),
+          };
+          function reset() {
+            state = "home";
+            $("#home").hidden = false;
+            $("#hud").hidden = true;
+            neighborhood(0);
+            $("#start").focus();
+          }
+          if (window.TAArcadeResults) TAArcadeResults.show(result, reset);
+          else {
+            showPanel(
+              "summary",
+              result.outcome,
+              correct + "/12 first try · " + score + " arcade points",
+              helped + " assisted · " + rechecks + " independent rechecks",
+              "Play again",
+            );
+            $("#next").onclick = () => location.reload();
+          }
+        }
+        function pause() {
+          if (!["run", "paused"].includes(state)) return;
+          state = state === "run" ? "paused" : "run";
+          $("#pause").textContent = state === "run" ? "Pause" : "Resume";
+          notice(state === "paused" ? "Paused • P to resume" : "");
+        }
+        $("#pause").onclick = () => {
+          $("#pause").blur();
+          pause();
+        };
+        document.onvisibilitychange = () => {
+          if (document.hidden && state === "run") pause();
+        };
+        function jump() {
+          if (state !== "run") return;
+          if (rail) {
+            takeoff(700, "Rail exit");
+          } else if (!height) {
+            takeoff(866);
+          } else if (!spin && vy > -120) {
+            spin = 0.001;
+            tone(540);
+          } else if (vy < 0) {
+            buffer = 0.125;
+          }
+        }
+        $("#jump").onclick = jump;
+        function moveDot(e) {
+          const r = canvas.getBoundingClientRect();
+          adjust(
+            Math.round((((e.clientX - r.left) * 1000) / r.width - 360) / 40),
+            Math.round((206 - ((e.clientY - r.top) * 500) / r.height) / 40),
+          );
+        }
+        canvas.onpointerdown = (e) => {
+          if (!editing()) {
+            jump();
+            return;
+          }
+          if (!e.isPrimary) return;
+          dragId = e.pointerId;
+          canvas.setPointerCapture(dragId);
+          moveDot(e);
+        };
+        canvas.onpointermove = (e) => {
+          if (e.pointerId === dragId) moveDot(e);
+        };
+        canvas.onlostpointercapture = () => {
+          dragId = null;
+        };
+        $("#build").onclick = (e) => {
+          const b = e.target.closest("button");
+          if (!b) return;
+          if (b.id === "checkBuild") checkBuild();
+          else
+            adjust(
+              design.run + Number(b.dataset.x || 0),
+              design.rise + Number(b.dataset.y || 0),
+            );
+        };
+        function lessonScene(t) {
+          const q = route[idx],
+            learn = state === "demo",
+            reveal = ["solved", "worked", "retry"].includes(state);
+          const x = 360,
+            y = 206,
+            age = Math.max(0, (performance.now() - phaseStart) / 1000);
+          const progress = Math.min(1, age * 1.5);
+          const grid = (a, b) => [x + a * 40, y - b * 40];
+          street(-10, y, x, y);
+          if (!trial) rider(277, y, 1, 0, t, 0, 0);
+          rect(314, 53, 374, 300, "#0b1b35f5");
+          for (let i = 0; i <= 7; i++)
+            line("#475b76", 1, x + i * 40, 72, x + i * 40, 337);
+          for (let i = -3; i <= 3; i++)
+            line("#475b76", 1, 337, y + i * 40, 662, y + i * 40);
+          dot(x, y, 7, mint);
+          if (learn) {
+            const run = demoStep ? 6 : 6 * progress;
+            line(gold, 4, x, y, ...grid(run, 0));
+            label("run 6", 480, 233, 18, gold);
+            if (demoStep > 0) {
+              line(
+                gold,
+                4,
+                ...grid(6, 0),
+                ...grid(6, demoStep === 1 ? 2 * progress : 2),
+              );
+              label("rise 2", 638, 171, 17, gold);
+            }
+            if (demoStep === 2) {
+              line(mint, 6, x, y, ...grid(6 * progress, 2 * progress));
+              line(white, 2, x, y, ...grid(3, 0), ...grid(3, 1));
+              dot(...grid(3, 1), 6, white);
+              label("m = 2/6 = 1/3", 500, 292, 22, mint);
+            }
+            dot(...grid(6, 2), 8, mint);
+            label("(6, 3)", 600, 104, 17, white);
+            label("(0, 1)", 389, 235, 17, white);
+            return;
+          }
+          if (reveal && idx === 7) {
+            line(mint, 5, 488, 296, 488, 106);
+            dot(488, 106, 8, gold);
+            dot(488, 296, 8, gold);
+            label("run = 0", 548, 201, 18, white);
+            return;
+          }
+          if (reveal || editing() || trial) {
+            const path = reveal ? q : trial || design;
+            if (path.angleOnly && path.rise === null) {
+              line(pink, 5, 500, 295, 500, 107);
+              label("Check the distances", 500, 325, 17, white);
+              return;
+            }
+            if (path.rise === null) {
+              line(pink, 5, x, y, x, 75);
+              label("No forward motion", 513, 119, 17, pink);
+              return;
+            }
+            const [X, Y] = grid(path.run, path.rise);
+            const color = trial ? pink : reveal ? mint : "#ff953e";
+            if (reveal) street(X, Y, 1010, Y);
+            c.save();
+            c.beginPath();
+            c.rect(315, 54, 372, 298);
+            c.clip();
+            if (!trial) {
+              c.setLineDash([6, 5]);
+              line(gold, 3, x, y, X, y, X, Y);
+              c.setLineDash([]);
+            }
+            line(ink, 12, x, y, X, Y);
+            line(trial ? pink : reveal ? mint : white, 6, x, y, X, Y);
+            dot(X, Y, 13, color);
+            dot(X, Y, 4, white);
+            c.restore();
+            if (trial) {
+              const k = Math.min(
+                progress,
+                1,
+                (Y < y ? 94 : 128) / Math.max(1, Math.abs(y - Y)),
+              );
+              const px = x + (X - x) * k,
+                py = y + (Y - y) * k;
+              const fall = path.run < q.run || path.rise < q.rise;
+              const offset = fall
+                ? Math.min(62, Math.max(0, age - 0.66) ** 2 * 500)
+                : 0;
+              c.save();
+              c.beginPath();
+              c.rect(310, 53, 385, 299);
+              c.clip();
+              rider(
+                px,
+                py + offset,
+                0.55,
+                Math.atan2(Y - y, X - x) + offset * 0.009,
+                t,
+                0,
+                0,
+              );
+              c.restore();
+            }
+            return;
+          }
+          // Only show quantities supplied in the prompt. No landing preview during independent work.
+          if (idx < 2) {
+            line(gold, 3, x, y, ...grid(q.run, 0));
+            label("run " + q.run, x + q.run * 20, idx ? 184 : 235, 18, gold);
+            const [X, Y] = grid(q.run, q.rise);
+            line(gold, 3, X, y, X, Y);
+            dot(X, Y, 8, mint);
+            label(
+              (idx ? "down " : "up ") + Math.abs(q.rise),
+              X + 37,
+              (Y + y) / 2,
+              16,
+              gold,
+            );
+          } else {
+            label(
+              idx < 4 ? "PRACTICE" : idx < 8 ? "APPLY" : "MASTER",
+              500,
+              115,
+              18,
+              mint,
+            );
+            label(
+              idx === 7
+                ? "Lift inspection"
+                : idx >= 10
+                  ? "Street survey"
+                  : "Bridge plans",
+              500,
+              163,
+              25,
+              white,
+            );
+            for (let n = 0; n < 5; n++) {
+              rect(409 + n * 39, 186, 26, 10, n === 0 ? gold : "#395777");
+            }
+            label(
+              idx === 7 ? "Calculate the changes" : "Calculate before building",
+              500,
+              243,
+              19,
+              gold,
+            );
+            label("No time limit", 500, 286, 16, white);
+          }
+        }
+        document.addEventListener("keydown", (e) => {
+          if (
+            e.repeat &&
+            ["Space", "ArrowUp", "ArrowDown"].includes(e.code) &&
+            state === "run"
+          )
+            e.preventDefault();
+          if (editing() && !e.altKey && !e.ctrlKey && !e.metaKey) {
+            const direction = {
+              ArrowLeft: [-1, 0],
+              ArrowRight: [1, 0],
+              ArrowUp: [0, 1],
+              ArrowDown: [0, -1],
+            }[e.code];
+            if (direction) {
+              e.preventDefault();
+              adjust(design.run + direction[0], design.rise + direction[1]);
+              return;
+            }
+            if (
+              e.code === "Enter" &&
+              !e.target.matches("#build button[data-x],#build button[data-y]")
+            ) {
+              e.preventDefault();
+              if (!e.repeat) checkBuild();
+              return;
+            }
+          }
+          if (e.repeat && e.key === "Enter") {
+            e.preventDefault();
+            return;
+          }
+          if (e.target.matches("input")) {
+            return;
+          }
+          if (
+            state === "run" &&
+            ["ArrowRight", "KeyD"].includes(e.code) &&
+            !e.ctrlKey &&
+            !e.metaKey &&
+            !e.altKey
+          ) {
+            e.preventDefault();
+            if (!e.repeat) burst();
+            return;
+          }
+          if (e.repeat || e.altKey || e.ctrlKey || e.metaKey) return;
+          if (state === "run" && ["KeyS", "ArrowDown"].includes(e.code)) {
+            e.preventDefault();
+            slide();
+          }
+          if (e.code === "KeyP" || e.code === "Escape") pause();
+          if (
+            state === "run" &&
+            ["Space", "ArrowUp", "KeyW"].includes(e.code) &&
+            !e.target.matches("button:not(#jump)")
+          ) {
+            e.preventDefault();
+            jump();
+          }
+        });
+        let combo = 0,
+          maxCombo = 0,
+          comboTime = 0,
+          momentum = 0,
+          rail = null,
+          grinds = 0,
+          airTrick = "",
+          velocity = 0;
+        function trick(name, value) {
+          combo = Math.min(5, combo + 1);
+          maxCombo = Math.max(maxCombo, combo);
+          comboTime = 1.8;
+          charge(name === "Grind" ? 27 : 16);
+          spray(combo >= 4 ? gold : mint, 8);
+          score += value * combo;
+          notice(name + " ×" + combo + "  +" + value * combo, 0.85);
+          tone(460 + combo * 90);
+          hud();
+        }
+        function hit(msg) {
+          combo = comboTime = boost = 0;
+          slow = 0.17;
+          impact = 0.2;
+          spray(pink, 8);
+          notice(msg, 0.8);
+          tone(110);
+          hud();
+        }
+        // Hill profiles are distances from the next gate. Each grade returns to level before the stop.
+        const profile = [-4820, -3700, -2610, -1360, -450];
+        function elevation(i, x) {
+          if (i > 11) return 0;
+          const d = x - gate(i);
+          if (d <= profile[0] || d >= profile[4]) return 0;
+          const amp = [46, 70, 85, 64, 98, 108][i >> 1] * (i % 2 ? -1 : 1);
+          const values = [0, amp, -amp * 0.35, -amp * 0.72, 0];
+          let j = 1;
+          while (d > profile[j]) j++;
+          return (
+            values[j - 1] +
+            ((values[j] - values[j - 1]) * (d - profile[j - 1])) /
+              (profile[j] - profile[j - 1])
+          );
+        }
+        function road(x) {
+          const i = Math.max(0, Math.min(11, Math.floor((x - gate(0)) / span)));
+          const q = route[i];
+          return (
+            q.base -
+            q.rise *
+              unit *
+              Math.max(0, Math.min(1, (x - gate(i)) / (q.run * unit))) +
+            elevation(x < gate(0) ? 0 : i + 1, x)
+          );
+        }
+        function takeoff(power, name = "") {
+          rail = null;
+          slideTime = 0;
+          vy = power;
+          height = Math.max(0.1, height);
+          airTrick = name;
+          tone(390);
+        }
+        function land() {
+          if (diving) {
+            slideTime = 0.34;
+            diving = false;
+            spray(mint, 9);
+          }
+          impact = 0.13;
+          if (spin >= 0.95) {
+            flips++;
+            trick(
+              airTrick ? airTrick + " flip" : "Kickflip",
+              airTrick ? 85 : 40,
+            );
+          } else if (airTrick) trick(airTrick, 45);
+          spin = vy = 0;
+          airTrick = "";
+        }
+        // The stairs and handrail follow the local road grade.
+        function stairHeight(distance) {
+          return distance > 128 || distance < -128
+            ? 0
+            : Math.min(7, Math.floor((128 - distance) / 32)) * 5;
+        }
+        function objectX(obj) {
+          if (obj.kind !== "ball") return obj.x;
+          return obj.x + Math.max(-80, Math.min(80, (obj.x - pos) * 0.19));
+        }
+        function step(dt) {
+          elapsed += dt;
+          buffer -= dt;
+          impact -= dt;
+          if (turbo > 0) {
+            turbo = Math.max(0, turbo - dt);
+            if (!turbo) charge(0);
+          }
+          for (let i = particles.length - 1; i >= 0; i--) {
+            const p = particles[i];
+            p.life -= dt;
+            if (p.life <= 0) {
+              particles.splice(i, 1);
+              continue;
+            }
+            p.x += p.vx * dt;
+            p.y += p.vy * dt;
+            p.vy += 850 * dt;
+          }
+          if (buffer > 0 && (!height || rail)) {
+            buffer = 0;
+            jump();
+          }
+          slideTime -= dt;
+          tipTime -= dt;
+          if (tipTime <= 0 && $("#notice").textContent) notice("");
+          if (combo && (comboTime -= dt) <= 0) {
+            combo = 0;
+            hud();
+          }
+          boost -= dt;
+          slow -= dt;
+          const ground = road(pos),
+            grade = (road(pos + 5) - ground) / 5;
+          momentum = Math.min(
+            115,
+            Math.max(-50, momentum + (grade * 1060 - momentum * 1.55) * dt),
+          );
+          velocity =
+            Math.min(
+              1060,
+              pace[difficulty] +
+                momentum +
+                combo * 12 +
+                (boost > 0 ? 88 : 0) +
+                (turbo > 0 ? 265 : 0),
+            ) * (slow > 0 ? 0.91 : 1);
+          pos += velocity * dt;
+          const previous = height;
+          if (rail) {
+            height = 52;
+            if (pos >= rail.x + 136) takeoff(240, "Rail exit");
+          } else if (height) {
+            vy -= 3090 * dt;
+            height += vy * dt + road(pos) - ground;
+            if (spin) spin = Math.min(1, spin + dt * 5.8);
+            if (height <= 0) {
+              height = 0;
+              land();
+            }
+          }
+          for (const obj of items) {
+            if (obj.hit || Math.abs(obj.x - pos) > 250) continue;
+            const distance = objectX(obj) - pos;
+            if (Math.abs(distance) > 160) continue;
+            if (obj.ring) {
+              if (Math.abs(distance) < 42 && height > 90 && spin > 0) {
+                obj.hit = true;
+                rings++;
+                charge(30);
+                trick("Ring flip", 120);
+                spray(gold, 16);
+              }
+              continue;
+            }
+            if (obj.kind === "rail") {
+              if (
+                distance <= 126 &&
+                distance >= -106 &&
+                previous >= 52 &&
+                height <= 52 &&
+                vy < 0
+              ) {
+                land();
+                height = 52;
+                rail = obj;
+                obj.hit = true;
+                grinds++;
+                trick("Grind", 75);
+              } else if (height < stairHeight(distance)) {
+                if (!obj.bumped) {
+                  hit("Jump onto the rail ↑");
+                  obj.bumped = true;
+                }
+                height = stairHeight(distance);
+                vy = 0;
+                spin = 0;
+                airTrick = "";
+              }
+              continue;
+            }
+            if (obj.kind === "drive") {
+              if (
+                distance <= 95 &&
+                distance > 0 &&
+                height <= (95 - distance) * 0.48 &&
+                !obj.riding
+              ) {
+                height = (95 - distance) * 0.48;
+                vy = 0;
+                slideTime = 0;
+                obj.riding = true;
+              }
+              if (obj.riding && distance > 0) {
+                height = (95 - distance) * 0.48;
+                vy = 0;
+              }
+              if (obj.riding && distance <= 0) {
+                obj.hit = true;
+                takeoff(785, "Driveway");
+              }
+              continue;
+            }
+            if (Math.abs(distance) > 24) continue;
+            if (turbo > 0 && obj.kind) {
+              obj.hit = true;
+              trick("Smash", 55);
+              spray(gold, 14);
+            } else if (obj.kind === "drone") {
+              obj.hit = true;
+              if (slideTime > 0) trick("Low pass", 60);
+              else hit("Slide ↓ under drones");
+            } else if (obj.kind) {
+              obj.hit = true;
+              if (height < { can: 56, spray: 48, ball: 36, cone: 36 }[obj.kind])
+                hit("Jump earlier ↑");
+              else trick("Clear", 20);
+            } else if (Math.abs(obj.h - height - 33) < 53) {
+              obj.hit = true;
+              score += 5;
+              coins++;
+              charge(3);
+              spray(gold, 2);
+              tone(710 + (coins % 5) * 72);
+              hud();
+            }
+          }
+          if (idx < 12 && pos >= gate(idx) - 65) {
+            pos = gate(idx) - 65;
+            particles = [];
+            buffer = impact = turbo = 0;
+            diving = false;
+            charge(0);
+            rail = null;
+            airTrick = "";
+            slideTime = spin = height = vy = 0;
+            ask();
+          }
+          if (pos >= gate(11) + 760) finish();
+        }
+        function prop(obj, x, y, t) {
+          const kind = obj.kind;
+          c.save();
+          c.translate(x, y);
+          if (kind === "rail" || kind === "drive") {
+            const grade = (road(obj.x + 65) - road(obj.x - 65)) / 130;
+            c.transform(1, grade, 0, 1, 0, 0);
+          }
+          if (kind === "rail") {
+            for (let j = 0; j < 8; j++) {
+              let u = -128 + j * 32;
+              rect(u, -j * 5, 32, j * 5 + 6, "#c6bec1");
+              rect(u, -j * 5, 32, 3, white);
+            }
+            for (let a of [-115, 0, 115]) rect(a, -52, 6, 54, ink);
+            rect(-136, -56, 272, 10, ink);
+            rect(-136, -55, 272, 5, mint);
+            rect(-54, -148, 108, 25, ink);
+            label("GRIND ↑", 0, -130, 18, mint);
+          } else if (kind === "drive") {
+            poly(ink, -100, 3, 4, -50, 4, 3);
+            poly("#ea7545", -92, 1, 0, -43, 0, 1);
+            line(gold, 5, -98, -1, 1, -48);
+            for (let j = -2; j < 1; j++)
+              line(white, 3, j * 19, -8, j * 19 + 7, -15, j * 19 + 14, -8);
+          } else if (kind === "ball") {
+            c.translate(0, -20);
+            c.rotate((objectX(obj) - obj.x) / 20);
+            dot(0, 0, 20, ink);
+            dot(0, 0, 17, "#ff8325");
+            line(ink, 2, -18, 0, 18, 0);
+            line(ink, 2, 0, -18, 0, 18);
+            for (let a of [-1, 1])
+              line(ink, 2, 14 * a, -12, 8 * a, 0, 14 * a, 12);
+          } else if (kind === "can") {
+            rect(-20, -52, 40, 50, ink);
+            rect(-16, -47, 32, 42, "#197769");
+            rect(-24, -58, 48, 10, ink);
+            rect(-22, -56, 44, 5, mint);
+            for (let j of [-13, 13]) dot(j, -4, 5, ink);
+            label("♻", 0, -18, 24, white);
+          } else if (kind === "spray") {
+            rect(-22, -10, 44, 10, ink);
+            rect(-7, -21, 14, 15, "#0198cb");
+            for (let j = 0; j < 12; j++) {
+              let f = (t * 1.7 + j / 12) % 1;
+              for (let a of [-1, 1]) {
+                let u = f * 52 * a,
+                  v = -17 - 165 * f * (1 - f) + 14 * f;
+                dot(u, v, 5, "#0873c3");
+                dot(u, v - 1, 3, "#94faff");
+              }
+            }
+          }
+          c.restore();
+        }
+        function street(x, y, X, Y, ramp = false) {
+          c.save();
+          c.translate(x, y);
+          c.transform(1, (Y - y) / (X - x), 0, 1, 0, 0);
+          let w = X - x;
+
+          rect(0, 0, w + 0.75, 500, "#475367");
+          rect(0, 0, w, 8, ramp ? mint : "#fbf1d7");
+          rect(0, 8, w, 5, ramp ? "#168e8d" : "#324057");
+          c.beginPath();
+          c.rect(0, 0, w, 500);
+          c.clip();
+          for (let j = 0; j < w; j += 100) {
+            rect(j, 51, 57, 6, ramp ? mint : "#ffda65");
+            for (let n = 0; n < 14; n++)
+              rect(j + hash(n) * 95, 17 + hash(n + 3) * 89, 6, 2, "#ffffff14");
+          }
+          rect(0, 103, w, 5, "#f0edce");
+          rect(0, 108, w, 21, "#cec5ae");
+          rect(0, 129, w, 500, "#6db764");
+          for (let j = 0; j < w; j += 80) {
+            rect(j, 108, 2, 21, "#b3a489");
+            rect(j + 10, 141, 14, 4, "#90ce65");
+            rect(j + 47, 155, 8, 3, "#408d59");
+          }
+          c.restore();
+        }
+        function draw(t) {
+          if (state === "home") {
+            back(t * 28);
+            street(-100, 454, 1100, 335);
+            c.save();
+            c.translate(745, 337 + Math.sin(t * 2) * 5);
+            c.rotate(-0.18);
+            rider(0, 0, 2.5, 0, t, true, 0.12);
+            c.restore();
+            for (let j = 0; j < 3; j++) {
+              let x = 873 + j * 43,
+                y = 251 - j * 21;
+              dot(x, y, 16, ink);
+              dot(x, y, 13, gold);
+              label("♦", x, y + 7, 21, "#ed8325");
+            }
+            return;
+          }
+          back(pos);
+          if (state !== "run") {
+            lessonScene(t);
+            return;
+          }
+          // Follow the student-built segment as the grid fades back into the course.
+          const crossing =
+            idx > 0 && idx !== 8
+              ? Math.max(0, 1 - (pos - gate(idx - 1) + 65) / 480)
+              : 0;
+          const mix = crossing * crossing * (3 - 2 * crossing);
+          const playerX = 163 + 132 * mix;
+          let origin = pos - playerX,
+            base = 335 - 129 * mix - road(pos);
+          for (let i = 0; i <= 12; i++) {
+            let left = i ? gate(i - 1) + route[i - 1].run * unit : -500,
+              right = gate(i);
+            if (right + 240 < origin || left > origin + 1000) continue;
+            let y = road(right) + base;
+            let prev = left;
+            for (let end of i < 12
+              ? [...profile.map((d) => right + d), right]
+              : [right]) {
+              if (end > prev && end >= origin && prev < origin + 1000)
+                street(
+                  prev - origin,
+                  road(prev) + base,
+                  end - origin,
+                  road(end) + base,
+                );
+              prev = end;
+            }
+            if (i < 12) {
+              let x = right - origin,
+                q = route[i];
+              if (i < idx) {
+                street(x, y, x + q.run * unit, y - q.rise * unit, true);
+                if (mix > 0 && i === idx - 1) {
+                  c.save();
+                  c.globalAlpha = mix;
+                  c.setLineDash([6, 5]);
+                  line(
+                    gold,
+                    3,
+                    x,
+                    y,
+                    x + q.run * unit,
+                    y,
+                    x + q.run * unit,
+                    y - q.rise * unit,
+                  );
+                  dot(x + q.run * unit, y - q.rise * unit, 8, mint);
+                  c.restore();
+                }
+              } else {
+                rect(x - 12, y - 103, 6, 103, ink);
+                rect(x - 78, y - 118, 87, 40, ink);
+                label("m = ?", x - 34, y - 91, 20, mint);
+                for (let a = 0; a < 3; a++)
+                  line(
+                    gold,
+                    5,
+                    x - 107 - a * 28,
+                    y - 40,
+                    x - 97 - a * 28,
+                    y - 30,
+                    x - 107 - a * 28,
+                    y - 20,
+                  );
+              }
+            }
+          }
+
+          for (let obj of items) {
+            if (obj.x < origin - 260 || obj.x > origin + 1260) continue;
+            let x = objectX(obj) - origin;
+            if (
+              (obj.hit && !["rail", "drive"].includes(obj.kind)) ||
+              x < -160 ||
+              x > 1160
+            )
+              continue;
+            let y = road(objectX(obj)) + base;
+            if (obj.ring) {
+              c.save();
+              c.translate(x, y - 158);
+              c.scale(0.52, 1);
+              for (const [r, color, width] of [
+                [61, ink, 13],
+                [61, gold, 8],
+                [55, white, 2],
+              ]) {
+                c.beginPath();
+                c.arc(0, 0, r, 0, Math.PI * 2);
+                c.strokeStyle = color;
+                c.lineWidth = width;
+                c.stroke();
+              }
+              c.restore();
+              rect(x - 39, y - 251, 78, 24, ink);
+              label("FLIP ↻", x, y - 233, 17, gold);
+              continue;
+            }
+            if (obj.kind === "drone") {
+              let cy = y - 84 + Math.sin(t * 7) * 3;
+              rect(x - 46, cy - 52, 92, 24, ink);
+              label("SLIDE ↓", x, cy - 34, 18, mint);
+              for (let j of [-1, 1]) {
+                rect(x + j * 26 - 4, cy - 18, 8, 20, ink);
+                rect(x + j * 26 - 14, cy - 20, 28, 4, mint);
+              }
+              rect(x - 31, cy - 10, 62, 25, ink);
+              rect(x - 24, cy - 5, 48, 15, pink);
+              rect(x - 14, cy - 3, 28, 8, ink);
+              rect(x - 7, cy, 14, 3, gold);
+            } else if (obj.kind === "cone") {
+              poly(ink, x - 20, y, x - 4, y - 45, x + 4, y - 45, x + 20, y);
+              poly("#ff542d", x - 15, y - 4, x, y - 41, x + 15, y - 4);
+              rect(x - 8, y - 23, 16, 7, white);
+              rect(x - 21, y - 6, 42, 6, pink);
+            } else {
+              if (obj.kind) {
+                prop(obj, x, y, t);
+                continue;
+              }
+              y -= obj.h + Math.sin(t * 5 + x * 0.02) * 3;
+              dot(x, y, 15, ink);
+              dot(x, y, 12, gold);
+              dot(x, y, 9, "#ff9c22");
+              label("♦", x, y + 6, 18, gold);
+            }
+          }
+          let end = gate(11) + 760 - origin;
+          if (end < 1000) {
+            let y = base + road(gate(11) + 760);
+            rect(end, y - 180, 7, 180, white);
+            for (let i = 0; i < 6; i++)
+              for (let j = 0; j < 3; j++)
+                rect(
+                  end + i * 16,
+                  y - 180 + j * 16,
+                  16,
+                  16,
+                  (i + j) % 2 ? white : ink,
+                );
+          }
+          let y = base + road(pos);
+          if (rail)
+            for (let k = 0; k < 9; k++)
+              dot(
+                159 - hash(k + t) * 48,
+                y - 52 + hash(k + 2 * t) * 14,
+                2,
+                gold,
+              );
+          for (const p of particles) {
+            c.globalAlpha = Math.min(1, p.life * 5);
+            rect(p.x - origin, p.y + base, 7, 4, p.color);
+          }
+          c.globalAlpha = 1;
+          if (turbo > 0) {
+            for (let j = 0; j < 22; j++) {
+              const yy = 60 + hash(j) * 420;
+              rect(
+                1080 - ((pos * 1.8 + hash(j + 2) * 1300) % 1300),
+                yy,
+                60 + hash(j) * 130,
+                2,
+                j % 2 ? "#fff9" : "#ffe050bb",
+              );
+            }
+            dot(playerX, y - height - 43, 64, "#ffdf483d");
+          }
+          if (boost > 0 || turbo > 0 || combo >= 3)
+            for (let i = 0; i < 9; i++)
+              rect(
+                playerX - 105 + hash(i + t) * 58,
+                y - height - i * 8,
+                44,
+                2,
+                mint,
+              );
+          c.save();
+          if (turbo > 0) {
+            c.translate(playerX, y - height);
+            c.transform(1, 0, -0.24, 1, 0, 0);
+            c.translate(-playerX, -y + height);
+          }
+          if (impact > 0 && !height && !slideTime) {
+            c.translate(0, y * impact);
+            c.scale(1, 1 - impact);
+          }
+          if (slideTime > 0) {
+            c.translate(0, y * 0.45);
+            c.scale(1, 0.55);
+          }
+          rider(
+            playerX,
+            y - height,
+            1,
+            (road(pos + 3) - road(pos - 3)) / 7,
+            t,
+            height,
+            spin * Math.PI * 2,
+          );
+          c.restore();
+          // Keep the energy meter off the road and out of the question panel.
+          rect(18, 435, 220, 50, "#101934ee");
+          label(
+            turbo > 0
+              ? "TURBO!"
+              : energy === 100
+                ? "TURBO READY →"
+                : "TURBO " + energy + "%",
+            128,
+            457,
+            17,
+            energy === 100 || turbo > 0 ? gold : white,
+          );
+          rect(30, 466, 196, 9, "#435071");
+          rect(
+            30,
+            466,
+            196 * (turbo > 0 ? turbo / 1.35 : energy / 100),
+            9,
+            turbo > 0 || energy === 100 ? gold : mint,
+          );
+          if (combo) {
+            rect(760, 424, 218, 51, ink);
+            rect(
+              764,
+              454,
+              (210 * comboTime) / 1.8,
+              17,
+              combo === 5 ? gold : mint,
+            );
+            label("×" + combo + " COMBO", 870, 443, 16, white);
+          }
+        }
+        let last = 0;
+        function frame(now) {
+          let dt = Math.min(0.12, (now - last) / 1000);
+          last = now;
+          while (dt > 0 && state === "run") {
+            step(Math.min(dt, 1 / 120));
+            dt -= 1 / 120;
+          }
+          if (state !== "paused" && state !== "done") draw(now / 1000);
+          requestAnimationFrame(frame);
+        }
+        neighborhood(0);
+        requestAnimationFrame(frame);
+      })();
+    </script>
+  </body>
+</html>
