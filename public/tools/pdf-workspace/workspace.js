@@ -201,7 +201,15 @@ async function addFiles(files) {
         (await (await import('./forms.js')).fillForm(doc))
       )
         bytes = await doc.save();
-      view = await openPDF(bytes);
+      try {
+        view = await openPDF(bytes);
+      } catch (error) {
+        // The object parser can recover a catalog even if the preview reader
+        // rejects the damaged cross-reference table. Rebuild it from the copy.
+        if (!/\.(pdf|ai)$/i.test(file.name) || !doc.getPageCount()) throw error;
+        bytes = await doc.save({ useObjectStreams: false });
+        view = await openPDF(bytes);
+      }
       const incoming = [],
         sourceId = nextId + 1;
       for (let i = 0; i < doc.getPageCount(); i++) {
@@ -656,11 +664,14 @@ function run(mode) {
         const { convert } = await import('./convert.js');
         const controller = new AbortController(),
           stop = $('stopExport');
-        stop.hidden =
-          ['pdfa', 'ai'].includes($('format').value) || mode === 'read';
+        stop.hidden = mode !== 'read' && $('format').value === 'pdfa';
+        stop.textContent =
+          mode === 'read' ? 'Cancel reading' : 'Cancel conversion';
         stop.onclick = () => {
           controller.abort();
-          notify('Stopping after the current page…');
+          notify(
+            mode === 'read' ? 'Stopping…' : 'Stopping after the current page…',
+          );
         };
         let result;
         try {
@@ -673,7 +684,9 @@ function run(mode) {
           controller.signal.throwIfAborted();
         } catch (e) {
           if (e.name === 'AbortError') {
-            notify('Conversion cancelled.');
+            notify(
+              mode === 'read' ? 'Reading cancelled.' : 'Conversion cancelled.',
+            );
             return;
           }
           throw e;

@@ -79,12 +79,18 @@ export function textContent(bytes, type) {
     const template = document.createElement('template');
     template.innerHTML = strFromU8(bytes);
     template.content
-      .querySelectorAll('script,style')
+      .querySelectorAll('script,style,title,template,noscript,[hidden],dialog')
       .forEach((e) => e.remove());
     template.content
-      .querySelectorAll('br,p,li,div,h1,h2,h3,tr')
+      .querySelectorAll(
+        'br,p,li,div,h1,h2,h3,h4,h5,h6,tr,section,article,header,footer,main,button,label,option',
+      )
       .forEach((e) => e.after('\n'));
-    return template.content.textContent;
+    return template.content.textContent
+      .split(/\r?\n/)
+      .map((line) => line.trim().replace(/\s+/g, ' '))
+      .filter(Boolean)
+      .join('\n');
   }
   if (type === 'fb2')
     return nodes(parse(bytes), 'p')
@@ -133,21 +139,29 @@ export async function addText(doc, text, limit) {
   const flush = async () => {
     if (doc.getPageCount() >= limit) throw Error('Too many pages');
     const p = doc.addPage([612, 792]);
-    if ([...lines.join('')].every((ch) => allowed.has(ch.codePointAt(0)))) {
-      lines.forEach((line, i) =>
-        p.drawText(line, { x: 36, y: 744 - i * 16, size: 11, font }),
-      );
-    } else {
-      const c = canvas(1224, 1584),
-        ctx = c.getContext('2d');
-      ctx.font = '22px sans-serif';
-      lines.forEach((line, i) => ctx.fillText(line, 72, 96 + i * 32, 1080));
-      p.drawImage(await doc.embedPng(c.toDataURL()), {
+    // Keep supported lines searchable even when the same page contains
+    // emoji or scripts outside the built-in font's character set.
+    let fallback;
+    for (const [i, line] of lines.entries()) {
+      if (!line.trim()) continue;
+      if ([...line].every((ch) => allowed.has(ch.codePointAt(0)))) {
+        const size = Math.min(11, 540 / font.widthOfTextAtSize(line, 1));
+        p.drawText(line, { x: 36, y: 744 - i * 16, size, font });
+      } else {
+        fallback ??= canvas(1224, 1584);
+        const ctx = fallback.getContext('2d');
+        ctx.font = '22px sans-serif';
+        ctx.fillText(line, 72, 96 + i * 32, 1080);
+      }
+    }
+    if (fallback) {
+      p.drawImage(await doc.embedPng(fallback.toDataURL()), {
         x: 0,
         y: 0,
         width: 612,
         height: 792,
       });
+      fallback.width = 0;
     }
     lines = [];
   };
