@@ -3,7 +3,7 @@ import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
 import { requireAdmin, auth } from '../lib/neon';
 import { SOURCE_REPOSITORY } from '../lib/projects';
-import { parsePullRequest } from '../lib/work-items.mjs';
+import { isUuid, parsePullRequest } from '../lib/work-items.mjs';
 import { getWorkDelivery } from '../lib/integrations';
 
 const CATEGORIES = ['Gameplay feature','Bug fix','Visual quality','New game prototype','Testing and QA'];
@@ -11,33 +11,37 @@ const TASK_STATUSES = ['draft','ready','in_progress','review','complete','archiv
 
 export async function createTask(formData) {
   const { user, sql } = await requireAdmin();
+  const destination = workspacePath(formData);
   const projectId = String(formData.get('project') ?? '');
   const category = String(formData.get('category') ?? '');
   const description = String(formData.get('description') ?? '').trim();
   if (!CATEGORIES.includes(category) || description.length < 12 || description.length > 5000)
-    redirect('/?error=invalid');
+    redirect(destination + '?error=invalid');
   if (projectId === 'unassigned-new-game') {
     try {
       await sql`INSERT INTO devhq_tasks (owner_id, project, project_id, category, description, status, mode)
         VALUES (${user.id}, 'New Game', NULL, ${category}, ${description}, 'draft', 'plus')`;
-    } catch { redirect('/?error=save'); }
+    } catch { redirect(destination + '?error=save'); }
   } else {
     let project;
     try {
       [project] = await sql`SELECT id, name FROM devhq_projects
         WHERE id=${projectId}::uuid AND owner_id=${user.id} AND lifecycle='active' LIMIT 1`;
-    } catch { redirect('/?error=save'); }
-    if (!project) redirect('/?error=invalid');
+    } catch { redirect(destination + '?error=save'); }
+    if (!project) redirect(destination + '?error=invalid');
     try {
       await sql`INSERT INTO devhq_tasks (owner_id, project, project_id, category, description, status, mode)
         VALUES (${user.id}, ${project.name}, ${project.id}::uuid, ${category}, ${description}, 'draft', 'plus')`;
-    } catch { redirect('/?error=save'); }
+    } catch { redirect(destination + '?error=save'); }
   }
   revalidatePath('/');
-  redirect('/?created=1');
+  redirect(destination + '?created=1');
 }
 
-function taskId(id) { return /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(id); }
+function workspacePath(form) {
+  const id = form.get('workspace');
+  return isUuid(id) ? '/projects/' + id : '/';
+}
 
 function field(formData, name) { return String(formData.get(name) ?? '').trim(); }
 
@@ -97,17 +101,18 @@ export async function createProject(formData) {
 
 export async function updateTaskStatus(formData) {
   const { user, sql } = await requireAdmin();
+  const destination = workspacePath(formData);
   const id = field(formData, 'id');
   const status = field(formData, 'status');
-  if (!/^[0-9a-f-]{36}$/i.test(id) || !TASK_STATUSES.includes(status)) redirect('/?error=invalid');
+  if (!/^[0-9a-f-]{36}$/i.test(id) || !TASK_STATUSES.includes(status)) redirect(destination + '?error=invalid');
   try {
     await sql`UPDATE devhq_tasks SET status=${status}, updated_at=now()
       WHERE id=${id}::uuid AND owner_id=${user.id} AND status <> 'archived'`;
   } catch {
-    redirect('/?error=task-status');
+    redirect(destination + '?error=task-status');
   }
   revalidatePath('/');
-  redirect('/?statusUpdated=1');
+  redirect(destination + '?statusUpdated=1');
 }
 
 export async function signOut() {
@@ -118,14 +123,15 @@ export async function signOut() {
 
 export async function saveWorkItem(formData) {
   const { user, sql } = await requireAdmin();
+  const destination = workspacePath(formData);
   const id = field(formData, 'id');
   const title = field(formData, 'title');
   const assignedTo = field(formData, 'assigned_to');
   const enteredLink = field(formData, 'pull_request_url');
   const source = parsePullRequest(enteredLink);
   const testPlan = field(formData, 'test_plan');
-  if (!taskId(id) || !title || title.length > 100 || assignedTo.length > 100 ||
-      testPlan.length > 2500 || (enteredLink && !source)) redirect('/?work=invalid#tasks');
+  if (!isUuid(id) || !title || title.length > 100 || assignedTo.length > 100 ||
+      testPlan.length > 2500 || (enteredLink && !source)) redirect(destination + '?work=invalid#tasks');
   const link = source?.url ?? null;
   try {
     await sql`UPDATE devhq_tasks SET
@@ -137,32 +143,33 @@ export async function saveWorkItem(formData) {
       review_notes=CASE WHEN pull_request_url IS DISTINCT FROM ${link} THEN null ELSE review_notes END
       WHERE id=${id}::uuid AND owner_id=${user.id} AND status <> 'archived'`;
   } catch {
-    redirect('/?work=failed#tasks');
+    redirect(destination + '?work=failed#tasks');
   }
   revalidatePath('/');
-  redirect('/?work=saved#tasks');
+  redirect(destination + '?work=saved#tasks');
 }
 
 export async function recordWorkTest(formData) {
   const { user, sql } = await requireAdmin();
+  const destination = workspacePath(formData);
   const id = field(formData, 'id');
   const decision = field(formData, 'decision');
   const notes = field(formData, 'review_notes');
   const commit = field(formData, 'commit');
-  if (!taskId(id) || !['passed', 'changes_requested'].includes(decision) || notes.length > 2500)
-    redirect('/?work=invalid#tasks');
+  if (!isUuid(id) || !['passed', 'changes_requested'].includes(decision) || notes.length > 2500)
+    redirect(destination + '?work=invalid#tasks');
 
   let task;
   try {
     [task] = await sql`SELECT pull_request_url FROM devhq_tasks
       WHERE id=${id}::uuid AND owner_id=${user.id} AND status NOT IN ('draft','complete','archived')`;
   } catch {
-    redirect('/?work=failed#tasks');
+    redirect(destination + '?work=failed#tasks');
   }
-  if (!task?.pull_request_url) redirect('/?work=changed#tasks');
+  if (!task?.pull_request_url) redirect(destination + '?work=changed#tasks');
   const delivery = await getWorkDelivery(task.pull_request_url, { fresh: true });
   if (delivery.commit !== commit || !delivery.previews?.some(preview => preview.state === 'ready'))
-    redirect('/?work=changed#tasks');
+    redirect(destination + '?work=changed#tasks');
   let changed;
   try {
     changed = await sql`UPDATE devhq_tasks SET test_decision=${decision}, reviewed_commit=${commit},
@@ -170,9 +177,9 @@ export async function recordWorkTest(formData) {
       WHERE id=${id}::uuid AND owner_id=${user.id} AND pull_request_url=${task.pull_request_url}
         AND status NOT IN ('draft','complete','archived') RETURNING id`;
   } catch {
-    redirect('/?work=failed#tasks');
+    redirect(destination + '?work=failed#tasks');
   }
-  if (!changed.length) redirect('/?work=changed#tasks');
+  if (!changed.length) redirect(destination + '?work=changed#tasks');
   revalidatePath('/');
-  redirect('/?work=recorded#tasks');
+  redirect(destination + '?work=recorded#tasks');
 }

@@ -7,7 +7,7 @@ const lanes = [
   { id: 'testing', title: 'Ready to test', empty: 'Ready previews will appear here.' },
   { id: 'decision', title: 'Needs your decision', empty: 'Nothing waiting for a decision.' },
 ];
-const messages = {
+export const messages = {
   saved: 'Work item saved.',
   recorded: 'Test result recorded.',
   invalid: 'Check the title and GitHub link, then try again.',
@@ -24,38 +24,40 @@ function taskTitle(task) {
   return task.work_title || (firstLine.length > 76 ? firstLine.slice(0, 73) + '…' : firstLine);
 }
 
-function MoveTask({ task, value, children }) {
+function MoveTask({ task, value, children, workspace }) {
   return <form action={updateTaskStatus}>
+    {workspace && <input type="hidden" name="workspace" value={workspace} />}
     <input type="hidden" name="id" value={task.id} />
     <button className="hq-button-secondary" name="status" value={value}>{children}</button>
   </form>;
 }
 
-function WorkCard({ item }) {
+export function WorkCard({ item, workspace = null }) {
   const { task, delivery, state } = item;
   const link = parsePullRequest(task.pull_request_url)?.url;
   const ready = delivery?.previews?.filter(preview => preview.state === 'ready') ?? [];
   const title = taskTitle(task);
   const decisionIsCurrent = delivery?.commit && delivery.commit === task.reviewed_commit;
   return <article className="work-card" aria-labelledby={`work-${task.id}`}>
-    <div className="work-card-meta"><span>{task.project}</span><span>{task.assigned_to || 'Unassigned'}</span></div>
+    <div className="work-card-meta"><span>{task.project_id && !workspace ? <a href={'/projects/' + task.project_id}>{task.project}</a> : task.project}</span><span>{task.assigned_to || 'Unassigned'}</span></div>
     <h3 id={`work-${task.id}`}>{title}</h3>
     <span className={`work-status work-status-${state.lane}`}>{state.label}</span>
     {task.test_plan && ready.length > 0 && <p className="work-test-plan">{task.test_plan}</p>}
     {decisionIsCurrent && task.review_notes && <p className="work-test-plan">{task.review_notes}</p>}
     <div className="work-card-actions">
-      {task.status === 'draft' && <MoveTask task={task} value="in_progress">Start work</MoveTask>}
+      {task.status === 'draft' && <MoveTask workspace={workspace} task={task} value="in_progress">Start work</MoveTask>}
       {ready.map(preview => <a className="hq-button" key={preview.url} href={preview.url} target="_blank" rel="noreferrer">
         {ready.length === 1 ? 'Open preview' : preview.project === 'teach-arcade-development-hq' ? 'Open HQ preview'
           : preview.project === 'teach-arcade-structure' ? 'Open site preview' : 'Open project preview'}
       </a>)}
       {link && state.lane === 'decision' && <a className="hq-button hq-button-secondary" href={link} target="_blank" rel="noreferrer">View changes</a>}
       {(state.lane === 'decision' && (delivery?.merged || (decisionIsCurrent && task.test_decision === 'passed'))) &&
-        <MoveTask task={task} value="complete">Mark complete</MoveTask>}
+        <MoveTask workspace={workspace} task={task} value="complete">Mark complete</MoveTask>}
     </div>
     {ready.length > 0 && task.status !== 'complete' && <details className="work-details work-result">
       <summary>Record test result</summary>
       <form action={recordWorkTest}>
+        {workspace && <input type="hidden" name="workspace" value={workspace} />}
         <input type="hidden" name="id" value={task.id} />
         <input type="hidden" name="commit" value={delivery.commit} />
         <label>Test notes<textarea name="review_notes" maxLength={2500}
@@ -72,6 +74,7 @@ function WorkCard({ item }) {
       <CopyTask task={{project:task.project,category:task.category,description:task.description}} />
       {link && <p><a href={link} target="_blank" rel="noreferrer">View on GitHub</a></p>}
       {task.work_fields ? <form action={saveWorkItem}>
+        {workspace && <input type="hidden" name="workspace" value={workspace} />}
         <input type="hidden" name="id" value={task.id} />
         <label>Title<input name="title" defaultValue={title} required maxLength={100} /></label>
         <label>Handled by<input name="assigned_to" defaultValue={task.assigned_to ?? ''} maxLength={100} placeholder="Person or account" /></label>
@@ -80,6 +83,7 @@ function WorkCard({ item }) {
         <button>Save work details</button>
       </form> : <p className="integration-note">Linking work to previews requires the HQ database update.</p>}
       <form action={updateTaskStatus} className="work-move">
+        {workspace && <input type="hidden" name="workspace" value={workspace} />}
         <input type="hidden" name="id" value={task.id} />
         <label>Move to<select name="status" defaultValue={task.status}>
           {statuses.map(([value, label]) => <option key={value} value={value}>{label}</option>)}

@@ -1,10 +1,10 @@
 'use client';
 import { useState } from 'react';
 
-export default function CopyTask({ task }) {
+export default function CopyTask({ task, content: providedContent, label = 'Copy for Codex' }) {
   const [copied, setCopied] = useState(false);
   async function copyTask() {
-    const content = [
+    const content = providedContent ?? [
       'TEACH ARCADE — DEVELOPMENT TASK',
       'Project: ' + task.project,
       'Type: ' + task.category,
@@ -26,5 +26,5 @@ export default function CopyTask({ task }) {
       window.prompt('Copy development task:', content);
     }
   }
-  return <button type="button" className="subtle" onClick={copyTask}>{copied ? 'Copied' : 'Copy for Codex'}</button>;
+  return <button type="button" className="subtle" onClick={copyTask}>{copied ? 'Copied' : label}</button>;
 }

@@ -31,3 +31,7 @@ export function deliveryState(task, delivery) {
   if (ready) return { lane: 'testing', label: 'Preview ready' };
   return { lane: 'working', label: delivery.previews.length ? 'Preview building' : 'Waiting for a preview' };
 }
+
+export function isUuid(value) {
+  return /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(value);
+}

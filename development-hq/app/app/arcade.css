@@ -245,3 +245,8 @@
   background: #202f4c;
 }
 .hq-arcade .work-result > summary:hover { background: #293d60; }
+
+.workspace-thread ol { list-style: none; margin: 1rem 0; padding: 0; max-height: 26rem; overflow-y: auto; }
+.workspace-thread li { border-left: 3px solid #62bcff; margin: .8rem 0; padding: .5rem 1rem; }
+.workspace-thread li p { white-space: pre-wrap; overflow-wrap: anywhere; margin: .3rem 0; }
+.workspace-thread time { font-size: .85rem; color: #adc5dd; }
