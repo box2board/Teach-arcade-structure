@@ -1,11 +1,8 @@
 // Dedicated CPU worker. Only the static, revision-pinned weights are requested remotely.
-import { env, pipeline } from './modules/read/transformers.min.js';
+import { env, pipeline } from './runtime/transformers.min.js';
 env.allowLocalModels = false;
 env.backends.onnx.wasm.numThreads = 1;
-env.backends.onnx.wasm.wasmPaths = new URL(
-  'modules/read/',
-  import.meta.url,
-).href;
+env.backends.onnx.wasm.wasmPaths = new URL('runtime/', import.meta.url).href;
 env.backends.onnx.logLevel = 'error';
 const progress = (message) => postMessage({ message });
 let net;

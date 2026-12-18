@@ -133,3 +133,5 @@ Chromium tests used a generated two-page worksheet with a graphic, a table with 
 | [ZIP to PDF](https://pdfcandy.com/zip-to-pdf.html) | Limited | Import a ZIP of supported images in natural filename order. |
 | [eBook to PDF](https://pdfcandy.com/ebook-to-pdf.html) | Limited | Extract text from supported EPUB, MOBI and FB2 books. |
 | [to PDF](https://pdfcandy.com/convert-to-pdf.html) | Available | Add local files to combine them into a single packet. |
+
+See [shared browser AI and device testing](teach-arcade-ai.md) for the model lifecycle and managed Chromebook checks.

@@ -144,7 +144,7 @@ for (const [name, paths] of Object.entries(assets)) {
 
 // Browser-only reading engines. Keep the optional model data out of the initial page.
 const deps = 'scripts/pdf-decoder/node_modules/';
-const ai = dest + 'read/';
+const ai = 'public/assets/ai/runtime/';
 await mkdir(ai, { recursive: true });
 for (const file of [
   'transformers.min.js',
@@ -178,5 +178,5 @@ await writeFile(ai + 'registry.json', JSON.stringify(registry));
 await writeFile(
   dest + 'licenses.txt',
   notices +
-    '\nTransformers.js 2.17.2 Apache-2.0 • read/transformers-LICENSE.txt\nONNX Runtime Web 1.14.0 MIT https://github.com/microsoft/onnxruntime/blob/v1.14.0/LICENSE\nBergamot 0.4.9 MPL-2.0 https://github.com/browsermt/bergamot-translator https://registry.npmjs.org/@browsermt/bergamot-translator/-/bergamot-translator-0.4.9.tgz\nMozilla translation models MPL-2.0 • sources and licenses under read/{es,fr,it,pt}/\n',
+    '\nTransformers.js 2.17.2 Apache-2.0 • /assets/ai/runtime/transformers-LICENSE.txt\nONNX Runtime Web 1.14.0 MIT https://github.com/microsoft/onnxruntime/blob/v1.14.0/LICENSE\nBergamot 0.4.9 MPL-2.0 https://github.com/browsermt/bergamot-translator https://registry.npmjs.org/@browsermt/bergamot-translator/-/bergamot-translator-0.4.9.tgz\nMozilla translation models MPL-2.0 • sources and licenses under /assets/ai/runtime/{es,fr,it,pt}/\n',
 );

@@ -1,0 +1,191 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f3f7fe;
+  color: #122847;
+  font:
+    16px/1.55 system-ui,
+    sans-serif;
+}
+header {
+  background: white;
+  border-bottom: 1px solid #dce4f2;
+}
+header div,
+main {
+  width: min(900px, 92%);
+  margin: auto;
+}
+header div,
+.controls,
+.intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+header div {
+  padding: 17px 0;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+}
+header span,
+small,
+a {
+  color: #215ada;
+}
+a {
+  letter-spacing: 0;
+  font-weight: 600;
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+.intro {
+  padding: 36px 8px 26px;
+}
+small {
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  font-weight: 800;
+}
+h1 {
+  font-size: clamp(32px, 5.5vw, 48px);
+  line-height: 1.12;
+  margin: 8px 0;
+  letter-spacing: -0.045em;
+}
+p {
+  color: #465e7e;
+  margin: 12px 0;
+}
+.intro p {
+  max-width: 600px;
+  margin-bottom: 0;
+}
+svg {
+  width: 196px;
+  flex-shrink: 0;
+}
+.card {
+  background: white;
+  border-radius: 18px;
+  border: 1px solid #dbe4f4;
+  padding: clamp(16px, 3vw, 30px);
+  box-shadow: 0 8px 25px #10336208;
+  margin-bottom: 36px;
+  font-size: 14px;
+}
+.controls {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+}
+button {
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  color: white;
+  background: #1954da;
+  border-radius: 9px;
+  border: 1px solid #1954da;
+  padding: 11px 17px;
+}
+button.secondary {
+  color: #1954da;
+  background: #fff;
+  border-color: #b4c8f2;
+}
+button:disabled {
+  opacity: 0.56;
+  cursor: default;
+}
+#device {
+  margin-left: auto;
+  color: #485f80;
+}
+progress {
+  width: 100%;
+  height: 10px;
+  accent-color: #225de4;
+}
+#status {
+  font-weight: 650;
+  color: #18335b;
+  margin: 6px 0 20px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  table-layout: fixed;
+}
+th,
+td {
+  text-align: right;
+  padding: 14px 9px;
+  border-bottom: 1px solid #e1e9f5;
+  vertical-align: top;
+}
+th {
+  background: #f3f7fe;
+  color: #3f587d;
+  font-size: 13px;
+}
+th:first-child,
+td:first-child {
+  text-align: left;
+  width: 39%;
+}
+td:last-child {
+  font-weight: 700;
+}
+.pass {
+  color: #00724e;
+}
+.fail {
+  color: #ad3f11;
+}
+summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+pre {
+  font: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: #435570;
+}
+@media (max-width: 650px) {
+  svg {
+    display: none;
+  }
+  header div {
+    font-size: 12px;
+  }
+  .controls {
+    gap: 6px;
+  }
+  button {
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+  #device {
+    margin: 6px 0 0;
+    font-size: 13px;
+  }
+  th,
+  td {
+    padding: 11px 3px;
+    font-size: 12px;
+  }
+  .intro {
+    padding: 20px 0;
+  }
+  .card {
+    padding: 14px;
+  }
+}

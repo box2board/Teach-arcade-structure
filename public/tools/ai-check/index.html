@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>AI device check | Teach Arcade</title>
+    <link rel="stylesheet" href="check.css" />
+  </head>
+  <body>
+    <header>
+      <div>
+        <b>TEACH <span>ARCADE</span></b
+        ><a href="/tools/pdf-workspace/">PDF Workspace →</a>
+      </div>
+    </header>
+    <main>
+      <section class="intro">
+        <div>
+          <small>PREVIEW &nbsp; / &nbsp; ON-DEVICE AI</small>
+          <h1>AI device check</h1>
+          <p>
+            See how quickly this device can answer questions, summarize a lesson
+            and translate a passage. The test uses a sample lesson about wind
+            energy.
+          </p>
+        </div>
+        <svg
+          viewBox="0 0 200 132"
+          aria-hidden="true"
+          fill="none"
+          stroke="#163e8a"
+          stroke-width="3.5"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+        >
+          <circle cx="97" cy="66" r="63" fill="#deecff" stroke="none" />
+          <path d="M40 101V29Q40 22 47 22H150Q157 22 157 29V101" fill="#fff" />
+          <path d="M49 31H148V91H49Z" fill="#ebf5ff" stroke-width="2" />
+          <path d="M23 101H174L166 111H31Z" fill="#86afff" />
+          <path d="M84 101H113" stroke="#346aff" stroke-width="6" />
+          <path
+            d="M64 75L78 60L94 69L119 43M105 43H119V56"
+            stroke="#235de6"
+            stroke-width="5"
+          />
+          <circle cx="149" cy="82" r="23" fill="#55e1b0" />
+          <path d="M139 82L147 90L160 74" />
+          <path
+            d="M19 38H28M23.5 33.5V42.5M170 23H184M177 16V30"
+            stroke="#235de6"
+          />
+        </svg>
+      </section>
+      <section class="card">
+        <div class="controls">
+          <button id="run">Run device check</button
+          ><button id="save" class="secondary" disabled>Save results</button
+          ><span id="device"></span>
+        </div>
+        <p id="notice">
+          First use may download about 200 MB of model files, including files
+          from Hugging Face. Keep this tab open. Results stay here unless you
+          save them.
+        </p>
+        <progress
+          id="progress"
+          max="12"
+          value="0"
+          aria-label="Checks completed"
+        ></progress>
+        <p id="status" role="status">Ready to run 12 checks.</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Task</th>
+              <th>First run</th>
+              <th>Repeat</th>
+              <th>Checks</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <p>
+          First run includes any setup or downloads. Repeat is the median of
+          three more runs with the model loaded. Expand each task to see the
+          output. A pass checks specific facts or words, so review the wording
+          too.
+        </p>
+        <details>
+          <summary>Sample lesson and test method</summary>
+          <p id="sample"></p>
+          <p>
+            We check the year the wind farm was built, look for key ideas in a
+            shorter summary, and translate a sentence about a school library
+            into Spanish. Timings include local processing. Other tabs,
+            power-saving settings and school network filters may affect results.
+          </p>
+        </details>
+      </section>
+    </main>
+    <script type="module" src="check.js"></script>
+  </body>
+</html>

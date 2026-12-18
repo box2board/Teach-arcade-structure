@@ -124,7 +124,7 @@ def check(p, site):
     print("PASS no prompts or document uploads")
     # Evict the active worker and block further model transfers. Reuse cached weights.
     p.context.route("https://huggingface.co/**", lambda route: route.abort())
-    p.context.route("**/modules/read/es/**", lambda route: route.abort())
+    p.context.route("**/assets/ai/runtime/es/**", lambda route: route.abort())
     select(1)
     p.fill("#prompt", "Where do the students read a book?")
     click("read")
