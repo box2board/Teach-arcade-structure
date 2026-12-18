@@ -9,8 +9,17 @@ The December 17, 2026 review found 98 distinct English tool pages across the [ca
 - Local file picking, drop, multi-file packets, downloads, split ZIP and device sharing where supported. No connected Drive or Dropbox accounts, hosted download links, email delivery, QR sharing, online accounts or saved cloud history. Files stay on the device unless the user explicitly shares an output. Web import contacts the requested page without credentials. Browser models can require additional downloads.
 - Up to 25 MB per input, 150 pages and 20 undo steps. Reload to discard the session. Test heavy files separately on managed Chromebooks. The optional Office engine downloads about 78 MB compressed and expands to about 237 MB before execution. Enable it under Import options for supported modern Office files. Older Office formats and RTF request it automatically. Scoped cross-origin isolation is required.
 - Keep originals for interactive fields, signed files and bookmarks. The editor keeps supported text selectable and adds vector marks. Flattening converts an edited page to an image. Crop, whiteout and metadata omission are unsafe for redaction. Find and replace works within individual horizontal text objects and substitutes standard fonts. Check the preview for overflow.
-- Office exports infer structure from page geometry. Check tables, text placement and reading order. OCR supports up to two languages at once from 18 available. Recognition accuracy varies by scan. AI features depend on browser model availability.
+- Office exports infer structure from page geometry. Check tables, text placement and reading order. OCR supports up to two languages at once from 18 available. Recognition accuracy varies by scan. Read with AI can recognize image-only pages in English.
 - Available means the main action is implemented. Limited identifies material differences. Experimental marks specialty paths requiring representative documents or independent validation. Device dependent covers browser models and website access restrictions.
+
+## Reading models
+
+Each model runs on the device. Documents and prompts are kept in the tab. The first request downloads only the selected model and runtime. The browser may keep model files in Cache Storage and may evict them. New downloads need network access. Hosting and bandwidth quotas still apply.
+
+- English summaries use [T5-small](https://huggingface.co/Xenova/t5-small/tree/4e0d91096b13cb313b43a14f35fdbb311a6d9728) via Transformers.js. Approximate initial transfer is 91 MB. Long pages are split into sections. Verify generated details with the original.
+- English questions use [DistilBERT SQuAD](https://huggingface.co/Xenova/distilbert-base-cased-distilled-squad/tree/bdbb0a5e9c617c3c7ea9f3cbaf2be3ad871bcd7d), about 77 MB. It extracts answers from up to six candidate passages per question. It can miss relevant text, especially on scans, and cannot reliably perform calculations or synthesize across pages. The chat carries forward the previous question for pronouns.
+- English translation uses Mozilla models packaged by Langle and the Bergamot worker. Each language takes about 36 MB plus a shared 5 MB runtime. The output is a new text document with page references. Original formatting and artwork are omitted.
+- Schools that block Hugging Face or have limited memory may see clearly labeled excerpts for summary and chat. The browser built-in engine remains optional. Other translation languages require it. No paid inference endpoint, API key or remote document upload is used.
 
 ## Verification
 
@@ -77,10 +86,10 @@ Chromium tests used a generated two-page worksheet with a graphic, a table with 
 | [Repair PDF](https://pdfcandy.com/repair-pdf.html) | Limited | Automatic fallback to qpdf on parse failure. Severely damaged files may be unrecoverable. |
 | [Resize PDF](https://pdfcandy.com/resize-pdf.html) | Available | Fit pages to Letter, Legal, A3, A4 or A5 while respecting orientation. |
 | [Unlock PDF](https://pdfcandy.com/unlock-pdf.html) | Available | Open a protected file with its password and export without a new password. |
-| [Chat with PDF](https://pdfcandy.com/pdf-chat.html) | Device dependent | Ask about packet text. Without a browser model, see matching passages instead. |
-| [PDF Summarizer](https://pdfcandy.com/pdf-summarizer.html) | Device dependent | Use a local model to summarize pages, or review key sentences when unavailable. |
+| [Chat with PDF](https://pdfcandy.com/pdf-chat.html) | Available | Ask factual questions in English and check answers against cited pages. Follow up or save the conversation. |
+| [PDF Summarizer](https://pdfcandy.com/pdf-summarizer.html) | Available | Generate brief or detailed English summaries by page with T5. Save the result as a PDF or text. |
 | [PDF Viewer](https://pdfcandy.com/pdf-reader.html) | Limited | Preview the packet with stamps, navigate by page number, zoom and search selectable text. |
-| [Translate PDF](https://pdfcandy.com/pdf-translator.html) | Device dependent | Translate from English to a supported browser language. Text output only. |
+| [Translate PDF](https://pdfcandy.com/pdf-translator.html) | Available | Translate English into Spanish, French, Italian or Portuguese on this device. Additional languages depend on the browser. Save text or a new PDF. |
 | [AI to PDF](https://pdfcandy.com/ai-to-pdf.html) | Limited | Requires an Illustrator document saved with an embedded PDF representation. |
 | [BMP to PDF](https://pdfcandy.com/bmp-to-pdf.html) | Available | Decode the image and fit it to a Letter page. |
 | [CBR to PDF](https://pdfcandy.com/cbr-to-pdf.html) | Experimental | Extract JPG, PNG and WebP comic pages from supported RAR files. |

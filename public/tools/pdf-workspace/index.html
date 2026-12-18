@@ -317,11 +317,6 @@
           </details>
           <details>
             <summary>Read with AI</summary>
-            <p class="hint">
-              Without a model, summaries and questions show excerpts.
-              Translation needs browser support. Your browser may download a
-              model. Check answers against the original.
-            </p>
             <label
               >Action<select id="ai">
                 <option>Summarize</option>
@@ -329,12 +324,45 @@
                 <option>Translate</option>
               </select></label
             >
-            <label
-              >Question or language code (from English)<input
+            <label id="questionField" hidden
+              >Question<input
                 id="prompt"
-                placeholder="e.g. es for Spanish"
+                maxlength="180"
+                placeholder="When did the project start?"
             /></label>
-            <button id="read">Read selected range</button>
+            <label id="lengthField"
+              >Summary length<select id="summaryLength">
+                <option value="brief">Brief</option>
+                <option value="detailed">Detailed</option>
+              </select></label
+            >
+            <label id="languageField" hidden
+              >Translate English into<select id="targetLanguage">
+                <option value="es">Spanish</option>
+                <option value="fr">French</option>
+                <option value="it">Italian</option>
+                <option value="pt">Portuguese</option>
+                <option value="other">Another browser language</option>
+              </select></label
+            >
+            <label hidden id="otherField"
+              >Target language code<input
+                id="otherLanguage"
+                placeholder="e.g. de"
+                maxlength="16"
+            /></label>
+            <label class="check"
+              ><input id="readScans" type="checkbox" />Recognize scanned pages
+              in English</label
+            >
+            <label id="engineField"
+              >Reading engine<select id="readingEngine">
+                <option value="pack">Downloadable model</option>
+                <option value="native">Browser built-in</option>
+              </select></label
+            >
+            <p class="hint" id="readingHint"></p>
+            <button class="primary" id="read">Summarize selected pages</button>
           </details>
           <label
             >Output name<input
@@ -465,9 +493,24 @@
       <p class="hint" id="tip"></p>
       <canvas id="sheet"></canvas>
     </dialog>
-    <dialog id="result">
-      <form method="dialog"><button>Close</button></form>
+    <dialog id="result" aria-labelledby="resultTitle">
+      <div class="bar">
+        <h2 id="resultTitle">Reading</h2>
+        <button id="saveReading">Save PDF</button
+        ><button id="saveText">Save text</button
+        ><button id="closeResult">Close</button>
+      </div>
+      <p id="sourceNote" class="hint"></p>
       <pre id="answer"></pre>
+      <form id="followForm" hidden>
+        <label
+          >Ask another question<input
+            id="follow"
+            required
+            maxlength="180"
+            autocomplete="off" /></label
+        ><button class="primary">Ask</button>
+      </form>
     </dialog>
     <script src="vendor/pdf-lib.min.js"></script>
     <script src="vendor/pdf.min.js"></script>

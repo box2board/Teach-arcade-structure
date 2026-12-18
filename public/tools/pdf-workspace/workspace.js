@@ -305,9 +305,11 @@ $('clear').onclick = () => {
   }
   refresh();
   updateOptions();
+  updateReading();
   $('share').hidden = true;
   $('share').onclick = null;
   $('answer').textContent = '';
+  $('follow').value = '';
   $('pen').value = 'Text';
   notify('Workspace cleared. Undo to restore your pages.');
 };
@@ -613,6 +615,12 @@ async function task(fn) {
 }
 function run(mode) {
   task(async () => {
+    if (
+      mode === 'read' &&
+      $('ai').value === 'Ask a question' &&
+      !$('prompt').value.trim()
+    )
+      throw Error('Type your question under Read with AI.');
     const items =
       mode === 'single' ? pages.filter((p) => p.id === selected) : range();
     const name =
@@ -680,6 +688,7 @@ function run(mode) {
             mode === 'read' ? 'ai' : $('format').value.toLowerCase(),
             notify,
             controller.signal,
+            items.map((item) => pages.indexOf(item) + 1),
           );
           controller.signal.throwIfAborted();
         } catch (e) {
@@ -900,3 +909,32 @@ $('replaceAll').onclick = () =>
         ' pages. Preview your packet before downloading.',
     );
   });
+
+function updateReading() {
+  const ask = $('ai').value === 'Ask a question',
+    translate = $('ai').value === 'Translate';
+  const other = translate && $('targetLanguage').value === 'other';
+  const native = other || $('readingEngine').value === 'native';
+  $('engineField').hidden = other;
+  $('questionField').hidden = !ask;
+  $('lengthField').hidden = ask || translate || native;
+  $('languageField').hidden = !translate;
+  $('otherField').hidden = !other;
+  $('read').textContent = ask
+    ? 'Ask about selected pages'
+    : translate
+      ? 'Translate selected pages'
+      : 'Summarize selected pages';
+  $('readingHint').textContent =
+    (native
+      ? 'Requires a supported browser model. Your device may need to download it.'
+      : translate
+        ? 'First use downloads about 41 MB per language including the engine.'
+        : 'English text. First use downloads about ' +
+          (ask ? '77' : '91') +
+          ' MB including model files from Hugging Face.') +
+    ' Processing stays on this device. Check results against the PDF.';
+}
+for (const id of ['ai', 'targetLanguage', 'readingEngine'])
+  $(id).onchange = updateReading;
+updateReading();

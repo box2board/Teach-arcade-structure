@@ -3,24 +3,24 @@
     "name": "PDF Summarizer",
     "group": "Read & AI",
     "action": "ai:Summarize",
-    "status": "Device dependent",
-    "detail": "Use a local model to summarize pages, or review key sentences when unavailable.",
+    "status": "Available",
+    "detail": "Generate brief or detailed English summaries by page with T5. Save the result as a PDF or text.",
     "reference": "https://pdfcandy.com/pdf-summarizer.html"
   },
   {
     "name": "Chat with PDF",
     "group": "Read & AI",
     "action": "ai:Ask a question",
-    "status": "Device dependent",
-    "detail": "Ask about packet text. Without a browser model, see matching passages instead.",
+    "status": "Available",
+    "detail": "Ask factual questions in English and check answers against cited pages. Follow up or save the conversation.",
     "reference": "https://pdfcandy.com/pdf-chat.html"
   },
   {
     "name": "Translate PDF",
     "group": "Read & AI",
     "action": "ai:Translate",
-    "status": "Device dependent",
-    "detail": "Translate from English to a supported browser language. Text output only.",
+    "status": "Available",
+    "detail": "Translate English into Spanish, French, Italian or Portuguese on this device. Additional languages depend on the browser. Save text or a new PDF.",
     "reference": "https://pdfcandy.com/pdf-translator.html"
   },
   {

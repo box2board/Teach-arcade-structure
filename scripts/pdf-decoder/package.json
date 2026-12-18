@@ -2,6 +2,12 @@
   "name": "pdf-workspace-djvu-source",
   "private": true,
   "dependencies": {
+    "@browsermt/bergamot-translator": "0.4.9",
+    "@langle/mt-en-es": "2026.1125.0",
+    "@langle/mt-en-fr": "2026.1125.0",
+    "@langle/mt-en-it": "2026.1125.0",
+    "@langle/mt-en-pt": "2026.1125.0",
+    "@xenova/transformers": "2.17.2",
     "djvujs-dist": "0.5.4"
   }
 }

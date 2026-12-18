@@ -141,4 +141,42 @@ for (const [name, paths] of Object.entries(assets)) {
     );
   notices += '\n\n';
 }
-await writeFile(dest + 'licenses.txt', notices);
+
+// Browser-only reading engines. Keep the optional model data out of the initial page.
+const deps = 'scripts/pdf-decoder/node_modules/';
+const ai = dest + 'read/';
+await mkdir(ai, { recursive: true });
+for (const file of [
+  'transformers.min.js',
+  'ort-wasm-simd.wasm',
+  'ort-wasm.wasm',
+])
+  await copyFile(deps + '@xenova/transformers/dist/' + file, ai + file);
+await copyFile(
+  deps + '@xenova/transformers/LICENSE',
+  ai + 'transformers-LICENSE.txt',
+);
+await cp(deps + '@browsermt/bergamot-translator/worker', ai + 'worker', {
+  recursive: true,
+});
+const registry = {};
+for (const lang of ['es', 'fr', 'it', 'pt']) {
+  const dir = deps + '@langle/mt-en-' + lang + '/';
+  const { files, gemmPrecision } = JSON.parse(
+    await readFile(dir + 'manifest.json'),
+  );
+  const target = ai + lang + '/';
+  await mkdir(target, { recursive: true });
+  registry[lang] = { files, gemmPrecision };
+  for (const file of Object.values(files))
+    for (const { path } of file.parts)
+      await copyFile(dir + path, target + path);
+  await copyFile(dir + 'README.md', target + 'sources.txt');
+  await copyFile(dir + 'LICENSE', target + 'LICENSE.txt');
+}
+await writeFile(ai + 'registry.json', JSON.stringify(registry));
+await writeFile(
+  dest + 'licenses.txt',
+  notices +
+    '\nTransformers.js 2.17.2 Apache-2.0 • read/transformers-LICENSE.txt\nONNX Runtime Web 1.14.0 MIT https://github.com/microsoft/onnxruntime/blob/v1.14.0/LICENSE\nBergamot 0.4.9 MPL-2.0 https://github.com/browsermt/bergamot-translator https://registry.npmjs.org/@browsermt/bergamot-translator/-/bergamot-translator-0.4.9.tgz\nMozilla translation models MPL-2.0 • sources and licenses under read/{es,fr,it,pt}/\n',
+);
