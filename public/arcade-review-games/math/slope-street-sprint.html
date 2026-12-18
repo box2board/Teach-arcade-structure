@@ -323,7 +323,27 @@
       footer span {
         margin-right: auto;
       }
+      #turbo {
+        font-weight: 900;
+        background: linear-gradient(
+          90deg,
+          #ffe75b var(--fill, 100%),
+          #484365 var(--fill, 100%)
+        );
+        color: #17152e;
+        border-color: #ffe75b;
+      }
+      #turbo[aria-disabled="true"] {
+        color: white;
+        text-shadow: 1px 1px 3px #000;
+        background: linear-gradient(
+          90deg,
+          #14766e var(--fill),
+          #2a3352 var(--fill)
+        );
+      }
       #notice {
+        pointer-events: none;
         position: absolute;
         top: 15%;
         left: 4%;
@@ -473,9 +493,8 @@
         </section>
       </div>
       <footer>
-        <span
-          >Auto-skate · Space or tap to jump · Jump again to flip · ↓ slide · P
-          to pause</span
+        <span>Space twice to flip · ↓ slide / dive · → turbo · P pause</span
+        ><button id="turbo" hidden>Turbo →</button
         ><button id="slide" hidden>Slide ↓</button
         ><button id="jump" class="go" hidden>Jump / Flip ↑</button>
       </footer>
@@ -894,7 +913,7 @@
         function back(d) {
           c.drawImage(layers[0], 0, 0);
           for (let k = 1; k <= 2; k++) {
-            let off = Math.floor(d * (k === 1 ? 0.15 : 0.65)) % 1600;
+            let off = Math.floor(d * (k === 1 ? 0.17 : 0.72)) % 1600;
             c.drawImage(layers[k], -off, 0);
             c.drawImage(layers[k], 1600 - off, 0);
           }
@@ -996,9 +1015,9 @@
           audio,
           attempts,
           elapsed;
-        const span = 3060,
+        const span = 5260,
           unit = 40,
-          gate = (i) => 2690 + i * span;
+          gate = (i) => 4830 + i * span;
         const concepts = [
           "Uphill",
           "Downhill",
@@ -1279,10 +1298,57 @@
           $("#notice").textContent = msg;
           tipTime = time;
         }
+        const pace = [685, 760, 835];
+        const turboButton = $("#turbo");
+        let rings = 0,
+          energy = 100,
+          turbo = 0,
+          bursts = 0,
+          buffer = 0,
+          diving = false,
+          particles = [],
+          impact = 0;
+        function charge(n) {
+          energy = Math.min(100, energy + n);
+          turboButton.style.setProperty("--fill", energy + "%");
+          turboButton.setAttribute("aria-disabled", energy < 100 || turbo > 0);
+        }
+        function spray(color, n) {
+          for (let i = 0; i < n; i++) {
+            const a = Math.random() * Math.PI;
+            particles.push({
+              x: pos,
+              y: road(pos) - height - 18,
+              vx: Math.cos(a) * 240,
+              vy: -Math.sin(a) * 290,
+              life: 0.36 + Math.random() * 0.18,
+              color,
+            });
+          }
+        }
+        function burst() {
+          if (state !== "run" || energy < 100 || turbo > 0) return;
+          turbo = 1.35;
+          energy = 0;
+          bursts++;
+          charge(0);
+          spray(gold, 16);
+          tone(975, 0.26);
+          notice("TURBO • Smash through!", 0.68);
+        }
+        turboButton.onclick = () => {
+          turboButton.blur();
+          burst();
+        };
         let slideTime = 0;
         function slide() {
+          if (state === "run" && height && !rail) {
+            vy = -1120;
+            diving = true;
+            return;
+          }
           if (state === "run" && !height && slideTime <= 0) {
-            slideTime = 0.65;
+            slideTime = 0.49;
             tone(255);
             $("#slide").blur();
           }
@@ -1303,6 +1369,11 @@
           ["drive", "rail", "drive", "rail"],
         ];
         function start() {
+          particles = [];
+          diving = false;
+          energy = 100;
+          rings = impact = buffer = bursts = turbo = velocity = 0;
+          charge(0);
           combo = maxCombo = comboTime = momentum = grinds = 0;
           rail = null;
           airTrick = "";
@@ -1315,14 +1386,20 @@
           route.forEach((q, i) => {
             q.base = base;
             base -= q.rise * unit;
-            for (let j = 0; j < 4; j++) {
-              let center = gate(i) - 2220 + j * 590 + pick([-60, 0, 60]);
+            for (let j = 0; j < 6; j++) {
+              let center = gate(i) - 4130 + j * 720 + pick([-35, 0, 35]);
 
-              const kind = layouts[i][j];
+              const kind =
+                j < 4
+                  ? layouts[i][j]
+                  : j === 4
+                    ? pick(["rail", "drive", "ball"])
+                    : pick(i < 2 ? ["cone", "can"] : ["drone", "can", "spray"]);
               items.push({ x: center, kind });
+              if (kind === "drive") items.push({ x: center + 230, ring: true });
               for (let n = -2; n <= 2; n++)
                 items.push({
-                  x: center + n * 42,
+                  x: center + n * 60,
                   h:
                     kind === "drone"
                       ? 24
@@ -1352,7 +1429,7 @@
 
           state = "run";
           $("#home").hidden = true;
-          for (let id of ["#hud", "#pause", "#slide", "#jump"])
+          for (let id of ["#hud", "#pause", "#slide", "#jump", "#turbo"])
             $(id).hidden = false;
           neighborhood(0);
           hud();
@@ -1375,7 +1452,8 @@
           phaseStart = performance.now();
           trial = null;
           $("#panel").hidden = false;
-          for (const el of ["#pause", "#slide", "#jump"]) $(el).hidden = true;
+          for (const el of ["#pause", "#slide", "#jump", "#turbo"])
+            $(el).hidden = true;
           $("#tag").textContent = title;
           $("#prompt").textContent = question;
           $("#feedback").textContent = feedback;
@@ -1687,9 +1765,9 @@
             }
             $("#panel").hidden = true;
             state = "run";
-            for (const id of ["#pause", "#slide", "#jump"])
+            for (const id of ["#pause", "#slide", "#jump", "#turbo"])
               $(id).hidden = false;
-            notice("Jump twice to flip • Land on rails to grind", 2);
+            notice("→ Turbo is ready! Tricks refill it.", 2);
             return;
           }
           if (state === "worked" || state === "retry") {
@@ -1699,9 +1777,14 @@
           if (state !== "solved") return;
           state = "run";
           $("#panel").hidden = true;
-          $("#pause").hidden = $("#slide").hidden = $("#jump").hidden = false;
+          $("#pause").hidden =
+            $("#turbo").hidden =
+            $("#slide").hidden =
+            $("#jump").hidden =
+              false;
           idx++;
           boost = record.errors ? 0 : 2.4;
+          if (!record.errors) charge(35);
           if (idx % 2 === 0 && idx < 12) neighborhood(idx / 2);
           hud();
           notice(
@@ -1713,7 +1796,11 @@
         function finish() {
           state = "done";
           notice("");
-          $("#slide").hidden = $("#jump").hidden = $("#pause").hidden = true;
+          $("#turbo").hidden =
+            $("#slide").hidden =
+            $("#jump").hidden =
+            $("#pause").hidden =
+              true;
           const helped = stopRecords.filter((r) => r.help >= 2).length;
           const rechecks = stopRecords.filter((r) => r.checks > 0).length;
           const metrics = {
@@ -1726,8 +1813,10 @@
             "Arcade points": score,
             "Best combo": maxCombo + "×",
             Grinds: grinds,
+            "Turbo bursts": bursts,
             Flips: flips,
-            Gold: coins + "/240",
+            Gold: coins + "/360",
+            "Ring flips": rings + "/" + items.filter((o) => o.ring).length,
             "Skating time": Math.round(elapsed) + "s",
           };
           const result = {
@@ -1794,12 +1883,14 @@
         function jump() {
           if (state !== "run") return;
           if (rail) {
-            takeoff(610, "Rail exit");
+            takeoff(700, "Rail exit");
           } else if (!height) {
-            takeoff(720);
+            takeoff(866);
           } else if (!spin && vy > -120) {
             spin = 0.001;
             tone(540);
+          } else if (vy < 0) {
+            buffer = 0.125;
           }
         }
         $("#jump").onclick = jump;
@@ -2023,6 +2114,17 @@
           if (e.target.matches("input")) {
             return;
           }
+          if (
+            state === "run" &&
+            ["ArrowRight", "KeyD"].includes(e.code) &&
+            !e.ctrlKey &&
+            !e.metaKey &&
+            !e.altKey
+          ) {
+            e.preventDefault();
+            if (!e.repeat) burst();
+            return;
+          }
           if (e.repeat || e.altKey || e.ctrlKey || e.metaKey) return;
           if (state === "run" && ["KeyS", "ArrowDown"].includes(e.code)) {
             e.preventDefault();
@@ -2049,7 +2151,9 @@
         function trick(name, value) {
           combo = Math.min(5, combo + 1);
           maxCombo = Math.max(maxCombo, combo);
-          comboTime = 2.25;
+          comboTime = 1.8;
+          charge(name === "Grind" ? 27 : 16);
+          spray(combo >= 4 ? gold : mint, 8);
           score += value * combo;
           notice(name + " ×" + combo + "  +" + value * combo, 0.85);
           tone(460 + combo * 90);
@@ -2057,13 +2161,15 @@
         }
         function hit(msg) {
           combo = comboTime = boost = 0;
-          slow = 0.48;
+          slow = 0.17;
+          impact = 0.2;
+          spray(pink, 8);
           notice(msg, 0.8);
           tone(110);
           hud();
         }
         // Hill profiles are distances from the next gate. Each grade returns to level before the stop.
-        const profile = [-2680, -2020, -1510, -940, -340];
+        const profile = [-4820, -3700, -2610, -1360, -450];
         function elevation(i, x) {
           if (i > 11) return 0;
           const d = x - gate(i);
@@ -2098,6 +2204,12 @@
           tone(390);
         }
         function land() {
+          if (diving) {
+            slideTime = 0.34;
+            diving = false;
+            spray(mint, 9);
+          }
+          impact = 0.13;
           if (spin >= 0.95) {
             flips++;
             trick(
@@ -2120,6 +2232,27 @@
         }
         function step(dt) {
           elapsed += dt;
+          buffer -= dt;
+          impact -= dt;
+          if (turbo > 0) {
+            turbo = Math.max(0, turbo - dt);
+            if (!turbo) charge(0);
+          }
+          for (let i = particles.length - 1; i >= 0; i--) {
+            const p = particles[i];
+            p.life -= dt;
+            if (p.life <= 0) {
+              particles.splice(i, 1);
+              continue;
+            }
+            p.x += p.vx * dt;
+            p.y += p.vy * dt;
+            p.vy += 850 * dt;
+          }
+          if (buffer > 0 && (!height || rail)) {
+            buffer = 0;
+            jump();
+          }
           slideTime -= dt;
           tipTime -= dt;
           if (tipTime <= 0 && $("#notice").textContent) notice("");
@@ -2133,29 +2266,45 @@
             grade = (road(pos + 5) - ground) / 5;
           momentum = Math.min(
             115,
-            Math.max(-75, momentum + (grade * 780 - momentum * 1.55) * dt),
+            Math.max(-50, momentum + (grade * 1060 - momentum * 1.55) * dt),
           );
           velocity =
-            ([415, 490, 565][difficulty] + (boost > 0 ? 85 : 0) + momentum) *
-            (slow > 0 ? 0.72 : 1);
+            Math.min(
+              1060,
+              pace[difficulty] +
+                momentum +
+                combo * 12 +
+                (boost > 0 ? 88 : 0) +
+                (turbo > 0 ? 265 : 0),
+            ) * (slow > 0 ? 0.91 : 1);
           pos += velocity * dt;
           const previous = height;
           if (rail) {
             height = 52;
             if (pos >= rail.x + 136) takeoff(240, "Rail exit");
           } else if (height) {
-            vy -= 2180 * dt;
+            vy -= 3090 * dt;
             height += vy * dt + road(pos) - ground;
-            if (spin) spin = Math.min(1, spin + dt * 4.3);
+            if (spin) spin = Math.min(1, spin + dt * 5.8);
             if (height <= 0) {
               height = 0;
               land();
             }
           }
           for (const obj of items) {
-            if (obj.hit) continue;
+            if (obj.hit || Math.abs(obj.x - pos) > 250) continue;
             const distance = objectX(obj) - pos;
             if (Math.abs(distance) > 160) continue;
+            if (obj.ring) {
+              if (Math.abs(distance) < 42 && height > 90 && spin > 0) {
+                obj.hit = true;
+                rings++;
+                charge(30);
+                trick("Ring flip", 120);
+                spray(gold, 16);
+              }
+              continue;
+            }
             if (obj.kind === "rail") {
               if (
                 distance <= 126 &&
@@ -2200,12 +2349,16 @@
               }
               if (obj.riding && distance <= 0) {
                 obj.hit = true;
-                takeoff(700, "Driveway");
+                takeoff(785, "Driveway");
               }
               continue;
             }
             if (Math.abs(distance) > 24) continue;
-            if (obj.kind === "drone") {
+            if (turbo > 0 && obj.kind) {
+              obj.hit = true;
+              trick("Smash", 55);
+              spray(gold, 14);
+            } else if (obj.kind === "drone") {
               obj.hit = true;
               if (slideTime > 0) trick("Low pass", 60);
               else hit("Slide ↓ under drones");
@@ -2218,12 +2371,18 @@
               obj.hit = true;
               score += 5;
               coins++;
+              charge(3);
+              spray(gold, 2);
               tone(710 + (coins % 5) * 72);
               hud();
             }
           }
           if (idx < 12 && pos >= gate(idx) - 65) {
             pos = gate(idx) - 65;
+            particles = [];
+            buffer = impact = turbo = 0;
+            diving = false;
+            charge(0);
             rail = null;
             airTrick = "";
             slideTime = spin = height = vy = 0;
@@ -2343,7 +2502,7 @@
               ? Math.max(0, 1 - (pos - gate(idx - 1) + 65) / 480)
               : 0;
           const mix = crossing * crossing * (3 - 2 * crossing);
-          const playerX = 185 + 110 * mix;
+          const playerX = 163 + 132 * mix;
           let origin = pos - playerX,
             base = 335 - 129 * mix - road(pos);
           for (let i = 0; i <= 12; i++) {
@@ -2406,6 +2565,7 @@
           }
 
           for (let obj of items) {
+            if (obj.x < origin - 260 || obj.x > origin + 1260) continue;
             let x = objectX(obj) - origin;
             if (
               (obj.hit && !["rail", "drive"].includes(obj.kind)) ||
@@ -2414,6 +2574,26 @@
             )
               continue;
             let y = road(objectX(obj)) + base;
+            if (obj.ring) {
+              c.save();
+              c.translate(x, y - 158);
+              c.scale(0.52, 1);
+              for (const [r, color, width] of [
+                [61, ink, 13],
+                [61, gold, 8],
+                [55, white, 2],
+              ]) {
+                c.beginPath();
+                c.arc(0, 0, r, 0, Math.PI * 2);
+                c.strokeStyle = color;
+                c.lineWidth = width;
+                c.stroke();
+              }
+              c.restore();
+              rect(x - 39, y - 251, 78, 24, ink);
+              label("FLIP ↻", x, y - 233, 17, gold);
+              continue;
+            }
             if (obj.kind === "drone") {
               let cy = y - 84 + Math.sin(t * 7) * 3;
               rect(x - 46, cy - 52, 92, 24, ink);
@@ -2466,7 +2646,25 @@
                 2,
                 gold,
               );
-          if (boost > 0)
+          for (const p of particles) {
+            c.globalAlpha = Math.min(1, p.life * 5);
+            rect(p.x - origin, p.y + base, 7, 4, p.color);
+          }
+          c.globalAlpha = 1;
+          if (turbo > 0) {
+            for (let j = 0; j < 22; j++) {
+              const yy = 60 + hash(j) * 420;
+              rect(
+                1080 - ((pos * 1.8 + hash(j + 2) * 1300) % 1300),
+                yy,
+                60 + hash(j) * 130,
+                2,
+                j % 2 ? "#fff9" : "#ffe050bb",
+              );
+            }
+            dot(playerX, y - height - 43, 64, "#ffdf483d");
+          }
+          if (boost > 0 || turbo > 0 || combo >= 3)
             for (let i = 0; i < 9; i++)
               rect(
                 playerX - 105 + hash(i + t) * 58,
@@ -2476,6 +2674,15 @@
                 mint,
               );
           c.save();
+          if (turbo > 0) {
+            c.translate(playerX, y - height);
+            c.transform(1, 0, -0.24, 1, 0, 0);
+            c.translate(-playerX, -y + height);
+          }
+          if (impact > 0 && !height && !slideTime) {
+            c.translate(0, y * impact);
+            c.scale(1, 1 - impact);
+          }
           if (slideTime > 0) {
             c.translate(0, y * 0.45);
             c.scale(1, 0.55);
@@ -2490,10 +2697,42 @@
             spin * Math.PI * 2,
           );
           c.restore();
+          // Keep the energy meter off the road and out of the question panel.
+          rect(18, 435, 220, 50, "#101934ee");
+          label(
+            turbo > 0
+              ? "TURBO!"
+              : energy === 100
+                ? "TURBO READY →"
+                : "TURBO " + energy + "%",
+            128,
+            457,
+            17,
+            energy === 100 || turbo > 0 ? gold : white,
+          );
+          rect(30, 466, 196, 9, "#435071");
+          rect(
+            30,
+            466,
+            196 * (turbo > 0 ? turbo / 1.35 : energy / 100),
+            9,
+            turbo > 0 || energy === 100 ? gold : mint,
+          );
+          if (combo) {
+            rect(760, 424, 218, 51, ink);
+            rect(
+              764,
+              454,
+              (210 * comboTime) / 1.8,
+              17,
+              combo === 5 ? gold : mint,
+            );
+            label("×" + combo + " COMBO", 870, 443, 16, white);
+          }
         }
         let last = 0;
         function frame(now) {
-          let dt = Math.min(0.06, (now - last) / 1000);
+          let dt = Math.min(0.12, (now - last) / 1000);
           last = now;
           while (dt > 0 && state === "run") {
             step(Math.min(dt, 1 / 120));
