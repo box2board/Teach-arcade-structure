@@ -1,3 +1,4 @@
+import {createReport,mountReport} from './report.js';
 import {QUESTION_SETS,loadQuestionSet} from '../review-lab/catalog.js';
 import {matchesSetSearch,matchesSetFields,mountSetFilters} from '../review-lab/set-filters.js';
 import {answerIndices,answerText} from '../review-lab/answers.js';
@@ -9,12 +10,15 @@ import {coverHTML} from '../multiplayer/covers/cover.js';
 const $=id=>document.getElementById(id);
 let storage;try{storage=sessionStorage;}catch{}
 const bank=new TimeBank({storage});
+const reportLog=createReport(storage,bank.remaining);
+const showReport=mountReport(reportLog,bank);
 const sets=QUESTION_SETS.filter(s=>s.questionCount>=RULES.correctRequired&&s.visibility!=='private'&&!s.id.startsWith('teacher:'));
 const cards=new Map(),gameStatus=new Map();
 let challenge,selectedTopic,loadToken=0,gameToken=0,currentGame=null,iframe=null,loadingTimeout,timer,returnFocus;
 
 function announce(message){$('notice').textContent=message;$('notice').hidden=!message;}
 function updateBalance(){
+  $('view-report').hidden=!reportLog.available;
   $('balance').textContent=formatTime(bank.remaining);
   $('play-time').textContent=formatTime(bank.remaining);
   $('arcade-status').textContent=bank.remaining>0?'Unlocked · Choose a game':'Locked · Earn a pass to play';
@@ -168,6 +172,9 @@ $('submit').onclick=()=>{
   if(!challenge||!selected().length)return;
   const result=challenge.submit(selected());if(!result)return;
   const q=result.question;
+  const awarded=challenge.complete&&bank.award();
+  reportLog.answer({id:selectedSetId,title:selectedTopic},result.correct,challenge.attempts===1,challenge.complete,awarded?RULES.rewardMs:0);
+  $('view-report').hidden=false;
   for(const label of $('answers').children){
     const input=label.querySelector('input');input.disabled=true;
     if(answerIndices(q).includes(Number(input.value)))label.classList.add('correct');
@@ -178,7 +185,7 @@ $('submit').onclick=()=>{
   $('feedback').textContent=(result.correct?'Correct!':'Not quite. Correct answer: '+answerText(q)+'.')+(q.explanation?' '+q.explanation:'')+(!result.correct?' You’ll see this question again later if you need more correct answers.':'');
   $('submit').hidden=true;$('next').hidden=false;
   if(challenge.complete){
-    const awarded=bank.award();
+    
     $('feedback').textContent+=' '+(awarded?'You earned five minutes of play!':'Your time bank is full.');
     $('next').textContent='Back to arcade →';updateBalance();
   }else $('next').textContent='Next question →';
@@ -192,11 +199,12 @@ $('next').onclick=()=>{
 
 function stopGame(message){
   ++gameToken;clearTimeout(loadingTimeout);clearInterval(timer);timer=null;
-  if(bank.active)bank.stop();
+  const played=bank.active;if(played)reportLog.finish(bank.stop());
   iframe?.remove();iframe=null;currentGame=null;
   $('player').hidden=true;$('library').hidden=false;$('warning').hidden=true;$('play-time').parentElement.classList.remove('urgent');
   $('frame-slot').replaceChildren();updateBalance();
   if(message)announce(message);
+  if(played&&bank.remaining===0){showReport(true);return;}
   if(returnFocus instanceof HTMLElement&&!returnFocus.disabled)returnFocus.focus();else if(!$('earn').disabled)$('earn').focus();
 }
 const timeExpired='Time’s up! Complete another learning challenge to unlock the arcade.';
@@ -248,7 +256,7 @@ async function launch(game,trigger){
         // Escape also works while keyboard focus is inside the embedded game.
         doc.addEventListener('keydown',exitWithEscape,true);
         clearTimeout(loadingTimeout);$('loading-game').hidden=true;
-        if(!bank.active){if(!bank.start())throw Error('No play time available');timer=setInterval(tick,250);}
+        if(!bank.active){const before=bank.remaining;if(!bank.start())throw Error('No play time available');reportLog.play(game,before);timer=setInterval(tick,250);}
         tick();
         if(!iframe)return;
         iframe.focus();
@@ -259,5 +267,5 @@ async function launch(game,trigger){
   }catch(error){if(token===gameToken)stopGame(error.message||'Game could not load. Your unused time is saved.');}
 }
 document.addEventListener('visibilitychange',()=>{if(bank.active)tick();else if(!document.hidden&&!currentGame)refreshAvailability().catch(()=>{});});
-window.addEventListener('pagehide',()=>{if(bank.active)bank.stop();});
+window.addEventListener('pagehide',()=>{if(bank.active)reportLog.finish(bank.stop());});
 window.addEventListener('pageshow',e=>{if(e.persisted&&currentGame)stopGame('Welcome back. Your unused play time is saved.');});

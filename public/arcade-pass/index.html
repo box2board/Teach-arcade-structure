@@ -9,7 +9,14 @@
 <link rel="icon" href="/assets/images/teach-arcade-logo.png">
 <link rel="stylesheet" href="/multiplayer/covers/cover.css">
 <link rel="stylesheet" href="style.css">
-</head>
+<style>
+.section-head,.report-actions{display:flex;flex-wrap:wrap;gap:12px}
+#report-details h3{color:#8ef3c8;margin:18px 0 4px}
+#report-details>div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #ffffff24;overflow-wrap:anywhere}
+#report-details strong{text-align:right;flex-shrink:0;max-width:60%}
+#student{display:block;width:100%;box-sizing:border-box;background:#111b30;color:white;border:1px solid #8595ac;border-radius:8px;padding:10px;margin:6px 0 16px;font:inherit}
+#view-report[hidden]{display:none}
+</style></head>
 <body>
 <header class="topbar"><div class="top-inner"><a href="/" class="brand"><img src="/assets/images/teach-arcade-logo.png" alt="" width="38" height="38"><span>Teach Arcade</span></a><div class="balance"><span>PLAY TIME</span><strong id="balance">0:00</strong></div></div></header>
 <main class="shell" id="library">
@@ -23,7 +30,7 @@
 </section>
 <p id="notice" class="notice" role="status" hidden></p>
 <section aria-labelledby="games-heading" class="games-section">
-<div class="section-head"><h2 id="games-heading">The arcade</h2><span id="arcade-status" class="status">Locked · Earn a pass to play</span></div>
+<div class="section-head"><h2 id="games-heading">The arcade</h2><button type="button" class="secondary" id="view-report" hidden>Session report</button><span id="arcade-status" class="status">Locked · Earn a pass to play</span></div>
 <div id="games" class="games"></div>
 <p class="footnote">Your play time is saved in this tab. Time only counts down while a game is open.</p>
 </section>
@@ -63,5 +70,11 @@
 </section>
 <template id="game-template"><article class="game-card"><div class="art"><img alt="" width="768" height="432" decoding="async"><span class="lock" aria-hidden="true">LOCKED</span></div><div class="card-copy"><span class="category"></span><h3></h3><p></p><button type="button" class="play secondary" disabled>Locked</button></div></article></template>
 <script type="module" src="app.js"></script>
-</body>
+<dialog id="report" aria-labelledby="report-title">
+<div class="dialog-header"><h2 id="report-title">Arcade Pass report</h2><button class="icon-button" id="report-close" aria-label="Close report">✕</button></div>
+<div id="report-details"></div><p class="muted" id="report-note"></p>
+<label for="student">Student name (optional, PDF only)</label><input id="student" maxlength="50" autocomplete="off">
+<p id="report-error" hidden role="alert">Couldn’t create the PDF. Check your connection and try again.</p>
+<div class="report-actions"><button class="primary" id="download">Download PDF</button><button class="secondary" id="report-back">Back to arcade</button></div>
+</dialog></body>
 </html>
