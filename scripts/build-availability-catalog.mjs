@@ -19,7 +19,6 @@ const sections = {
   'teacher-tools': 'Teacher Tools', tools: 'Creation and Teacher Tools',
 };
 const exclusions = new Set([
-  'tools/ai-check/index.html', // Unlisted device diagnostic, not a classroom tool.
   'multiplayer/covers/credits.html', // Attribution only, never a playable feature.
   'arcade-review-games/index.html', 'brain-arcade/index.html', 'career-arcade/index.html',
   'escape/index.html', 'escape/play.html', 'mini-games/index.html', 'multiplayer/index.html',
