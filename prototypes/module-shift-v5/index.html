@@ -72,6 +72,12 @@ main{min-width:0}
 .note{font-size:13px}
 .buffer-preview{height:74px;display:grid;place-items:center;background:#030a10;border:1px solid #163447;border-radius:10px;margin-top:8px}
 .buffer-preview canvas{width:128px;height:64px;aspect-ratio:auto}
+.next-stat{border-color:#286071;background:linear-gradient(145deg,#102530,#071119);position:relative}
+.next-stat .lab{color:#9cdae5}
+.next-preview{display:grid;place-items:center;height:74px;margin-top:5px;background:#030a10;border:1px solid #1b3f51;border-radius:9px}
+.next-preview canvas{width:128px;height:64px;aspect-ratio:auto}
+.mobile-best{display:none}
+#toast{overflow-wrap:normal;text-align:center}
 #purge{width:100%}
 #over p{line-height:1.5}
 #pauseCover{position:absolute;inset:0;display:none;place-items:center;background:#030a10b8;text-align:center;font-size:24px;font-weight:800;z-index:3}
@@ -89,11 +95,17 @@ main{min-width:0}
  .sideL{order:-2;width:100%;max-width:450px;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:5px}
  .sideL .stat{padding:4px 6px;min-width:0}
  .sideL .val{font-size:17px}
+ .sideL .best-stat{display:none}
+ .mobile-best{display:block;color:var(--muted);font-size:9px;margin-top:3px}
+ .sideL .next-stat{display:flex;flex-direction:column;justify-content:space-between}
+ .next-preview{height:34px;border:0;background:transparent;margin-top:1px}
+ .next-preview canvas{width:68px;height:34px}
+ #toast{white-space:normal;font-size:10px;padding:7px 9px}
  .sideL .lab{font-size:9px}
  .sideL .guide{font-size:9px;margin-top:2px}
  .sideL .meter{height:4px;margin-top:4px}
  main{width:min(100%,360px)}
- main>.board,main>.chamber-label{width:min(100%,360px,max(156px,calc((100dvh - 357px)/2)));margin-left:auto;margin-right:auto}
+ main>.board,main>.chamber-label{width:min(100%,360px,max(156px,calc((100dvh - 382px)/2)));margin-left:auto;margin-right:auto}
  .mobile-purge{display:block;grid-column:1/3}
  .mobile-buffer{display:block;grid-column:3;min-width:0;align-self:center;text-align:center;font-size:10px;color:var(--muted)}
  .mobile-buffer canvas{width:64px;height:32px;aspect-ratio:auto;margin:auto}
@@ -125,8 +137,9 @@ main{min-width:0}
 
   <div class="grid">
     <aside class="panel sideL">
-      <div class="stat"><div class="lab">Score</div><div class="val" id="score">0</div></div>
-      <div class="stat"><div class="lab">Best</div><div class="val" id="best">0</div></div>
+      <div class="stat"><div class="lab">Score</div><div class="val" id="score">0</div><div class="mobile-best">Best <span id="mobileBest">0</span></div></div>
+      <div class="stat best-stat"><div class="lab">Best</div><div class="val" id="best">0</div></div>
+      <div class="stat next-stat"><div class="lab">Next Cluster</div><div class="next-preview"><canvas id="nextPreview" width="128" height="64" aria-label="Next cluster"></canvas></div></div>
       <div class="stat"><div class="lab">Bands</div><div class="val" id="bands">0</div></div>
       <div class="stat">
         <div class="lab">Phase</div><div class="val" id="phase">1</div>
@@ -187,6 +200,11 @@ var ctx=canvas.getContext("2d");
 if(!ctx){document.getElementById("status").textContent="Canvas unavailable. Open this preview in a full browser.";return;}
 var bufferCtx=document.getElementById("bufferPreview").getContext("2d");
 var mobileBufferCtx=document.getElementById("mobileBuffer").getContext("2d");
+var nextCanvas=document.getElementById("nextPreview");
+var nextCtx=nextCanvas.getContext("2d");
+var clusterNames=["Line","Left hook","Right hook","Square","Right step","Tee","Left step","Core Cross"];
+var colorNames=["Cyan","Violet","Amber","Mint"];
+var nextRenderedKey="";
 var sprites=[], flashes=[], held={}, gesture=null, dirty=true, simTime=0;
 var DAS=160, ARR=48, SOFT_REPEAT=45;
 var reduced=window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -207,7 +225,7 @@ var palette=[
  ["#65f3be","#228b68"]
 ];
 
-var board, piece, bag, bufferPiece, score, bands, phase, charge, running, paused;
+var board, piece, bag, nextPiece, bufferPiece, score, bands, phase, charge, running, paused;
 var lastTime, dropAccum, groundedAt, canBuffer, combo, lockResets;
 var best=0, toastTimer=0;
 var statusEl=document.getElementById("status");
@@ -229,12 +247,19 @@ function refillBag(){
   for(i=0;i<source.length;i++)bag.push(copyMatrix(source[i]));
   for(i=bag.length-1;i>0;i--){j=Math.floor(Math.random()*(i+1));t=bag[i];bag[i]=bag[j];bag[j]=t;}
 }
-function makePiece(){
-  var m,e,p;
+
+// Reserve both the shape and energy color in advance. Reading the preview never advances the bag.
+function queueNext(){
   if(!bag.length)refillBag();
-  m=bag.shift();
-  e=Math.floor(Math.random()*palette.length);
-  p={m:m,e:e,x:Math.floor((COLS-m[0].length)/2),y:0};
+  nextPiece={m:bag.shift(),e:Math.floor(Math.random()*palette.length)};
+}
+function spawnCandidate(cluster){
+  return {m:copyMatrix(cluster.m),e:cluster.e,x:Math.floor((COLS-cluster.m[0].length)/2),y:0};
+}
+function makePiece(){
+  if(!nextPiece)queueNext();
+  var p=spawnCandidate(nextPiece);
+  queueNext();
   return p;
 }
 function collides(p,dx,dy,m){
@@ -267,6 +292,7 @@ function updateUI(){
   saveBest();
   byId("score").innerHTML=String(score);
   byId("best").innerHTML=String(best);
+  byId("mobileBest").textContent=String(best);
   byId("bands").innerHTML=String(bands);
   byId("phase").innerHTML=String(phase);
   byId("combo").innerHTML=combo>=0?("×"+(combo+1)):"—";
@@ -277,7 +303,7 @@ function updateUI(){
   var bufferButton=document.querySelector('[data-a="buffer"]');
   bufferButton.disabled=!running||paused||!canBuffer||charge<20;
   byId("bufferStatus").textContent=(bufferPiece?"Stored":"Empty")+" • "+(!canBuffer?"used this turn":charge<20?"needs charge":"ready");
-  drawBuffer();dirty=true;if(running&&!paused)statusEl.textContent="Reactor online • Phase "+phase;
+  drawBuffer();drawNext();dirty=true;if(running&&!paused)statusEl.textContent="Reactor online • Phase "+phase;
   byId("purge").className=!byId("purge").disabled?"btn ready":"btn";
   var mobilePurge=document.querySelector('[data-a="purge"]');mobilePurge.disabled=byId("purge").disabled;mobilePurge.className="btn mobile-purge"+(mobilePurge.disabled?"":" ready");
   start=phaseStart(phase);end=phaseEnd(phase);
@@ -294,7 +320,8 @@ function clearBands(){
     if(ok)full.push(r);
   }
   if(!full.length){combo=-1;return;}
-  flashes=full.map(function(row){return {row:row,until:simTime+400};});
+  // Snapshot actual cleared colors before the rows are removed; visuals never delay gameplay.
+  var bandEffect=addBandEffects(full.map(function(row){return {row:row,colors:board[row].slice()};}),"band");
   for(r=0;r<ROWS;r++)if(full.indexOf(r)===-1)kept.push(board[r]);
   while(kept.length<ROWS)kept.unshift(emptyRow());
   board=kept;
@@ -302,11 +329,12 @@ function clearBands(){
   base=([0,140,390,720,1100][Math.min(n,4)]||1400)*phase;
   bonus=combo>0?combo*90*phase:0;
   score+=base+bonus;
+  if(bandEffect)bandEffect.points=base+bonus;
   bands+=n;
   phase=phaseForBands(bands);
   charge=Math.min(100,charge+[0,14,31,52,76][Math.min(n,4)]+Math.max(0,combo)*3);
-  if(n>=1)showToast(n+" BAND"+(n===1?"":"S")+" STABILIZED",900);
-  if(combo>0)showToast("CHAIN ×"+(combo+1),800);
+  if(n>=1)showToast(n+" BAND"+(n===1?"":"S")+" STABILIZED"+(combo>0?" • CHAIN ×"+(combo+1):""),900);
+  // Keep the promised next cluster; refresh only the remaining bag for the newly unlocked library.
   if(oldPhase!==phase){bag=[];if(phase===2)showToast("CORE CROSS ONLINE",1800);else showToast("PHASE "+phase+" ONLINE",1400);}
 }
 
@@ -348,11 +376,11 @@ function hardDrop(){
 }
 function useBuffer(){
   if(!running||paused||!canBuffer||charge<20)return;
-  if(!bufferPiece&&!bag.length)refillBag();
-  var incoming=bufferPiece||{m:bag[0],e:Math.floor(Math.random()*palette.length)};
-  var candidate={m:copyMatrix(incoming.m),e:incoming.e,x:Math.floor((COLS-incoming.m[0].length)/2),y:0};
+  if(!nextPiece)queueNext();
+  var incoming=bufferPiece||nextPiece;
+  var candidate=spawnCandidate(incoming);
   if(collides(candidate,0,0,candidate.m)){showToast("BUFFER BLOCKED",1000);return;}
-  if(!bufferPiece)bag.shift();
+  if(!bufferPiece)queueNext();
   bufferPiece={m:copyMatrix(piece.m),e:piece.e};
   piece=candidate;charge-=20;canBuffer=false;resetPieceTiming();showToast("BUFFER SHIFT",750);updateUI();
 }
@@ -366,17 +394,19 @@ function corePurge(){
   // Removing a row shifts material above it downward. Find a legal position or leave state unchanged.
   while(piece.y>0&&collides(piece,0,0,piece.m))piece.y--;
   if(collides(piece,0,0,piece.m)){board=original;piece.y=previousY;showToast("PURGE BLOCKED",900);return;}
-  flashes=[{row:bestRow,until:simTime+400}];charge=0;score+=350*phase;
+  var purgeEffect=addBandEffects([{row:bestRow,colors:original[bestRow].slice()}],"purge");
+  if(purgeEffect)purgeEffect.points=350*phase;
+  charge=0;score+=350*phase;
   groundedAt=grounded()?simTime:null;showToast("CORE PURGE",1000);updateUI();
 }
 function gameOver(){
-  running=false;paused=false;held={};gesture=null;saveBest();dirty=true;
+  running=false;paused=false;held={};gesture=null;flashes=[];saveBest();dirty=true;
   byId("final").textContent="Score "+score+" • "+bands+" bands • Best "+best;
   byId("over").className="show";byId("pauseCover").className="";statusEl.textContent="Reactor offline";
   updateUI();
 }
 function restart(){
-  board=makeBoard();bag=[];bufferPiece=null;score=0;bands=0;phase=1;charge=25;running=true;paused=false;simTime=0;
+  board=makeBoard();bag=[];nextPiece=null;nextRenderedKey="";bufferPiece=null;score=0;bands=0;phase=1;charge=25;running=true;paused=false;simTime=0;
   canBuffer=true;combo=-1;held={};gesture=null;flashes=[];refillBag();piece=makePiece();resetPieceTiming();
   byId("over").className="";byId("pauseCover").className="";byId("pause").textContent="Pause";lastTime=nowMs();
   updateUI();statusEl.textContent="Reactor online • Phase 1";showToast("PHASE 1 • STABLE",800);draw();
@@ -404,14 +434,82 @@ function drawNode(gx,gy,e,guide,lockFrac){
   ctx.drawImage(sprite(e),gx*CELL,gy*CELL);
   if(lockFrac>=0){ctx.strokeStyle="#effbff";ctx.lineWidth=2;ctx.beginPath();ctx.arc(cx,cy,17,-Math.PI/2,-Math.PI/2+Math.PI*2*(1-lockFrac));ctx.stroke();}
 }
-function drawBuffer(){
-  [bufferCtx,mobileBufferCtx].forEach(function(bufferCtx){
-  if(!bufferCtx)return;
-  bufferCtx.clearRect(0,0,128,64);
-  if(!bufferPiece){bufferCtx.fillStyle="#89a8be";bufferCtx.font="12px Arial";bufferCtx.textAlign="center";bufferCtx.fillText("Empty",64,36);return;}
-  var m=bufferPiece.m,size=Math.min(28,64/m.length),x=(128-m[0].length*size)/2,y=(64-m.length*size)/2;
-  for(var r=0;r<m.length;r++)for(var c=0;c<m[r].length;c++)if(m[r][c])bufferCtx.drawImage(sprite(bufferPiece.e),x+c*size,y+r*size,size,size);
-  });
+
+function paintMiniCluster(context,cluster,emptyText){
+  if(!context)return;
+  context.clearRect(0,0,128,64);
+  if(!cluster){
+    if(emptyText){context.fillStyle="#89a8be";context.font="12px Arial";context.textAlign="center";context.fillText(emptyText,64,36);}
+    return;
+  }
+  var m=cluster.m,size=Math.min(28,64/m.length,128/m[0].length),x=(128-m[0].length*size)/2,y=(64-m.length*size)/2;
+  context.strokeStyle=palette[cluster.e][1];context.lineCap="round";context.lineWidth=size*.19;context.beginPath();
+  for(var r=0;r<m.length;r++)for(var c=0;c<m[r].length;c++)if(m[r][c]){
+    var cx=x+(c+.5)*size,cy=y+(r+.5)*size;
+    if(m[r][c+1]){context.moveTo(cx,cy);context.lineTo(cx+size,cy);}
+    if(m[r+1]&&m[r+1][c]){context.moveTo(cx,cy);context.lineTo(cx,cy+size);}
+  }context.stroke();
+  for(r=0;r<m.length;r++)for(c=0;c<m[r].length;c++)if(m[r][c])context.drawImage(sprite(cluster.e),x+c*size,y+r*size,size,size);
+}
+function drawBuffer(){[bufferCtx,mobileBufferCtx].forEach(function(context){paintMiniCluster(context,bufferPiece,"Empty");});}
+function drawNext(){
+  var upcoming=running?nextPiece:null;
+  var key=JSON.stringify(upcoming);
+  if(key===nextRenderedKey)return;
+  nextRenderedKey=key;
+  paintMiniCluster(nextCtx,upcoming,"");
+  var name=upcoming?clusterNames[shapes.findIndex(function(s){return JSON.stringify(s)===JSON.stringify(upcoming.m);})]:"";
+  nextCanvas.setAttribute("aria-label",upcoming?"Next cluster: "+colorNames[upcoming.e]+" "+name:"No upcoming cluster");
+}
+
+// Bounded visual-only effects; coordinates refer to the row before collapse.
+// Avoid per-particle allocation, gradients, blur and RNG calls inside the frame loop.
+function addBandEffects(rows,kind){
+  if(reduced)return;
+  var duration=kind==="purge"?540:620;
+  for(var i=0;i<rows.length;i++){
+    flashes.push({row:rows[i].row,colors:rows[i].colors,kind:kind,started:simTime,until:simTime+duration,points:0});
+  }
+  if(flashes.length>8)flashes=flashes.slice(-8);
+  dirty=true;return flashes[flashes.length-1];
+}
+function drawBandEffects(){
+  if(reduced||!flashes.length)return;
+  ctx.save();
+  for(var i=0;i<flashes.length;i++){
+    var f=flashes[i],t=Math.min(1,Math.max(0,(simTime-f.started)/(f.until-f.started))),fade=1-t,cy=f.row*CELL+20;
+    var sweep=Math.min(1,t*3.2),width=36+324*(1-Math.pow(1-sweep,3)),half=width/2;
+    // A single expanding energy sweep, not repeated screen flashes.
+    ctx.globalAlpha=.22*fade;ctx.fillStyle=f.kind==="purge"?"#4ee9ff":"#65f3be";
+    ctx.fillRect(180-half,cy-16,width,32);
+    ctx.globalAlpha=.36*fade;ctx.fillRect(180-half,cy-3,width,6);
+    ctx.globalAlpha=.72*fade;ctx.fillStyle="#dcfff6";ctx.fillRect(180-half,cy-1,width,2);
+    for(var c=0;c<COLS;c++){
+      var e=f.colors[c];if(e===null||e===undefined)continue;
+      var cx=c*CELL+20;
+      // The removed modules dissolve from their original positions.
+      if(t<.62){
+        var shrink=40*(1-.69*Math.min(1,t/.62));
+        ctx.globalAlpha=.76*Math.max(0,1-t/.62);ctx.drawImage(sprite(e),cx-shrink/2,cy-shrink/2,shrink,shrink);
+      }
+      ctx.fillStyle=palette[e][0];
+      for(var p=0;p<3;p++){
+        var parity=(c+p+f.row)%2?1:-1,dx=(((c*13+p*17)%29)-14)*t*2.2;
+        var dy=parity*(11+p*8)*t*1.8+10*t*t;
+        var size=(p===0?4:2)*fade+1;
+        ctx.globalAlpha=.80*fade;ctx.fillRect(cx+dx,cy+dy,size,size);
+      }
+    }
+    if(f.points){
+      ctx.globalAlpha=Math.min(1,fade*2);
+      ctx.font="bold 17px Arial";ctx.textAlign="center";ctx.textBaseline="middle";
+      var label="+"+f.points,yy=Math.max(16,cy-22-11*t);
+      var tw=ctx.measureText(label).width;
+      ctx.fillStyle="#06131dee";ctx.fillRect(180-tw/2-8,yy-11,tw+16,22);
+      ctx.fillStyle="#a5ffda";ctx.fillText(label,180,yy);
+    }
+  }
+  ctx.restore();
 }
 function draw(){
   dirty=false;
@@ -421,6 +519,7 @@ function draw(){
   ctx.globalAlpha=.82;
   for(r=0;r<ROWS;r++)for(c=0;c<COLS;c++)if(board[r][c]!==null)drawNode(c,r,board[r][c],false,-1);
   ctx.globalAlpha=1;
+  drawBandEffects();
   if(piece&&running){
     var ghostY=piece.y;while(!collides(piece,0,ghostY-piece.y+1,piece.m))ghostY++;
     if(ghostY!==piece.y)for(r=0;r<piece.m.length;r++)for(c=0;c<piece.m[r].length;c++)if(piece.m[r][c])drawNode(piece.x+c,ghostY+r,piece.e,true,-1);
@@ -434,7 +533,7 @@ function draw(){
     }ctx.stroke();
     for(r=0;r<piece.m.length;r++)for(c=0;c<piece.m[r].length;c++)if(piece.m[r][c])drawNode(piece.x+c,piece.y+r,piece.e,false,frac);
   }
-  if(!reduced)flashes.forEach(function(f){ctx.fillStyle="rgba(101,243,190,"+Math.max(0,(f.until-simTime)/400)*.30+")";ctx.fillRect(0,f.row*CELL,360,CELL);});
+
 }
 function heartbeat(){
   var now=nowMs(),dt=Math.min(80,Math.max(0,now-lastTime));lastTime=now;
