@@ -430,30 +430,219 @@
           padding: 0;
         }
       }
+
+      #paths {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.6cqw;
+        grid-column: 2;
+        grid-row: 1/4;
+      }
+      #paths button {
+        padding: 0.9cqw 0.3cqw;
+        font-size: 1.6cqw;
+        line-height: 1.6;
+      }
+      #mission {
+        position: absolute;
+        right: 2%;
+        top: 11%;
+        border-radius: 8px;
+        background: #101934ed;
+        color: #ffe876;
+        padding: 0.6cqw;
+        font: bold 1.55cqw monospace;
+      }
+      #career {
+        position: absolute;
+        right: 2%;
+        bottom: 3%;
+        font: bold 1.3cqw monospace;
+        background: #151633d9;
+        padding: 0.7cqw;
+        border-radius: 6px;
+      }
+      #extras {
+        display: contents;
+      }
+      footer:has(#jump[hidden]) #extras {
+        display: none;
+      }
+      footer button {
+        padding: 8px 12px;
+      }
+      footer span {
+        flex: 1;
+        min-width: 240px;
+      }
+      #notice {
+        top: 17%;
+        font-size: 1.7cqw;
+      }
+      @container (max-width:740px) {
+        #paths {
+          width: 100%;
+        }
+        #paths button {
+          font-size: 14px;
+        }
+        #career {
+          font-size: 2cqw;
+        }
+        footer button {
+          padding: 9px 7px;
+        }
+        #mission {
+          font-size: 2.5cqw;
+        }
+        #notice {
+          font-size: 2.5cqw;
+          top: 21%;
+        }
+      }
+
+      #career {
+        pointer-events: none;
+      }
+      #guide {
+        width: min(640px, 94vw);
+        max-height: 88dvh;
+        background: #121d3b;
+        color: white;
+        border: 2px solid #635fa9;
+        border-radius: 18px;
+        line-height: 1.5;
+        padding: 24px;
+      }
+      #guide::backdrop {
+        background: #05091ec9;
+      }
+      #guide h2 {
+        font-size: 24px;
+      }
+      #guide button {
+        float: right;
+      }
+      #guide p {
+        margin: 12px 0;
+      }
+      #guide b {
+        color: #63f0d0;
+      }
+      #guideKey {
+        font-size: 14px;
+      }
+      #mission {
+        font-size: 1.48cqw;
+      }
+      #push,
+      #brake {
+        touch-action: none;
+        user-select: none;
+      }
+      @container (max-width:740px) {
+        #career {
+          top: 3%;
+          bottom: auto;
+          right: 1%;
+          font-size: 2cqw;
+        }
+        #home {
+          padding: 4cqw;
+        }
+        #home p {
+          margin: 1cqw 0;
+        }
+        nav {
+          gap: 1cqw;
+          font-size: 2.85cqw;
+        }
+        nav > * {
+          padding: 1.5cqw 1.8cqw;
+        }
+        #mission {
+          font-size: 2.1cqw;
+        }
+        header a {
+          width: 100%;
+        }
+        footer span {
+          min-width: 100%;
+        }
+        #stage:has(#paths:not([hidden])) canvas {
+          width: 162%;
+          margin-left: -31%;
+          margin-bottom: -22%;
+        }
+      }
     </style>
   </head>
   <body>
     <main id="app">
       <header>
         <a href="/arcade-review-games/">← Teach Arcade / Review Games</a
+        ><button id="guideKey">How to play</button
         ><button id="sound">Sound off</button
         ><button id="full">Full screen</button
         ><button id="pause" hidden>Pause</button>
       </header>
+      <dialog id="guide">
+        <button class="go" id="closeGuide">Done</button>
+        <h2>Skater handbook</h2>
+        <p>
+          <b>Pick a line.</b> Street has gentler hills. Skyline adds more rails.
+          Secret has bigger drops and jumps. Calculate the slope and build the
+          ramp to enter. Score three moves to earn your route bonus.
+        </p>
+        <p>
+          <b>Carry speed.</b> Hold → to push, ← to brake. Release → just before
+          the end of a driveway for extra air. Hold Push or Brake on a
+          touchscreen. Press Shift for turbo.
+        </p>
+        <p>
+          <b>Time your tricks.</b> Jump with Space or tap the street. In the
+          air, press Space for a kickflip, X for a 360 or Z for a backflip. Use
+          ↓ to slide under drones. Land on rails to grind.
+        </p>
+        <p>
+          <b>Score.</b> Clear an obstacle or catch a ring and land cleanly.
+          Extra jump presses spoil the trick. Change tricks to keep your combo.
+          Turbo clears obstacles without trick points.
+        </p>
+        <p>
+          <b>Medals.</b> Deliver with E near a mailbox. Beat the school bell in
+          39 skating seconds with three scored moves. Chain four moves at the
+          park. Clear six downtown hazards. Flip into the star on Hillcrest.
+          Finish with three different tricks in the skatepark.
+        </p>
+        <p>
+          <b>Gear.</b> Finish with eight first-try stops for Scholar, earn a
+          medal for Blaze, or find the star for Aurora. Styles, medals and your
+          best score stay in this browser.
+        </p>
+        <p id="badges"></p>
+      </dialog>
       <div id="stage">
         <canvas
           width="1000"
           height="500"
           aria-label="Skate right automatically. Jump over cones and collect gold. At gaps, solve for the missing ramp."
         ></canvas>
+        <div id="mission" hidden></div>
         <section id="home">
+          <div id="career"></div>
           <small>TA / NEIGHBORHOOD RUN &nbsp; 01</small>
           <h1>Slope Street<span>Sprint</span></h1>
           <p>
-            Skate six blocks. Design your ramps.<br />Land tricks and master
-            rise over run.
+            Pick your route. Build the ramp.<br />Six missions. One skate
+            championship.
           </p>
           <nav>
+            <select
+              id="kit"
+              title="Scholar • 8 first tries. Blaze • earn a medal. Aurora • collect a hidden star."
+              aria-label="Skater style"
+            ></select>
             <select id="mode" aria-label="Difficulty">
               <option>Easy</option>
               <option>Medium</option>
@@ -470,6 +659,7 @@
         <section id="panel" hidden aria-label="Ramp challenge">
           <small id="tag"></small>
           <h2 id="prompt"></h2>
+          <div id="paths" hidden></div>
           <div id="build" hidden>
             <output id="reading" aria-live="polite"></output>
             <div>
@@ -493,8 +683,14 @@
         </section>
       </div>
       <footer>
-        <span>Space twice to flip · ↓ slide / dive · → turbo · P pause</span
-        ><button id="turbo" hidden>Turbo →</button
+        <span
+          >Hold → to push · ← brake · Release → at ramp · Space jump / flip · X
+          spin · Z backflip · E deliver · Shift turbo · P pause</span
+        ><span id="extras"
+          ><button id="brake">Brake ←</button><button id="push">Push →</button
+          ><button id="action">E / Spin</button
+          ><button id="backflip">Backflip</button></span
+        ><button id="turbo" hidden>Turbo</button
         ><button id="slide" hidden>Slide ↓</button
         ><button id="jump" class="go" hidden>Jump / Flip ↑</button>
       </footer>
@@ -919,6 +1115,7 @@
           }
         }
         function rider(x, y, scale, tilt, t, air, spin) {
+          const [, shirt, deck, wheel] = outfits[save.kit] || outfits[0];
           c.save();
           c.translate(x, y);
           c.scale(scale, scale);
@@ -939,10 +1136,10 @@
           c.rotate(spin);
           for (let a of [-19, 19]) {
             dot(a, -5, 5, ink);
-            dot(a, -5, 3, gold);
+            dot(a, -5, 3, wheel);
           }
           line(ink, 7, -33, -15, -25, -10, 25, -10, 33, -15);
-          line(mint, 3, -33, -15, -25, -10, 25, -10, 33, -15);
+          line(deck, 3, -33, -15, -25, -10, 25, -10, 33, -15);
           c.restore();
           c.translate(0, bob);
           for (let side of [-1, 1]) {
@@ -955,7 +1152,7 @@
           line(ink, 12, 1, -62, 15, -50, 31, -54);
           line("#b91b59", 7, 1, -62, 15, -50, 31, -54);
           poly(ink, -24, -39, -16, -65, 5, -73, 15, -59, 2, -36);
-          poly(pink, -20, -44, -12, -64, 4, -69, 11, -59, 0, -41);
+          poly(shirt, -20, -44, -12, -64, 4, -69, 11, -59, 0, -41);
           line(ink, 13, -6, -60, -27, -52, -40, -59);
           line("#ff6358", 8, -6, -60, -27, -52, -40, -59);
           line(gold, 4, -20, -53, -23, -59);
@@ -984,7 +1181,12 @@
           rect(17, -70, 6, 2, white);
           c.restore();
         }
-        const pick = (a) => a[Math.floor(Math.random() * a.length)];
+        // Separate course randomization from visual particles so input cannot change later obstacles.
+        let courseSeed = 1;
+        function pick(a) {
+          courseSeed = (Math.imul(courseSeed, 1664525) + 1013904223) >>> 0;
+          return a[Math.floor((courseSeed / 4294967296) * a.length)];
+        }
         function frac(a, b) {
           if (!b) return "Undefined";
           if (!a) return "0";
@@ -1015,9 +1217,9 @@
           audio,
           attempts,
           elapsed;
-        const span = 5260,
+        const span = 15200,
           unit = 40,
-          gate = (i) => 4830 + i * span;
+          gate = (i) => 65 + i * span;
         const concepts = [
           "Uphill",
           "Downhill",
@@ -1032,7 +1234,7 @@
           "Linear equations",
           "Linear equations",
         ];
-        function challenge(i, previous) {
+        function challenge(i, previous, target) {
           const skill = concepts[i],
             phase = i < 4 ? "Practice" : i < 8 ? "Apply" : "Master";
           const sign = [1, -1, 1, 0, -1, 1, -1, 0, -1, 1, 1, -1][i];
@@ -1040,7 +1242,9 @@
           for (let run of [3, 4, 5, 6])
             for (let a of [1, 2, 3]) {
               const rise = a * sign;
-              if (i === 0 && 3 * a === run) continue;
+              if (i % 2 === 0 && run < 4) continue;
+              if (previous && i % 2 === 0 && a !== Math.abs(previous.rise))
+                continue;
               if (a >= run || (difficulty === 0 && run === 5)) continue;
               if (
                 previous &&
@@ -1051,10 +1255,12 @@
                 continue;
               options.push({ run, rise });
             }
-          const { run, rise } = pick(options),
+          const { run, rise } = target || pick(options),
             m = frac(rise, run);
-          const x = i >= 8 ? -pick([1, 2, 3]) : pick([0, 1, 2]);
-          let y = pick(i >= 8 ? [-4, -2, -1] : [1, 2, 3, 4]);
+          const x =
+            target?.x ??
+            (i >= 10 ? 0 : i >= 8 ? -pick([1, 2, 3]) : pick([0, 1, 2]));
+          let y = target?.y ?? pick(i >= 8 ? [-4, -2, -1] : [1, 2, 3, 4]);
           if (previous && y === previous.y) y += i >= 8 ? -1 : 1;
           const pt = (a, b) => "(" + a + ", " + b + ")",
             A = pt(x, y),
@@ -1075,7 +1281,10 @@
             run +
             (m === rise + "/" + run ? "" : " = " + m) +
             ".";
-          if (i < 2)
+          if (i === 0)
+            prompt =
+              "From " + A + " to " + B + ", find the signed changes and slope.";
+          if (i === 1)
             prompt =
               "The bridge " +
               (i ? "drops " : "climbs ") +
@@ -1152,6 +1361,34 @@
               run +
               " = " +
               rise +
+              ". Landing y = " +
+              y +
+              " + (" +
+              rise +
+              ") = " +
+              (y + rise) +
+              ".";
+          }
+          if (i === 6) {
+            prompt =
+              "From y = " +
+              y +
+              ", drop " +
+              -rise +
+              " over " +
+              run +
+              " right. Find slope and landing height.";
+            fields = ["Slope", "Final y"];
+            answers = [m, y + rise];
+            hint =
+              "Use negative rise for the drop. Divide by the run, then add the signed rise to the starting height.";
+            why =
+              "Slope = " +
+              rise +
+              "/" +
+              run +
+              " = " +
+              m +
               ". Landing y = " +
               y +
               " + (" +
@@ -1286,7 +1523,7 @@
             ? "Exit full screen"
             : "Full screen");
         function hud() {
-          $("#district").textContent = zones[Math.min(5, idx >> 1)];
+          $("#district").textContent = zones[district()];
           $("progress").value = idx;
           $("#count").textContent = idx + "/12 stops";
           $("#points").textContent = score + " pts";
@@ -1298,6 +1535,374 @@
           $("#notice").textContent = msg;
           tipTime = time;
         }
+        const names = ["Street", "Skyline", "Secret"];
+        const colors = ["#67f9d6", "#81c7ff", "#ffe36b"];
+        const rewards = [100, 250, 500];
+        const districtGoals = [
+          "Deliver 3 papers • E at mailboxes",
+          "Beat the bell",
+          "Chain 4 different moves",
+          "Clear 6 barriers",
+          "Find the hidden star",
+          "Land 3 different tricks",
+        ];
+        const trials = [
+          "Paper route",
+          "School dash",
+          "Park jam",
+          "Roadworks",
+          "Hill hunt",
+          "Championship",
+        ];
+        const outfits = [
+          ["Classic", pink, mint, gold],
+          ["Scholar", "#21c6eb", "#fff5cc", "#ff9c31"],
+          ["Blaze", "#ff733e", "#ffe33d", "#fc3c65"],
+          ["Aurora", "#9776ff", "#6effc5", "#fff5a3"],
+        ];
+        let save = { best: 0, medals: [], unlocks: [0], stars: 0, kit: 0 };
+        try {
+          Object.assign(
+            save,
+            JSON.parse(localStorage.getItem("slope.street.v5") || "{}"),
+          );
+        } catch {}
+        let resumeGuide = false;
+        $("#guideKey").onclick = () => {
+          resumeGuide = state === "run";
+          if (resumeGuide) pause();
+          $("#badges").textContent =
+            "Medals earned • " +
+            (save.medals.map((i) => zones[i]).join(", ") || "None yet");
+          $("#guide").showModal();
+        };
+        $("#closeGuide").onclick = () => $("#guide").close();
+        $("#guide").onclose = () => {
+          if (resumeGuide && state === "paused" && !document.hidden) pause();
+          $("#guideKey").blur();
+        };
+        function persist() {
+          try {
+            localStorage.setItem("slope.street.v5", JSON.stringify(save));
+          } catch {}
+        }
+        function locker() {
+          const selector = $("#kit");
+          selector.replaceChildren();
+          outfits.forEach(([name], i) => {
+            const o = new Option(name, i);
+            o.disabled = !save.unlocks.includes(i);
+            if (o.disabled) o.text += " 🔒";
+            selector.add(o);
+          });
+          selector.value = save.kit;
+          $("#career").textContent =
+            "Best " +
+            save.best +
+            "   •   " +
+            save.medals.length +
+            "/6 medals   •   " +
+            save.stars +
+            " stars";
+        }
+        $("#kit").onchange = (e) => {
+          save.kit = Number(e.target.value);
+          persist();
+        };
+        locker();
+        const held = new Set();
+        let runStats,
+          mission,
+          course,
+          choices,
+          rank,
+          legClock,
+          push,
+          brake,
+          foot,
+          airMove,
+          cleanJump,
+          contact,
+          historyMoves,
+          lastJump,
+          jumpHits,
+          perfect,
+          launch,
+          started,
+          runStars;
+        function district() {
+          return Math.min(5, Math.max(0, idx - 1) >> 1);
+        }
+        function goal() {
+          return [
+            Math.min(3, mission.mail) + "/3 papers • E",
+            Math.max(0, Math.ceil(39 - mission.time)) + "s to bell",
+            Math.min(4, mission.chain) + "/4 combo",
+            Math.min(6, mission.clears) + "/6 clears",
+            mission.star ? "Star found" : "Find the star",
+            Math.min(3, mission.tricks.size) + "/3 tricks",
+          ][district()];
+        }
+        function earned() {
+          return [
+            mission.mail >= 3,
+            mission.time <= 39 && mission.moves >= 3,
+            mission.chain >= 4,
+            mission.clears >= 6,
+            mission.star,
+            mission.tricks.size >= 3,
+          ][district()];
+        }
+        function endMission() {
+          const d = district(),
+            win = earned();
+          if (win) {
+            score += 750;
+            hud();
+          }
+          if (win && !save.medals.includes(d)) save.medals.push(d);
+          if (win && !save.unlocks.includes(2)) save.unlocks.push(2);
+          runStats.push(
+            zones[d] +
+              " • " +
+              names[rank] +
+              " • " +
+              (win ? "Medal earned" : "Practice") +
+              " • " +
+              goal(),
+          );
+          persist();
+        }
+        function replaceGate(q) {
+          q.base = route[idx].base;
+          route[idx] = q;
+          for (let i = idx + 1; i < 12; i++)
+            route[i].base = route[i - 1].base - route[i - 1].rise * unit;
+        }
+        function fork() {
+          const q = route[idx],
+            sign = Math.sign(q.rise);
+          choices = [1, 2, 3].map((h) =>
+            challenge(idx, null, {
+              run: q.run,
+              rise: h * sign,
+              x: q.x,
+              y: q.y,
+            }),
+          );
+          showPanel(
+            "fork",
+            "MISSION " + (idx / 2 + 1) + " / 6   •   " + trials[idx / 2],
+            districtGoals[idx / 2],
+            "Pick a landing. Calculate its slope. Score 3 moves for the route bonus.",
+          );
+          const el = $("#paths");
+          el.replaceChildren();
+          choices.forEach((v, i) => {
+            const b = document.createElement("button");
+            b.style.color = colors[i];
+            b.innerHTML =
+              names[i] +
+              "<br><strong>(" +
+              (v.x + v.run) +
+              ", " +
+              (v.y + v.rise) +
+              ")</strong><br>+" +
+              rewards[i];
+            b.onclick = () => {
+              rank = i;
+              replaceGate(v);
+              record.entries.push("Route • " + names[i]);
+              beginProblem();
+            };
+            el.append(b);
+          });
+          el.firstChild.focus({ preventScroll: true });
+        }
+        function routeMap() {
+          const q = choices[0],
+            s = Math.sign(q.rise);
+          const x = 326,
+            y = s > 0 ? 302 : 112;
+          street(-10, y, x, y);
+          rider(x - 95, y, 1, 0, 0, 0, 0);
+          rect(276, 54, 470, 296, "#0a1834f5");
+          for (let i = 0; i <= q.run; i++)
+            line("#345073", 1, x + 40 * i, 86, x + 40 * i, 325);
+          for (let i = 0; i < 4; i++)
+            line("#345073", 1, 292, y - s * i * 40, 720, y - s * i * 40);
+          dot(x, y, 8, white);
+          label("A (" + q.x + ", " + q.y + ")", x + 28, y + s * 25, 17, white);
+          choices.forEach((v, i) => {
+            const X = x + 40 * q.run,
+              Y = y - 40 * v.rise;
+            dot(X, Y, 9, colors[i]);
+            line(colors[i], 4, X, Y, 724, Y);
+            label(
+              names[i] + " (" + (q.x + q.run) + ", " + (q.y + v.rise) + ")",
+              (X + 724) / 2,
+              Y - 10,
+              15,
+              colors[i],
+            );
+          });
+        }
+        function buildLeg() {
+          course = idx - 1;
+          legClock = 0;
+          items = [];
+          held.clear();
+          push = 0;
+          foot = false;
+          launch = 0;
+          lastJump = -5;
+          jumpHits = 0;
+          airMove = "";
+          contact = false;
+          if (course % 2 === 0) {
+            mission = {
+              mail: 0,
+              time: 0,
+              moves: 0,
+              chain: 0,
+              clears: 0,
+              star: false,
+              tricks: new Set(),
+            };
+          }
+          const d = district();
+          const sets = [
+            ["cone", "ball", "drive", "drone", "can", "spray", "rail", "cone"],
+            ["drive", "rail", "drone", "rail", "ball", "drive", "can", "rail"],
+            [
+              "drive",
+              "drone",
+              "rail",
+              "spray",
+              "drive",
+              "rail",
+              "can",
+              "drone",
+            ],
+          ];
+          for (let j = 0; j < 16; j++) {
+            const x = gate(course) + 1040 + j * 865 + pick([-35, 0, 35]);
+            let kind = sets[rank][(j + course) % 8];
+            if (j % 4 === 3) kind = layouts[course][j >> 2];
+            if (d === 5 && j % 3 === 0) kind = j % 2 ? "rail" : "drive";
+            if (d === 3 && j % 4 === 0) kind = "can";
+            if (d === 0 && j % 5 === 2) kind = "mail";
+            if (d === 4 && j === 10) kind = "star";
+            if (d === 5 && course === 11 && (j === 7 || j === 8)) continue;
+            items.push({ x, kind });
+            if (kind === "drive") items.push({ x: x + 230, ring: true });
+            if (kind === "mail" || kind === "star") continue;
+            for (let n = -2; n <= 2; n++)
+              items.push({
+                x: x + n * 60,
+                h:
+                  kind === "drone"
+                    ? 24
+                    : kind === "rail"
+                      ? 98
+                      : kind === "drive"
+                        ? 95 + n * 34
+                        : 125 - n * n * 17,
+              });
+          }
+          $("#mission").hidden = false;
+          $("#action").textContent = d === 0 ? "Deliver / Spin" : "360°";
+          const title = names[rank] + " • " + districtGoals[d];
+          notice(title, 1.65);
+          updateGoal();
+        }
+        function updateGoal() {
+          const status =
+            names[rank] +
+            "  /  " +
+            goal() +
+            (mission.moves >= 3 ? "  ✓ +" + rewards[rank] : "");
+          if ($("#mission").textContent !== status)
+            $("#mission").textContent = status;
+        }
+        function deliver() {
+          if (state !== "run" || district() !== 0) return;
+          const box = items.find(
+            (o) =>
+              o.kind === "mail" && !o.hit && o.x > pos - 45 && o.x < pos + 255,
+          );
+          if (!box) return;
+          box.hit = true;
+          mission.mail++;
+          trick("Delivery", 90);
+          updateGoal();
+        }
+        function stunt(which) {
+          if (state !== "run" || !height || rail || spin || diving) return;
+          if (which === "Backflip" && height < 45) {
+            notice("Get more air first", 0.5);
+            return;
+          }
+          airMove = which;
+          spin = 0.001;
+          tone(545);
+        }
+        function release() {
+          if (state !== "run") return;
+          if (
+            items.some(
+              (o) => o.kind === "drive" && o.x >= pos && o.x - pos < 130,
+            )
+          )
+            launch = 0.24;
+        }
+        function controlsOff() {
+          held.clear();
+          launch = 0;
+        }
+        window.addEventListener("blur", controlsOff);
+        document.addEventListener("keyup", (e) => {
+          if (["ArrowRight", "KeyD"].includes(e.code) && held.has("push"))
+            release();
+          if (["ArrowRight", "KeyD"].includes(e.code)) held.delete("push");
+          if (["ArrowLeft", "KeyA"].includes(e.code)) held.delete("brake");
+        });
+        for (const key of ["push", "brake"]) {
+          const el = $("#" + key);
+          el.onpointerdown = (e) => {
+            e.preventDefault();
+            el.setPointerCapture(e.pointerId);
+            held.add(key);
+          };
+          el.onlostpointercapture = () => {
+            if (key === "push") release();
+            held.delete(key);
+          };
+        }
+        $("#action").onclick = () => {
+          if (district() === 0 && !height) deliver();
+          else stunt("360");
+        };
+        $("#backflip").onclick = () => stunt("Backflip");
+        function speedKey(e) {
+          if (state !== "run" || e.ctrlKey || e.altKey || e.metaKey)
+            return false;
+          const code = e.code;
+          if (["ArrowRight", "KeyD", "KeyA", "ArrowLeft"].includes(code)) {
+            held.add(["KeyA", "ArrowLeft"].includes(code) ? "brake" : "push");
+            e.preventDefault();
+            return true;
+          }
+          if (e.repeat) return false;
+          if (code === "KeyE") deliver();
+          else if (code === "KeyX") stunt("360");
+          else if (code === "KeyZ") stunt("Backflip");
+          else if (code === "ShiftLeft" || code === "ShiftRight") burst();
+          else return false;
+          e.preventDefault();
+          return true;
+        }
+
         const pace = [685, 760, 835];
         const turboButton = $("#turbo");
         let rings = 0,
@@ -1369,6 +1974,19 @@
           ["drive", "rail", "drive", "rail"],
         ];
         function start() {
+          courseSeed = Math.floor(Math.random() * 4294967296);
+          rank = 0;
+          course = -1;
+          mission = null;
+          runStats = [];
+          runStars = perfect = 0;
+          historyMoves = [];
+          foot = false;
+          push = 0;
+          lastJump = -5;
+          jumpHits = 0;
+          airMove = "";
+
           particles = [];
           diving = false;
           energy = 100;
@@ -1386,30 +2004,6 @@
           route.forEach((q, i) => {
             q.base = base;
             base -= q.rise * unit;
-            for (let j = 0; j < 6; j++) {
-              let center = gate(i) - 4130 + j * 720 + pick([-35, 0, 35]);
-
-              const kind =
-                j < 4
-                  ? layouts[i][j]
-                  : j === 4
-                    ? pick(["rail", "drive", "ball"])
-                    : pick(i < 2 ? ["cone", "can"] : ["drone", "can", "spray"]);
-              items.push({ x: center, kind });
-              if (kind === "drive") items.push({ x: center + 230, ring: true });
-              for (let n = -2; n <= 2; n++)
-                items.push({
-                  x: center + n * 60,
-                  h:
-                    kind === "drone"
-                      ? 24
-                      : kind === "rail"
-                        ? 98
-                        : kind === "drive"
-                          ? 95 + n * 34
-                          : 125 - n * n * 17,
-                });
-            }
           });
           pos =
             score =
@@ -1452,9 +2046,16 @@
           phaseStart = performance.now();
           trial = null;
           $("#panel").hidden = false;
+          $("#paths").hidden = mode !== "fork";
+          $("#mission").hidden = true;
+          controlsOff();
           for (const el of ["#pause", "#slide", "#jump", "#turbo"])
             $(el).hidden = true;
-          $("#tag").textContent = title;
+          $("#tag").textContent =
+            title +
+            (idx % 2 === 0 && ["calc", "build"].includes(mode)
+              ? " • " + names[rank]
+              : "");
           $("#prompt").textContent = question;
           $("#feedback").textContent = feedback;
           $("#calc").hidden = mode !== "calc";
@@ -1507,7 +2108,8 @@
             entries: [],
             initialMath: null,
           };
-          beginProblem();
+          if (idx % 2 === 0) fork();
+          else beginProblem();
         }
         function beginProblem() {
           const q = route[idx];
@@ -1644,25 +2246,29 @@
             return;
           }
           const prompt =
-            idx === 9
-              ? "Build the same line going right " + q.run + " units."
-              : idx === 4
-                ? "Model the " +
-                  -q.rise * 2 +
-                  " m drop over " +
-                  q.run * 2 +
-                  " m at half scale."
-                : idx >= 10
-                  ? "Use your slope from the intercept. Go right " + q.run + "."
-                  : idx === 5 || idx === 6
-                    ? "Build the ramp at m = " +
-                      q.m +
-                      " over " +
+            idx === 6
+              ? "Build the descent. " + q.prompt.split(". ")[0] + "."
+              : idx === 9
+                ? "Build the same line going right " + q.run + " units."
+                : idx === 4
+                  ? "Model the " +
+                    -q.rise * 2 +
+                    " m drop over " +
+                    q.run * 2 +
+                    " m at half scale."
+                  : idx >= 10
+                    ? "Use your slope from the intercept. Go right " +
                       q.run +
-                      " units."
-                    : "Build the ramp for this trip. " +
-                      q.prompt.split(". ")[0] +
-                      ".";
+                      "."
+                    : idx === 5 || idx === 6
+                      ? "Build the ramp at m = " +
+                        q.m +
+                        " over " +
+                        q.run +
+                        " units."
+                      : "Build the ramp for this trip. " +
+                        q.prompt.split(". ")[0] +
+                        ".";
           showPanel(
             "build",
             heading(q) + "   •   BUILD",
@@ -1767,7 +2373,7 @@
             state = "run";
             for (const id of ["#pause", "#slide", "#jump", "#turbo"])
               $(id).hidden = false;
-            notice("→ Turbo is ready! Tricks refill it.", 2);
+            ask();
             return;
           }
           if (state === "worked" || state === "retry") {
@@ -1785,16 +2391,26 @@
           idx++;
           boost = record.errors ? 0 : 2.4;
           if (!record.errors) charge(35);
-          if (idx % 2 === 0 && idx < 12) neighborhood(idx / 2);
+          if (idx % 2 === 1) neighborhood(district());
           hud();
           notice(
             (idx === 8 ? "Lift cleared" : "m = " + route[idx - 1].m) +
               (boost ? "   ⚡ BOOST" : ""),
             1.1,
           );
+          buildLeg();
+          if (idx % 2 === 1) hud();
         };
         function finish() {
+          endMission();
           state = "done";
+          $("#mission").hidden = true;
+          if (correct >= 8 && !save.unlocks.includes(1)) save.unlocks.push(1);
+          if (runStars && !save.unlocks.includes(3)) save.unlocks.push(3);
+          save.best = Math.max(save.best, score);
+          save.stars += runStars;
+          persist();
+
           notice("");
           $("#turbo").hidden =
             $("#slide").hidden =
@@ -1815,33 +2431,45 @@
             Grinds: grinds,
             "Turbo bursts": bursts,
             Flips: flips,
-            Gold: coins + "/360",
+            Gold: coins,
+            "Perfect landings": perfect,
+            "Personal best": save.best,
+            "Medals earned":
+              runStats.filter((v) => v.includes("Medal earned")).length + "/6",
             "Ring flips": rings + "/" + items.filter((o) => o.ring).length,
             "Skating time": Math.round(elapsed) + "s",
           };
           const result = {
             game: "Slope Street Sprint",
             mode: $("#mode").value,
-            outcome: "Neighborhood cleared!",
+            outcome:
+              runStats.filter((v) => v.includes("Medal earned")).length === 6
+                ? "Neighborhood champion!"
+                : "Slope course complete",
             metrics: Object.entries(metrics).map(([label, value]) => ({
               label,
               value: String(value),
             })),
-            details: stopRecords.map(
-              (r, i) =>
-                i +
-                1 +
-                ". " +
-                r.skill +
-                " · " +
-                [
-                  "First try",
-                  "Self-corrected",
-                  "Concept hint",
-                  "Worked example + independent recheck",
-                ][r.help] +
-                (r.errors ? " · " + r.errors + " incorrect" : ""),
-            ),
+            details: [
+              "Styles unlocked • " +
+                save.unlocks.map((i) => outfits[i][0]).join(", "),
+              ...runStats,
+              ...stopRecords.map(
+                (r, i) =>
+                  i +
+                  1 +
+                  ". " +
+                  r.skill +
+                  " · " +
+                  [
+                    "First try",
+                    "Self-corrected",
+                    "Concept hint",
+                    "Worked example + independent recheck",
+                  ][r.help] +
+                  (r.errors ? " · " + r.errors + " incorrect" : ""),
+              ),
+            ],
             reportLines: stopRecords.flatMap((r, i) => [
               "",
               "Stop " + (i + 1) + " • " + r.skill,
@@ -1850,6 +2478,7 @@
           };
           function reset() {
             state = "home";
+            locker();
             $("#home").hidden = false;
             $("#hud").hidden = true;
             neighborhood(0);
@@ -1868,6 +2497,7 @@
           }
         }
         function pause() {
+          controlsOff();
           if (!["run", "paused"].includes(state)) return;
           state = state === "run" ? "paused" : "run";
           $("#pause").textContent = state === "run" ? "Pause" : "Resume";
@@ -1884,13 +2514,20 @@
           if (state !== "run") return;
           if (rail) {
             takeoff(700, "Rail exit");
-          } else if (!height) {
+            return;
+          }
+          if (!height) {
+            const target = items.find((o) => !o.hit && o.kind && o.x > pos);
+            const lead = target ? (target.x - pos) / Math.max(1, velocity) : 0;
             takeoff(866);
-          } else if (!spin && vy > -120) {
-            spin = 0.001;
-            tone(540);
-          } else if (vy < 0) {
-            buffer = 0.125;
+            cleanJump = elapsed - lastJump > 0.55 && lead > 0.11 && lead < 0.48;
+            lastJump = elapsed;
+            return;
+          }
+          if (!spin && vy > -120) stunt("Kickflip");
+          else if (spin) {
+            cleanJump = false;
+            jumpHits++;
           }
         }
         $("#jump").onclick = jump;
@@ -1937,6 +2574,10 @@
           const progress = Math.min(1, age * 1.5);
           const grid = (a, b) => [x + a * 40, y - b * 40];
           street(-10, y, x, y);
+          if (state === "fork") {
+            routeMap();
+            return;
+          }
           if (!trial) rider(277, y, 1, 0, t, 0, 0);
           rect(314, 53, 374, 300, "#0b1b35f5");
           for (let i = 0; i <= 7; i++)
@@ -2034,7 +2675,7 @@
             return;
           }
           // Only show quantities supplied in the prompt. No landing preview during independent work.
-          if (idx < 2) {
+          if (idx === 1) {
             line(gold, 3, x, y, ...grid(q.run, 0));
             label("run " + q.run, x + q.run * 20, idx ? 184 : 235, 18, gold);
             const [X, Y] = grid(q.run, q.rise);
@@ -2080,6 +2721,7 @@
           }
         }
         document.addEventListener("keydown", (e) => {
+          if ($("#guide").open) return;
           if (
             e.repeat &&
             ["Space", "ArrowUp", "ArrowDown"].includes(e.code) &&
@@ -2114,17 +2756,7 @@
           if (e.target.matches("input")) {
             return;
           }
-          if (
-            state === "run" &&
-            ["ArrowRight", "KeyD"].includes(e.code) &&
-            !e.ctrlKey &&
-            !e.metaKey &&
-            !e.altKey
-          ) {
-            e.preventDefault();
-            if (!e.repeat) burst();
-            return;
-          }
+          if (speedKey(e)) return;
           if (e.repeat || e.altKey || e.ctrlKey || e.metaKey) return;
           if (state === "run" && ["KeyS", "ArrowDown"].includes(e.code)) {
             e.preventDefault();
@@ -2134,7 +2766,7 @@
           if (
             state === "run" &&
             ["Space", "ArrowUp", "KeyW"].includes(e.code) &&
-            !e.target.matches("button:not(#jump)")
+            !e.target.closest("header")
           ) {
             e.preventDefault();
             jump();
@@ -2149,15 +2781,44 @@
           airTrick = "",
           velocity = 0;
         function trick(name, value) {
-          combo = Math.min(5, combo + 1);
+          const repeat = historyMoves.at(-1) === name;
+          const recent = historyMoves.slice(-3).includes(name);
+          if (repeat) {
+            combo = 0;
+            comboTime = 0;
+            notice("Switch tricks to score", 0.5);
+            hud();
+            return;
+          }
+          historyMoves.push(name);
+          combo = recent ? 1 : Math.min(5, combo + 1);
           maxCombo = Math.max(maxCombo, combo);
-          comboTime = 1.8;
+          mission.chain = Math.max(mission.chain, combo);
+          mission.moves++;
+          if (mission.moves === 3) {
+            score += rewards[rank];
+            spray(gold, 14);
+          }
+          if (
+            [
+              "Kickflip",
+              "360",
+              "Backflip",
+              "Grind",
+              "Low pass",
+              "Ollie",
+            ].includes(name)
+          )
+            mission.tricks.add(name);
+          comboTime = 2.4;
           charge(name === "Grind" ? 27 : 16);
           spray(combo >= 4 ? gold : mint, 8);
-          score += value * combo;
-          notice(name + " ×" + combo + "  +" + value * combo, 0.85);
-          tone(460 + combo * 90);
+          const points = Math.round(value * combo * (recent ? 0.4 : 1));
+          score += points;
+          notice(name + " ×" + combo + "  +" + points, 0.72);
+          tone(440 + combo * 90);
           hud();
+          updateGoal();
         }
         function hit(msg) {
           combo = comboTime = boost = 0;
@@ -2169,19 +2830,59 @@
           hud();
         }
         // Hill profiles are distances from the next gate. Each grade returns to level before the stop.
-        const profile = [-4820, -3700, -2610, -1360, -450];
+        const profile = [
+          -14700, -13400, -12300, -11100, -9900, -8700, -7400, -6300, -5100,
+          -3900, -2650, -1390, -420,
+        ];
+        function anchors(i) {
+          if (i !== 12) return profile;
+          return [
+            ...profile.slice(0, 6),
+            -8110,
+            -8110 + route[10].run * unit,
+            -7400,
+            -6800,
+            -6800 + route[11].run * unit,
+            ...profile.slice(7),
+          ];
+        }
         function elevation(i, x) {
-          if (i > 11) return 0;
-          const d = x - gate(i);
-          if (d <= profile[0] || d >= profile[4]) return 0;
-          const amp = [46, 70, 85, 64, 98, 108][i >> 1] * (i % 2 ? -1 : 1);
-          const values = [0, amp, -amp * 0.35, -amp * 0.72, 0];
+          if (i < 1 || i > 12) return 0;
+          const d = x - gate(i),
+            xp = anchors(i);
+          if (d <= xp[0] || d >= xp.at(-1)) return 0;
+          const amp = [60, 93, 116][rank] * (i % 2 ? -1 : 1);
+          const values = [
+            0,
+            amp,
+            -amp * 0.35,
+            -amp * 0.72,
+            amp * 0.12,
+            0,
+            0,
+            0,
+            -amp,
+            0.44 * amp,
+            -0.5 * amp,
+            amp * 0.8,
+            0,
+          ];
+          if (i === 12)
+            values.splice(
+              6,
+              1,
+              0,
+              -route[10].rise * unit,
+              0,
+              0,
+              -route[11].rise * unit,
+            );
           let j = 1;
-          while (d > profile[j]) j++;
+          while (d > xp[j]) j++;
           return (
             values[j - 1] +
-            ((values[j] - values[j - 1]) * (d - profile[j - 1])) /
-              (profile[j] - profile[j - 1])
+            ((values[j] - values[j - 1]) * (d - xp[j - 1])) /
+              (xp[j] - xp[j - 1])
           );
         }
         function road(x) {
@@ -2201,22 +2902,42 @@
           vy = power;
           height = Math.max(0.1, height);
           airTrick = name;
+          airMove = "";
+          spin = 0;
+          contact = false;
+          jumpHits = 0;
+          cleanJump = !!name;
           tone(390);
         }
         function land() {
           if (diving) {
+            cleanJump = false;
             slideTime = 0.34;
             diving = false;
             spray(mint, 9);
           }
           impact = 0.13;
-          if (spin >= 0.95) {
-            flips++;
+          if (spin && spin < 0.94) {
+            hit("Finish the rotation");
+            cleanJump = false;
+          }
+          if (contact && cleanJump && jumpHits === 0 && !diving) {
+            const name = spin ? airMove : "Ollie";
+            if (spin) flips++;
+            const precise = contact === "perfect";
+            if (contact === "clear" || precise) mission.clears++;
+            if (precise) {
+              perfect++;
+              momentum = Math.min(145, momentum + 55);
+            }
             trick(
-              airTrick ? airTrick + " flip" : "Kickflip",
-              airTrick ? 85 : 40,
+              name,
+              ({ Ollie: 25, Kickflip: 75, 360: 150, Backflip: 300 }[name] ||
+                25) + (precise ? 250 : 0),
             );
-          } else if (airTrick) trick(airTrick, 45);
+          }
+          airMove = "";
+          contact = false;
           spin = vy = 0;
           airTrick = "";
         }
@@ -2232,6 +2953,18 @@
         }
         function step(dt) {
           elapsed += dt;
+          legClock += dt;
+          mission.time += dt;
+          launch -= dt;
+          if (
+            district() === 1 &&
+            Math.floor((mission.time - dt) * 5) !== Math.floor(mission.time * 5)
+          )
+            updateGoal();
+          push +=
+            ((held.has("brake") ? -256 : held.has("push") ? 115 : 0) - push) *
+            Math.min(1, dt * 5);
+
           buffer -= dt;
           impact -= dt;
           if (turbo > 0) {
@@ -2266,12 +2999,19 @@
             grade = (road(pos + 5) - ground) / 5;
           momentum = Math.min(
             115,
-            Math.max(-50, momentum + (grade * 1060 - momentum * 1.55) * dt),
+            Math.max(
+              -50,
+              momentum +
+                (grade * (held.has("push") && grade > 0 ? 1650 : 1060) -
+                  momentum * 1.55) *
+                  dt,
+            ),
           );
           velocity =
             Math.min(
-              1060,
+              1000,
               pace[difficulty] +
+                push +
                 momentum +
                 combo * 12 +
                 (boost > 0 ? 88 : 0) +
@@ -2285,7 +3025,17 @@
           } else if (height) {
             vy -= 3090 * dt;
             height += vy * dt + road(pos) - ground;
-            if (spin) spin = Math.min(1, spin + dt * 5.8);
+            if (spin)
+              spin = Math.min(
+                1,
+                spin +
+                  dt *
+                    (airMove === "Backflip"
+                      ? 3.25
+                      : airMove === "360"
+                        ? 4.4
+                        : 5.8),
+              );
             if (height <= 0) {
               height = 0;
               land();
@@ -2295,12 +3045,33 @@
             if (obj.hit || Math.abs(obj.x - pos) > 250) continue;
             const distance = objectX(obj) - pos;
             if (Math.abs(distance) > 160) continue;
+            if (obj.kind === "mail") continue;
+            if (obj.kind === "star") {
+              if (
+                Math.abs(distance) < 42 &&
+                height > 85 &&
+                spin > 0 &&
+                cleanJump
+              ) {
+                obj.hit = true;
+                mission.star = true;
+                runStars++;
+                trick("Hidden star", 180);
+              }
+              continue;
+            }
             if (obj.ring) {
-              if (Math.abs(distance) < 42 && height > 90 && spin > 0) {
+              if (
+                Math.abs(distance) < 42 &&
+                height > 90 &&
+                spin > 0 &&
+                jumpHits === 0
+              ) {
                 obj.hit = true;
                 rings++;
+                contact = "ring";
                 charge(30);
-                trick("Ring flip", 120);
+                notice("Ring! Land it", 0.32);
                 spray(gold, 16);
               }
               continue;
@@ -2317,8 +3088,10 @@
                 height = 52;
                 rail = obj;
                 obj.hit = true;
-                grinds++;
-                trick("Grind", 75);
+                if (cleanJump && jumpHits === 0) {
+                  grinds++;
+                  trick("Grind", 200);
+                }
               } else if (height < stairHeight(distance)) {
                 if (!obj.bumped) {
                   hit("Jump onto the rail ↑");
@@ -2349,27 +3122,36 @@
               }
               if (obj.riding && distance <= 0) {
                 obj.hit = true;
-                takeoff(785, "Driveway");
+                takeoff(launch > 0 ? 960 : 785, "Driveway");
+                if (launch > 0) {
+                  momentum = 125;
+                  notice("Perfect release!", 0.4);
+                }
               }
               continue;
             }
             if (Math.abs(distance) > 24) continue;
             if (turbo > 0 && obj.kind) {
               obj.hit = true;
-              trick("Smash", 55);
+              notice("Smash!", 0.35);
               spray(gold, 14);
             } else if (obj.kind === "drone") {
               obj.hit = true;
-              if (slideTime > 0) trick("Low pass", 60);
-              else hit("Slide ↓ under drones");
+              if (slideTime > 0) {
+                mission.clears++;
+                trick("Low pass", 60);
+              } else hit("Slide ↓ under drones");
             } else if (obj.kind) {
               obj.hit = true;
               if (height < { can: 56, spray: 48, ball: 36, cone: 36 }[obj.kind])
                 hit("Jump earlier ↑");
-              else trick("Clear", 20);
+              else if (cleanJump && jumpHits === 0) {
+                contact = Math.abs(vy) < 105 ? "perfect" : "clear";
+                updateGoal();
+              }
             } else if (Math.abs(obj.h - height - 33) < 53) {
               obj.hit = true;
-              score += 5;
+              /* Coins fuel turbo. Trick points require a timed move. */
               coins++;
               charge(3);
               spray(gold, 2);
@@ -2377,7 +3159,15 @@
               hud();
             }
           }
-          if (idx < 12 && pos >= gate(idx) - 65) {
+          if (pos >= gate(idx) - 65) {
+            if (idx === 12) {
+              finish();
+              return;
+            }
+            if (idx % 2 === 0) endMission();
+            combo = comboTime = 0;
+            hud();
+
             pos = gate(idx) - 65;
             particles = [];
             buffer = impact = turbo = 0;
@@ -2388,7 +3178,6 @@
             slideTime = spin = height = vy = 0;
             ask();
           }
-          if (pos >= gate(11) + 760) finish();
         }
         function prop(obj, x, y, t) {
           const kind = obj.kind;
@@ -2452,7 +3241,8 @@
           c.transform(1, (Y - y) / (X - x), 0, 1, 0, 0);
           let w = X - x;
 
-          rect(0, 0, w + 0.75, 500, "#475367");
+          const lane = state === "run" ? rank : 0;
+          rect(0, 0, w + 0.75, 500, ["#475367", "#363e68", "#432f55"][lane]);
           rect(0, 0, w, 8, ramp ? mint : "#fbf1d7");
           rect(0, 8, w, 5, ramp ? "#168e8d" : "#324057");
           c.beginPath();
@@ -2465,8 +3255,14 @@
           }
           rect(0, 103, w, 5, "#f0edce");
           rect(0, 108, w, 21, "#cec5ae");
-          rect(0, 129, w, 500, "#6db764");
-          for (let j = 0; j < w; j += 80) {
+          rect(0, 129, w, 500, ["#6db764", "#242741", "#251e3a"][lane]);
+          if (lane) {
+            for (let j = 0; j < w; j += 65) {
+              rect(j, 136, 47, 18, colors[lane]);
+              rect(j + 4, 139, 39, 12, "#46516d");
+            }
+          }
+          for (let j = 0; !lane && j < w; j += 80) {
             rect(j, 108, 2, 21, "#b3a489");
             rect(j + 10, 141, 14, 4, "#90ce65");
             rect(j + 47, 155, 8, 3, "#408d59");
@@ -2491,7 +3287,10 @@
             }
             return;
           }
+          c.save();
+          if (state === "run" && rank) c.translate(0, rank * 33);
           back(pos);
+          c.restore();
           if (state !== "run") {
             lessonScene(t);
             return;
@@ -2511,17 +3310,29 @@
             if (right + 240 < origin || left > origin + 1000) continue;
             let y = road(right) + base;
             let prev = left;
-            for (let end of i < 12
-              ? [...profile.map((d) => right + d), right]
-              : [right]) {
+            for (let end of [...anchors(i).map((d) => right + d), right]) {
               if (end > prev && end >= origin && prev < origin + 1000)
                 street(
                   prev - origin,
                   road(prev) + base,
                   end - origin,
                   road(end) + base,
+                  i === 12 && (prev === right - 8110 || prev === right - 6800),
                 );
               prev = end;
+            }
+            if (i === 12 && course === 11) {
+              for (const [distance, q] of [
+                [8110, route[10]],
+                [6800, route[11]],
+              ]) {
+                const xx = right - distance - origin;
+                if (xx > -100 && xx < 1100) {
+                  const yy = road(right - distance) + base - 139;
+                  rect(xx - 56, yy - 17, 112, 26, ink);
+                  label("m = " + q.m, xx, yy + 2, 16, mint);
+                }
+              }
             }
             if (i < 12) {
               let x = right - origin,
@@ -2574,6 +3385,22 @@
             )
               continue;
             let y = road(objectX(obj)) + base;
+            if (obj.kind === "mail" || obj.kind === "star") {
+              const star = obj.kind === "star";
+              rect(x - 61, y - 210, 122, 27, ink);
+              label(star ? "FLIP ★" : "E • PAPER", x, y - 190, 18, gold);
+              if (star) {
+                dot(x, y - 137, 25, ink);
+                label("★", x, y - 124, 38, gold);
+              } else {
+                rect(x - 5, y - 78, 10, 78, ink);
+                rect(x - 31, y - 96, 62, 42, pink);
+                rect(x - 23, y - 84, 46, 8, ink);
+                rect(x + 24, y - 120, 6, 43, ink);
+                rect(x + 30, y - 120, 23, 15, gold);
+              }
+              continue;
+            }
             if (obj.ring) {
               c.save();
               c.translate(x, y - 158);
@@ -2623,9 +3450,9 @@
               label("♦", x, y + 6, 18, gold);
             }
           }
-          let end = gate(11) + 760 - origin;
+          let end = gate(12) - 65 - origin;
           if (end < 1000) {
-            let y = base + road(gate(11) + 760);
+            let y = base + road(gate(12) - 65);
             rect(end, y - 180, 7, 180, white);
             for (let i = 0; i < 6; i++)
               for (let j = 0; j < 3; j++)
@@ -2674,6 +3501,12 @@
                 mint,
               );
           c.save();
+          if (airMove && height && spin) {
+            c.translate(playerX, y - height - 48);
+            if (airMove === "Backflip") c.rotate(-Math.PI * 2 * spin);
+            if (airMove === "360") c.scale(Math.cos(spin * 2 * Math.PI), 1);
+            c.translate(-playerX, -y + height + 48);
+          }
           if (turbo > 0) {
             c.translate(playerX, y - height);
             c.transform(1, 0, -0.24, 1, 0, 0);
@@ -2694,7 +3527,7 @@
             (road(pos + 3) - road(pos - 3)) / 7,
             t,
             height,
-            spin * Math.PI * 2,
+            airMove === "Kickflip" ? spin * Math.PI * 2 : 0,
           );
           c.restore();
           // Keep the energy meter off the road and out of the question panel.
@@ -2718,12 +3551,21 @@
             9,
             turbo > 0 || energy === 100 ? gold : mint,
           );
+          rect(248, 435, 122, 50, "#101934e6");
+          label(
+            held.has("brake") ? "BRAKE" : held.has("push") ? "PUSH" : "COAST",
+            309,
+            455,
+            16,
+            white,
+          );
+          rect(259, 466, Math.max(0, velocity / 10), 9, mint);
           if (combo) {
             rect(760, 424, 218, 51, ink);
             rect(
               764,
               454,
-              (210 * comboTime) / 1.8,
+              (210 * comboTime) / 2.4,
               17,
               combo === 5 ? gold : mint,
             );
