@@ -4,6 +4,7 @@ import {answerIndices,answerText} from '../review-lab/answers.js';
 import {availabilityId} from '../assets/scripts/availability-paths.js';
 import {Challenge,TimeBank,RULES,formatTime} from './engine.js';
 import {GAMES} from './games.js';
+import {coverHTML} from '../multiplayer/covers/cover.js';
 
 const $=id=>document.getElementById(id);
 let storage;try{storage=sessionStorage;}catch{}
@@ -59,45 +60,94 @@ async function refreshAvailability(){
 }
 refreshAvailability().catch(()=>{/* retry on game launch; never bypass the route's server gate */});
 
-const filters=mountSetFilters($('filters'),sets,['subject','gradeBand'],updateSets);
-function updateSets(){
-  const previous=$('set').value;
-  const matches=sets.filter(s=>matchesSetFields(s,filters.values())&&matchesSetSearch(s,$('search').value));
-  $('set').replaceChildren(...matches.map(s=>new Option(s.title+' · '+(s.gradeBand||s.subject),s.id)));
-  if(matches.some(s=>s.id===previous))$('set').value=previous;
-  $('result-count').textContent=matches.length+' matching question set'+(matches.length===1?'':'s');
-  $('start').disabled=!matches.length;
+const PAGE_SIZE=12;
+let bankLimit=PAGE_SIZE,selectedSetId=null,matchingSets=[],loadingSet=false;
+const filters=mountSetFilters($('filters'),sets,['subject','gradeBand','category'],()=>updateSets());
+
+function buildBankTile(set,priority){
+  const tile=document.createElement('button');
+  tile.type='button';tile.className='bank-card';tile.dataset.bank=set.id;
+  tile.insertAdjacentHTML('afterbegin',coverHTML(set,priority));
+  const source=document.createElement('small');source.textContent=set.subject;
+  const title=document.createElement('strong');title.textContent=set.title;
+  const meta=document.createElement('small');
+  meta.textContent=[set.category||set.topic,set.questionCount+' questions'].filter(Boolean).join(' · ');
+  tile.append(source,title,meta);
+  return tile;
 }
-$('search').addEventListener('input',updateSets);updateSets();
+function updateSelection(){
+  const chosen=matchingSets.find(set=>set.id===selectedSetId);
+  $('selected-set').textContent=chosen?.title||'Choose a tile to continue';
+  $('start').disabled=!chosen||loadingSet||!bank.canEarn;
+  $('start').textContent=loadingSet?'Loading questions…':'Start challenge →';
+  $('search').disabled=loadingSet;filters.setDisabled(loadingSet);$('bank-more').disabled=loadingSet;
+  for(const tile of $('bank-results').children){
+    tile.setAttribute('aria-pressed',String(tile.dataset.bank===selectedSetId));
+    tile.disabled=loadingSet;
+  }
+}
+function renderTiles({append=false}={}){
+  const grid=$('bank-results');
+  if(!append)grid.replaceChildren();
+  const from=grid.children.length,shown=Math.min(bankLimit,matchingSets.length);
+  const fragment=document.createDocumentFragment();
+  for(let i=from;i<shown;i++)fragment.append(buildBankTile(matchingSets[i],i===0));
+  grid.append(fragment);
+  $('result-count').textContent=matchingSets.length+' matching question set'+(matchingSets.length===1?'':'s')+(shown<matchingSets.length?' · Showing '+shown:'');
+  $('no-sets').hidden=matchingSets.length!==0;
+  $('bank-more').hidden=shown>=matchingSets.length;
+  updateSelection();
+}
+function updateSets(){
+  bankLimit=PAGE_SIZE;
+  matchingSets=sets.filter(s=>matchesSetFields(s,filters.values())&&matchesSetSearch(s,$('search').value));
+  if(!matchingSets.slice(0,bankLimit).some(s=>s.id===selectedSetId))selectedSetId=null;
+  $('load-error').hidden=true;
+  renderTiles();
+}
+$('search').addEventListener('input',updateSets);
+$('bank-results').addEventListener('click',event=>{
+  const tile=event.target.closest('button[data-bank]');
+  if(!tile||loadingSet)return;
+  selectedSetId=tile.dataset.bank;
+  $('load-error').hidden=true;updateSelection();
+});
+$('bank-more').addEventListener('click',()=>{
+  if(loadingSet)return;
+  const firstNew=$('bank-results').children.length;
+  bankLimit+=PAGE_SIZE;renderTiles({append:true});
+  $('bank-results').children[firstNew]?.focus({preventScroll:true});
+});
 
 function openLearning(){
-  if(!bank.canEarn)return;
+  if(!bank.canEarn||currentGame)return;
   returnFocus=document.activeElement;
   $('choose').hidden=false;$('quiz').hidden=true;$('learn-title').textContent='Choose a question set';
-  $('load-error').hidden=true;challenge=null;updateSets();
-  $('learn-dialog').showModal();$('search').focus();
+  $('load-error').hidden=true;challenge=null;loadingSet=false;
+  $('learn-dialog').classList.add('selecting');
+  $('learn-dialog').showModal();updateSets();$('picker-scroll').scrollTop=0;$('search').focus();
 }
 function closeLearning(){
   // Closing an incomplete challenge discards that attempt, not previously earned time.
-  loadToken++;challenge=null;
-  $('learn-dialog').close();
-  $('start').textContent='Start challenge';updateSets();
+  loadToken++;challenge=null;loadingSet=false;
+  $('learn-dialog').close();updateSelection();
   if(returnFocus instanceof HTMLElement&&!returnFocus.disabled)returnFocus.focus();
 }
 $('earn').onclick=openLearning;$('close-learn').onclick=closeLearning;
 $('learn-dialog').addEventListener('cancel',e=>{e.preventDefault();closeLearning();});
 $('start').onclick=async()=>{
-  const id=$('set').value;
-  if(!bank.canEarn||!sets.some(s=>s.id===id)||$('start').disabled)return;
-  const token=++loadToken;$('start').disabled=true;$('start').textContent='Loading questions…';$('load-error').hidden=true;
+  const id=selectedSetId;
+  if(!bank.canEarn||!matchingSets.some(s=>s.id===id)||loadingSet||$('start').disabled)return;
+  const token=++loadToken;loadingSet=true;updateSelection();$('load-error').hidden=true;
   try{
     const source=await loadQuestionSet(id);
     if(token!==loadToken||!$('learn-dialog').open)return;
     challenge=new Challenge(source);selectedTopic=source.title;
-    $('choose').hidden=true;$('quiz').hidden=false;$('learn-title').textContent='Learning challenge';$('topic').textContent=selectedTopic;
+    $('choose').hidden=true;$('quiz').hidden=false;$('learn-dialog').classList.remove('selecting');
+    $('learn-title').textContent='Learning challenge';$('topic').textContent=selectedTopic;
     renderQuestion();
   }catch(e){if(token!==loadToken)return;$('load-error').hidden=false;$('load-error').textContent='Could not load this question set. Choose another set or try again.';}
-  finally{if(token===loadToken){$('start').disabled=false;$('start').textContent='Start challenge';}}
+  finally{if(token===loadToken){loadingSet=false;updateSelection();}}
 };
 function renderQuestion(){
   const q=challenge.question;const multi=answerIndices(q).length>1;
@@ -144,15 +194,26 @@ function stopGame(message){
   ++gameToken;clearTimeout(loadingTimeout);clearInterval(timer);timer=null;
   if(bank.active)bank.stop();
   iframe?.remove();iframe=null;currentGame=null;
-  $('player').hidden=true;$('library').hidden=false;$('warning').hidden=true;
+  $('player').hidden=true;$('library').hidden=false;$('warning').hidden=true;$('play-time').parentElement.classList.remove('urgent');
   $('frame-slot').replaceChildren();updateBalance();
   if(message)announce(message);
   if(returnFocus instanceof HTMLElement&&!returnFocus.disabled)returnFocus.focus();else if(!$('earn').disabled)$('earn').focus();
 }
-$('back').onclick=()=>stopGame('Your remaining play time is saved. Select a game to play again.');
+const timeExpired='Time’s up! Complete another learning challenge to unlock the arcade.';
+function exitGame(){
+  if(!currentGame)return;
+  stopGame(bank.remaining>0?'Your remaining play time is saved. Choose any available game to resume.':timeExpired);
+}
+function exitWithEscape(event){
+  if(event.key==='Escape'&&currentGame){
+    event.preventDefault();event.stopPropagation();exitGame();
+  }
+}
+$('back').onclick=exitGame;
+document.addEventListener('keydown',exitWithEscape,true);
 function tick(){
   if(!bank.active)return;
-  if(bank.remaining<=0){stopGame('Time’s up! Complete another learning challenge to unlock the arcade.');return;}
+  if(bank.remaining<=0){stopGame(timeExpired);return;}
   $('play-time').textContent=formatTime(bank.remaining);$('balance').textContent=formatTime(bank.remaining);
   const urgent=bank.remaining<=30_000;$('warning').hidden=!urgent;$('play-time').parentElement.classList.toggle('urgent',urgent);
 }
@@ -182,8 +243,10 @@ async function launch(game,trigger){
         // Route in-game library navigation back to Arcade Pass, not away from the time bank.
         doc.addEventListener('click',event=>{
           const link=event.target.closest?.('a[href]');
-          if(link){event.preventDefault();stopGame('Your remaining play time is saved.');}
+          if(link){event.preventDefault();exitGame();}
         },true);
+        // Escape also works while keyboard focus is inside the embedded game.
+        doc.addEventListener('keydown',exitWithEscape,true);
         clearTimeout(loadingTimeout);$('loading-game').hidden=true;
         if(!bank.active){if(!bank.start())throw Error('No play time available');timer=setInterval(tick,250);}
         tick();

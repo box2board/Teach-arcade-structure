@@ -5,6 +5,7 @@ import {GAMES} from '../public/arcade-pass/games.js';
 import {QUESTION_SETS,loadQuestionSet} from '../public/review-lab/catalog.js';
 import {availabilityId} from '../public/assets/scripts/availability-paths.js';
 import {existsSync} from 'node:fs';
+import {coverHTML,resolveCover} from '../public/multiplayer/covers/cover.js';
 const synthetic={id:'test',questions:Array.from({length:10},(_,i)=>({id:'q'+i,question:'Question '+i,choices:['One','Two','Three','Four'],answer:i===0?[0,2]:1}))};
 const perfect=(c)=>c.question.answer;
 const memory=()=>{let value=null;return {getItem:()=>value,setItem:(_,v)=>{value=v;}};};
@@ -58,4 +59,22 @@ test('every registered game has existing route, availability ID and local previe
 test('initial Arcade Pass lineup contains only RV Road Trip Mayhem',()=>{
  assert.deepEqual(GAMES.map(g=>g.id),['rv']);
  assert.equal(GAMES[0].path,'/brain-arcade/rv-road-trip-mayhem/');
+});
+
+test('exiting and restarting games repeatedly preserves unused play time',()=>{
+ let now=1000;const b=new TimeBank({storage:memory(),now:()=>now});
+ assert(b.award());assert(b.start());now+=12_000;assert.equal(b.stop(),288_000);
+ now+=45_000;assert.equal(b.remaining,288_000);assert(b.start());
+ now+=90_000;assert.equal(b.stop(),198_000);now+=30_000;assert.equal(b.remaining,198_000);
+ assert(b.start());now+=198_001;assert.equal(b.stop(),0);assert(!b.start());
+});
+test('student-eligible question sets use the shared Host a Game cover resolver',()=>{
+ const eligible=QUESTION_SETS.filter(s=>s.questionCount>=RULES.correctRequired&&s.visibility!=='private'&&!s.id.startsWith('teacher:'));
+ assert(eligible.length>12);
+ const covers=new Set(eligible.map(set=>resolveCover(set)));
+ assert(covers.size>10);
+ for(const set of eligible){
+  const id=resolveCover(set);assert.match(id,/^[a-z0-9-]+$/);
+  assert(coverHTML(set,true).includes('/multiplayer/covers/'+id+'.webp"'));
+ }
 });

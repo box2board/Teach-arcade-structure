@@ -7,6 +7,7 @@
 <meta name="theme-color" content="#12192c">
 <title>Arcade Pass | Teach Arcade</title>
 <link rel="icon" href="/assets/images/teach-arcade-logo.png">
+<link rel="stylesheet" href="/multiplayer/covers/cover.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -30,10 +31,21 @@
 <dialog id="learn-dialog" aria-labelledby="learn-title">
 <div class="dialog-header"><h2 id="learn-title">Choose a question set</h2><button id="close-learn" class="icon-button" type="button" aria-label="Close learning challenge">✕</button></div>
 <section id="choose">
-<label for="search">Search topics</label><input id="search" type="search" placeholder="Try Cold War, fractions, biology…">
+<div class="picker-scroll" id="picker-scroll">
+<div class="picker-filters">
+<label for="search" class="search-label">Find a question set<input id="search" type="search" placeholder="Search titles, subjects and topics" autocomplete="off"></label>
 <div id="filters" class="filters"></div>
-<label for="set">Question set</label><select id="set"></select><p class="muted" id="result-count" role="status"></p>
-<button class="primary full" id="start" type="button">Start challenge</button><p id="load-error" class="feedback" role="alert" hidden></p>
+</div>
+<p class="muted" id="result-count" role="status"></p>
+<div id="bank-results" class="bank-grid" role="group" aria-label="Question sets"></div>
+<p id="no-sets" class="muted" hidden>No matching question sets. Try a different search or filter.</p>
+<button type="button" id="bank-more" class="secondary" hidden>Show more sets</button>
+<p class="cover-credit-line"><a class="cover-credit" href="/multiplayer/covers/credits.html" target="_blank" rel="noopener">Image credits</a></p>
+</div>
+<div class="picker-footer">
+<p id="load-error" class="feedback" role="alert" hidden></p>
+<div class="selection-panel"><div><small>SELECTED QUESTION SET</small><strong id="selected-set" aria-live="polite">Choose a tile to continue</strong></div><button class="primary" id="start" type="button" disabled>Start challenge →</button></div>
+</div>
 </section>
 <section id="quiz" hidden>
 <div class="quiz-top"><span id="topic" class="muted"></span><strong id="progress-label">0 / 10 correct</strong></div>
@@ -46,9 +58,8 @@
 </section>
 </dialog>
 <section id="player" class="player" aria-label="Arcade game" hidden>
-<div class="player-top"><button class="secondary" id="back" type="button">← Back to arcade</button><strong id="playing-title"></strong><span class="player-time"><span>TIME LEFT</span> <strong id="play-time">0:00</strong></span></div>
+<div class="player-top"><button class="primary exit-game" id="back" type="button" aria-keyshortcuts="Escape">← Exit to Arcade Pass</button><strong id="playing-title"></strong><span class="player-time"><span>TIME LEFT</span> <strong id="play-time">0:00</strong></span><div id="warning" class="time-warning" role="status" hidden>30 seconds left!</div></div>
 <p id="loading-game" role="status">Loading game…</p><div id="frame-slot"></div>
-<div id="warning" class="time-warning" role="status" hidden>30 seconds left!</div>
 </section>
 <template id="game-template"><article class="game-card"><div class="art"><img alt="" width="768" height="432" decoding="async"><span class="lock" aria-hidden="true">LOCKED</span></div><div class="card-copy"><span class="category"></span><h3></h3><p></p><button type="button" class="play secondary" disabled>Locked</button></div></article></template>
 <script type="module" src="app.js"></script>
