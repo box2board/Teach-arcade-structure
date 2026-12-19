@@ -10,7 +10,6 @@ export function releaseOffice() {
   // A stalled WASM worker may never acknowledge a shutdown message.
   session.engine?.worker?.terminate();
   session.controller.abort();
-  session.urls.forEach((url) => URL.revokeObjectURL(url));
 }
 
 async function initialize(session) {
@@ -20,39 +19,31 @@ async function initialize(session) {
     await import('./modules/office.js');
   const base = new URL('./modules/', import.meta.url).href;
   const { signal } = session.controller;
-  async function load(suffix, type) {
-    const response = await fetch(base + 'soffice.' + suffix + '.bin', {
-      signal,
-    });
-    if (!response.ok) throw Error('Office engine download failed.');
-    const stream = response.body.pipeThrough(new DecompressionStream('gzip'));
-    const blob = await new Response(stream, {
-      headers: { 'Content-Type': type },
-    }).blob();
-    signal.throwIfAborted();
-    const url = URL.createObjectURL(blob);
-    session.urls.push(url);
-    return url;
-  }
   const options = {
     ...createWasmPaths(base),
-    browserWorkerJs: base + 'browser.worker.global.js',
-    sofficeData: await load('data', 'application/octet-stream'),
-    sofficeWasm: await load('wasm', 'application/wasm'),
+    browserWorkerJs: new URL('./office-worker.js', import.meta.url).href,
+    sofficeData: base + 'soffice.data.bin',
+    sofficeWasm: base + 'soffice.wasm.bin',
     onError: (error) => session.controller.abort(error),
   };
   signal.throwIfAborted();
   session.engine = new WorkerBrowserConverter(options);
-  await session.engine.initialize();
+  const ready = session.engine.initialize();
+  session.engine.worker?.addEventListener('message', ({ data }) => {
+    if (data?.type === 'office-asset-error')
+      session.controller.abort(
+        Error('Office download failed. Check your network connection.'),
+      );
+  });
+  await ready;
   signal.throwIfAborted();
-  session.urls.splice(0).forEach((url) => URL.revokeObjectURL(url));
 }
 
 export async function office(bytes, name) {
   clearTimeout(idle);
   releaseAI();
   if (current?.controller.signal.aborted) releaseOffice();
-  const session = (current ??= { controller: new AbortController(), urls: [] });
+  const session = (current ??= { controller: new AbortController() });
   const { controller } = session,
     { signal } = controller;
   const stop = document.getElementById('stopExport');

@@ -220,6 +220,22 @@ def check(p, site, out=None):
     p.click("#stopExport")
     assert "cancelled" in wait() and not p.locator(".page").count()
     print("PASS Office cancellation")
+    route = "**/modules/soffice.data.bin"
+    p.route(route, lambda r: r.abort())
+    try:
+        p.set_input_files(
+            "#files",
+            dict(
+                name="blocked.docx",
+                mimeType="application/octet-stream",
+                buffer=outputs["docx"],
+            ),
+        )
+        p.wait_for_function('!document.querySelector("#add").disabled', timeout=25000)
+        assert "download failed" in wait() and not p.locator(".page").count(), wait()
+    finally:
+        p.unroute(route)
+    print("PASS blocked Office engine recovery")
     for fmt in ["xlsx", "docx", "pptx"]:
         for layout in [False, True]:
             try:
