@@ -1,7 +1,530 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PDF Workspace | Teach Arcade</title><meta name="description" content="Build classroom packets for free. Merge PDFs, convert JPG and PNG images, reorder, rotate, delete and extract pages directly on your device."><link rel="canonical" href="https://teacharcade.com/tools/pdf-workspace/"><link rel="stylesheet" href="workspace.css"><link rel="icon" href="/assets/images/teach-arcade-logo.png"></head><body>
-<header><a class="brand" href="/">TEACH <span>ARCADE</span></a><a href="/tools/">← Teacher Tools</a></header>
-<main><div class="heading"><div><p class="eyebrow">YOUR CLASSROOM. YOUR DOCUMENTS.</p><h1>PDF Workspace<span class="dot">.</span></h1><p>Turn worksheets, readings, and images into one ready-to-print packet.</p></div><span class="privacy">✓ Files stay on your device</span></div>
-<div class="workspace"><aside><h2>Build your packet</h2><button id="add" class="primary">＋ Add PDFs or images</button><input id="files" type="file" accept="application/pdf,image/png,image/jpeg,.pdf,.png,.jpg,.jpeg" multiple hidden><p class="hint">PDF, JPG, or PNG · up to 25 MB per file<br>Maximum 150 pages per workspace</p><div class="divider"></div><h3>Page tools</h3><p class="hint">Select a page to work on it. Drag pages to change their order, or use the arrow buttons.</p><div class="tool-grid"><button id="left" disabled>← Move earlier</button><button id="right" disabled>Move later →</button><button id="rotate" disabled>↻ Rotate</button><button id="remove" disabled>✕ Delete</button></div><button id="undo" disabled>↶ Undo last change</button><div class="divider"></div><h3>Download</h3><label for="filename">Packet name</label><input id="filename" value="classroom-packet" maxlength="80"><label class="check"><input id="numbers" type="checkbox"> Add page numbers</label><button id="download" class="primary" disabled>Download entire packet</button><button id="extract" disabled>Download selected page</button><button id="clear" class="quiet" disabled>Start over</button><p class="hint">Original files are never changed. Password-protected PDFs are not supported.</p></aside>
-<section class="stage" aria-label="Document pages"><div class="stage-bar"><h2>Your pages <span id="count">0</span></h2><span id="selection">Select a page to edit</span></div><div id="drop" class="drop"><div id="empty"><div class="paper-icon">▤</div><h2>A little less paperwork.</h2><p>Drop your PDFs and images here.<br>Keep the pages you need. Put them in order. Done.</p><button id="browse">Choose files</button></div><div id="pages" class="pages"></div></div><p id="status" role="status" aria-live="polite">Ready when you are.</p></section></div>
-<p class="footnote">Merge · Extract · Reorder · Rotate · Delete · Images to PDF · Page numbers</p></main><script src="vendor/pdf-lib.min.js"></script><script src="vendor/pdf.min.js"></script><script type="module" src="workspace.js"></script></body></html>
+<html lang="en">
+  <head>
+    <base href="/tools/pdf-workspace/" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>PDF Workspace | Teach Arcade</title>
+    <meta
+      name="description"
+      content="Merge, edit, annotate, sign, split, compress and convert PDFs. Scan worksheets with OCR. Files stay on your device."
+    />
+    <link
+      rel="canonical"
+      href="https://www.teacharcade.com/tools/pdf-workspace/"
+    />
+    <link rel="stylesheet" href="workspace.css" />
+    <link rel="icon" href="/assets/images/teach-arcade-logo.png" />
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/">TEACH <span>ARCADE</span></a
+      ><a href="/tools/#creation-tools">← Creation Tools</a>
+    </header>
+    <main>
+      <div class="heading">
+        <div>
+          <h1>PDF Workspace<span class="dot">.</span></h1>
+          <p>Turn readings, scans, and slides into classroom materials.</p>
+        </div>
+        <span class="privacy">✓ Files stay on your device</span>
+      </div>
+      <div class="bar">
+        <button id="catalog">Browse 98 tools</button>
+        <button id="add" class="primary">＋ Add files</button
+        ><input id="files" type="file" multiple hidden /><button id="blank">
+          Blank page</button
+        ><button id="viewer">Preview</button
+        ><button id="edit">Edit &amp; sign</button
+        ><button id="undo">↶ Undo</button><button id="redoPacket">Redo ↷</button
+        ><button id="clear" class="quiet">Start over</button
+        ><button id="share" hidden>Share file</button
+        ><button id="download" class="primary">Download PDF ↓</button>
+      </div>
+      <div class="workspace">
+        <aside>
+          <details id="importOptions">
+            <summary>Import options</summary>
+            <label class="check"
+              ><input id="layout" type="checkbox" />Preserve Office
+              layout</label
+            >
+            <p class="hint">
+              Optional 78 MB first download. Required for legacy Office files
+              and RTF. For devices with limited memory, leave layout off to
+              extract text from modern Office files.
+            </p>
+            <label
+              >Web page address<input
+                id="address"
+                type="url"
+                placeholder="https://…" /></label
+            ><button id="web">Import web text</button>
+            <p class="hint">
+              Fetches the public page directly. The site must allow cross-origin
+              reading.
+            </p>
+          </details>
+          <details open>
+            <summary>Organize pages</summary>
+            <p class="hint">
+              Select a page to edit. Drag to reorder. Shift-click pages to add
+              them to the export range.
+            </p>
+            <div class="tool-grid">
+              <button id="left">← Earlier</button
+              ><button id="right">Later →</button
+              ><button id="rotate">↻ Rotate</button
+              ><button id="copy">Duplicate</button
+              ><button id="remove">Delete</button
+              ><button id="extract">Save page</button>
+            </div>
+            <label
+              >Export pages in order<input
+                id="range"
+                placeholder="All pages or 1-3, 6, 4"
+            /></label>
+            <div class="tool-grid">
+              <button id="odd">Odd pages</button
+              ><button id="even">Even pages</button
+              ><button id="allPages">All pages</button
+              ><button id="reverse">Reverse order</button
+              ><button id="rotateAll">Rotate range</button
+              ><button id="deleteRange">Delete range</button>
+            </div>
+            <label
+              >Split into<select id="group">
+                <option value="1">Single pages</option>
+                <option value="ranges">Each comma-separated range</option>
+                <option value="fixed">Fixed-size groups</option>
+                <option value="source">Original files</option>
+                <option value="halves">Two halves</option>
+              </select></label
+            >
+            <label id="groupSize" hidden
+              >Pages per group<input
+                id="chunk"
+                type="number"
+                min="1"
+                max="150"
+                value="2" /></label
+            ><button id="split">Download split PDFs</button>
+          </details>
+          <details>
+            <summary>Find &amp; replace</summary>
+            <p class="hint">
+              Check the export range for exact, case-sensitive matches. Leave
+              replacement blank to remove matching text. Text split across
+              objects may be skipped.
+            </p>
+            <label>Find<input id="matchText" maxlength="160" /></label>
+            <label
+              >Replace with<input id="replacement" maxlength="160"
+            /></label>
+            <button id="replaceAll">Review matches</button>
+          </details>
+          <details>
+            <summary>Page layout &amp; stamps</summary>
+            <label
+              >Print layout<select id="impose">
+                <option value="1">One page per side</option>
+                <option value="2">2 pages per side</option>
+                <option value="4">4 pages per side</option>
+                <option value="booklet">Folded booklet</option>
+              </select></label
+            >
+            <p class="hint" id="printHint" hidden>
+              Uses Letter unless you select a paper size. For booklets, print
+              double-sided, flip on the short edge and fold. Blank pages fill
+              the last sheet. Applies to PDF and preview.
+            </p>
+            <label
+              >Paper size<select id="paper">
+                <option value="">Original</option>
+                <option>Letter</option>
+                <option>A4</option>
+                <option>A3</option>
+                <option>A5</option>
+                <option>Legal</option>
+              </select></label
+            >
+            <label
+              >Crop all edges (points)<input
+                id="crop"
+                type="number"
+                min="0"
+                value="0"
+            /></label>
+            <p class="hint">
+              Cropping hides margins. It does not erase content.
+            </p>
+            <label>Header<input id="topline" maxlength="90" /></label
+            ><label>Footer<input id="bottomline" maxlength="90" /></label
+            ><label
+              >Header and footer alignment<select id="align">
+                <option>Center</option>
+                <option>Left</option>
+                <option>Right</option>
+              </select></label
+            >
+            <label
+              >Stamp color<input type="color" value="#24385a" id="stampColor"
+            /></label>
+            <label>Watermark<input id="watermark" maxlength="50" /></label>
+            <label
+              >Watermark image<input
+                id="logo"
+                type="file"
+                accept="image/png,image/jpeg"
+            /></label>
+            <label>Watermark position<select id="wmPos"></select></label>
+            <label
+              >Opacity (%)<input
+                id="opacity"
+                type="number"
+                min="1"
+                max="100"
+                value="24"
+            /></label>
+            <label class="check"
+              ><input id="numbers" type="checkbox" /> Add page numbers</label
+            >
+            <div id="numberSettings" hidden>
+              <label>Number position<select id="numPos"></select></label
+              ><label
+                >Style<select id="numStyle">
+                  <option>1 / 10</option>
+                  <option>1</option>
+                  <option>Page 1</option>
+                </select></label
+              >
+              <label
+                >Start at<input
+                  id="first"
+                  type="number"
+                  min="0"
+                  value="1" /></label
+              ><label class="check"
+                ><input type="checkbox" id="skipFirst" />Skip first page</label
+              ><label class="check"
+                ><input type="checkbox" id="skipLast" />Skip last page</label
+              >
+            </div>
+          </details>
+          <details>
+            <summary>Compress &amp; protect</summary>
+            <label
+              >PDF output<select id="quality">
+                <option value="">Keep original quality</option>
+                <option value="smart">Optimize photos · keep text</option>
+                <option value="lossless">Lossless compression</option>
+                <option value="2">Flatten to images · fine</option>
+                <option value="1.25">Compress to images · small</option>
+              </select></label
+            >
+            <label class="check"
+              ><input id="gray" type="checkbox" /> Grayscale images of
+              pages</label
+            >
+            <p class="hint">
+              Optimize photos reduces large RGB pictures when possible.
+              Flattening and grayscale remove selectable text, links and
+              interactive fields. File size may increase.
+            </p>
+            <label
+              >New PDF password (optional)<input
+                id="password"
+                type="password"
+                autocomplete="new-password"
+            /></label>
+            <p class="hint">
+              Enter the current password when opening a locked file. Leave this
+              field empty to save an unlocked copy.
+            </p>
+            <label>Author<input id="author" /></label
+            ><label>Subject<input id="subject" /></label>
+            <label class="check"
+              ><input id="strip" type="checkbox" /> Omit document
+              metadata</label
+            >
+          </details>
+          <details>
+            <summary>Convert &amp; extract</summary>
+            <label
+              >Output format<select id="format">
+                <optgroup label="Text and data">
+                  <option value="txt">Plain text</option>
+                  <option value="ocr">Scan to text · OCR</option>
+                  <option value="ocrdoc">Scan to Word · OCR</option>
+                  <option value="searchable">Searchable PDF · OCR</option>
+                  <option value="pdfa">PDF/A-2b · Image only · Experimental</option>
+                  <option value="mobi">MOBI eBook</option>
+                  <option value="docx">Word · DOCX</option>
+                  <option value="odt">OpenDocument · ODT</option>
+                  <option value="rtf">Rich text · RTF</option>
+                  <option value="epub">eBook · EPUB</option>
+                  <option value="csv">CSV</option>
+                  <option value="xlsx">Excel · XLSX</option>
+                  <option value="html">HTML</option>
+                </optgroup>
+                <optgroup label="Slides and images">
+                  <option value="pptx">Editable PowerPoint · PPTX</option>
+                  <option>PNG</option>
+                  <option>JPG</option>
+                  <option>WebP</option>
+                  <option>TIFF</option>
+                  <option>GIF</option>
+                  <option>BMP</option>
+                  <option>SVG</option>
+                  <option value="images">Embedded images</option>
+                </optgroup>
+              </select></label
+            >
+            <p class="hint" id="exportInfo">
+              Tables and reading order are estimated. Use OCR for scans.
+            </p>
+            <label id="slideOptions" hidden class="check"
+              ><input type="checkbox" id="flatSlide" /> Use page images instead
+              of editable text</label
+            >
+            <label id="svgOptions" hidden class="check"
+              ><input type="checkbox" id="flatSvg" /> Embed a page image for
+              complex artwork</label
+            >
+            <div id="langs" hidden>
+              <p class="hint">
+                Check names, numbers and table headings against the original scan.
+                Try Fine detail for small print.
+              </p>
+              <label>OCR language<select id="language"></select></label>
+              <label
+                >Second language<select id="secondLanguage">
+                  <option value="">None</option>
+                </select></label
+              >
+              <label
+                >Scan detail<select id="ocrScale">
+                  <option value="2.5">Standard · 180 dpi</option>
+                  <option value="1.75">Fast · 126 dpi</option>
+                  <option value="4">Fine · up to 288 dpi</option>
+                </select></label
+              >
+              <label class="check"
+                ><input type="checkbox" id="cleanScan" /> Increase contrast for
+                faint scans</label
+              >
+              <label class="check"
+                ><input type="checkbox" id="skipDigital" /> Skip pages with
+                selectable text</label
+              >
+            </div>
+            <button id="convert" class="primary">Convert &amp; download</button>
+          </details>
+          <details>
+            <summary>Read with AI</summary>
+            <label
+              >Action<select id="ai">
+                <option>Summarize</option>
+                <option>Ask a question</option>
+                <option>Translate</option>
+              </select></label
+            >
+            <label id="questionField" hidden
+              >Question<input
+                id="prompt"
+                maxlength="180"
+                placeholder="When did the project start?"
+            /></label>
+            <label id="lengthField"
+              >Summary length<select id="summaryLength">
+                <option value="brief">Brief</option>
+                <option value="detailed">Detailed</option>
+              </select></label
+            >
+            <label id="languageField" hidden
+              >Translate English into<select id="targetLanguage">
+                <option value="es">Spanish</option>
+                <option value="fr">French</option>
+                <option value="it">Italian</option>
+                <option value="pt">Portuguese</option>
+                <option value="other">Another browser language</option>
+              </select></label
+            >
+            <label hidden id="otherField"
+              >Target language code<input
+                id="otherLanguage"
+                placeholder="e.g. de"
+                maxlength="16"
+            /></label>
+            <label class="check"
+              ><input id="readScans" type="checkbox" />Recognize scanned pages
+              in English</label
+            >
+            <label id="engineField"
+              >Reading engine<select id="readingEngine">
+                <option value="pack">Downloadable model</option>
+                <option value="native">Browser built-in</option>
+              </select></label
+            >
+            <p class="hint" id="readingHint"></p>
+            <button class="primary" id="read">Summarize selected pages</button>
+          </details>
+          <label
+            >Output name<input
+              id="filename"
+              value="classroom-packet"
+              maxlength="80"
+          /></label>
+          <p class="hint">
+            Layout and range apply on export. Keep originals for forms,
+            bookmarks and digital signatures. Reload to clear files and undo
+            history.
+          </p>
+        </aside>
+        <section class="stage" aria-label="Document pages">
+          <div class="stage-bar">
+            <h2>Your pages <span id="count">0</span></h2>
+            <span id="exportCount"></span><span id="selection"></span>
+          </div>
+          <button hidden id="stopExport">Cancel conversion</button>
+          <p id="status" role="status" aria-live="polite">
+            Ready when you are.
+          </p>
+          <div id="drop" class="drop">
+            <div id="empty">
+              <div class="paper-icon">＋</div>
+              <h2>Drop files here to combine them</h2>
+              <button id="browse" class="primary">Choose files</button>
+              <p>
+                PDF, images, documents, and archives<br />25 MB per file · 150
+                pages total
+              </p>
+              <details>
+                <summary>Supported formats</summary>
+                <p id="supported"></p>
+                <p>
+                  Open Import options for Office formatting. Fill supported PDF
+                  form fields when opening a file. Animated images use one
+                  frame. Damaged PDFs are repaired when possible.
+                </p>
+              </details>
+            </div>
+            <div id="pages" class="pages"></div>
+          </div>
+        </section>
+      </div>
+      <p class="footnote">
+        <a href="modules/licenses.txt">Software credits</a>
+      </p>
+    </main>
+    <dialog id="directory" aria-label="Tool directory">
+      <div class="bar">
+        <h2>Choose a tool</h2>
+        <button id="closeTools">Close</button>
+      </div>
+      <input
+        id="search"
+        type="search"
+        placeholder="Find a tool or format"
+        aria-label="Find a tool or format"
+      />
+      <div class="coverage">
+        <select id="availability" aria-label="Filter by tool support">
+          <option value="">All support levels</option>
+        </select>
+        <span id="matchCount" role="status"></span>
+      </div>
+      <div id="categories" class="bar"></div>
+      <div id="choices"></div>
+    </dialog>
+    <dialog id="reader" aria-label="Preview packet">
+      <div class="bar">
+        <button id="previous">Previous</button
+        ><input
+          aria-label="Go to page"
+          id="pageNo"
+          type="number"
+          min="1"
+        /><span id="of"></span><button id="next">Next</button
+        ><button id="minus" aria-label="Zoom out">−</button
+        ><span id="zoom"></span><button id="plus" aria-label="Zoom in">+</button
+        ><button id="done">Close</button>
+      </div>
+      <form class="bar" id="findForm">
+        <input
+          type="search"
+          id="findText"
+          aria-label="Search text"
+          placeholder="Find a word or phrase"
+        /><button>Find next page</button>
+      </form>
+      <div id="found" role="status"></div>
+      <div id="paperPreview" role="region" aria-label="Page preview" tabindex="0"></div>
+    </dialog>
+    <dialog id="editor" aria-label="Edit page">
+      <div class="bar">
+        <strong>Edit page</strong
+        ><select aria-label="Tool" id="pen">
+          <option>Text</option>
+          <option>Replace text</option>
+          <option>Draw</option>
+          <option>Sign</option>
+          <option>Highlight</option>
+          <option>Whiteout</option>
+          <option>Crop</option>
+          <option>Rectangle</option>
+          <option>Ellipse</option>
+          <option>Line</option>
+          <option>Arrow</option>
+          <option>Underline</option>
+          <option>Strikethrough</option>
+          <option>Check mark</option>
+          <option>Date</option>
+          <option>Image</option></select
+        ><input id="ink" aria-label="Ink" type="color" value="#1644aa" /><input
+          type="number"
+          aria-label="Size"
+          id="size"
+          value="18"
+          min="4"
+          max="120"
+        /><button id="back">Undo mark</button><button id="redo">Redo</button
+        ><button id="cancel">Cancel</button
+        ><button class="primary" id="apply">Apply</button>
+      </div>
+      <input
+        id="caption"
+        aria-label="Text to place"
+        placeholder="Type here, then click the page to place text"
+      /><input hidden id="photo" type="file" accept="image/png,image/jpeg" />
+      <label class="check"
+        ><input type="checkbox" id="raster" /> Flatten edited page to an
+        image</label
+      >
+      <p class="hint" id="tip"></p>
+      <canvas id="sheet"></canvas>
+    </dialog>
+    <dialog id="result" aria-labelledby="resultTitle">
+      <div class="bar">
+        <h2 id="resultTitle">Reading</h2>
+        <button id="saveReading">Save PDF</button
+        ><button id="saveText">Save text</button
+        ><button id="closeResult">Close</button>
+      </div>
+      <p id="sourceNote" class="hint"></p>
+      <pre id="answer"></pre>
+      <form id="followForm" hidden>
+        <label
+          >Ask another question<input
+            id="follow"
+            required
+            maxlength="180"
+            autocomplete="off" /></label
+        ><button class="primary">Ask</button>
+      </form>
+    </dialog>
+    <script src="vendor/pdf-lib.min.js"></script>
+    <script src="vendor/pdf.min.js"></script>
+    <script type="module" src="workspace.js"></script>
+  </body>
+</html>
