@@ -11,7 +11,10 @@ async function initialize() {
   return api;
 }
 export async function openObjects(bytes) {
-  const api = await (engine ??= initialize()),
+  const api = await (engine ??= initialize().catch((error) => {
+      engine = null;
+      throw error;
+    })),
     mem = api.pdfium;
   const alloc = (size) => {
     const p = mem._malloc(size);

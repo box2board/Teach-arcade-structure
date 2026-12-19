@@ -98,7 +98,8 @@ for (const suffix of ['wasm', 'data']) {
     gzipSync(await readFile(office + 'wasm/' + name), { level: 4 }),
   );
 }
-let notices = '';
+let notices =
+  'PDF.js · vendor/pdfjs-LICENSE\npdf-lib · vendor/pdf-lib-LICENSE.md\n\n';
 for (const [name, paths] of Object.entries(assets)) {
   const dir =
     (name === 'djvujs-dist' ? 'scripts/pdf-decoder/' : '') +
@@ -113,7 +114,7 @@ for (const [name, paths] of Object.entries(assets)) {
     ' ' +
     version +
     ' ' +
-    license +
+    (name === 'djvujs-dist' ? 'GPL-2.0 (library/src)' : license) +
     ' https://registry.npmjs.org/' +
     name +
     '/-/' +
@@ -122,7 +123,10 @@ for (const [name, paths] of Object.entries(assets)) {
     version +
     '.tgz\n';
   if (name === 'djvujs-dist')
-    notices += await readFile(dir + 'LICENSE.md', 'utf8');
+    notices +=
+      (await readFile(dir + 'LICENSE.md', 'utf8')) +
+      '\n' +
+      (await readFile(dir + 'GNU_GPL_v2', 'utf8'));
   else if (name === '@mlightcad/libredwg-web')
     notices +=
       'https://www.gnu.org/licenses/gpl-3.0.txt https://github.com/mlightcad/libredwg-web\n';

@@ -130,7 +130,7 @@ aside > button {
 }
 .hint {
   font-size: 12px;
-  color: #64748b;
+  color: #52657d;
   line-height: 1.7;
 }
 .divider {
@@ -191,7 +191,7 @@ input:not([type='checkbox']) {
 }
 .stage-bar > span {
   font-size: 12px;
-  color: #64748b;
+  color: #52657d;
 }
 .drop {
   min-height: 540px;
@@ -205,7 +205,7 @@ input:not([type='checkbox']) {
 #empty {
   text-align: center;
   padding: 110px 15px;
-  color: #64748b;
+  color: #52657d;
 }
 #empty h2 {
   color: #283c56;
@@ -253,7 +253,7 @@ input:not([type='checkbox']) {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  color: #64748b;
+  color: #52657d;
   font-size: 11px;
   font-weight: 400;
 }
@@ -269,7 +269,7 @@ input:not([type='checkbox']) {
 }
 .footnote {
   text-align: center;
-  color: #64748b;
+  color: #52657d;
   font-size: 12px;
   margin-top: 24px;
 }
@@ -627,4 +627,36 @@ dialog label {
 }
 #readingHint {
   line-height: 1.45;
+}
+.coverage {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+  font-size: 14px;
+  color: #425673;
+}
+.coverage select {
+  width: auto;
+  max-width: 100%;
+  margin: 0;
+}
+#choices small {
+  padding: 4px 9px;
+  border-radius: 6px;
+  background: #e7effe;
+  font-weight: 650;
+}
+#choices small[data-level='Available'] {
+  color: #0c6146;
+  background: #dcf7ed;
+}
+#choices small[data-level='Limited'] {
+  color: #774208;
+  background: #fff2cf;
+}
+#choices small[data-level='Experimental'] {
+  color: #752458;
+  background: #fce7f4;
 }

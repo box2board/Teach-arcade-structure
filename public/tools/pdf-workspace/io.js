@@ -106,6 +106,7 @@ export function textContent(bytes, type) {
         (e) => e.textContent,
       )
     : [];
+  let budget = 600000;
   return Object.keys(parts)
     .sort((a, b) => a.localeCompare(b, 'en', { numeric: true }))
     .filter((n) => !n.includes('sharedStrings'))
@@ -114,15 +115,43 @@ export function textContent(bytes, type) {
       const xml = parse(parts[n]);
       if (type === 'xlsx')
         return nodes(xml, 'row')
-          .map((row) =>
-            nodes(row, 'c')
-              .map((c) =>
-                c.getAttribute('t') === 's'
-                  ? strings[+c.textContent]
-                  : c.textContent,
-              )
-              .join('   '),
-          )
+          .map((row) => {
+            const values = [];
+            for (const c of nodes(row, 'c')) {
+              // Empty cells are often absent from the XML. Keep later cells
+              // aligned and separate cached formula results from formula text.
+              const letters = c.getAttribute('r')?.match(/^[A-Z]{1,3}/)?.[0];
+              let column = 0;
+              for (const ch of letters || '')
+                column = column * 26 + ch.charCodeAt(0) - 64;
+              if (column > 16384) throw Error('Invalid spreadsheet column.');
+              const index = column ? column - 1 : values.length;
+              const kind = c.getAttribute('t');
+              const value = nodes(c, 'v')[0]?.textContent || '';
+              const formula = nodes(c, 'f')[0];
+              values[index] =
+                kind === 'inlineStr'
+                  ? nodes(c, 't')
+                      .map((t) => t.textContent)
+                      .join('')
+                  : formula && !value
+                    ? formula.textContent
+                      ? '=' + formula.textContent
+                      : '[uncalculated]'
+                    : kind === 's' && value
+                      ? (strings[Number(value)] ?? '')
+                      : kind === 'b' && value
+                        ? value === '1'
+                          ? 'TRUE'
+                          : 'FALSE'
+                        : value;
+            }
+            budget -= values.length * 3;
+            for (const key of Object.keys(values)) budget -= values[key].length;
+            if (budget < 0)
+              throw Error('Spreadsheet too large. Try a smaller range.');
+            return values.join('   ');
+          })
           .join('\n');
       return nodes(xml, 'p')
         .map((p) => p.textContent)

@@ -37,16 +37,17 @@ export function directory(hasPages, notify) {
       if (target.closest('details')) target.closest('details').open = true;
       if (value) target.value = value;
       if (target.type === 'checkbox') target.checked = true;
-      target.dispatchEvent(new Event('change'));
+      target.dispatchEvent(new Event('change', { bubbles: true }));
       target.scrollIntoView({ block: 'center', behavior: 'smooth' });
       target.focus({ preventScroll: true });
     }
-    notify(tool.name + ' · ' + tool.detail);
+    notify(tool.status + ' · ' + tool.name + ' · ' + tool.detail);
   }
   function render() {
     const query = $('search').value.trim().toLowerCase();
     const matches = catalog.filter(
       (t) =>
+        (!$('availability').value || t.status === $('availability').value) &&
         (category === 'All' || t.group === category) &&
         [t.name, t.detail, t.group, t.status]
           .join(' ')
@@ -54,6 +55,8 @@ export function directory(hasPages, notify) {
           .includes(query),
     );
     const choices = $('choices');
+    $('matchCount').textContent =
+      matches.length + ' of ' + catalog.length + ' tools';
     choices.replaceChildren();
     if (!matches.length)
       choices.textContent =
@@ -66,6 +69,7 @@ export function directory(hasPages, notify) {
       title.textContent = tool.name;
       info.textContent = tool.detail;
       status.textContent = tool.status;
+      status.dataset.level = tool.status;
       button.append(title, info, status);
       button.onclick = () => choose(tool);
       choices.append(button);
@@ -85,6 +89,10 @@ export function directory(hasPages, notify) {
           'Could not load the directory. All tools are still available from the workspace.',
         );
       }
+      for (const level of new Set(catalog.map((t) => t.status))) {
+        const count = catalog.filter((t) => t.status === level).length;
+        $('availability').add(new Option(level + ' (' + count + ')', level));
+      }
       for (const name of new Set(['All', ...catalog.map((t) => t.group)])) {
         const btn = document.createElement('button');
         btn.textContent = name;
@@ -96,11 +104,13 @@ export function directory(hasPages, notify) {
       }
     }
     category = 'All';
+    $('availability').value = '';
     $('search').value = '';
     render();
     dialog.showModal();
     $('search').focus();
   };
   $('closeTools').onclick = () => dialog.close();
+  $('availability').onchange = render;
   $('search').oninput = render;
 }

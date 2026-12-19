@@ -25,7 +25,16 @@ Each model runs on the device. Documents and prompts are kept in the tab. The fi
 
 Run npm ci, npm run build:pdf and node tests/pdf-workspace.mjs. Serve public/ with the headers in vercel.json. Use a clean browser session for the first Office test.
 
-Chromium checks included search, preview, zoom, visual cropping, undo and redo, split ranges, numbering, multilingual OCR, searchable PDF, readable PDF/A output with archival metadata, rendered Office imports, multi-page image archives and text extraction from specialty files. The PDF/A result still needs independent conformance testing. Representative samples do not establish every format variant. The new browser modules have license notices under modules/licenses.txt after build. Review distribution obligations, especially the GPL decoders, before production.
+Chromium checks included search, preview, zoom, visual cropping, undo and redo, split ranges, numbering, multilingual OCR, searchable PDF, readable PDF/A output with archival metadata, rendered Office imports, multi-page image archives and text extraction from specialty files. The new image-only PDF/A export was independently checked on two samples. Validate each final archival file. Representative samples do not establish every format variant. The new browser modules have license notices under modules/licenses.txt after build. Review distribution obligations, especially the GPL decoders, before production.
+
+### Preview release checks
+
+Run `python tests/pdf-workspace-release.py <site-root> <output-directory>` against a built preview. It uses generated classroom files. Run `verapdf --format text --flavour 2b <output-directory>/pdfa-*.pdf` separately. The directory check selects all 98 actions, which include overlapping routes. It does not test every proprietary file variant.
+
+- PDF/A-2b is experimental. The earlier Office path retained unembedded fonts in a nested object. The new path renders JPEG pages up to 216 dpi (9 megapixels and 4800 pixels per side), embeds an sRGB profile, and records the archival metadata and file identifier. It removes searchability, interactive content and text selection. Keep the source. Two fixtures passed veraPDF 1.30.4 with profile 2b, including one containing a scan and a rotated page. This is sample coverage only.
+- Check the three Office round trips both as text and with Preserve Office layout enabled. Text import uses the saved spreadsheet value where available and shows the expression for an uncalculated formula. It does not recalculate the workbook. Optional Office layout is memory intensive. Cancellation stops the active import and idle workers are discarded after one minute.
+- Compare digital and scanned pages with English and Spanish selected. Check OCR output for errors, especially numbers and table headings. Scan recognition and searchable export cannot guarantee accuracy.
+- Before production, test on a managed Chromebook with school filtering and inspect distribution obligations for the DjVu and DWG decoders, HEIC conversion, Office, OCR and the model packs. The generated credits provide package versions, license notices and source references. They do not constitute a legal review.
 
 ### Phase 1 browser checks
 
@@ -59,7 +68,7 @@ Chromium tests used a generated two-page worksheet with a graphic, a table with 
 | [PDF to JPG](https://pdfcandy.com/pdf-to-jpg.html) | Available | Render one image per page. Multiple images download in a ZIP. |
 | [PDF to MOBI](https://pdfcandy.com/pdf-to-mobi.html) | Limited | Create a text-only MOBI 6 book from selectable PDF text. |
 | [PDF to ODT](https://pdfcandy.com/pdf-to-odt.html) | Limited | Export the text in reading order without the original layout. |
-| [PDF to PDF/A](https://pdfcandy.com/pdf-to-pdfa.html) | Experimental | Use the optional 78 MB engine for PDF/A-2b. Check compliance independently before archival use. |
+| [PDF to PDF/A](https://pdfcandy.com/pdf-to-pdfa.html) | Experimental | Create an image-only PDF/A-2b copy. Text loses search and selection. Keep your original and validate the copy before archiving. |
 | [PDF to PNG](https://pdfcandy.com/pdf-to-png.html) | Available | Render one image per page. Multiple images download in a ZIP. |
 | [PDF to PPT](https://pdfcandy.com/pdf-to-ppt.html) | Limited | Export editable horizontal text over page artwork or choose full-page images for visual fidelity. Font substitutions may affect spacing. |
 | [PDF to RTF](https://pdfcandy.com/pdf-to-rtf.html) | Limited | Export the text in reading order without the original layout. |
@@ -132,6 +141,6 @@ Chromium tests used a generated two-page worksheet with a graphic, a table with 
 | [XPS to PDF](https://pdfcandy.com/xps-to-pdf.html) | Limited | Extract Unicode glyph text only. Paths and outlines are omitted. |
 | [ZIP to PDF](https://pdfcandy.com/zip-to-pdf.html) | Limited | Import a ZIP of supported images in natural filename order. |
 | [eBook to PDF](https://pdfcandy.com/ebook-to-pdf.html) | Limited | Extract text from supported EPUB, MOBI and FB2 books. |
-| [to PDF](https://pdfcandy.com/convert-to-pdf.html) | Available | Add local files to combine them into a single packet. |
+| [Convert to PDF](https://pdfcandy.com/convert-to-pdf.html) | Available | Add local files to combine them into a single packet. |
 
 See [shared browser AI and device testing](teach-arcade-ai.md) for the model lifecycle and managed Chromebook checks.

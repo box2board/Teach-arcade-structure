@@ -168,7 +168,7 @@
     "reference": "https://pdfcandy.com/epub-to-pdf.html"
   },
   {
-    "name": "to PDF",
+    "name": "Convert to PDF",
     "group": "To PDF",
     "action": "add",
     "status": "Available",
@@ -428,7 +428,7 @@
     "group": "From PDF",
     "action": "format:pdfa",
     "status": "Experimental",
-    "detail": "Use the optional 78 MB engine for PDF/A-2b. Check compliance independently before archival use.",
+    "detail": "Create an image-only PDF/A-2b copy. Text loses search and selection. Keep your original and validate the copy before archiving.",
     "reference": "https://pdfcandy.com/pdf-to-pdfa.html"
   },
   {

@@ -18,13 +18,19 @@ function snapshot() {
     range: $('range').value,
   };
 }
+function forgetDownload() {
+  $('share').hidden = true;
+  $('share').onclick = null;
+}
 function remember(state = snapshot()) {
+  forgetDownload();
   future = [];
   history.push(state);
   if (history.length > 20) history.shift();
 }
 function restore(from, to, message) {
   if (busy || !from.length) return;
+  forgetDownload();
   to.push(snapshot());
   const state = from.pop();
   pages = state.pages;
@@ -52,6 +58,8 @@ function indicateRange() {
   );
 }
 $('range').oninput = indicateRange;
+document.querySelector('aside').addEventListener('input', forgetDownload);
+document.querySelector('aside').addEventListener('change', forgetDownload);
 for (const id of ['odd', 'even', 'allPages', 'reverse'])
   $(id).onclick = () => {
     try {
@@ -105,6 +113,7 @@ function refresh() {
   $('undo').disabled = busy || !history.length;
   $('download').disabled = busy || !pages.length;
   $('clear').disabled = busy || !pages.length;
+  $('share').disabled = busy;
   const grid = $('pages');
   grid.replaceChildren();
   pages.forEach((p, i) => {
@@ -306,8 +315,6 @@ $('clear').onclick = () => {
   refresh();
   updateOptions();
   updateReading();
-  $('share').hidden = true;
-  $('share').onclick = null;
   $('answer').textContent = '';
   $('follow').value = '';
   $('pen').value = 'Text';
@@ -615,6 +622,7 @@ async function task(fn) {
 }
 function run(mode) {
   task(async () => {
+    forgetDownload();
     if (
       mode === 'read' &&
       $('ai').value === 'Ask a question' &&
@@ -672,7 +680,7 @@ function run(mode) {
         const { convert } = await import('./convert.js');
         const controller = new AbortController(),
           stop = $('stopExport');
-        stop.hidden = mode !== 'read' && $('format').value === 'pdfa';
+        stop.hidden = false;
         stop.textContent =
           mode === 'read' ? 'Cancel reading' : 'Cancel conversion';
         stop.onclick = () => {
@@ -710,33 +718,34 @@ function run(mode) {
         [data, suffix] = result;
       } else data = await finish(doc);
     }
-    const url = URL.createObjectURL(
-      new Blob([data], {
-        type: suffix === 'pdf' ? 'application/pdf' : 'application/octet-stream',
-      }),
-    );
-    const a = document.createElement('a');
-    a.href = url;
-    a.download =
+    // Use one backing file for download and optional device sharing.
+    const filename =
       name + (mode === 'single' ? '-selected-page' : '') + '.' + suffix;
-    a.click();
-    const artifact = new File([data], a.download, {
+    const artifact = new File([data], filename, {
       type: suffix === 'pdf' ? 'application/pdf' : 'application/octet-stream',
     });
-    $('share').hidden = !navigator.canShare?.({ files: [artifact] });
-    $('share').textContent = 'Share ' + a.download;
-    $('share').onclick = async () => {
-      try {
-        await navigator.share({ files: [artifact] });
-      } catch (e) {
-        if (e.name !== 'AbortError')
-          notify('File sharing unavailable. Use your download instead.');
-      }
-    };
-
-    setTimeout(() => URL.revokeObjectURL(url), 60000);
+    const url = URL.createObjectURL(artifact);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 15000);
+    if (navigator.canShare?.({ files: [artifact] })) {
+      $('share').hidden = false;
+      $('share').textContent = 'Share ' + a.download;
+      $('share').onclick = async () => {
+        try {
+          await navigator.share({ files: [artifact] });
+        } catch (e) {
+          if (e.name !== 'AbortError')
+            notify('File sharing unavailable. Use your download instead.');
+        }
+      };
+    }
     notify(
-      'Ready · ' +
+      (mode === 'convert' && $('format').value === 'pdfa'
+        ? 'Ready · Image-only copy · Validate before archiving · '
+        : 'Ready · ') +
         a.download +
         ' · ' +
         Math.ceil(data.byteLength / 1024) +
@@ -783,6 +792,7 @@ function updateOptions() {
   $('slideOptions').hidden = format !== 'pptx';
   $('exportInfo').textContent =
     {
+      pdfa: 'Experimental · Creates an image-only PDF/A-2b copy. Text will no longer be selectable or searchable. Keep the original and validate the copy before archiving.',
       docx: 'Rebuild paragraphs, tables, embedded pictures and page breaks. Layout can change.',
       xlsx: 'One sheet per page. Columns and numeric cells are inferred. Check the result before calculating.',
       csv: 'Approximate columns, with a blank row between pages.',

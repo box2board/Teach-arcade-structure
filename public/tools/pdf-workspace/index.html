@@ -50,8 +50,8 @@
               layout</label
             >
             <p class="hint">
-              Optional 78 MB first download. Required for legacy Office files,
-              RTF and PDF/A. Standard imports extract document text.
+              Optional 78 MB first download. Required for legacy Office files
+              and RTF. Standard imports extract document text.
             </p>
             <label
               >Web page address<input
@@ -256,7 +256,7 @@
                   <option value="ocr">Scan to text · OCR</option>
                   <option value="ocrdoc">Scan to Word · OCR</option>
                   <option value="searchable">Searchable PDF · OCR</option>
-                  <option value="pdfa">PDF/A-2b · 78 MB engine</option>
+                  <option value="pdfa">PDF/A-2b · Image only · Experimental</option>
                   <option value="mobi">MOBI eBook</option>
                   <option value="docx">Word · DOCX</option>
                   <option value="odt">OpenDocument · ODT</option>
@@ -423,6 +423,12 @@
         placeholder="Find a tool or format"
         aria-label="Find a tool or format"
       />
+      <div class="coverage">
+        <select id="availability" aria-label="Filter by tool support">
+          <option value="">All support levels</option>
+        </select>
+        <span id="matchCount" role="status"></span>
+      </div>
       <div id="categories" class="bar"></div>
       <div id="choices"></div>
     </dialog>
@@ -448,9 +454,9 @@
         /><button>Find next page</button>
       </form>
       <div id="found" role="status"></div>
-      <div id="paperPreview"></div>
+      <div id="paperPreview" role="region" aria-label="Page preview" tabindex="0"></div>
     </dialog>
-    <dialog id="editor">
+    <dialog id="editor" aria-label="Edit page">
       <div class="bar">
         <strong>Edit page</strong
         ><select aria-label="Tool" id="pen">

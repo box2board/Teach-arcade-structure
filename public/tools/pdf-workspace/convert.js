@@ -116,6 +116,10 @@ export async function convert(bytes, type, notify, signal, numbers) {
     signal?.throwIfAborted();
   };
   const structured = ['xlsx', 'docx', 'csv'].includes(type);
+  if (['ai', 'searchable', 'ocr', 'ocrdoc'].includes(type)) {
+    const { releaseOffice } = await import('./office.js');
+    releaseOffice();
+  }
   const readingScan = type === 'ai' && $('readScans').checked;
   const ocr = readingScan || ['ocr', 'ocrdoc', 'searchable'].includes(type);
   const pages = [];
@@ -124,11 +128,40 @@ export async function convert(bytes, type, notify, signal, numbers) {
   let objects, source;
 
   if (type === 'pdfa') {
-    notify('Preparing PDF/A-2b with the optional Office engine…');
-    return [
-      await (await import('./office.js')).office(bytes, 'packet.pdf', true),
-      'pdf',
-    ];
+    // Office wraps imported PDFs in Form XObjects. Unembedded fonts inside
+    // those objects fail PDF/A even when the outer file has the right XMP.
+    const input = await view(bytes);
+    const flat = await PDFLib.PDFDocument.create();
+    let size = 0;
+    try {
+      for (let i = 1; i <= input.numPages; i++) {
+        await checkpoint();
+        notify('Preparing archival image ' + i + ' of ' + input.numPages);
+        const page = await input.getPage(i);
+        const { width, height } = page.getViewport({ scale: 1 });
+        const c = await render(
+          page,
+          Math.min(
+            3,
+            4800 / Math.max(width, height),
+            Math.sqrt(9000000 / (width * height)),
+          ),
+        );
+        const jpg = await image(c, 'jpg');
+        c.width = 0;
+        page.cleanup();
+        size += jpg.byteLength;
+        if (size > 60000000)
+          throw Error('Select a smaller archival page range.');
+        const embedded = await flat.embedJpg(jpg);
+        flat.addPage([width, height]).drawImage(embedded, { width, height });
+      }
+    } finally {
+      await input.destroy();
+    }
+    await checkpoint();
+    const { archive } = await import('./archive.js');
+    return [await archive(flat), 'pdf'];
   }
   const pdf = await view(bytes, type === 'svg'),
     files = {},
@@ -334,7 +367,7 @@ export async function convert(bytes, type, notify, signal, numbers) {
         ),
         'docx',
       ];
-    return [documentBytes(text, type), worker ? 'txt' : type];
+    return [documentBytes(text, type), type === 'ocr' ? 'txt' : type];
   } finally {
     objects?.close();
     await worker?.terminate();
