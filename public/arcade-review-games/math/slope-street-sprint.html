@@ -1810,6 +1810,7 @@
                         : 125 - n * n * 17,
               });
           }
+          totalRings += items.filter((o) => o.ring).length;
           $("#mission").hidden = false;
           $("#action").textContent = d === 0 ? "Deliver / Spin" : "360°";
           const title = names[rank] + " • " + districtGoals[d];
@@ -1906,6 +1907,7 @@
         const pace = [685, 760, 835];
         const turboButton = $("#turbo");
         let rings = 0,
+          totalRings = 0,
           energy = 100,
           turbo = 0,
           bursts = 0,
@@ -1990,7 +1992,7 @@
           particles = [];
           diving = false;
           energy = 100;
-          rings = impact = buffer = bursts = turbo = velocity = 0;
+          rings = totalRings = impact = buffer = bursts = turbo = velocity = 0;
           charge(0);
           combo = maxCombo = comboTime = momentum = grinds = 0;
           rail = null;
@@ -2436,7 +2438,7 @@
             "Personal best": save.best,
             "Medals earned":
               runStats.filter((v) => v.includes("Medal earned")).length + "/6",
-            "Ring flips": rings + "/" + items.filter((o) => o.ring).length,
+            "Ring flips": rings + "/" + totalRings,
             "Skating time": Math.round(elapsed) + "s",
           };
           const result = {
